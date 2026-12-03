@@ -7,6 +7,8 @@ import { batchUrban } from './batch-urban.js';
 import { createUrbanPolicy } from './urban-filter.js';
 import { createSeatRenderer } from './seats.js';
 import { createTerraces } from './terraces.js';
+import { BRANDING } from './branding.js';
+import { createSign, fitSignPlane } from './signage.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
 import { createSeatIndex } from './seat-map-model.js';
@@ -97,7 +99,7 @@ const mean = xs => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null
 /* ───────────────────────── time of day ───────────────────────── */
 let tod = 0, todTarget = 0;
 const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };
-const roof = [], facade = [];
+const roof = [], facade = [], signs = [];
 const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new THREE.Color();
 function applyTod() {
   sky.apply(tod);
@@ -130,6 +132,7 @@ function applyTod() {
     }
   }
   for (const material of grassMaterials) { material.emissive.copy(material.color); material.emissiveIntensity = lerp(0, 0.34, tod); }
+  for (const sign of signs) sign.setNight(tod);
   updateContextTint();
   shadowDirty = true;
 }
@@ -167,8 +170,10 @@ function compose(shot, amount = 0.09) {
 }
 const portrait = () => camera.aspect < 0.8;
 function heroShot() {
-  const fov = portrait() ? 50 : 36, target = V(0, 9, 0), dir = V(150, 53, 190).normalize();
-  const distance = Math.min(Math.max(fitDistance(portrait() ? 100 : 122, fov), 205), 560);
+  // The sign (east façade, +z) must read from the very first frame: the camera sits closer to the façade axis than before,
+  // and on phones it comes in tighter so the lettering is about half the screen width.
+  const fov = portrait() ? 50 : 36, target = V(0, 9, 0), dir = (portrait() ? V(78, 50, 190) : V(118, 55, 190)).normalize();
+  const distance = Math.min(Math.max(fitDistance(portrait() ? 86 : 122, fov), portrait() ? 150 : 205), 560);
   return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
 }
 function overviewShot() {
@@ -345,7 +350,7 @@ function setOpacity(objects, value) {
 function snapFades() {
   const { roofTarget, facadeTarget } = fadeTargets();
   roofOpacity = roofTarget; facadeOpacity = facadeTarget; ctxDim = ctxDimTarget;
-  setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity); updateContextTint();
+  setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity); for (const sign of signs) sign.setOpacity(facadeOpacity); updateContextTint();
 }
 function updateContextVisibility() {
   for (const object of urbanMeshes) {
@@ -500,7 +505,7 @@ function renderFrame(now) {
   if (Math.abs(facadeOpacity - facadeTarget) < 0.004) facadeOpacity = facadeTarget;
   if (Math.abs(ctxDim - ctxDimTarget) < 0.004) ctxDim = ctxDimTarget; else updateContextTint();
   if (roofOpacity !== roofTarget || facadeOpacity !== facadeTarget || ctxDim !== ctxDimTarget) active = true;
-  setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity);
+  setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity); for (const sign of signs) sign.setOpacity(facadeOpacity);
   controls.autoRotate = step === 'explore' && !reduced && now < autoRotateUntil && !director.active;
   if (controls.autoRotate) active = true;
   if (!flying) controls.update();            // the director is the only controller while a flight runs
@@ -601,6 +606,7 @@ function onModel(gltf) {
   rowTargets = batch.rowTargets;
   batch.batched.forEach(mesh => { if (mesh.name.includes('mowing')) mesh.receiveShadow = true; });
   instanceColumns(stadium, scene);
+  const replacedSigns = removeLegacySigns();
   const urbanPolicy = createUrbanPolicy(stadium);
   const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide });
   window.__urban = { report: urbanPolicy.report, dropped: urban.dropped.length };
@@ -613,6 +619,7 @@ function onModel(gltf) {
   ctxMaterials = [...baseColors].map(([material, base]) => ({ material, base }));
   loadSurfaceTextures();
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
+  mountSigns(replacedSigns);
   seats = createSeatRenderer(scene);
   terraces = createTerraces(scene);
   collision.push(...terraces.group.children.filter(child => child.name.startsWith('TERRACE_') && !child.name.includes('rails')));
@@ -634,6 +641,42 @@ function onModel(gltf) {
   prewarmInteriors();
   const hero = heroShot(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix();
   loaded = true; renderUI(); requestRender();
+}
+/* The GLB carries a thin white concept lettering (URB_brand_*) floating off the façade, mirrored on some sides. It is removed from
+   the scene graph (the asset itself is untouched) and replaced by the configurable 3D sign below. */
+function removeLegacySigns() {
+  const found = [];
+  stadium.traverse(object => { if (object.name.startsWith('URB_brand_')) found.push(object); });
+  found.forEach(object => object.parent?.remove(object));
+  return found.map(object => object.name);
+}
+const SIDE_FRAMES = { east: { rotY: 0, n: [0, 0, 1] }, west: { rotY: Math.PI, n: [0, 0, -1] }, north: { rotY: Math.PI / 2, n: [1, 0, 0] }, south: { rotY: -Math.PI / 2, n: [-1, 0, 0] } };
+/* Mounts the sign on the façade profile measured with rays: the letters sit on a plane fitted to the panels, with the
+   clearance needed so no letter pokes into the curved cladding (verified: min gap logged in window.__signage). */
+function mountSigns(replaced = []) {
+  const config = BRANDING.sign, report = { enabled: config.enabled, replaced, sides: [] };
+  window.__signage = report;
+  if (!config.enabled) return;
+  stadium.updateMatrixWorld(true);
+  const targets = []; stadium.traverse(object => { if (object.isMesh && object.name.startsWith('FACADE_')) targets.push(object); });
+  const ray = new THREE.Raycaster();
+  for (const side of config.sides) {
+    const frame = SIDE_FRAMES[side]; if (!frame) continue;
+    const n = V(...frame.n), tangent = V(0, 1, 0).cross(n).negate();
+    const profile = y => {
+      ray.set(n.clone().multiplyScalar(300).addScaledVector(tangent, 3).setY(y), n.clone().negate());
+      const hit = ray.intersectObjects(targets, false)[0];
+      return hit ? hit.point.dot(n) : null;
+    };
+    const pose = fitSignPlane(profile, config); if (!pose) { report.sides.push({ side, error: 'façade not found' }); continue; }
+    const sign = createSign(config);
+    const alpha = pose.alpha, normal = V(0, -Math.sin(alpha), Math.cos(alpha));
+    const outer = new THREE.Group(); outer.name = `SIGN_mount_${side}`; outer.rotation.y = frame.rotY;
+    sign.group.rotation.x = alpha;
+    sign.group.position.set(0, config.bottom, pose.z0).addScaledVector(normal, pose.standoff);
+    outer.add(sign.group); scene.add(outer); signs.push(sign);
+    report.sides.push({ side, width: +sign.width.toFixed(1), standoff: +pose.standoff.toFixed(2), tiltDeg: +(alpha * 180 / Math.PI).toFixed(1), missing: sign.missing });
+  }
 }
 /* Compile the seat, terrace and rail shaders and fill the instance buffers once, behind the intro, so the first flight
    to a sector does not hitch (it cost a ~330 ms frame when this ran lazily). */
@@ -684,9 +727,14 @@ function softenDistantDetail(material) {
         vec3 tileAverage = texture2D( map, vMapUv, 12.0 ).rgb;
         sampledDiffuseColor.rgb = mix( sampledDiffuseColor.rgb, tileAverage, smoothstep( 70.0, 360.0, length( vViewPosition ) ) * 0.88 );
         diffuseColor *= sampledDiffuseColor;
+      #endif`)
+      // The ground is a finite 1.8 km square: dissolve it into the horizon colour before its edge so the scene never shows a border.
+      .replace('#include <fog_fragment>', `#include <fog_fragment>
+      #ifdef USE_FOG
+        gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( 420.0, 900.0, vFogDepth ) );
       #endif`);
   };
-  material.customProgramCacheKey = () => 'soften-distant-detail';
+  material.customProgramCacheKey = () => 'soften-distant-detail-v2';
   material.needsUpdate = true;
 }
 function loadSurfaceTextures() {
