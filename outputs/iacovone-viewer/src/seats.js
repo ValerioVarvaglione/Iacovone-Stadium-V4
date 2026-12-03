@@ -10,7 +10,7 @@ import { seatColorHex, inMosaicField } from './seat-paint.js';
 // Level of detail by distance from the focus point (the destination camera position):
 //   LOD0 < 14 m  rounded ergonomic seat with steel supports (~700 triangles)
 //   LOD1 < 70 m  two slabs + pedestal (36 triangles)
-//   LOD2 beyond  silhouette (24 triangles)
+//   LOD2 beyond  two quads (4 triangles); the whole bowl in the exterior view
 // One shared geometry per level, one InstancedMesh per (sector, tier, level); seat ids are preserved per mesh.
 const RADII = { SEAT: [14, 70], SECTOR: [0, 70] };
 const LEVELS = 3;
@@ -115,7 +115,7 @@ export function createSeatRenderer(scene) {
     selMesh.count = list.length; selMesh.instanceMatrix.needsUpdate = true; selMesh.visible = list.length > 0;
   }
   function setLOD(lod, profile, focus = null) {
-    const visible = lod !== 'OVERVIEW';
+    const visible = lod !== 'OVERVIEW' || profile !== 'LOW';
     if (visible) populate(lod, profile, focus);
     bodies.forEach(mesh => { mesh.visible = visible && mesh.count > 0; });
     blobs.visible = visible && blobs.count > 0;

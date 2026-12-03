@@ -9,7 +9,7 @@ test('sedile: tre livelli di dettaglio con triangoli decrescenti e attributi con
   const levels = [buildSeatLOD0(), buildSeatLOD1(), buildSeatLOD2()];
   const tri = levels.map(seatTriangles);
   assert.ok(tri[0] > tri[1] && tri[1] >= tri[2], `triangoli ${tri}`);
-  assert.ok(tri[2] <= 24 && tri[1] <= 40, 'LOD lontani economici (istanziati su ~15.500 posti)');
+  assert.ok(tri[2] <= 24 && tri[2] === 4 && tri[1] <= 40, 'LOD lontani economici (istanziati su ~15.500 posti)');
   for (const geometry of levels) for (const name of ['position', 'normal', 'aMetal', 'aAO']) assert.ok(geometry.attributes[name], `${name} presente in ogni livello`);
 });
 

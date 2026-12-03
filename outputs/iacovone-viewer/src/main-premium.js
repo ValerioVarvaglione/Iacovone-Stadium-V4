@@ -8,6 +8,8 @@ import { createUrbanPolicy } from './urban-filter.js';
 import { createSeatRenderer } from './seats.js';
 import { createTerraces } from './terraces.js';
 import { BRANDING } from './branding.js';
+import { buildTunnel, buildCornerFlags } from './stadium-details.js';
+import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
 import { createSign, fitSignPlane } from './signage.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
@@ -87,7 +89,7 @@ function setShadowFocus(centre = null, radius = 75) {
 function setSeatLOD(lodName, profileName, focus = null) {
   if (!seats) return;
   seats.setLOD(lodName, profileName, focus);
-  const near = lodName !== 'OVERVIEW';
+  const near = lodName !== 'OVERVIEW' || profileName !== 'LOW';   // MEDIUM/HIGH draw real seats from outside too, so the speckle and the TARANTO mosaic are visible from the hero view
   terraces?.setVisible(near);
   for (const slab of rowTargets) slab.visible = !near;
   shadowDirty = true;
@@ -117,13 +119,13 @@ function applyTod() {
   for (const object of roof) {
     const material = object.material;
     material.color.copy(object.userData.dayColor).multiplyScalar(lerp(1, object.name.includes('perimeter_skin') ? 0.16 : 0.5, tod));
-    material.metalness = lerp(object.name.includes('V51') ? 0.38 : 0.55, 0.2, tod);
+    material.metalness = lerp(object.userData.dayMetalness ?? (object.name.includes('V51') ? 0.38 : 0.55), 0.2, tod);
   }
   for (const object of facade) {
     const material = object.material;
     if (object.name.includes('V51')) {
-      material.metalness = lerp(0.38, 0.2, tod);
-      material.emissive.set(0x000000).lerp(tmpColor.set(0x7d93a8), tod); material.emissiveIntensity = lerp(0, 0.4, tod);
+      material.metalness = lerp(0.9, 0.55, tod);
+      material.emissive.set(0x000000).lerp(tmpColor.set(0x8da4b8), tod); material.emissiveIntensity = lerp(0, 0.3, tod);
     } else {
       const continuous = object.name.includes('continuous');
       material.metalness = lerp(0.65, 0.3, tod);
@@ -561,10 +563,10 @@ function grassTexture() {
   let seed = 7; const rand = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = 512;
   const g = canvas.getContext('2d');
-  g.fillStyle = '#3f8c3b'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = '#7dbb45'; g.fillRect(0, 0, 512, 512);          // lighter yellow-green, as in the Studio 100 interior photo
   for (let i = 0; i < 16000; i++) {
     const x = rand() * 512, y = rand() * 512, len = 2 + rand() * 7;
-    g.fillStyle = `rgba(${28 + rand() * 40 | 0},${96 + rand() * 80 | 0},${26 + rand() * 40 | 0},${0.18 + rand() * 0.3})`;
+    g.fillStyle = `rgba(${52 + rand() * 60 | 0},${128 + rand() * 70 | 0},${26 + rand() * 40 | 0},${0.18 + rand() * 0.3})`;
     g.fillRect(x, y, 1.1, len);
   }
   const texture = new THREE.CanvasTexture(canvas);
@@ -574,6 +576,7 @@ function grassTexture() {
 }
 const maxAniso = () => Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
+let expandedMaps = null;
 function onModel(gltf) {
   loadedAt = performance.now(); stadium = gltf.scene; scene.add(stadium);
   const grass = grassTexture(), seen = new Set(), textures = new Set();
@@ -585,16 +588,22 @@ function onModel(gltf) {
       seen.add(material);
       for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (material[key]) textures.add(material[key]);
       if (material.name === 'M_Grass.004' || material.name === 'M_GrassStripe.004') {
-        material.map = grass; material.color.set(material.name === 'M_Grass.004' ? 0xb4d8ac : 0xe2f7da);
+        material.map = grass; material.color.set(material.name === 'M_Grass.004' ? 0xd2e8bd : 0xf4ffe6);
         material.roughness = 0.92; material.emissiveMap = grass; material.bumpMap = grass; material.bumpScale = 0.9;
         patchGrass(material); grassMaterials.push(material); material.needsUpdate = true;
       }
     }
     if (object.name.startsWith('ROOF_') || object.name.startsWith('TRUSS_V51_')) {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
+      if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
+        Object.assign(object.material, { roughnessMap: null, metalnessMap: null, roughness: 0.58, envMapIntensity: 0.5 }); object.material.color.set(0x6a7076); object.userData.dayMetalness = 0.35;
+      }
       object.userData.dayColor = object.material.color.clone(); roof.push(object); object.castShadow = true;
     }
-    if (object.name.startsWith('FACADE_')) { object.material = object.material.clone(); object.material.side = THREE.DoubleSide; facade.push(object); object.castShadow = object.name.includes('V51'); }
+    if (object.name.startsWith('FACADE_')) {
+      object.material = object.material.clone(); object.material.side = THREE.DoubleSide; facade.push(object); object.castShadow = object.name.includes('V51');
+      if (object.name === 'FACADE_V51_panels') { projectFacadeUVs(object.geometry); applyExpandedMetal(object.material, expandedMaps ??= createExpandedMetalMaps(renderer)); }
+    }
     if (object.name.startsWith('ARCH_') || object.name.startsWith('BASE_V51')) { object.castShadow = true; object.receiveShadow = true; }
     if (object.name.startsWith('ENV_') || object.name.startsWith('PITCH_') || object.name.includes('_ROW_')) object.receiveShadow = true;
   });
@@ -620,6 +629,7 @@ function onModel(gltf) {
   loadSurfaceTextures();
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
   mountSigns(replacedSigns);
+  addStadiumDetails();
   seats = createSeatRenderer(scene);
   terraces = createTerraces(scene);
   collision.push(...terraces.group.children.filter(child => child.name.startsWith('TERRACE_') && !child.name.includes('rails')));
@@ -649,6 +659,13 @@ function removeLegacySigns() {
   stadium.traverse(object => { if (object.name.startsWith('URB_brand_')) found.push(object); });
   found.forEach(object => object.parent?.remove(object));
   return found.map(object => object.name);
+}
+/* The export's player tunnel is an empty dark box: hide it and build a portal with a lit corridor instead; add corner flags. */
+function addStadiumDetails() {
+  stadium.traverse(object => { if (object.name === 'ARCH_player_tunnel_void') object.visible = false; });
+  const tunnel = buildTunnel(), flags = buildCornerFlags();
+  scene.add(tunnel, flags);
+  window.__details = { tunnel: tunnel.name, flags: flags.children.length, hidden: ['ARCH_player_tunnel_void'] };
 }
 const SIDE_FRAMES = { east: { rotY: 0, n: [0, 0, 1] }, west: { rotY: Math.PI, n: [0, 0, -1] }, north: { rotY: Math.PI / 2, n: [1, 0, 0] }, south: { rotY: -Math.PI / 2, n: [-1, 0, 0] } };
 /* Mounts the sign on the façade profile measured with rays: the letters sit on a plane fitted to the panels, with the

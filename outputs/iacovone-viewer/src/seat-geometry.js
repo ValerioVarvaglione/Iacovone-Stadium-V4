@@ -102,14 +102,15 @@ export function buildSeatLOD1() {
   return merged;
 }
 
-/** LOD2 (far): the silhouette only, 24 triangles. */
+/** LOD2 (far, also the whole bowl seen from outside): cushion and backrest as two quads, 4 triangles. Lit, seat-coloured, and cheap
+    enough to draw all ~17 000 seats in the exterior view so the speckle and the TARANTO mosaic are visible from the first frame. */
 export function buildSeatLOD2() {
   const { width, panDepth, panTop, backTop } = SEAT;
-  const parts = [
-    box(width, 0.06, panDepth, 0, panTop - 0.03, -0.01, { ao: 0.8 }),
-    box(width - 0.03, backTop - panTop, 0.05, 0, (backTop + panTop) / 2, panDepth / 2 + 0.03, { ao: 0.9 }, -0.2),
-  ];
-  const merged = mergeGeometries(parts, false); parts.forEach(p => p.dispose()); merged.computeBoundingSphere();
+  const pan = new THREE.PlaneGeometry(width, panDepth).rotateX(-Math.PI / 2).translate(0, panTop, -0.01);
+  const back = new THREE.PlaneGeometry(width - 0.03, backTop - panTop).rotateY(Math.PI).rotateX(0.2).translate(0, (backTop + panTop) / 2, panDepth / 2 + 0.03);
+  const merged = mergeGeometries([tag(pan, { ao: 0.9 }), tag(back, { ao: 0.95 })], false);
+  [pan, back].forEach(p => p.dispose());
+  merged.computeBoundingSphere();
   return merged;
 }
 
