@@ -17,11 +17,11 @@ class ViewerHandler(SimpleHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Avvia il viewer Iacovone V4")
+    parser = argparse.ArgumentParser(description="Avvia il viewer Iacovone V5.1")
     parser.add_argument("--no-browser", action="store_true", help="Non aprire il browser automaticamente")
     args = parser.parse_args()
-    if not (DIST / "index.html").is_file() or not (DIST / "iacovone-v4-urban.glb").is_file():
-        raise SystemExit("Build incompleta: mancano dist/index.html o il modello GLB V4.")
+    if not (DIST / "index.html").is_file() or not (DIST / "iacovone-v5-1-web.glb").is_file():
+        raise SystemExit("Build incompleta: mancano dist/index.html o il modello GLB V5.1.")
 
     try:
         server = ThreadingHTTPServer(("127.0.0.1", 8765), ViewerHandler)
@@ -29,7 +29,7 @@ def main() -> None:
         server = ThreadingHTTPServer(("127.0.0.1", 0), ViewerHandler)
 
     url = f"http://127.0.0.1:{server.server_port}/"
-    print(f"Viewer Iacovone V4: {url}", flush=True)
+    print(f"Viewer Iacovone V5.1: {url}", flush=True)
     print("Lascia aperta questa finestra; premi Ctrl+C per fermare il viewer.", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
