@@ -61,12 +61,14 @@ const frameIntervals = [], cpuTimes = [];
 let qualityChoice = (params.get('quality') || 'auto').toUpperCase();
 let profile = 'MEDIUM', dprMax = 1.5, dpr = 1.5, renderedFrames = 0, lastFrame = null, lastAdapt = 0;
 function profileFromChoice() {
-  if (['LOW', 'MEDIUM', 'HIGH'].includes(qualityChoice)) return qualityChoice;
+  if (['LOW', 'MEDIUM', 'HIGH', 'ULTRA'].includes(qualityChoice)) return qualityChoice;
   return (navigator.deviceMemory ?? 8) <= 4 ? 'LOW' : 'MEDIUM';
 }
 function applyProfile() {
   profile = profileFromChoice();
-  dprMax = Math.min(devicePixelRatio, profile === 'LOW' ? 1 : profile === 'MEDIUM' ? 1.5 : 2);
+  dprMax = Math.min(devicePixelRatio, profile === 'LOW' ? 1 : profile === 'MEDIUM' ? 1.5 : profile === 'HIGH' ? 2 : 2.5);
+  const shadowSize = profile === 'ULTRA' ? 4096 : 2048;
+  if (sun.shadow.mapSize.x !== shadowSize) { sun.shadow.mapSize.set(shadowSize, shadowSize); sun.shadow.map?.dispose(); sun.shadow.map = null; }
   dpr = dprMax;
   renderer.setPixelRatio(dpr);
   renderer.setSize(viewport.clientWidth, viewport.clientHeight);

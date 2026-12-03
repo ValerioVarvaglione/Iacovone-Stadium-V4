@@ -45,8 +45,8 @@ export function mosaicPixel(u, row, mosaic = BRANDING.mosaic) {
 /** Rows and span of the artwork's red field (letters plus one outline seat on every side and the field around them). */
 export const inMosaicField = (seat, mosaic = BRANDING.mosaic) =>
   mosaic.enabled && seat.sector === mosaic.sector && seat.tier === mosaic.tier
-  && seat.row >= mosaic.rowStart - 1 && seat.row <= mosaic.rowStart + GLYPH_ROWS * mosaic.cellRows
-  && Math.abs(readingCoordinate(seat.sector, seat.x, seat.z)) <= mosaicWidth(mosaic) / 2 + 4;
+  && seat.row >= mosaic.rowStart - 1 && seat.row <= mosaic.rowStart + GLYPH_ROWS * mosaic.cellRows + 1
+  && Math.abs(readingCoordinate(seat.sector, seat.x, seat.z)) <= mosaicWidth(mosaic) / 2 + 8;
 
 /** Returns 'red' | 'blue' | 'white' for a seat. */
 export function seatColorName(seat, branding = BRANDING) {
