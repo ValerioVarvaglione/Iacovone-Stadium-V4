@@ -174,7 +174,8 @@ function eyeShot(seat) {
   const facing = V(-Math.sin(seat.yaw ?? Math.atan2(seat.x, seat.z)), 0, -Math.cos(seat.yaw ?? Math.atan2(seat.x, seat.z)));
   const aim = V(0, 1.2, 0).multiplyScalar(0.7).addScaledVector(position.clone().addScaledVector(facing, 45).setY(1.2), 0.3);
   const towards = aim.sub(position).normalize();
-  return { position, target: position.clone().addScaledVector(towards, 0.3), fov: portrait() ? 82 : 64, seat };
+  // target: the 0.3 m orbit pivot used by the seat-view controls; aim: far point on the same ray, used by the director
+  return { position, target: position.clone().addScaledVector(towards, 0.3), aim: position.clone().addScaledVector(towards, 40), fov: portrait() ? 82 : 64, seat };
 }
 function seatApproach(seat) {                 // waypoint over the pitch side of the seat, never behind the stand
   const radial = V(seat.x, 0, seat.z).normalize();
@@ -258,7 +259,7 @@ function go(next, opts = {}) {
   // The director owns the camera during a flight, and an instant change must not be clamped by the previous step's limits.
   if (duration === 0) applyConstraints(toKey); else releaseConstraints();
   director.fly({
-    position: flight.shot.position, target: flight.shot.target, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
+    position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: 0.7, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
     onDone() {
       travel = null;
       if (toKey === 'explore') { lod = 'OVERVIEW'; seats.setLOD(lod, profile); updateContextVisibility(); autoRotateUntil = reduced ? 0 : performance.now() + 7000; }
@@ -467,6 +468,7 @@ function renderFrame(now) {
   if (lastFrame !== null && t0 - lastFrame < 200 && !document.hidden) pushLimited(frameIntervals, t0 - lastFrame);
   lastFrame = t0;
   let active = director.update(now);
+  const flying = director.active;
   if (Math.abs(tod - todTarget) > 0.002) { tod += Math.sign(todTarget - tod) * Math.min(Math.abs(todTarget - tod), dt / 1.4); applyTod(); active = true; }
   else if (tod !== todTarget) { tod = todTarget; applyTod(); }
   const { roofTarget, facadeTarget } = fadeTargets(), k = 1 - Math.exp(-dt * (reduced ? 60 : 6));
@@ -478,7 +480,7 @@ function renderFrame(now) {
   setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity);
   controls.autoRotate = step === 'explore' && !reduced && now < autoRotateUntil && !director.active;
   if (controls.autoRotate) active = true;
-  controls.update();
+  if (!flying) controls.update();            // the director is the only controller while a flight runs
   sky.mesh.position.copy(camera.position);
   projectMarkers();
   if (shadowDirty && sun.castShadow) { renderer.shadowMap.needsUpdate = true; } shadowDirty = false;
