@@ -1,0 +1,168 @@
+{
+  "when": "2026-12-03T22:54:28.648Z",
+  "viewport": "1280x720 @1x",
+  "modes": {
+    "A": {
+      "error": null,
+      "backend": "webgl2",
+      "note": "",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "loadMs": {
+        "glb": 179,
+        "ready": 347
+      },
+      "shots": [
+        {
+          "shot": "overview",
+          "throughputMsMedian": 8,
+          "throughputMsP95": 9.2,
+          "throughputFps": 126.3,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.1,
+          "pacedFps": 60.8,
+          "drawCalls": 165,
+          "triangles": 407664,
+          "geometries": 158,
+          "textures": 7,
+          "jsHeapMB": 68
+        },
+        {
+          "shot": "sector",
+          "throughputMsMedian": 7.2,
+          "throughputMsP95": 8.7,
+          "throughputFps": 137,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.5,
+          "pacedFps": 61.1,
+          "drawCalls": 159,
+          "triangles": 407560,
+          "geometries": 158,
+          "textures": 7,
+          "jsHeapMB": 72.8
+        },
+        {
+          "shot": "seat",
+          "throughputMsMedian": 8.1,
+          "throughputMsP95": 9.7,
+          "throughputFps": 130.3,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.4,
+          "pacedFps": 60.6,
+          "drawCalls": 165,
+          "triangles": 407664,
+          "geometries": 158,
+          "textures": 7,
+          "jsHeapMB": 26.7
+        }
+      ]
+    },
+    "B": {
+      "error": null,
+      "backend": "webgl2",
+      "note": "",
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "loadMs": {
+        "glb": 171,
+        "ready": 377
+      },
+      "shots": [
+        {
+          "shot": "overview",
+          "throughputMsMedian": 12.6,
+          "throughputMsP95": 14.1,
+          "throughputFps": 79.2,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.3,
+          "pacedFps": 60.6,
+          "drawCalls": 335,
+          "triangles": 815333,
+          "geometries": 159,
+          "textures": 15,
+          "jsHeapMB": 75.1
+        },
+        {
+          "shot": "sector",
+          "throughputMsMedian": 13.6,
+          "throughputMsP95": 15.6,
+          "throughputFps": 73.7,
+          "pacedMsMedian": 16.6,
+          "pacedMsP95": 17.3,
+          "pacedFps": 60.6,
+          "drawCalls": 323,
+          "triangles": 815125,
+          "geometries": 159,
+          "textures": 15,
+          "jsHeapMB": 72
+        },
+        {
+          "shot": "seat",
+          "throughputMsMedian": 15.1,
+          "throughputMsP95": 16.1,
+          "throughputFps": 66,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.4,
+          "pacedFps": 60.8,
+          "drawCalls": 335,
+          "triangles": 815333,
+          "geometries": 159,
+          "textures": 15,
+          "jsHeapMB": 29.6
+        }
+      ]
+    },
+    "C": {
+      "error": null,
+      "backend": "webgpu",
+      "note": "",
+      "gpu": null,
+      "loadMs": {
+        "glb": 150,
+        "ready": 405
+      },
+      "shots": [
+        {
+          "shot": "overview",
+          "throughputMsMedian": 5.6,
+          "throughputMsP95": 6.4,
+          "throughputFps": 183.3,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.4,
+          "pacedFps": 60,
+          "drawCalls": 166,
+          "triangles": 407665,
+          "geometries": 159,
+          "textures": 10,
+          "jsHeapMB": 55.8
+        },
+        {
+          "shot": "sector",
+          "throughputMsMedian": 6.5,
+          "throughputMsP95": 7.4,
+          "throughputFps": 158.3,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.4,
+          "pacedFps": 60,
+          "drawCalls": 160,
+          "triangles": 407561,
+          "geometries": 159,
+          "textures": 10,
+          "jsHeapMB": 57.8
+        },
+        {
+          "shot": "seat",
+          "throughputMsMedian": 7.4,
+          "throughputMsP95": 8.1,
+          "throughputFps": 137,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 17.2,
+          "pacedFps": 60,
+          "drawCalls": 166,
+          "triangles": 407665,
+          "geometries": 159,
+          "textures": 10,
+          "jsHeapMB": 59.8
+        }
+      ]
+    }
+  }
+}
