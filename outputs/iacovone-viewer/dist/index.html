@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iacovone Stadium — Taranto</title>
+    <script>
+      if (location.protocol === 'file:') {
+        addEventListener('DOMContentLoaded', () => {
+          document.body.innerHTML = '<main style="font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:12vh auto;padding:24px;color:#17232c"><h1>Apri il viewer Iacovone</h1><p>Questa pagina 3D richiede un server locale. Nella cartella <strong>outputs</strong>, fai doppio clic su <strong>Avvia-Iacovone-V4.command</strong>. Si aprirà automaticamente l’indirizzo corretto nel browser.</p><p>Lascia aperta la finestra Terminale mentre esplori lo stadio.</p></main>';
+        });
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-Bir7DypF.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BFtnonGW.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Modello tridimensionale dello stadio"></div>
+      <header class="topbar">
+        <div><p class="eyebrow">TARANTO · DIGITAL TWIN CONCEPT</p><h1>IACOVONE <span>STADIUM</span></h1></div>
+        <div class="top-actions"><label class="quality-label" for="quality">Qualità</label><select id="quality" aria-label="Profilo grafico"><option>AUTO</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select><button id="day" class="active">Giorno</button><button id="night">Notte</button></div>
+      </header>
+      <nav class="modes" aria-label="Modalità di vista">
+        <button data-mode="EXTERIOR_MODE" class="active">01&nbsp; Esterno</button>
+        <button data-mode="BOOKING_MODE">02&nbsp; Settori</button>
+        <button data-mode="SEAT_MODE">03&nbsp; Posto</button>
+      </nav>
+      <aside class="panel">
+        <p class="eyebrow" id="mode-label">VISTA ESTERNA</p>
+        <h2 id="panel-title">Lo stadio, la città</h2>
+        <p id="panel-copy">Lo Iacovone e Campo B nel quartiere Salinella. Impronte OSM; altezze e facciate dove non documentate sono stime.</p>
+        <div id="exterior-views" aria-label="Inquadrature esterne"><button data-exterior-view="hero" class="active">01 · Hero</button><button data-exterior-view="field">02 · Campo B</button><button data-exterior-view="urban">03 · Quartiere</button></div>
+        <div id="sectors" hidden>
+          <p class="eyebrow">SELEZIONA UN SETTORE</p>
+          <div class="sector-grid">
+            <button data-sector="west">Tribuna Ovest</button><button data-sector="east">Tribuna Est</button>
+            <button data-sector="north">Curva Nord</button><button data-sector="south">Curva Sud</button>
+          </div>
+          <p class="note">Nomi e orientamento dei settori indicativi.</p>
+        </div>
+        <div id="seat-guide" hidden>Trascina per esplorare la prospettiva dal posto selezionato. Usa “Settori” per scegliere un’altra posizione.</div>
+      </aside>
+      <footer><span>CONCEPT VISIVO · DATI URBANI © OPENSTREETMAP CONTRIBUTORS · <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer">ASSET CC0 POLY HAVEN</a></span><span id="status">Caricamento modello…</span></footer>
+      <aside id="debug-panel" hidden aria-label="Diagnostica prestazioni"><strong>DIAGNOSTICA 3D</strong><pre id="debug-metrics"></pre></aside>
+    </main>
+  </body>
+</html>

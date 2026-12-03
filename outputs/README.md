@@ -1,0 +1,69 @@
+# Iacovone — riferimento architettonico 3D
+
+## Milestone V4 — qualità visiva e quartiere
+
+Apri **`Avvia-Iacovone-V4.command`** con doppio clic su macOS. Il launcher serve la build con HTTP locale e apre il viewer; la finestra Terminale deve restare aperta. In alternativa: `python3 iacovone-viewer/start_viewer.py` dalla cartella `outputs`. Il file `index.html` aperto con `file://` non carica il modello.
+
+- `iacovone-v4-urban.blend`: sorgente Blender modificabile, scena 3D Jutsu revisione 18.
+- `iacovone-v4-urban.glb`: export Blender originale.
+- `iacovone-v4-urban-web.glb`: export per il web con tangenti MikkTSpace, usato dalla build del viewer.
+- `iacovone-viewer/`: sorgenti Three.js, asset PBR CC0, HDRI e build inclusa.
+- `v4-source/`: script Blender della generazione V4 e dati OSM incorporati; sequenza e limiti in `V4_VISUAL_REPORT.md`.
+- `viewer-v4-hero.jpg`, `viewer-v4-campo-b.jpg`, `viewer-v4-night.jpg`, `viewer-v4-sector.jpg`, `viewer-v4-seat.jpg`: **screenshot del viewer reale**, acquisiti con la build servita in HTTP locale.
+- `v4-blender-sports-verified.png`: render Blender di controllo, distinto dagli screenshot del viewer.
+
+Leggi [V4_VISUAL_REPORT.md](V4_VISUAL_REPORT.md) per provenienza degli asset, distinzione `verified` / `estimated` / `placeholder`, verifiche PBR e misure nel browser. La superficie urbana resta entro il perimetro di 661 edifici della V4.
+
+## Milestone V3 — stadio e contesto
+
+La V3 è nel branch `milestone/stadium-surroundings-v3`. Conserva V1 e V2 e aggiunge il campo sportivo vicino, accessi e piazzali, edifici indicativi, strade, parcheggi, alberi e masse di sfondo. Consulta `CONTEXT_V3.md` per la distinzione `verified` / `estimated` / `placeholder` e i limiti delle reference.
+
+- `iacovone-v3.blend`: sorgente Blender modificabile (scena 3D Jutsu, revisione 8).
+- `build_iacovone_v3.py`: generatore completo per Blender 5.2, con dizionari parametrici `P` e `S`; `add_iacovone_context_v3.py` contiene la sola estensione da applicare alla scena V2.
+- `iacovone-v3.glb` e `iacovone-v3-optimized.glb`: export base e asset web Meshopt.
+- `iacovone-v3-field.png` e `iacovone-v3-urban.png`: viste di controllo delle due camere esterne.
+- `iacovone-viewer-v3.zip`: viewer, build, sorgenti e asset. Nella cartella del viewer: `npm install`, `npm run optimize:asset`, `npm test`, `npm run dev`. Il pannello diagnostico si apre con `?debug=1` o `D`.
+
+**Avvio con doppio clic su macOS:** apri `Avvia-Iacovone-V3.command` nella cartella `outputs`. Lo script avvia un server locale e apre il browser; lascia aperta la finestra Terminale durante l'uso. Non aprire `iacovone-viewer/index.html` con `file://`: i moduli JavaScript e il GLB richiedono HTTP. L'avvio usa la build inclusa e non richiede `npm install`.
+
+Nel viewer, il contesto HERO/MID è visibile nella modalità esterna. Il profilo LOW nasconde le masse LOW; BOOKING e SEAT nascondono il contesto per mantenere la scena interna leggera.
+
+## Milestone V2
+
+La V1 rimane nei file `iacovone.blend`, `iacovone.glb`, `build_iacovone.py` e nel commit `ccaf5fb` sul branch `main`. La milestone V2 è sviluppata sul branch `milestone/performance-visual-v2`.
+
+- `iacovone-v2.blend`: sorgente Blender V2.
+- `build_iacovone_v2.py`: generatore parametrico V2; il dizionario `P` governa le dimensioni stimate.
+- `iacovone-v2.glb`: export Blender non compresso.
+- `iacovone-v2-optimized.glb`: export web con Meshopt e tangenti per normal map.
+- `iacovone-v2-exterior.png`, `iacovone-v2-interior.png`, `iacovone-v2-seat.png`: viste di controllo. I PNG precedono soltanto l'ultima aggiunta della normal map.
+- `PERFORMANCE_AUDIT.md`, `PERFORMANCE_REPORT.md`: misure e limiti del confronto.
+
+Il viewer nella cartella `iacovone-viewer/` carica l'asset V2 ottimizzato. Da quella cartella: `npm install`, `npm run optimize:asset` per rigenerare il GLB, `npm test`, `npm run dev`. Il pannello diagnostico si attiva con `?debug=1` o premendo `D`; il selettore Qualità offre LOW, MEDIUM, HIGH, AUTO. La build si genera con `npm run build`.
+
+## File
+
+- `iacovone.blend`: scena Blender modificabile, revisione 3.
+- `iacovone.glb`: modello portabile per il web.
+- `build_iacovone.py`: generatore parametrico per Blender 5.2 (`bpy`). Modificare il dizionario `P` all'inizio per cambiare le dimensioni principali e rigenerare la scena.
+- `iacovone-day.png`, `iacovone-night.png`: render di controllo dalle camere aeree.
+- `iacovone-viewer/`: viewer Three.js con tre modalità e controllo giorno/notte.
+
+## Avvio viewer
+
+Nella cartella `iacovone-viewer` eseguire `npm install` e `npm run dev`, poi aprire l'indirizzo locale mostrato da Vite. La build di produzione si crea con `npm run build`.
+
+## Analisi delle due foto
+
+La vista diurna stabilisce la pianta rettangolare raccordata, la fascia metallica continua, il grande foro centrale della copertura e la disposizione concentrica delle tribune. La vista notturna mostra il tetto più scuro, la reticolare illuminata e la luce diffusa sulla facciata con accenti rossoblù. Le dimensioni qui usate sono stime di lavoro, non misure ufficiali.
+
+## Verifica visiva
+
+1. Prima versione: apertura troppo stretta; superfici di supporto coprivano le file; luce notturna insufficiente.
+2. Seconda versione: apertura portata a 151 × 110 m stimati; gradinate rese visibili sopra le superfici di supporto.
+3. Terza versione: corretta la direzione degli elementi radiali della reticolare che sporgevano dal tetto.
+4. Viewer: verificati nel browser il caricamento GLB, la dissolvenza della copertura, il passaggio a un settore, la vista dal posto, il ritorno alla vista esterna e giorno/notte.
+
+## Limiti attuali
+
+La geometria rappresenta i volumi riconoscibili e la distribuzione cromatica generale. Le file sono fasce 3D, senza singoli seggiolini né numerazione verificata. Posizione commerciale, orientamento nominale dei settori, dimensioni e dettagli nascosti dalle foto restano indicativi. Il render notturno Blender è più scuro della facciata nella fotografia; il viewer usa un materiale emissivo dedicato per avvicinarsi alla lettura notturna. Non sono state usate le fotografie come texture.
