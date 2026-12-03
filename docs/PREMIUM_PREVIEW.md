@@ -59,5 +59,6 @@ Con `prefers-reduced-motion` i passaggi sono istantanei, senza rotazione automat
 - `CAMERA_ENGINE.md` — motore camera, misure di continuità, valutazione camera-controls.
 - `benchmark/README.md` — benchmark isolato WebGL / WebGL+GTAO / WebGPU.
 - `INTERNI_V2.md` — sedili LOD, gradinate, prato, ombre, prestazioni misurate.
+- `premium-screenshots/transizioni.mp4` — registrazione (12 s) esterno → settore → posto → esterno (`scripts/record-transitions.mjs`).
 - `REPO_AUDIT.md` — audit di librerie e strumenti (licenze, versioni, usati/non usati).
 - `HYBRID_RENDERING.md` — ricerca su panorami Cycles e viste ibride (non implementato).
