@@ -1,12 +1,14 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
-export function batchUrban(root,scene){
+export function batchUrban(root,scene,options={}){
+  const dropped=[];
   const grouped=new Map(),remaining=[];
   root.updateMatrixWorld(true);
   root.traverse(object=>{
     if(!object.isMesh||!object.name.startsWith('URB_'))return;
     if(object.name.startsWith('URB_brand_')){remaining.push(object);return}
+    if(options.decide){const verdict=options.decide(object);if(verdict&&verdict.action==='drop'){object.visible=false;dropped.push({name:object.name,...verdict});return}}
     const material=object.material;
     if(Array.isArray(material)||!material)return;
     object.geometry.computeBoundingSphere();
@@ -32,5 +34,5 @@ export function batchUrban(root,scene){
     scene.add(mesh);batches.push(mesh);
     entry.sources.forEach(source=>{source.visible=false});
   }
-  return {batches,remaining,hidden:[...grouped.values()].reduce((n,g)=>n+g.sources.length,0)-remaining.length};
+  return {batches,remaining,dropped,hidden:[...grouped.values()].reduce((n,g)=>n+g.sources.length,0)-remaining.length};
 }

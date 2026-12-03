@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { batchStatic, instanceColumns } from './batch-static.js';
 import { batchUrban } from './batch-urban.js';
+import { createUrbanPolicy } from './urban-filter.js';
 import { createSeatRenderer } from './seats.js';
 import { createTerraces } from './terraces.js';
 import { createSky } from './sky.js';
@@ -600,7 +601,9 @@ function onModel(gltf) {
   rowTargets = batch.rowTargets;
   batch.batched.forEach(mesh => { if (mesh.name.includes('mowing')) mesh.receiveShadow = true; });
   instanceColumns(stadium, scene);
-  const urban = batchUrban(stadium, scene);
+  const urbanPolicy = createUrbanPolicy(stadium);
+  const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide });
+  window.__urban = { report: urbanPolicy.report, dropped: urban.dropped.length };
   urbanMeshes = [...urban.batches, ...urban.remaining];
   const baseColors = new Map();
   for (const object of urbanMeshes) {
