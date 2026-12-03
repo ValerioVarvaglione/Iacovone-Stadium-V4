@@ -11,14 +11,16 @@ Stessi asset (GLB V5.1 + sedili istanziati), stessa porzione di stadio (senza qu
 
 Hardware: Apple M1 (Chrome headless, GPU reale via ANGLE/Metal; WebGPU effettivo, `backend: webgpu`). 90 fotogrammi misurati per inquadratura dopo 20 di riscaldamento; "throughput" = render consecutivi con sincronizzazione GPU dopo ciascuno (il valore con rAF è bloccato a 60 Hz e non discrimina).
 
-## Risultati (mediana ms/frame, ultima esecuzione; due esecuzioni differiscono ≤ 10%)
-| Modo | Panoramica | Settore | Posto | Draw call | Triangoli | Caricamento pronto* |
-|---|---|---|---|---|---|---|
-| A WebGL | 8,0 ms (126 fps) | 7,2 ms (137) | 8,1 ms (130) | ~160 | 408 k | ~0,35 s |
-| B WebGL + GTAO | 12,6 ms (79) | 13,6 ms (74) | 15,1 ms (66) | ~330 | 815 k | ~0,38 s |
-| C WebGPU | 5,6 ms (183) | 6,5 ms (158) | 7,4 ms (137) | ~165 | 408 k | ~0,41 s |
+## Risultati (mediana ms/frame; ultima esecuzione, con i sedili LOD della fase 5)
+| Modo | Panoramica | Settore | Posto | Draw call | Triangoli |
+|---|---|---|---|---|---|
+| A WebGL | 8,9 ms (113 fps) | 8,0 ms (124) | 9,2 ms (110) | ~160 | 625 k |
+| B WebGL + GTAO | 14,2 ms (71) | 14,3 ms (70) | 15,8 ms (63) | ~330 | 1,25 M |
+| C WebGPU | 6,9 ms (147) | 8,6 ms (117) | 8,1 ms (123) | ~165 | 625 k |
 
-\*Dopo GLB in cache locale; non rappresenta un primo caricamento via rete. I valori di memoria JS (`jsHeapMB`) in `results.json` sono rumorosi (GC) e la memoria GPU non è leggibile: **non** usarli come confronto.
+Prima esecuzione (sedili a parallelepipedo, 408 k triangoli), conservata in `results-box-seats.json`: A 7,2–8,1 ms, B 12,6–15,1 ms, C 5,6–7,4 ms. Il rapporto fra i tre modi è rimasto lo stesso: WebGPU ~20–30% più veloce di WebGL, GTAO +60–90%. (Nel benchmark tutti i sedili usano il livello LOD1 perché non c'è un punto di vista di riferimento; nel viewer i livelli dipendono dalla distanza.)
+
+I tempi di caricamento in `results.json` (GLB in cache locale, 0,35–0,9 s) non rappresentano un primo caricamento via rete. I valori di memoria JS (`jsHeapMB`) in `results.json` sono rumorosi (GC) e la memoria GPU non è leggibile: **non** usarli come confronto.
 
 ## Qualità visiva
 - **A vs C**: immagini sostanzialmente identiche (stesse luci/materiali convertiti automaticamente in NodeMaterial).

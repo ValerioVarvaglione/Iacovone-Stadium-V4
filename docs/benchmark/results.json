@@ -1,5 +1,5 @@
 {
-  "when": "2026-12-03T22:54:28.648Z",
+  "when": "2026-12-03T23:05:29.309Z",
   "viewport": "1280x720 @1x",
   "modes": {
     "A": {
@@ -8,51 +8,51 @@
       "note": "",
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
       "loadMs": {
-        "glb": 179,
-        "ready": 347
+        "glb": 176,
+        "ready": 853
       },
       "shots": [
         {
           "shot": "overview",
-          "throughputMsMedian": 8,
-          "throughputMsP95": 9.2,
-          "throughputFps": 126.3,
+          "throughputMsMedian": 8.9,
+          "throughputMsP95": 10.4,
+          "throughputFps": 112.8,
           "pacedMsMedian": 16.7,
-          "pacedMsP95": 17.1,
-          "pacedFps": 60.8,
-          "drawCalls": 165,
-          "triangles": 407664,
-          "geometries": 158,
-          "textures": 7,
-          "jsHeapMB": 68
+          "pacedMsP95": 17.5,
+          "pacedFps": 60.6,
+          "drawCalls": 166,
+          "triangles": 624832,
+          "geometries": 159,
+          "textures": 8,
+          "jsHeapMB": 71.1
         },
         {
           "shot": "sector",
-          "throughputMsMedian": 7.2,
-          "throughputMsP95": 8.7,
-          "throughputFps": 137,
+          "throughputMsMedian": 8,
+          "throughputMsP95": 10.8,
+          "throughputFps": 124.1,
           "pacedMsMedian": 16.7,
-          "pacedMsP95": 17.5,
-          "pacedFps": 61.1,
-          "drawCalls": 159,
-          "triangles": 407560,
-          "geometries": 158,
-          "textures": 7,
-          "jsHeapMB": 72.8
+          "pacedMsP95": 17.6,
+          "pacedFps": 60.6,
+          "drawCalls": 160,
+          "triangles": 624728,
+          "geometries": 159,
+          "textures": 8,
+          "jsHeapMB": 76.1
         },
         {
           "shot": "seat",
-          "throughputMsMedian": 8.1,
-          "throughputMsP95": 9.7,
-          "throughputFps": 130.3,
+          "throughputMsMedian": 9.2,
+          "throughputMsP95": 11,
+          "throughputFps": 110.2,
           "pacedMsMedian": 16.7,
-          "pacedMsP95": 17.4,
-          "pacedFps": 60.6,
-          "drawCalls": 165,
-          "triangles": 407664,
-          "geometries": 158,
-          "textures": 7,
-          "jsHeapMB": 26.7
+          "pacedMsP95": 17.3,
+          "pacedFps": 60.7,
+          "drawCalls": 166,
+          "triangles": 624832,
+          "geometries": 159,
+          "textures": 8,
+          "jsHeapMB": 28.9
         }
       ]
     },
@@ -62,51 +62,51 @@
       "note": "",
       "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
       "loadMs": {
-        "glb": 171,
-        "ready": 377
+        "glb": 151,
+        "ready": 706
       },
       "shots": [
         {
           "shot": "overview",
-          "throughputMsMedian": 12.6,
-          "throughputMsP95": 14.1,
-          "throughputFps": 79.2,
+          "throughputMsMedian": 14.2,
+          "throughputMsP95": 15.7,
+          "throughputFps": 70.6,
           "pacedMsMedian": 16.7,
-          "pacedMsP95": 17.3,
-          "pacedFps": 60.6,
-          "drawCalls": 335,
-          "triangles": 815333,
-          "geometries": 159,
-          "textures": 15,
-          "jsHeapMB": 75.1
+          "pacedMsP95": 16.8,
+          "pacedFps": 60.9,
+          "drawCalls": 337,
+          "triangles": 1249669,
+          "geometries": 160,
+          "textures": 16,
+          "jsHeapMB": 69
         },
         {
           "shot": "sector",
-          "throughputMsMedian": 13.6,
-          "throughputMsP95": 15.6,
-          "throughputFps": 73.7,
-          "pacedMsMedian": 16.6,
-          "pacedMsP95": 17.3,
-          "pacedFps": 60.6,
-          "drawCalls": 323,
-          "triangles": 815125,
-          "geometries": 159,
-          "textures": 15,
-          "jsHeapMB": 72
+          "throughputMsMedian": 14.3,
+          "throughputMsP95": 15.4,
+          "throughputFps": 70,
+          "pacedMsMedian": 16.7,
+          "pacedMsP95": 16.9,
+          "pacedFps": 61.1,
+          "drawCalls": 325,
+          "triangles": 1249461,
+          "geometries": 160,
+          "textures": 16,
+          "jsHeapMB": 27.8
         },
         {
           "shot": "seat",
-          "throughputMsMedian": 15.1,
-          "throughputMsP95": 16.1,
-          "throughputFps": 66,
+          "throughputMsMedian": 15.8,
+          "throughputMsP95": 17.1,
+          "throughputFps": 63.3,
           "pacedMsMedian": 16.7,
-          "pacedMsP95": 17.4,
+          "pacedMsP95": 16.8,
           "pacedFps": 60.8,
-          "drawCalls": 335,
-          "triangles": 815333,
-          "geometries": 159,
-          "textures": 15,
-          "jsHeapMB": 29.6
+          "drawCalls": 337,
+          "triangles": 1249669,
+          "geometries": 160,
+          "textures": 16,
+          "jsHeapMB": 37.2
         }
       ]
     },
@@ -116,51 +116,51 @@
       "note": "",
       "gpu": null,
       "loadMs": {
-        "glb": 150,
-        "ready": 405
+        "glb": 180,
+        "ready": 918
       },
       "shots": [
         {
           "shot": "overview",
-          "throughputMsMedian": 5.6,
-          "throughputMsP95": 6.4,
-          "throughputFps": 183.3,
+          "throughputMsMedian": 6.9,
+          "throughputMsP95": 8.2,
+          "throughputFps": 147.4,
           "pacedMsMedian": 16.7,
           "pacedMsP95": 17.4,
           "pacedFps": 60,
-          "drawCalls": 166,
-          "triangles": 407665,
-          "geometries": 159,
-          "textures": 10,
-          "jsHeapMB": 55.8
+          "drawCalls": 167,
+          "triangles": 624833,
+          "geometries": 160,
+          "textures": 11,
+          "jsHeapMB": 52.5
         },
         {
           "shot": "sector",
-          "throughputMsMedian": 6.5,
-          "throughputMsP95": 7.4,
-          "throughputFps": 158.3,
+          "throughputMsMedian": 8.6,
+          "throughputMsP95": 9.7,
+          "throughputFps": 117.2,
           "pacedMsMedian": 16.7,
-          "pacedMsP95": 17.4,
+          "pacedMsP95": 17.3,
           "pacedFps": 60,
-          "drawCalls": 160,
-          "triangles": 407561,
-          "geometries": 159,
-          "textures": 10,
-          "jsHeapMB": 57.8
+          "drawCalls": 161,
+          "triangles": 624729,
+          "geometries": 160,
+          "textures": 11,
+          "jsHeapMB": 55.1
         },
         {
           "shot": "seat",
-          "throughputMsMedian": 7.4,
-          "throughputMsP95": 8.1,
-          "throughputFps": 137,
+          "throughputMsMedian": 8.1,
+          "throughputMsP95": 9.5,
+          "throughputFps": 123.3,
           "pacedMsMedian": 16.7,
           "pacedMsP95": 17.2,
           "pacedFps": 60,
-          "drawCalls": 166,
-          "triangles": 407665,
-          "geometries": 159,
-          "textures": 10,
-          "jsHeapMB": 59.8
+          "drawCalls": 167,
+          "triangles": 624833,
+          "geometries": 160,
+          "textures": 11,
+          "jsHeapMB": 57.4
         }
       ]
     }

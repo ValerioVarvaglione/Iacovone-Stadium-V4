@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { batchStatic, instanceColumns } from './batch-static.js';
 import { batchUrban } from './batch-urban.js';
 import { createSeatRenderer } from './seats.js';
+import { createTerraces } from './terraces.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
 import { createSeatIndex } from './seat-map-model.js';
@@ -43,7 +44,7 @@ const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x8d8a7a, 0.6); scene.add(hemi)
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(120, 170, 90);
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 130, bottom: -130, near: 20, far: 460 });
-sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; scene.add(sun);
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; scene.add(sun, sun.target);
 const moon = new THREE.DirectionalLight(0x8fb2ff, 0, 0); moon.position.set(-90, 140, -60); scene.add(moon);
 const fieldLights = [];
 const grassMaterials = [];   // lit by the floodlights at night: a soft emissive term keeps the pitch readable
@@ -65,11 +66,29 @@ function applyProfile() {
   renderer.setSize(viewport.clientWidth, viewport.clientHeight);
   sun.castShadow = profile !== 'LOW';
   shadowDirty = true;
-  seats?.setLOD(lod, profile, previewSeat);
+  setSeatLOD(lod, profile, lod === 'SEAT' ? previewSeat : camera.position);
   updateContextVisibility();
   requestRender();
 }
-let shadowDirty = true, seats = null;
+let shadowDirty = true, seats = null, terraces = null;
+/* The sun never moves, so the shadow frustum can be tightened around the seat being looked at: ~4 cm per texel there
+   instead of ~15 cm for the whole stadium. */
+const SHADOW_FULL = { half: 150, halfZ: 130 }, sunOffset = new THREE.Vector3(120, 170, 90);
+function setShadowFocus(centre = null, radius = 75) {
+  const cam = sun.shadow.camera;
+  if (centre) { sun.target.position.copy(centre); cam.left = -radius; cam.right = radius; cam.top = radius; cam.bottom = -radius; sun.position.copy(centre).add(sunOffset); }
+  else { sun.target.position.set(0, 0, 0); cam.left = -SHADOW_FULL.half; cam.right = SHADOW_FULL.half; cam.top = SHADOW_FULL.halfZ; cam.bottom = -SHADOW_FULL.halfZ; sun.position.copy(sunOffset); }
+  sun.target.updateMatrixWorld(); cam.updateProjectionMatrix(); shadowDirty = true;
+}
+/* Seats and stepped terraces replace the painted row slabs whenever the seating bowl is looked at closely. */
+function setSeatLOD(lodName, profileName, focus = null) {
+  if (!seats) return;
+  seats.setLOD(lodName, profileName, focus);
+  const near = lodName !== 'OVERVIEW';
+  terraces?.setVisible(near);
+  for (const slab of rowTargets) slab.visible = !near;
+  shadowDirty = true;
+}
 const pushLimited = (list, value) => { list.push(value); if (list.length > 180) list.shift(); };
 const percentile = (list, p) => { if (!list.length) return null; const xs = [...list].sort((a, b) => a - b); return xs[Math.min(xs.length - 1, Math.floor(xs.length * p))]; };
 const mean = xs => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null);
@@ -251,7 +270,8 @@ function go(next, opts = {}) {
   travel = { from: fromKey, to: toKey };
   controls.enabled = false; controls.autoRotate = false; autoRotateUntil = 0;
   hideHint();
-  if (toKey !== 'explore') { lod = lodOfKey[toKey]; seats.setLOD(lod, profile, toKey === 'eye' ? previewSeat : null); }
+  if (fromKey === 'eye') setShadowFocus(null);
+  if (toKey !== 'explore') { lod = lodOfKey[toKey]; setSeatLOD(lod, profile, toKey === 'eye' ? previewSeat : flight.shot.position); }
   updateContextVisibility();
   ctxDimTarget = toKey === 'explore' ? 0 : toKey === 'eye' ? 0.3 : 0.5;
   applyStepUI(next, view, opts, previous);
@@ -262,8 +282,9 @@ function go(next, opts = {}) {
     position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: 0.7, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
     onDone() {
       travel = null;
-      if (toKey === 'explore') { lod = 'OVERVIEW'; seats.setLOD(lod, profile); updateContextVisibility(); autoRotateUntil = reduced ? 0 : performance.now() + 7000; }
+      if (toKey === 'explore') { lod = 'OVERVIEW'; setSeatLOD(lod, profile); updateContextVisibility(); autoRotateUntil = reduced ? 0 : performance.now() + 7000; }
       applyConstraints(toKey);
+      if (toKey === 'eye') setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
       controls.enabled = true; shadowDirty = true; requestRender();
     },
   });
@@ -280,7 +301,8 @@ function switchPreviewSeat(seat) {
 }
 function applyEye() {
   const shot = eyeShot(previewSeat);
-  seats.setLOD('SEAT', profile, previewSeat);
+  setSeatLOD('SEAT', profile, previewSeat);
+  setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
   director.cancel(); releaseConstraints();
   camera.position.copy(shot.position); controls.target.copy(shot.target); camera.fov = shot.fov; camera.updateProjectionMatrix();
   applyConstraints('eye'); controls.update(); shadowDirty = true; requestRender();
@@ -558,7 +580,8 @@ function onModel(gltf) {
       for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (material[key]) textures.add(material[key]);
       if (material.name === 'M_Grass.004' || material.name === 'M_GrassStripe.004') {
         material.map = grass; material.color.set(material.name === 'M_Grass.004' ? 0xb4d8ac : 0xe2f7da);
-        material.roughness = 0.92; material.emissiveMap = grass; grassMaterials.push(material); material.needsUpdate = true;
+        material.roughness = 0.92; material.emissiveMap = grass; material.bumpMap = grass; material.bumpScale = 0.9;
+        patchGrass(material); grassMaterials.push(material); material.needsUpdate = true;
       }
     }
     if (object.name.startsWith('ROOF_') || object.name.startsWith('TRUSS_V51_')) {
@@ -588,7 +611,9 @@ function onModel(gltf) {
   loadSurfaceTextures();
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
   seats = createSeatRenderer(scene);
-  seats.setLOD(lod, profile);
+  terraces = createTerraces(scene);
+  collision.push(...terraces.group.children.filter(child => child.name.startsWith('TERRACE_') && !child.name.includes('rails')));
+  setSeatLOD(lod, profile);
   seatIndex = createSeatIndex(seats.seats);
   const provider = createDemoInventoryProvider({ seats: seats.seats });
   selection = createSelection({ provider, index: seatIndex });
@@ -603,8 +628,48 @@ function onModel(gltf) {
   });
   window.__booking = { provider, selection, booking };
   updateContextVisibility(); applyTod(); snapFades(); applyConstraints('explore');
+  prewarmInteriors();
   const hero = heroShot(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix();
   loaded = true; renderUI(); requestRender();
+}
+/* Compile the seat, terrace and rail shaders and fill the instance buffers once, behind the intro, so the first flight
+   to a sector does not hitch (it cost a ~330 ms frame when this ran lazily). */
+function prewarmInteriors() {
+  const eyeSeat = seats.representative('east');
+  setSeatLOD('SEAT', profile, eyeSeat);
+  try { renderer.compile(scene, camera); } catch (error) { console.warn('shader prewarm skipped', error); }
+  setSeatLOD('OVERVIEW', profile);
+}
+/* Pitch: world-space macro colour variation (wear, patches, light/dark mowing drift) and a second, finer blade layer that
+   fades out with distance, so the turf neither looks like one tiled bitmap nor moirés. */
+function patchGrass(material) {
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vGrassWorld;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGrassWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vGrassWorld;
+        float gHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float gNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(gHash(i), gHash(i + vec2(1.0, 0.0)), f.x), mix(gHash(i + vec2(0.0, 1.0)), gHash(i + vec2(1.0, 1.0)), f.x), f.y); }`)
+      .replace('#include <map_fragment>', `
+        #ifdef USE_MAP
+          vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+          vec3 tileAverage = texture2D( map, vMapUv, 8.0 ).rgb;
+          sampledDiffuseColor.rgb = mix( sampledDiffuseColor.rgb, tileAverage, smoothstep( 8.0, 42.0, length( vViewPosition ) ) * 0.85 );
+          diffuseColor *= sampledDiffuseColor;
+        #endif
+        {
+          vec2 wp = vGrassWorld.xz;
+          float macro = gNoise(wp * 0.035) * 0.5 + gNoise(wp * 0.11) * 0.3 + gNoise(wp * 0.45) * 0.2;
+          diffuseColor.rgb *= mix(vec3(0.86, 0.93, 0.82), vec3(1.1, 1.07, 0.95), macro);
+          float near = 1.0 - smoothstep(30.0, 140.0, length(vViewPosition));
+          float blades = texture2D(map, wp * 0.85).g * 0.6 + texture2D(map, wp * 0.21 + 0.37).g * 0.4;
+          diffuseColor.rgb *= mix(1.0, 1.0 + (blades - 0.5) * 1.5, near);
+        }`);
+  };
+  material.customProgramCacheKey = () => 'iacovone-grass-v2';
 }
 /* Baked ground tiles repeat across 2 km and moiré at mid distance: fade their detail into
    the tile's own average colour (a high mip bias) as the surface gets farther away. */

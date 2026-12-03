@@ -69,9 +69,12 @@ export function createSeatLayout(spacing=.9){
 }
 
 export function representativeSeat(seats,sector){
+  // Row 10 of the lower tier, about 10 m off the centre line: clear of the aisle rail and of the player tunnel in the middle of the stand.
   const candidates=seats.filter(seat=>seat.sector===sector&&seat.tier==='L'&&seat.row===9);
+  const lateral=seat=>(sector==='west'||sector==='east')?Math.abs(seat.x):Math.abs(seat.z);
+  const target=(sector==='west'||sector==='east')?10:7.5;
   return candidates.reduce((best,seat)=>{
-    const along=(sector==='west'||sector==='east')?Math.abs(seat.x):Math.abs(seat.z);
-    return !best||along<best.along?{seat,along}:best;
+    const miss=Math.abs(lateral(seat)-target);
+    return !best||miss<best.miss?{seat,miss}:best;
   },null)?.seat;
 }

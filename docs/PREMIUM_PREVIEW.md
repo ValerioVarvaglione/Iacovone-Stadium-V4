@@ -1,27 +1,31 @@
 # Premium Interactive Preview — note tecniche
 
-Branch `milestone/premium-interactive-preview`, baseline `81152bd` (tag `v5.1-stable`). Il modello 3D (`iacovone-v5-1-web.glb`)
+> Aggiornato nel branch `milestone/premium-visual-motion-v2`: percorso di selezione (mappa posti), inventario demo, motore camera, interni e benchmark. Vedi in fondo e i documenti collegati.
+
+Branch `milestone/premium-interactive-preview` (V1), baseline `81152bd` (tag `v5.1-stable`). Il modello 3D (`iacovone-v5-1-web.glb`)
 e gli ID dei posti (`src/seat-layout.js`) non sono stati modificati. Il build V5.1 in `outputs/iacovone-viewer/dist/` è intatto.
 
 ## Avvio
 
 - macOS: doppio clic su `outputs/Avvia-Iacovone-Premium.command` (serve `dist-premium/` su `127.0.0.1:8765`, porta casuale se occupata).
 - Sviluppo: `cd outputs/iacovone-viewer && npm run dev` (porta Vite) · build: `npm run build` (produce `dist-premium/`, ~18 MB).
-- Test: `npm test` (13 test: layout posti, architettura V5.1, UI premium, regia della camera).
+- Test: `npm test` (34 test: layout posti, architettura V5.1, UI premium, inventario/selezione, director, interni).
 - Screenshot: `node --experimental-websocket scripts/capture-screenshots.mjs` (richiede Chrome e il viewer servito) → `docs/premium-screenshots/`.
 
 ## Percorso
 
 1. **Esplora lo stadio** — vista esterna con città attenuata ma presente, rotazione automatica breve.
 2. **Scegli il settore** — mappa dei settori, poi inquadratura del settore con tetto e facciata che si dissolvono.
-3. **Scopri il tuo posto** — avvicinamento al posto (ID invariati), frecce per i posti vicini, ritorno all'esterno.
-Nessun prezzo o disponibilità: l'interfaccia mostra solo settore, fila e ID del posto.
+3. **Scegli i posti** — mappa interattiva dei posti (zoom, pan, selezione multipla fino a 6, filtri, suggerimento di posti vicini, legenda non solo a colori), poi riepilogo; l'anteprima 3D della visuale è facoltativa e la selezione non muove mai la camera.
+Il volo cinematografico avviene solo per: esterno → settore, settore → anteprima posto, anteprima → selezione, qualsiasi → esterno.
+
+**Inventario dimostrativo** (`src/inventory.js`): stati Disponibile / Abbonato / Venduto / Trattenuto / Non vendibile, generati in modo deterministico; gli abbonati restano nella geometria e nella mappa ma sono esclusi dalla disponibilità pubblica; import abbonamenti per ID. È dichiarato «dimostrativo» nell'interfaccia: nessun pagamento, nessuna prenotazione reale, nessun backend. Il provider è sostituibile.
 
 ## Resa 3D (senza ricostruire il modello)
 
 Cielo procedurale unico per sfondo e illuminazione d'ambiente (PMREM), tone mapping neutro, sole statico con ombre rigenerate solo
-quando serve, notte con alone cremisi all'orizzonte e prato illuminato dai riflettori. I posti usano una geometria condivisa
-(`InstancedMesh`) con LOD: sagoma leggera da lontano, profilo smussato vicino al posto selezionato. Il contesto urbano non
+quando serve, notte con alone cremisi all'orizzonte e prato illuminato dai riflettori. I posti hanno tre livelli di dettaglio
+con istanze GPU (vedi `INTERNI_V2.md`). Il contesto urbano non
 viene nascosto: si sfuma verso l'orizzonte, così lo stadio non resta «sospeso» quando il tetto è nascosto.
 
 ## Prestazioni (misurate, non stimate)
@@ -47,6 +51,13 @@ Con `prefers-reduced-motion` i passaggi sono istantanei, senza rotazione automat
 ## Limiti noti
 
 - Font Bison non incluso (licenza assente), vedi `BRAND_RESEARCH.md`.
-- Posti dalla vista ravvicinata ancora geometricamente semplici (scatole smussate): miglioramento possibile con un modello Blender dedicato.
+- Posti e gradinate sono ora procedurali (vedi `INTERNI_V2.md`); non sono rilievi ufficiali dell'impianto. Nessun modello Blender è stato usato.
 - Il Campo B non ha più una modalità di esplorazione dedicata.
 - Dati urbani © OpenStreetMap contributors; concept non ufficiale.
+
+## Documenti collegati (fase V2)
+- `CAMERA_ENGINE.md` — motore camera, misure di continuità, valutazione camera-controls.
+- `benchmark/README.md` — benchmark isolato WebGL / WebGL+GTAO / WebGPU.
+- `INTERNI_V2.md` — sedili LOD, gradinate, prato, ombre, prestazioni misurate.
+- `REPO_AUDIT.md` — audit di librerie e strumenti (licenze, versioni, usati/non usati).
+- `HYBRID_RENDERING.md` — ricerca su panorami Cycles e viste ibride (non implementato).

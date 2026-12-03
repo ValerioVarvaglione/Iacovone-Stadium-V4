@@ -1,0 +1,133 @@
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+/*
+ Stadium seat in three levels of detail. One shared geometry per level, drawn with GPU instancing.
+ Local frame: origin on the concrete tread under the seat, -z towards the pitch (seat faces -z), +y up.
+ Extra vertex attributes (needed by every level so they can share one material):
+   aMetal  1 on steel parts (stanchions, fixing plates), 0 on the plastic shell
+   aAO     baked ambient occlusion factor (1 = open, lower = tucked-away surface)
+ Seat IDs and positions are untouched: they come from seat-layout.js.
+*/
+export const SEAT = { width: 0.5, panDepth: 0.46, panTop: 0.44, backTop: 0.9 };
+
+function tag(geometry, { metal = 0, ao = 1 } = {}) {
+  geometry.deleteAttribute('uv');
+  const n = geometry.attributes.position.count;
+  geometry.setAttribute('aMetal', new THREE.BufferAttribute(new Float32Array(n).fill(metal), 1));
+  geometry.setAttribute('aAO', new THREE.BufferAttribute(new Float32Array(n).fill(ao), 1));
+  return geometry;
+}
+
+/** Bend the part in z by k·x² and shear the normals with the inverse-transpose of the Jacobian (keeps shading correct). */
+function bendZ(geometry, k) {
+  const position = geometry.attributes.position, normal = geometry.attributes.normal;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    position.setZ(i, position.getZ(i) + k * x * x);
+    const nx = normal.getX(i) - 2 * k * x * normal.getZ(i), ny = normal.getY(i), nz = normal.getZ(i);
+    const l = Math.hypot(nx, ny, nz) || 1; normal.setXYZ(i, nx / l, ny / l, nz / l);
+  }
+  position.needsUpdate = normal.needsUpdate = true;
+  return geometry;
+}
+/** Dish the pan: lower the centre by `depth` with a smooth falloff towards the edges. */
+function dishY(geometry, depth, halfW, halfD) {
+  const position = geometry.attributes.position, normal = geometry.attributes.normal;
+  for (let i = 0; i < position.count; i++) {
+    const u = position.getX(i) / halfW, v = position.getZ(i) / halfD, f = (1 - u * u) * (1 - v * v);
+    position.setY(i, position.getY(i) - depth * Math.max(0, f));
+    const dx = depth * 2 * u / halfW * (1 - v * v), dz = depth * 2 * v / halfD * (1 - u * u);   // d(y)/dx, d(y)/dz
+    const nx = normal.getX(i) + dx * normal.getY(i), nz = normal.getZ(i) + dz * normal.getY(i), ny = normal.getY(i);
+    const l = Math.hypot(nx, ny, nz) || 1; normal.setXYZ(i, nx / l, ny / l, nz / l);
+  }
+  position.needsUpdate = normal.needsUpdate = true;
+  return geometry;
+}
+/** Vertex AO from orientation: undersides and rear faces are tucked in. */
+function shade(geometry, { under = 0.5, rear = 0.82, front = 1 } = {}) {
+  const normal = geometry.attributes.normal, ao = geometry.attributes.aAO;
+  for (let i = 0; i < ao.count; i++) {
+    const ny = normal.getY(i), nz = normal.getZ(i);
+    ao.setX(i, Math.min(ao.getX(i), ny < -0.4 ? under : nz > 0.6 ? rear : front));
+  }
+  return geometry;
+}
+
+function box(w, h, d, x, y, z, tags, rx = 0) {
+  const geometry = new THREE.BoxGeometry(w, h, d);
+  if (rx) geometry.rotateX(rx);
+  geometry.translate(x, y, z);
+  return tag(geometry, tags);
+}
+
+/** LOD0 (< ~14 m): curved pan with dished surface, curved reclined back, rounded edges, steel stanchions and floor plates. */
+export function buildSeatLOD0() {
+  const { width, panDepth, panTop, backTop } = SEAT;
+  const pan = new RoundedBoxGeometry(width, 0.05, panDepth, 2, 0.022);
+  dishY(pan, 0.014, width / 2, panDepth / 2); pan.translate(0, panTop - 0.025, -0.01);
+  shade(tag(pan, { ao: 1 }), { under: 0.5, rear: 0.9 });
+  const backH = backTop - panTop - 0.02, backTilt = 0.2;
+  const back = new RoundedBoxGeometry(width - 0.02, backH, 0.045, 2, 0.02);
+  bendZ(back, -0.55);                                           // concave seen from the front
+  back.rotateX(-backTilt);                                       // reclined: top leans towards +z
+  back.translate(0, panTop + 0.02 + backH / 2 * Math.cos(backTilt), panDepth / 2 - 0.02 + backH / 2 * Math.sin(backTilt));
+  shade(tag(back, { ao: 1 }), { under: 0.55, rear: 0.78 });
+  const parts = [pan, back];
+  // steel: two side stanchions angled slightly forward, a rear cross-brace, floor plates with fixings
+  for (const side of [-1, 1]) {
+    const x = side * (width / 2 - 0.05);
+    parts.push(shade(box(0.035, panTop - 0.06, 0.07, x, (panTop - 0.06) / 2 + 0.02, 0.1, { metal: 1, ao: 0.8 }, 0.05), { under: 0.5, rear: 0.7 }));
+    parts.push(box(0.1, 0.02, 0.16, x, 0.01, 0.12, { metal: 1, ao: 0.6 }));
+    parts.push(box(0.03, 0.012, 0.03, x - side * 0.03, 0.026, 0.07, { metal: 1, ao: 0.6 }));       // bolt heads
+    parts.push(box(0.03, 0.012, 0.03, x - side * 0.03, 0.026, 0.17, { metal: 1, ao: 0.6 }));
+  }
+  parts.push(box(width - 0.12, 0.03, 0.04, 0, panTop - 0.075, 0.16, { metal: 1, ao: 0.5 }));
+  const merged = mergeGeometries(parts.map(p => (p.index ? p.toNonIndexed() : p)), false);   // RoundedBoxGeometry is non-indexed
+  parts.forEach(p => p.dispose());
+  merged.computeBoundingSphere();
+  return merged;
+}
+
+/** LOD1 (~14–70 m): shell as two tilted slabs plus one pedestal. */
+export function buildSeatLOD1() {
+  const { width, panDepth, panTop, backTop } = SEAT;
+  const parts = [
+    shade(box(width, 0.06, panDepth, 0, panTop - 0.03, -0.01, {}), { under: 0.5 }),
+    shade(box(width - 0.03, backTop - panTop, 0.05, 0, (backTop + panTop) / 2, panDepth / 2 + 0.03, {}, -0.2), { rear: 0.8 }),
+    shade(box(width - 0.1, panTop - 0.07, 0.08, 0, (panTop - 0.07) / 2 + 0.01, 0.1, { metal: 1, ao: 0.7 }), { under: 0.5 }),
+  ];
+  const merged = mergeGeometries(parts, false); parts.forEach(p => p.dispose()); merged.computeBoundingSphere();
+  return merged;
+}
+
+/** LOD2 (far): the silhouette only, 24 triangles. */
+export function buildSeatLOD2() {
+  const { width, panDepth, panTop, backTop } = SEAT;
+  const parts = [
+    box(width, 0.06, panDepth, 0, panTop - 0.03, -0.01, { ao: 0.8 }),
+    box(width - 0.03, backTop - panTop, 0.05, 0, (backTop + panTop) / 2, panDepth / 2 + 0.03, { ao: 0.9 }, -0.2),
+  ];
+  const merged = mergeGeometries(parts, false); parts.forEach(p => p.dispose()); merged.computeBoundingSphere();
+  return merged;
+}
+
+/** Material patch: steel mask, baked AO. Works on any MeshStandardMaterial with these two vertex attributes. */
+export function patchSeatMaterial(material) {
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aMetal;\nattribute float aAO;\nvarying float vMetal;\nvarying float vAO;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMetal = aMetal; vAO = aAO;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vMetal;\nvarying float vAO;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.62, 0.65), vMetal) * vAO;')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.36, vMetal);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.85, vMetal);');
+  };
+  material.customProgramCacheKey = () => 'iacovone-seat-v2';
+  material.needsUpdate = true;
+  return material;
+}
+
+export const seatTriangles = geometry => (geometry.index ? geometry.index.count : geometry.attributes.position.count) / 3;

@@ -1,4 +1,4 @@
-// Captures desktop + mobile screenshots of the three journey modes with headless Chrome (CDP).
+// Captures desktop + mobile screenshots of the journey (explore, sector, seat map, summary, seat preview, night) with headless Chrome (CDP).
 // Usage: node --experimental-websocket scripts/capture-screenshots.mjs [baseUrl]
 // Requires the premium viewer to be served (e.g. Avvia-Iacovone-Premium.command) and Google Chrome installed.
 import { spawn } from 'node:child_process';
@@ -23,10 +23,13 @@ ws.addEventListener('message', ({ data }) => { const m = JSON.parse(data); if (m
 const send = (method, params = {}) => new Promise(resolve => { const n = ++id; pending.set(n, resolve); ws.send(JSON.stringify({ id: n, method, params })); });
 const evaluate = async expression => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.result?.value;
 
+const pickSeats = "const {provider,selection}=window.__booking; const free=window.__iacovone.seats().seats.filter(x=>x.sector==='north'&&x.tier==='L'&&x.row===9&&provider.statusOf(x.id)==='AVAILABLE'); selection.replace?.([]); free.slice(12,14).forEach(x=>selection.toggle(x.id));";
 const shots = [
   { name: 'esplora', run: "window.__iacovone.seek('explore')" },
   { name: 'settore', run: "window.__iacovone.seek('sector',{sector:'north'})" },
-  { name: 'posto', run: "window.__iacovone.seek('seat',{sector:'north'})" },
+  { name: 'mappa-posti', run: "window.__iacovone.seek('seats',{sector:'north',view:'map'})" },
+  { name: 'riepilogo', run: `${pickSeats} window.__booking.booking.setView('summary')` },
+  { name: 'anteprima-posto', run: "window.__iacovone.seek('seat',{sector:'north'})" },
   { name: 'esplora-notte', run: "window.__iacovone.setTod(1); window.__iacovone.seek('explore')" },
 ];
 for (const device of [{ label: 'desktop', width: 1440, height: 900, mobile: false, dpr: 1 }, { label: 'mobile', width: 390, height: 844, mobile: true, dpr: 2 }]) {
