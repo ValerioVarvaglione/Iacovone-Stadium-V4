@@ -1,5 +1,14 @@
 # Iacovone — riferimento architettonico 3D
 
+## Milestone V3 — fedeltà architettonica e visiva (viewer premium)
+
+Branch `milestone/architectural-visual-fidelity-v3`. Avvio: **`Avvia-Iacovone-Premium.command`** (doppio clic, Terminale aperto). Tutte le modifiche sono **runtime Three.js**: `.blend` e GLB non sono stati modificati.
+
+- Scritta 3D «IACOVONE STADIUM» blu (proposta, configurabile in `iacovone-viewer/src/branding.js`), mosaico **TARANTO** da colori per-posto, facciata argento in lamiera stirata, copertura ardesia, tunnel e bandierine, vegetazione e luce rinnovate, profilo ULTRA, nessuno scatto al primo volo.
+- Documenti: [../docs/ARCHITECTURAL_VISUAL_FIDELITY_V3.md](../docs/ARCHITECTURAL_VISUAL_FIDELITY_V3.md) (checklist, misure, limiti), [../docs/SPATIAL_INTEGRITY_REPORT.md](../docs/SPATIAL_INTEGRITY_REPORT.md), [../docs/URBAN_REFERENCE_AUDIT.md](../docs/URBAN_REFERENCE_AUDIT.md), [../docs/VISUAL_COMPARISON_V3.md](../docs/VISUAL_COMPARISON_V3.md). Screenshot reali del viewer in `docs/v3-screenshots/`.
+- Asset e licenze: nessun asset esterno scaricato in questa passata; texture e glifi sono procedurali originali. Impronte degli edifici © OpenStreetMap contributors (ODbL); HDRI/PBR CC0 delle fasi precedenti come in `V4_VISUAL_REPORT.md`; font Inter via npm.
+- Limiti: profondità delle reticolari e supporti dei riflettori non migliorati (richiede sorgente Blender); facciate urbane procedurali con altezze stimate; nessuna verifica su dispositivi fisici.
+
 ## Milestone V4 — qualità visiva e quartiere
 
 Apri **`Avvia-Iacovone-V4.command`** con doppio clic su macOS. Il launcher serve la build con HTTP locale e apre il viewer; la finestra Terminale deve restare aperta. In alternativa: `python3 iacovone-viewer/start_viewer.py` dalla cartella `outputs`. Il file `index.html` aperto con `file://` non carica il modello.

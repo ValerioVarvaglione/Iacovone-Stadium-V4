@@ -32,5 +32,5 @@ Strumenti: `outputs/iacovone-viewer/scripts/audit/spatial-audit.mjs` (GLB, coord
 | 519 in zona C | **Fuori dalla scena attiva** (dati intatti) | oltre 330 m, nessuna inquadratura li valorizza |
 | Piazzale stimato | **Conservato**, dichiarato ESTIMATED | |
 
-Scena urbana attiva: da 661 a **139 edifici** (zone A+B), 790 oggetti→ ridotti secondo `window.__urban.report` (ultimo conteggio nel viewer).
+Scena urbana attiva: da 661 a **139 edifici** (zone A+B); il conteggio aggiornato è in `window.__urban.report` nel viewer.
 Test: `npm test` fallisce se un edificio/albero/panchina attivo entra nel perimetro+3 m, se compaiono duplicati, o se cambia l'elenco degli esclusi.
