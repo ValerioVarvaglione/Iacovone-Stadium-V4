@@ -35,9 +35,9 @@ export const SKY_PRESETS = {
     tint: 0xf3d7bc, tintAmount: 0.28,
   },
   night: {
-    top: 0x040a16, horizon: 0x1a2c4a, ground: 0x0b1626,
+    top: 0x060d1c, horizon: 0x203556, ground: 0x0e1828,
     glow: 0x4a6fa5, glowAmount: 0.35, glowPower: 18,
-    tint: 0x980719, tintAmount: 0.42,   // club crimson glowing at the horizon
+    tint: 0x7a5238, tintAmount: 0.2,    // warm city glow on the horizon (the old crimson tint read as neon)
   },
 };
 

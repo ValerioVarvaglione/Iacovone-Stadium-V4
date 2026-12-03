@@ -18,7 +18,7 @@ export function batchUrban(root,scene,options={}){
     const kind=object.name.startsWith('URB_campoB_')?'FIELD':zone;
     const key=`${kind}|${material.uuid}`;
     if(!grouped.has(key))grouped.set(key,{kind,material,geometries:[],sources:[]});
-    const geometry=object.geometry.clone();geometry.applyMatrix4(object.matrixWorld);
+    const geometry=options.replace?.(object)??object.geometry.clone().applyMatrix4(object.matrixWorld);
     grouped.get(key).geometries.push(geometry);
     grouped.get(key).sources.push(object);
   });

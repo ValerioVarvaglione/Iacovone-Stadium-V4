@@ -9,6 +9,7 @@ import { createSeatRenderer } from './seats.js';
 import { createTerraces } from './terraces.js';
 import { BRANDING } from './branding.js';
 import { buildTunnel, buildCornerFlags } from './stadium-details.js';
+import { crownFor, isCrown } from './vegetation.js';
 import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
 import { createSign, fitSignPlane } from './signage.js';
 import { createSky } from './sky.js';
@@ -45,7 +46,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan
 controls.rotateSpeed = 0.7; controls.autoRotateSpeed = 0.35;
 const director = createDirector({ camera, controls });
 
-const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x8d8a7a, 0.6); scene.add(hemi);
+const hemi = new THREE.HemisphereLight(0xdde7f0, 0x9a8f78, 0.6); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(120, 170, 90);
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 130, bottom: -130, near: 20, far: 460 });
@@ -53,7 +54,7 @@ sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; scene.add(sun, sun.targe
 const moon = new THREE.DirectionalLight(0x8fb2ff, 0, 0); moon.position.set(-90, 140, -60); scene.add(moon);
 const fieldLights = [];
 const grassMaterials = [];   // lit by the floodlights at night: a soft emissive term keeps the pitch readable
-for (const z of [-45, 45]) { const light = new THREE.PointLight(0xe8f0ff, 0, 150, 1); light.position.set(0, 31, z); scene.add(light); fieldLights.push(light); }
+for (const z of [-45, 45]) { const light = new THREE.PointLight(0xe8f0ff, 0, 150, 1); light.position.set(0, 24, z); scene.add(light); fieldLights.push(light); }
 
 /* ───────────────────────── quality / performance ───────────────────────── */
 const frameIntervals = [], cpuTimes = [];
@@ -110,8 +111,8 @@ function applyTod() {
   const useNight = tod > 0.5;
   if (scene.environment !== (useNight ? envs.night : envs.day)) scene.environment = useNight ? envs.night : envs.day;
   scene.environmentIntensity = lerp(1.0, 0.55, tod);
-  hemi.color.set(0xcfe3ff).lerp(tmpColor.set(0x3a5a96), tod);
-  hemi.groundColor.set(0x8d8a7a).lerp(tmpColor.set(0x1a1630), tod);
+  hemi.color.set(0xdde7f0).lerp(tmpColor.set(0x3a5a96), tod);
+  hemi.groundColor.set(0x9a8f78).lerp(tmpColor.set(0x1a1c2c), tod);
   hemi.intensity = lerp(0.6, 0.32, tod);
   sun.intensity = lerp(2.8, 0, tod); moon.intensity = lerp(0, 0.7, tod);
   fieldLights.forEach(light => { light.intensity = lerp(0, 520, tod); });
@@ -617,7 +618,9 @@ function onModel(gltf) {
   instanceColumns(stadium, scene);
   const replacedSigns = removeLegacySigns();
   const urbanPolicy = createUrbanPolicy(stadium);
-  const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide });
+  let leafMaterial = null;
+  stadium.traverse(object => { if (object.isMesh && isCrown(object)) { leafMaterial ??= Object.assign(object.material.clone(), { vertexColors: true, metalness: 0, roughness: 0.88, map: null, normalMap: null, roughnessMap: null, metalnessMap: null, aoMap: null }); leafMaterial.color.set(0xffffff); object.material = leafMaterial; } });
+  const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide, replace: object => (isCrown(object) ? crownFor(object) : null) });
   window.__urban = { report: urbanPolicy.report, dropped: urban.dropped.length };
   urbanMeshes = [...urban.batches, ...urban.remaining];
   const baseColors = new Map();
@@ -627,6 +630,7 @@ function onModel(gltf) {
   }
   ctxMaterials = [...baseColors].map(([material, base]) => ({ material, base }));
   loadSurfaceTextures();
+  retextureGround();
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
   mountSigns(replacedSigns);
   addStadiumDetails();
@@ -701,6 +705,12 @@ function prewarmInteriors() {
   const eyeSeat = seats.representative('east');
   setSeatLOD('SEAT', profile, eyeSeat);
   try { renderer.compile(scene, camera); } catch (error) { console.warn('shader prewarm skipped', error); }
+  // Fading roof / façade / sign switch their materials to the transparent variant of the program: compile those now too.
+  const fading = [...roof, ...facade].map(object => object.material).concat(signs.map(sign => sign.material));
+  const saved = fading.map(material => [material.transparent, material.opacity, material.depthWrite]);
+  fading.forEach(material => { material.transparent = true; material.opacity = 0.5; material.depthWrite = false; });
+  try { renderer.compile(scene, camera); } catch (error) { console.warn('fade prewarm skipped', error); }
+  fading.forEach((material, i) => { [material.transparent, material.opacity, material.depthWrite] = saved[i]; });
   setSeatLOD('OVERVIEW', profile);
 }
 /* Pitch: world-space macro colour variation (wear, patches, light/dark mowing drift) and a second, finer blade layer that
@@ -754,6 +764,23 @@ function softenDistantDetail(material) {
   material.customProgramCacheKey = () => 'soften-distant-detail-v2';
   material.needsUpdate = true;
 }
+/* The export's open ground is a dark teal-grey bitmap that reads as water or tarmac. Replace its colour map with a procedural
+   dry Mediterranean earth (sandy grey, olive grass patches, pale stones); the tiling and distance fade of the original are kept. */
+function retextureGround() {
+  const materials = new Set();
+  for (const entry of ctxMaterials) if (entry.material.name === 'URB_ground') materials.add(entry.material);
+  stadium.traverse(object => { if (object.isMesh && object.material?.name === 'URB_ground') materials.add(object.material); });
+  let seed = 31; const rand = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const size = 256, canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d'); g.fillStyle = '#a89f8a'; g.fillRect(0, 0, size, size);
+  for (let i = 0; i < 90; i++) { const x = rand() * size, y = rand() * size, r = 10 + rand() * 34; const grad = g.createRadialGradient(x, y, 0, x, y, r); const olive = rand() < 0.55; grad.addColorStop(0, olive ? 'rgba(122,128,86,0.35)' : 'rgba(196,184,158,0.35)'); grad.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = grad; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  for (let i = 0; i < 4200; i++) { const v = 120 + rand() * 90 | 0; g.fillStyle = `rgba(${v},${v - 6},${v - 18},${0.12 + rand() * 0.25})`; g.fillRect(rand() * size, rand() * size, 1 + rand() * 2, 1 + rand() * 2); }
+  const earth = new THREE.CanvasTexture(canvas); earth.colorSpace = THREE.SRGBColorSpace; earth.wrapS = earth.wrapT = THREE.RepeatWrapping; earth.anisotropy = maxAniso();
+  for (const material of materials) {
+    if (material.map) { earth.repeat.copy(material.map.repeat); earth.offset.copy(material.map.offset); }
+    material.map = earth; material.normalMap = null; material.color.setHex(0xffffff); material.needsUpdate = true;
+  }
+}
 function loadSurfaceTextures() {
   const loader = new THREE.TextureLoader();
   for (const [name, prefix] of [['URB_asphalt', 'asphalt'], ['M_Asphalt.001', 'asphalt'], ['M_Concrete.004', 'plaster']]) {
@@ -770,7 +797,7 @@ function loadSurfaceTextures() {
     }
     for (const material of materials) {
       Object.assign(material, { map: maps.diffuse, normalMap: maps.normal, roughnessMap: maps.roughness });
-      if (prefix === 'asphalt') material.color.setScalar(name === 'M_Asphalt.001' ? 1.9 : 1.35); else material.color.setHex(0xf0efe9);
+      if (prefix === 'asphalt') material.color.setRGB(...(name === 'M_Asphalt.001' ? [1.9, 1.8, 1.62] : [1.35, 1.3, 1.2])); else material.color.setHex(0xf0efe9);
       material.needsUpdate = true;
     }
   }
