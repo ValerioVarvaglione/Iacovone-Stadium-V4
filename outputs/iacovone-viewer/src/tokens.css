@@ -1,0 +1,64 @@
+/*
+  Design tokens — Iacovone Stadium · Premium Interactive Preview.
+  Brand values were read from the computed styles of https://www.sstarantocalcio.it/
+  (css/main.css :root) on 2026-12-03. See docs/BRAND_RESEARCH.md.
+  Typeface: Inter (SIL OFL 1.1), the body face of the club site, self-hosted.
+  The club display face "Bison" is NOT bundled: no licence is published for it.
+*/
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  /* Official Inter 4.1 latin subset (rsms/inter, SIL OFL 1.1) — keeps the cv08 serifed capital I */
+  src: url('../node_modules/inter-ui/variable-latin/InterVariable-subset.woff2') format('woff2');
+}
+
+:root {
+  /* Brand — measured on sstarantocalcio.it */
+  --brand-navy: #122f4e;        /* --primary_color, body background */
+  --brand-navy-deep: #0e263e;   /* --tertiary_color */
+  --brand-crimson: #980719;     /* --secondary_color, buttons */
+  --brand-blue: #2569b2;        /* --border_color */
+  --brand-ink: #0d0a0b;         /* --light_black */
+  --brand-gray-100: #dedede;    /* --light_gray */
+  --brand-gray-700: #495057;    /* --dark_gray */
+
+  /* Derived interaction tones (solid fills, no gradients) */
+  --crimson-hover: #b30a1f;
+  --crimson-press: #7f0615;
+  --white: #ffffff;
+  --white-90: rgb(255 255 255 / 0.9);
+  --white-70: rgb(255 255 255 / 0.72);
+  --white-12: rgb(255 255 255 / 0.12);
+  --white-20: rgb(255 255 255 / 0.2);
+  --white-08: rgb(255 255 255 / 0.08);
+
+  /* Surfaces over the 3D scene */
+  --surface-panel: rgb(14 38 62 / 0.8);
+  --surface-pill: rgb(14 38 62 / 0.66);
+  --hairline: rgb(255 255 255 / 0.1);
+
+  /* Atmosphere (backgrounds only) */
+  --glow-crimson: rgb(152 7 25 / 0.5);
+  --glow-blue: rgb(37 105 178 / 0.4);
+
+  /* Typography */
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-display: clamp(2.5rem, 5.2vw, 4.5rem);   /* 40–72px */
+  --text-title: clamp(1.75rem, 2.6vw, 2.25rem);   /* 28–36px */
+  --text-body: 1.125rem;                          /* 18px */
+  --text-body-lg: 1.25rem;                        /* 20px */
+  --text-label: 0.9375rem;                        /* 15px */
+  --text-small: 0.8125rem;                        /* 13px */
+  --tracking-display: -0.035em;
+  --tracking-title: -0.025em;
+
+  /* Space, radius, motion */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-pill: 999px; --radius-lg: 24px; --radius-md: 14px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms; --dur-base: 320ms; --dur-slow: 700ms;
+}

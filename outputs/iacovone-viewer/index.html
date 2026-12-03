@@ -2,46 +2,119 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Iacovone Stadium — Taranto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e263e" />
+    <title>Iacovone Stadium — Anteprima interattiva</title>
     <script>
       if (location.protocol === 'file:') {
         addEventListener('DOMContentLoaded', () => {
-          document.body.innerHTML = '<main style="font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:12vh auto;padding:24px;color:#17232c"><h1>Apri il viewer Iacovone</h1><p>Questa pagina 3D richiede un server locale. Nella cartella <strong>outputs</strong>, fai doppio clic su <strong>Avvia-Iacovone-V5-1.command</strong>. Si aprirà automaticamente l’indirizzo corretto nel browser.</p><p>Lascia aperta la finestra Terminale mentre esplori lo stadio.</p></main>';
+          document.body.innerHTML = '<main style="font:18px/1.5 system-ui,sans-serif;max-width:680px;margin:12vh auto;padding:24px;color:#fff"><h1>Apri l’anteprima Iacovone</h1><p>La scena 3D richiede un server locale. Nella cartella <strong>outputs</strong>, fai doppio clic su <strong>Avvia-Iacovone-Premium.command</strong>: il browser si aprirà all’indirizzo corretto.</p><p>Lascia aperta la finestra Terminale mentre esplori lo stadio.</p></main>';
+          document.body.style.background = '#0e263e';
         });
       }
     </script>
   </head>
   <body>
-    <main id="app">
-      <div id="viewport" aria-label="Modello tridimensionale dello stadio"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+        <symbol id="i-explore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+        <symbol id="i-sector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="i-seat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+        <!-- Sector pictograms: pitch outline with the selected stand highlighted -->
+        <symbol id="s-west" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="4" y="5" width="24" height="4" rx="2" fill="currentColor"/></symbol>
+        <symbol id="s-east" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="4" y="23" width="24" height="4" rx="2" fill="currentColor"/></symbol>
+        <symbol id="s-north" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="27" y="7" width="4" height="18" rx="2" fill="currentColor"/></symbol>
+        <symbol id="s-south" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="1" y="7" width="4" height="18" rx="2" fill="currentColor"/></symbol>
+      </defs>
+    </svg>
+
+    <main id="app" data-step="explore" data-tod="day">
+      <div id="viewport" aria-label="Modello tridimensionale dello stadio Iacovone"></div>
+      <div class="atmosphere" aria-hidden="true"></div>
+
       <header class="topbar">
-        <div><p class="eyebrow">TARANTO · DIGITAL TWIN CONCEPT</p><h1>IACOVONE <span>STADIUM</span></h1></div>
-        <div class="top-actions"><label class="quality-label" for="quality">Qualità</label><select id="quality" aria-label="Profilo grafico"><option>AUTO</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select><button id="day" class="active">Giorno</button><button id="night">Notte</button></div>
-      </header>
-      <nav class="modes" aria-label="Modalità di vista">
-        <button data-mode="EXTERIOR_MODE" class="active">01&nbsp; Esterno</button>
-        <button data-mode="BOOKING_MODE">02&nbsp; Settori</button>
-        <button data-mode="SEAT_MODE">03&nbsp; Posto</button>
-      </nav>
-      <aside class="panel">
-        <p class="eyebrow" id="mode-label">VISTA ESTERNA</p>
-        <h2 id="panel-title">Lo stadio, la città</h2>
-        <p id="panel-copy">Lo Iacovone nel quartiere Salinella. Campo B e gli edifici restano contesto; altezze e facciate non documentate sono stime.</p>
-        <div id="exterior-views" aria-label="Inquadrature esterne"><button data-exterior-view="hero" class="active">01 · Hero</button><button data-exterior-view="urban">02 · Quartiere</button></div>
-        <div id="sectors" hidden>
-          <p class="eyebrow">SELEZIONA UN SETTORE</p>
-          <div class="sector-grid">
-            <button data-sector="west">Tribuna Ovest</button><button data-sector="east">Tribuna Est</button>
-            <button data-sector="north">Curva Nord</button><button data-sector="south">Curva Sud</button>
-          </div>
-          <p class="note">Nomi e orientamento dei settori indicativi.</p>
+        <p class="wordmark">Iacovone<span>Stadium</span></p>
+        <nav class="journey" aria-label="Percorso">
+          <button type="button" data-step-btn="explore" aria-current="step"><svg aria-hidden="true"><use href="#i-explore"/></svg><span>Esplora lo stadio</span></button>
+          <button type="button" data-step-btn="sector"><svg aria-hidden="true"><use href="#i-sector"/></svg><span>Scegli il settore</span></button>
+          <button type="button" data-step-btn="seat"><svg aria-hidden="true"><use href="#i-seat"/></svg><span>Scopri il tuo posto</span></button>
+        </nav>
+        <div class="top-actions">
+          <button type="button" id="tod" class="icon-btn" aria-label="Passa alla vista notturna" aria-pressed="false">
+            <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
         </div>
-        <div id="seat-guide" hidden>Trascina per esplorare la prospettiva dal posto selezionato. Usa “Settori” per scegliere un’altra posizione.</div>
-      </aside>
-      <footer><span>CONCEPT VISIVO · DATI URBANI © OPENSTREETMAP CONTRIBUTORS · <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer">ASSET CC0 POLY HAVEN</a></span><span id="status">Caricamento modello…</span></footer>
-      <aside id="debug-panel" hidden aria-label="Diagnostica prestazioni"><strong>DIAGNOSTICA 3D</strong><pre id="debug-metrics"></pre></aside>
+      </header>
+
+      <div id="markers" aria-label="Settori">
+        <button type="button" class="marker" data-sector="west">Tribuna Ovest</button>
+        <button type="button" class="marker" data-sector="east">Tribuna Est</button>
+        <button type="button" class="marker" data-sector="north">Curva Nord</button>
+        <button type="button" class="marker" data-sector="south">Curva Sud</button>
+      </div>
+
+      <section class="panel" id="panel" aria-live="polite">
+        <div class="panel-body" id="panel-body">
+          <p class="eyebrow" id="p-eyebrow">Passo 1</p>
+          <h2 id="p-title">Stadio Iacovone</h2>
+          <p class="copy" id="p-copy"></p>
+
+          <div id="a-explore" class="btn-row">
+            <button type="button" class="btn primary" id="go-sector">Scegli il settore <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+
+          <div id="a-sector" hidden>
+            <div class="sector-grid">
+              <button type="button" class="chip" data-sector="west" aria-pressed="false"><svg aria-hidden="true"><use href="#s-west"/></svg>Tribuna Ovest</button>
+              <button type="button" class="chip" data-sector="east" aria-pressed="false"><svg aria-hidden="true"><use href="#s-east"/></svg>Tribuna Est</button>
+              <button type="button" class="chip" data-sector="north" aria-pressed="false"><svg aria-hidden="true"><use href="#s-north"/></svg>Curva Nord</button>
+              <button type="button" class="chip" data-sector="south" aria-pressed="false"><svg aria-hidden="true"><use href="#s-south"/></svg>Curva Sud</button>
+            </div>
+            <p class="note">Nomi e orientamento dei settori sono indicativi.</p>
+          </div>
+
+          <div id="a-focus" hidden class="btn-row">
+            <button type="button" class="btn primary" id="go-seat">Guarda da qui <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="btn secondary" id="back-sectors">Cambia settore</button>
+          </div>
+
+          <div id="a-seat" hidden>
+            <div class="seat-row">
+              <div class="seat-tag"><strong id="seat-id">—</strong><span id="seat-sector">—</span></div>
+              <div class="seat-nav">
+                <button type="button" class="icon-btn" id="seat-prev" aria-label="Posto precedente nella fila"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+                <button type="button" class="icon-btn" id="seat-next" aria-label="Posto successivo nella fila"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+              </div>
+            </div>
+            <div class="btn-row"><button type="button" class="btn secondary" id="leave-seat">Cambia settore</button><button type="button" class="btn secondary" id="to-exterior">Vista esterna</button></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint" id="hint">Trascina per ruotare · scorri per avvicinarti</p>
+
+      <p class="credit">Concept visivo non ufficiale · Dati © OpenStreetMap contributors · <button type="button" id="credits-btn" aria-expanded="false" aria-controls="credits-pop">Info e crediti</button></p>
+      <div id="credits-pop" hidden role="dialog" aria-label="Info e crediti">
+        <p>Anteprima concept, non un rilievo as-built. Altezze degli edifici, facciate, materiali e posti sono ricostruzioni indicative; gli identificativi dei posti non sono numeri ufficiali.</p>
+        <p>Impronte edilizie e viabilità: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors (ODbL)</a>. Texture di asfalto e intonaco: <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer">Poly Haven, CC0</a>. Carattere: Inter (SIL OFL 1.1). Colori ispirati all’identità visiva di SS Taranto Calcio.</p>
+      </div>
+
+      <div class="intro" id="intro" role="status">
+        <div class="intro-inner">
+          <p class="eyebrow">Taranto · Anteprima interattiva</p>
+          <h1>Stadio<br />Iacovone</h1>
+          <p class="sub">Esplora lo stadio, scegli il settore, scopri il tuo posto.</p>
+          <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+        </div>
+      </div>
+
+      <aside id="debug-panel" hidden aria-hidden="true"><pre id="debug-metrics"></pre></aside>
     </main>
-    <script type="module" src="/src/main-v5-1.js"></script>
+    <script type="module" src="/src/main-premium.js"></script>
   </body>
 </html>
