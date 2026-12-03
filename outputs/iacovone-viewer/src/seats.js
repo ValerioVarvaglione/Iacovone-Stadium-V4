@@ -2,10 +2,10 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildSeatLOD0, buildSeatLOD1, buildSeatLOD2, patchSeatMaterial } from './seat-geometry.js';
 import { createSeatLayout, representativeSeat } from './seat-layout.js';
+import { seatColorHex, inMosaicField } from './seat-paint.js';
 
-// Club colours as measured on sstarantocalcio.it (crimson #980719, blue #2569b2),
-// lifted slightly so tiers read clearly from the sector camera.
-const SEAT_COLORS = { red: 0xa80f26, blue: 0x2468b0 };
+// Seat colours come from the branding configuration (seat-paint.js): one white-based material, the colour of every seat is an
+// instance colour, so the speckle and the TARANTO mosaic are made of real seats and cost no extra draw calls.
 
 // Level of detail by distance from the focus point (the destination camera position):
 //   LOD0 < 14 m  rounded ergonomic seat with steel supports (~700 triangles)
@@ -31,16 +31,15 @@ export function createSeatRenderer(scene) {
   for (const list of lanes.values()) list.sort((a, b) => a.index - b.index);
 
   const geometries = [buildSeatLOD0(), buildSeatLOD1(), buildSeatLOD2()];
-  const materials = {
-    red: patchSeatMaterial(new THREE.MeshStandardMaterial({ color: SEAT_COLORS.red, roughness: 0.52, metalness: 0 })),
-    blue: patchSeatMaterial(new THREE.MeshStandardMaterial({ color: SEAT_COLORS.blue, roughness: 0.52, metalness: 0 })),
-  };
+  const seatMaterial = patchSeatMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.52, metalness: 0 }));
+  const tint = new THREE.Color();
+  for (const seat of seats) seat.paint = seatColorHex(seat);
   const dummy = new THREE.Object3D();
   const meshesByGroup = [];                                   // [group][level]
   const bodies = [];                                          // every instanced mesh (picking)
   for (const [key, groupSeats] of groups) {
     const levels = geometries.map((geometry, level) => {
-      const mesh = new THREE.InstancedMesh(geometry, materials[groupSeats[0].color], groupSeats.length);
+      const mesh = new THREE.InstancedMesh(geometry, seatMaterial, groupSeats.length);
       mesh.name = `SEATS_${key}_LOD${level}`; mesh.userData.allSeats = groupSeats; mesh.userData.seatIds = []; mesh.userData.level = level;
       mesh.visible = false; mesh.count = 0; mesh.castShadow = level === 0; mesh.receiveShadow = true;
       scene.add(mesh); bodies.push(mesh); return mesh;
@@ -64,13 +63,13 @@ export function createSeatRenderer(scene) {
   function populate(lod, profile, focus = null) {
     detail = profile;
     const [r0, r1] = RADII[lod] ?? RADII.SECTOR;
-    const skip = profile === 'LOW' ? 2 : 1;
+    const skip = profile === 'LOW' ? 2 : 1;                   // LOW thins the bowl, but never the mosaic: the artwork stays complete
     const useFocus = focus ? { x: focus.x, z: focus.z } : null;
     levelCounts = [0, 0, 0]; let blobCount = 0;
     meshesByGroup.forEach(levels => {
       const counts = [0, 0, 0], ids = [[], [], []];
       levels[0].userData.allSeats.forEach((seat, index) => {
-        if (index % skip !== 0) return;
+        if (index % skip !== 0 && !inMosaicField(seat)) return;
         let level = 2;
         if (profile !== 'LOW' && useFocus) {
           const d = Math.hypot(seat.x - useFocus.x, seat.z - useFocus.z);
@@ -79,6 +78,7 @@ export function createSeatRenderer(scene) {
         const floor = seat.floorY ?? seat.y - 0.12;
         dummy.position.set(seat.x, floor, seat.z); dummy.rotation.set(0, seat.yaw, 0); dummy.scale.setScalar(1); dummy.updateMatrix();
         // the seat yaw is the row normal pointing away from the pitch; the geometry's +z (backrest side) follows it
+        levels[level].setColorAt(counts[level], tint.setHex(seat.paint));
         levels[level].setMatrixAt(counts[level]++, dummy.matrix); ids[level].push(seat.id);
         if (level < 2) {
           dummy.position.y = floor + 0.015; dummy.rotation.set(0, seat.yaw, 0); dummy.updateMatrix();
@@ -87,7 +87,7 @@ export function createSeatRenderer(scene) {
       });
       levels.forEach((mesh, level) => {
         mesh.count = counts[level]; mesh.userData.seatIds = ids[level]; levelCounts[level] += counts[level];
-        mesh.instanceMatrix.needsUpdate = true; if (counts[level]) mesh.computeBoundingSphere();
+        mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; if (counts[level]) mesh.computeBoundingSphere();
       });
     });
     blobs.count = blobCount; blobs.instanceMatrix.needsUpdate = true;

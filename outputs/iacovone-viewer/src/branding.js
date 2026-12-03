@@ -27,6 +27,32 @@ export const BRANDING = {
     gap: 0.3,                   // clearance between the façade and the back of the letters
   },
 
+  /** Seat colours (instance colours, never textures). Independent of availability, selection and subscribers. */
+  seats: {
+    red: 0xa80f26,              // club crimson measured on sstarantocalcio.it, lifted slightly for the sector cameras
+    blue: 0x2468b0,
+    white: 0xffffff,
+    letterBlue: 0x1f63e0,       // mosaic letters: a brighter royal blue than the ordinary blue seats, so the artwork stands out of the speckle
+    pattern: 'speckle',         // mixed red/blue seats, as in the public interior footage
+    blueRatio: { L: 0.5, U: 0.3 },
+    seed: 7,
+  },
+
+  /** Seat mosaic. Letters are blue seats on a mostly red field with a one-seat white outline; seats at aisles stay missing,
+      which is what interrupts the letters at stairs and accesses. Reading direction is as seen from the opposite stand. */
+  mosaic: {
+    enabled: true,
+    text: 'TARANTO',
+    sector: 'west',             // the stand facing the main (east) stand across the pitch
+    tier: 'L',
+    rowStart: 1,                // first row of the artwork
+    cellMetres: 2.0,            // width of one mosaic pixel along the stand
+    cellRows: 2,                // rows per mosaic pixel (7 pixel rows → 14 rows)
+    gapCells: 2,                // blank cells between letters
+    fieldBlueRatio: 0.03,       // sparse blue speckle left in the red field
+    letter: 'letterBlue', outline: 'white', field: 'red',
+  },
+
   palette: {
     primary: 0x1a4bd0,          // blue
     secondary: 0xc5192d,        // red
