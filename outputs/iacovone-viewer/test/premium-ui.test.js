@@ -11,7 +11,7 @@ const tokens = read('../src/tokens.css');
 const main = read('../src/main-premium.js');
 
 test('il percorso espone i tre passi richiesti', () => {
-  for (const label of ['Esplora lo stadio', 'Scegli il settore', 'Scopri il tuo posto']) assert.ok(html.includes(label), label);
+  for (const label of ['Esplora lo stadio', 'Scegli il settore', 'Scegli i posti']) assert.ok(html.includes(label), label);
   assert.ok(!html.includes('data-exterior-view="field"'), 'nessuna modalità dedicata al Campo B');
 });
 
@@ -29,8 +29,22 @@ test('i pulsanti sono a tinta unita (nessun gradiente) e il testo corrente è 18
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
-test('nessun prezzo o disponibilità inventati nell\'interfaccia', () => {
-  assert.ok(!/€|\bEUR\b|\beuro\b|disponibil|posti rimasti|acquista/i.test(html));
+test('nessun prezzo inventato e inventario dichiarato dimostrativo', () => {
+  assert.ok(!/€|\bEUR\b|\beuro\b|acquista|posti rimasti/i.test(html));
+  assert.ok(html.includes('Inventario dimostrativo'));
+});
+
+test('nessuna navigazione obbligatoria posto per posto e una sola CTA primaria per fase', () => {
+  assert.ok(!/seat-prev|seat-next|stepSeat/.test(html + main));
+  for (const section of [/id="a-explore"[\s\S]*?<\/div>/, /id="a-focus"[\s\S]*?<\/div>/, /<footer class="drawer-foot">[\s\S]*?<\/footer>/, /id="preview-bar"[\s\S]*?<\/section>/]) {
+    const block = html.match(section)?.[0] ?? '';
+    assert.equal((block.match(/class="btn primary"/g) ?? []).length, 1, String(section));
+  }
+});
+
+test('la selezione dei posti non muove la camera: nessun go() nella toggle della mappa', () => {
+  const booking = readFileSync(new URL('../src/booking-ui.js', import.meta.url), 'utf8') + readFileSync(new URL('../src/seatmap.js', import.meta.url), 'utf8');
+  assert.ok(!/go\(/.test(booking));
 });
 
 test('prefers-reduced-motion è gestito anche nella regia della camera', () => {
@@ -51,5 +65,5 @@ test('il director non campiona mai la curva fuori da [0,1] (timestamp rAF preced
 });
 
 test('i cambi istantanei (reduced motion) applicano i vincoli del nuovo passo prima di spostare la camera', () => {
-  assert.match(main, /if \(duration === 0\) applyConstraints\(next\); else releaseConstraints\(\)/);
+  assert.match(main, /if \(duration === 0\) applyConstraints\(toKey\); else releaseConstraints\(\)/);
 });

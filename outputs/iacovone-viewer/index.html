@@ -23,6 +23,12 @@
         <symbol id="i-explore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
         <symbol id="i-sector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
         <symbol id="i-seat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+        <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5v3M17 18h3"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
         <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
         <!-- Sector pictograms: pitch outline with the selected stand highlighted -->
@@ -42,7 +48,7 @@
         <nav class="journey" aria-label="Percorso">
           <button type="button" data-step-btn="explore" aria-current="step"><svg aria-hidden="true"><use href="#i-explore"/></svg><span>Esplora lo stadio</span></button>
           <button type="button" data-step-btn="sector"><svg aria-hidden="true"><use href="#i-sector"/></svg><span>Scegli il settore</span></button>
-          <button type="button" data-step-btn="seat"><svg aria-hidden="true"><use href="#i-seat"/></svg><span>Scopri il tuo posto</span></button>
+          <button type="button" data-step-btn="seats"><svg aria-hidden="true"><use href="#i-seat"/></svg><span>Scegli i posti</span></button>
         </nav>
         <div class="top-actions">
           <button type="button" id="tod" class="icon-btn" aria-label="Passa alla vista notturna" aria-pressed="false">
@@ -79,22 +85,77 @@
           </div>
 
           <div id="a-focus" hidden class="btn-row">
-            <button type="button" class="btn primary" id="go-seat">Guarda da qui <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="btn primary" id="go-seat">Scegli i posti <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <button type="button" class="btn secondary" id="back-sectors">Cambia settore</button>
           </div>
 
-          <div id="a-seat" hidden>
-            <div class="seat-row">
-              <div class="seat-tag"><strong id="seat-id">—</strong><span id="seat-sector">—</span></div>
-              <div class="seat-nav">
-                <button type="button" class="icon-btn" id="seat-prev" aria-label="Posto precedente nella fila"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-                <button type="button" class="icon-btn" id="seat-next" aria-label="Posto successivo nella fila"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
-              </div>
-            </div>
-            <div class="btn-row"><button type="button" class="btn secondary" id="leave-seat">Cambia settore</button><button type="button" class="btn secondary" id="to-exterior">Vista esterna</button></div>
-          </div>
         </div>
       </section>
+
+
+      <!-- Step 3: seat map, summary, confirmation -->
+      <section class="drawer" id="drawer" aria-label="Scelta dei posti" hidden>
+        <header class="drawer-head">
+          <button type="button" class="icon-btn" id="drawer-back" aria-label="Torna alla scelta del settore"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <div class="drawer-title"><p class="eyebrow" id="drawer-eyebrow">Passo 3 · Scegli i posti</p><h2 id="drawer-title">Tribuna Ovest</h2></div>
+          <span class="demo-pill" title="I dati di disponibilità sono generati per la demo: nessun posto è realmente in vendita.">Inventario dimostrativo</span>
+        </header>
+
+        <div class="drawer-view" data-view="map">
+          <div class="toolbar">
+            <div class="seg" role="group" aria-label="Anello">
+              <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
+              <button type="button" data-tier="U" aria-pressed="false">Superiore</button>
+            </div>
+            <label class="switch"><input type="checkbox" id="only-free" /><span>Solo liberi</span></label>
+            <div class="suggest">
+              <div class="stepper" role="group" aria-label="Numero di posti da suggerire">
+                <button type="button" id="count-minus" aria-label="Meno posti"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <output id="count-value" aria-live="polite">2</output>
+                <button type="button" id="count-plus" aria-label="Più posti"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+              <button type="button" class="btn ghost" id="suggest"><svg aria-hidden="true"><use href="#i-spark"/></svg>Suggerisci</button>
+            </div>
+          </div>
+          <div id="seatmap" class="seatmap-host"></div>
+          <p class="seat-info" id="seat-info" aria-live="polite">Tocca un posto libero per sceglierlo. Pizzica o usa + e − per ingrandire.</p>
+          <ul class="legend" aria-label="Legenda">
+            <li><i class="k a"></i>Libero</li><li><i class="k sel"></i>Scelto</li><li><i class="k u"></i>Abbonati</li><li><i class="k s"></i>Venduto</li><li><i class="k h"></i>Trattenuto</li><li><i class="k b"></i>Non vendibile</li>
+          </ul>
+        </div>
+
+        <div class="drawer-view" data-view="summary" hidden>
+          <ul class="summary-list" id="summary-list"></ul>
+          <p class="fine">Inventario dimostrativo: nessun pagamento, nessuna prenotazione reale. Gli identificativi dei posti sono quelli del modello 3D, non numeri ufficiali.</p>
+        </div>
+
+        <div class="drawer-view" data-view="done" hidden>
+          <div class="done-card">
+            <svg aria-hidden="true"><use href="#i-check"/></svg>
+            <h3>Selezione pronta</h3>
+            <p id="done-text"></p>
+            <p class="fine">Nella versione reale, da qui inizierebbe il pagamento. In questa demo non viene salvato né riservato nulla.</p>
+          </div>
+        </div>
+
+        <footer class="drawer-foot">
+          <div class="chips" id="sel-chips" aria-label="Posti scelti"></div>
+          <div class="foot-actions">
+            <button type="button" class="btn secondary" id="foot-secondary">Anteprima visuale</button>
+            <button type="button" class="btn primary" id="foot-primary" disabled>Rivedi la selezione</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- Optional seat preview -->
+      <section class="preview-bar" id="preview-bar" aria-label="Anteprima della visuale" hidden>
+        <p class="eyebrow">Anteprima della visuale</p>
+        <p class="preview-id"><strong id="preview-id">—</strong><span id="preview-meta"></span></p>
+        <p class="fine">Visuale rappresentativa dal modello 3D, non una ripresa esatta del posto.</p>
+        <div class="chips" id="preview-chips" aria-label="Cambia posto"></div>
+        <button type="button" class="btn primary" id="preview-back">Torna ai posti</button>
+      </section>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
       <p class="hint" id="hint">Trascina per ruotare · scorri per avvicinarti</p>
 

@@ -7,6 +7,10 @@ import { batchUrban } from './batch-urban.js';
 import { createSeatRenderer } from './seats.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
+import { createSeatIndex } from './seat-map-model.js';
+import { createDemoInventoryProvider } from './inventory.js';
+import { createSelection } from './selection.js';
+import { createBookingUI } from './booking-ui.js';
 import './premium.css';
 
 /* ───────────────────────── setup ───────────────────────── */
@@ -61,7 +65,7 @@ function applyProfile() {
   renderer.setSize(viewport.clientWidth, viewport.clientHeight);
   sun.castShadow = profile !== 'LOW';
   shadowDirty = true;
-  seats?.setLOD(lod, profile, selectedSeat);
+  seats?.setLOD(lod, profile, previewSeat);
   updateContextVisibility();
   requestRender();
 }
@@ -112,7 +116,7 @@ function applyTod() {
 
 /* ───────────────────────── scene state ───────────────────────── */
 let stadium = null, loaded = false, rowTargets = [], urbanMeshes = [], ctxMaterials = [], collision = [];
-let step = 'explore', sectorFocus = null, selectedSeat = null, lod = 'OVERVIEW';
+let step = 'explore', sectorFocus = null, lod = 'OVERVIEW';
 let roofOpacity = 1, facadeOpacity = 1, ctxDim = 0, ctxDimTarget = 0;
 let frameQueued = false, autoRotateUntil = 0, introDone = false, travel = null;
 const started = performance.now();
@@ -124,8 +128,6 @@ const SECTORS = {
   north: { label: 'Curva Nord', n: [1, 0, 0], anchor: [71, 13, 0] },
   south: { label: 'Curva Sud', n: [-1, 0, 0], anchor: [-71, 13, 0] },
 };
-const modeOf = { explore: 'EXTERIOR', sector: 'BOOKING', seat: 'SEAT' };
-const lodOf = { explore: 'OVERVIEW', sector: 'SECTOR', seat: 'SEAT' };
 
 /* ───────────────────────── camera shots ───────────────────────── */
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -134,9 +136,9 @@ const fitDistance = (r, fov) => {
   const tan = Math.tan(THREE.MathUtils.degToRad(fov) / 2);
   return r / (tan * Math.min(camera.aspect, 1.7));
 };
-/* On wide screens the contextual panel sits bottom-left: slide the subject to the right. */
+/* Slide the subject sideways (fraction of the view width at the target) to leave room for UI. Positive = subject moves right. */
 function compose(shot, amount = 0.09) {
-  if (innerWidth < 1000 || camera.aspect < 1.3) return shot;
+  if (innerWidth < 761 || camera.aspect < 1.3) return shot;
   const forward = shot.target.clone().sub(shot.position), distance = forward.length();
   const right = forward.normalize().cross(V(0, 1, 0)).normalize();
   const shift = amount * 2 * distance * Math.tan(THREE.MathUtils.degToRad(shot.fov) / 2) * camera.aspect;
@@ -154,120 +156,155 @@ function overviewShot() {
   const distance = Math.min(Math.max(fitDistance(portrait() ? 116 : 112, fov), 250), 600);
   return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
 }
-function focusShot(sector) {
+/* Fraction of the viewport covered by the seat-map drawer (desktop only). */
+const drawerFraction = () => (innerWidth < 761 ? 0 : Math.min(580, innerWidth * (innerWidth < 1101 ? 0.54 : 0.46)) / innerWidth);
+function focusShot(sector, { drawer = false } = {}) {
   const info = SECTORS[sector], n = V(...info.n), perp = V(n.z, 0, -n.x);
   const centre = n.clone().multiplyScalar(sector === 'north' || sector === 'south' ? 68 : 52).setY(7);
   const f = Math.max(1, 1.1 / camera.aspect);
   const position = centre.clone().addScaledVector(n, -112 * f).addScaledVector(perp, 26).setY(66 * f);
-  return compose({ position, target: centre.clone().addScaledVector(n, 8).setY(5), fov: 40 }, 0.06);
+  const shot = { position, target: centre.clone().addScaledVector(n, 8).setY(5), fov: 40 };
+  // Panel bottom-left → subject slightly right; seat-map drawer on the right → subject to the left.
+  return compose(shot, drawer ? -(0.5 - (1 - drawerFraction()) / 2) * 0.82 : 0.06);
 }
-function seatShot(seat) {
-  const position = V(seat.x, seat.y + 1.2, seat.z);
-  const towards = V(-seat.x, 5 - position.y, -seat.z).normalize();
+/* Seated eye position: ~1.18 m above the tread, looking along the row normal blended with the pitch centre. */
+function eyeShot(seat) {
+  const floor = seat.floorY ?? seat.y - 0.12;
+  const position = V(seat.x, floor + 1.18, seat.z);
+  const facing = V(-Math.sin(seat.yaw ?? Math.atan2(seat.x, seat.z)), 0, -Math.cos(seat.yaw ?? Math.atan2(seat.x, seat.z)));
+  const aim = V(0, 1.2, 0).multiplyScalar(0.7).addScaledVector(position.clone().addScaledVector(facing, 45).setY(1.2), 0.3);
+  const towards = aim.sub(position).normalize();
   return { position, target: position.clone().addScaledVector(towards, 0.3), fov: portrait() ? 82 : 64, seat };
 }
 function seatApproach(seat) {                 // waypoint over the pitch side of the seat, never behind the stand
   const radial = V(seat.x, 0, seat.z).normalize();
-  return V(seat.x, seat.y + 11, seat.z).addScaledVector(radial, -15);
+  return V(seat.x, (seat.floorY ?? seat.y) + 11, seat.z).addScaledVector(radial, -15);
 }
 
-/* Build the flight for a step change. Shared by go() and the path probe. */
-function plan(next, opts = {}) {
-  const from = step, start = camera.position.clone();
+/* Camera keys: where the camera is, independent of what the UI shows. */
+const camKeyOf = (stepName, view, sector) => stepName === 'explore' ? 'explore'
+  : stepName === 'sector' ? (sector ? 'focus' : 'overview') : (view === 'preview' ? 'eye' : 'drawer');
+const camKey = () => camKeyOf(step, seatsView, sectorFocus);
+
+/* Build the flight between two camera keys. Shared by go() and the path probe. */
+function plan(fromKey, toKey, ctx = {}) {
+  const start = camera.position.clone();
   let shot, via = [], duration = 2.2, easing = ease.inOutCubic;
-  if (next === 'explore') {
+  const mid = (lift, k = 0.5) => start.clone().lerp(shot.position, k).add(V(0, lift, 0));
+  if (toKey === 'explore') {
     shot = heroShot();
-    if (from === 'seat') {
-      const b = seatApproach(selectedSeat);
+    if (fromKey === 'eye') {
+      const b = seatApproach(ctx.seat);
       via = [b, V(b.x * 0.35, 120, b.z * 0.35), shot.position.clone().lerp(V(0, 120, 0), 0.25)]; duration = 3.6;
-    } else { via = [start.clone().lerp(shot.position, 0.5).add(V(0, 28, 0))]; duration = 2.6; }
-  } else if (next === 'sector') {
-    shot = opts.sector ? focusShot(opts.sector) : overviewShot();
-    if (from === 'seat') {
-      const b = seatApproach(selectedSeat);
-      via = [b, shot.position.clone().lerp(b, 0.35).add(V(0, 30, 0))]; duration = 2.8;
-    } else if (from === 'sector') { via = [start.clone().lerp(shot.position, 0.5).add(V(0, 12, 0))]; duration = opts.sector ? 1.9 : 1.8; }
-    else { via = [start.clone().lerp(shot.position, 0.5).add(V(0, 26, 0))]; duration = 2.4; }
-  } else {
-    shot = seatShot(opts.seat);
-    const b = seatApproach(opts.seat);
+    } else { via = [mid(28)]; duration = 2.6; }
+  } else if (toKey === 'overview') {
+    shot = overviewShot();
+    if (fromKey === 'eye') { const b = seatApproach(ctx.seat); via = [b, shot.position.clone().lerp(b, 0.35).add(V(0, 30, 0))]; duration = 2.8; }
+    else via = [mid(fromKey === 'explore' ? 26 : 12)], duration = fromKey === 'explore' ? 2.4 : 1.8;
+  } else if (toKey === 'focus' || toKey === 'drawer') {
+    shot = focusShot(ctx.sector, { drawer: toKey === 'drawer' });
+    if (fromKey === 'eye') { const b = seatApproach(ctx.seat); via = [b, shot.position.clone().lerp(b, 0.35).add(V(0, 30, 0))]; duration = 2.8; }
+    else if (fromKey === 'focus' || fromKey === 'drawer') { via = []; duration = 1.0; }
+    else via = [mid(fromKey === 'explore' ? 26 : 12)], duration = fromKey === 'explore' ? 2.4 : 1.9;
+  } else {                                                                     // 'eye'
+    shot = eyeShot(ctx.seat);
+    const b = seatApproach(ctx.seat);
     via = [start.clone().lerp(b, 0.55).add(V(0, Math.max(0, 70 - start.y * 0.2), 0)), b]; duration = 3.0; easing = ease.inOutQuart;
-    if (from === 'seat') { via = []; duration = 0.8; easing = ease.inOutCubic; }
   }
-  return { from, to: next, shot, via, duration, easing };
+  return { fromKey, toKey, shot, via, duration, easing };
 }
 
-/* Portrait: the bottom sheet hides the lower part of the canvas, so shift the image up to
-   keep the subject centred in the free area. */
-const panelEl = $('#panel');
+/* The bottom sheet / drawer hides part of the canvas on phones: shift the image so the subject
+   stays centred in the free area. */
+const panelEl = $('#panel'), drawerEl = $('#drawer'), previewEl = $('#preview-bar');
+function activeSheet() { return !drawerEl.hidden ? drawerEl : !previewEl.hidden ? previewEl : panelEl; }
 function updateViewOffset() {
   const w = viewport.clientWidth, h = viewport.clientHeight;
   if (camera.aspect >= 0.9 || innerWidth > 760) { if (camera.view?.enabled) camera.clearViewOffset(); return; }
-  const top = 70, bottom = h - panelEl.getBoundingClientRect().top + 8;
+  const top = !drawerEl.hidden ? 80 : 70, bottom = h - activeSheet().getBoundingClientRect().top + 8;
   const free = Math.max(120, h - top - bottom), centre = top + free / 2;
   camera.setViewOffset(w, h, 0, Math.round(h / 2 - centre), w, h);
 }
 
-/* ───────────────────────── step machine ───────────────────────── */
+/* ───────────────────────── step machine ─────────────────────────
+   step: explore → sector (3D choice) → seats (map · summary · preview)
+   The seat selection never moves the camera; only the four meaningful transitions do:
+   exterior → sector, sector → seat preview, preview → selection, anything → exterior. */
+const lodOfKey = { explore: 'OVERVIEW', overview: 'SECTOR', focus: 'SECTOR', drawer: 'SECTOR', eye: 'SEAT' };
+let seatsView = 'map', previewSeat = null, booking = null, selection = null, seatIndex = null;
 function go(next, opts = {}) {
   if (!loaded) return;
-  if (next === 'seat') {
-    selectedSeat = opts.seat ?? selectedSeat ?? seats.representative(opts.sector ?? sectorFocus ?? 'west');
-    sectorFocus = selectedSeat.sector;
-  } else if (next === 'sector') {
-    sectorFocus = opts.sector ?? null;
-    selectedSeat = sectorFocus ? (opts.seat ?? seats.representative(sectorFocus)) : selectedSeat;
-  } else sectorFocus = null;
-
-  const flight = plan(next, { sector: sectorFocus, seat: selectedSeat });
+  if (next === 'seat') { next = 'seats'; opts = { view: 'preview', ...opts }; }          // legacy alias used by tests
+  if (next === 'seats' && !(opts.sector ?? opts.seat?.sector ?? sectorFocus)) next = 'sector';
+  const fromKey = camKey(), fromSeat = previewSeat;
+  let view = 'map';
+  if (next === 'explore') sectorFocus = null;
+  else if (next === 'sector') sectorFocus = opts.sector ?? null;
+  else { sectorFocus = opts.sector ?? opts.seat?.sector ?? sectorFocus; view = opts.view ?? 'map'; if (view === 'preview') previewSeat = opts.seat ?? previewSeat ?? seats.representative(sectorFocus); }
+  const toKey = camKeyOf(next, view, sectorFocus);
+  if (fromKey === toKey && fromKey !== 'eye' && !opts.force) { applyStepUI(next, view, opts); return; }
+  const flight = plan(fromKey, toKey, { sector: sectorFocus, seat: toKey === 'eye' ? previewSeat : (fromSeat ?? previewSeat) });
   const previous = step;
-  step = next; app.dataset.step = next;
+  step = next; seatsView = view; app.dataset.step = next;
   introSkip();
-  travel = { from: previous, to: next };
+  travel = { from: fromKey, to: toKey };
   controls.enabled = false; controls.autoRotate = false; autoRotateUntil = 0;
   hideHint();
-  if (next !== 'explore') { lod = lodOf[next]; seats.setLOD(lod, profile, selectedSeat); }
-  seats.setSelected(selectedSeat, next === 'sector' && !!sectorFocus);
+  if (toKey !== 'explore') { lod = lodOfKey[toKey]; seats.setLOD(lod, profile, toKey === 'eye' ? previewSeat : null); }
   updateContextVisibility();
-  ctxDimTarget = next === 'explore' ? 0 : next === 'sector' ? 0.5 : 0.3;
-  renderUI(previous);
+  ctxDimTarget = toKey === 'explore' ? 0 : toKey === 'eye' ? 0.3 : 0.5;
+  applyStepUI(next, view, opts, previous);
   const duration = opts.instant || reduced ? 0 : flight.duration;
   // The director owns the camera during a flight, and an instant change must not be clamped by the previous step's limits.
-  if (duration === 0) applyConstraints(next); else releaseConstraints();
+  if (duration === 0) applyConstraints(toKey); else releaseConstraints();
   director.fly({
     position: flight.shot.position, target: flight.shot.target, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
     onDone() {
       travel = null;
-      if (next === 'explore') { lod = 'OVERVIEW'; seats.setLOD(lod, profile); updateContextVisibility(); autoRotateUntil = reduced ? 0 : performance.now() + 7000; }
-      applyConstraints(next);
+      if (toKey === 'explore') { lod = 'OVERVIEW'; seats.setLOD(lod, profile); updateContextVisibility(); autoRotateUntil = reduced ? 0 : performance.now() + 7000; }
+      applyConstraints(toKey);
       controls.enabled = true; shadowDirty = true; requestRender();
     },
   });
   if (duration === 0) snapFades();
   requestRender();
 }
+/* Preview → another selected seat: a quick dip to black instead of a flight between neighbouring seats. */
+function switchPreviewSeat(seat) {
+  if (!seat || seat === previewSeat || director.active) return;
+  previewSeat = seat; renderPreviewBar();
+  if (reduced) { applyEye(); return; }
+  fadeCut.classList.add('on');
+  setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); }, 190);
+}
+function applyEye() {
+  const shot = eyeShot(previewSeat);
+  seats.setLOD('SEAT', profile, previewSeat);
+  director.cancel(); releaseConstraints();
+  camera.position.copy(shot.position); controls.target.copy(shot.target); camera.fov = shot.fov; camera.updateProjectionMatrix();
+  applyConstraints('eye'); controls.update(); shadowDirty = true; requestRender();
+}
 function releaseConstraints() {
   Object.assign(controls, { enableZoom: false, minDistance: 0, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI });
 }
-function applyConstraints(which) {
-  if (which === 'seat') {
+function applyConstraints(key) {
+  if (key === 'eye') {
     Object.assign(controls, { enableZoom: false, minDistance: 0.05, maxDistance: 1, minPolarAngle: 0.15, maxPolarAngle: Math.PI * 0.86, rotateSpeed: 0.45 });
-  } else if (which === 'sector') {
+  } else if (key === 'overview' || key === 'focus' || key === 'drawer') {
     Object.assign(controls, { enableZoom: true, minDistance: 30, maxDistance: 430, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.47, rotateSpeed: 0.6 });
   } else {
     Object.assign(controls, { enableZoom: true, minDistance: 50, maxDistance: 560, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.48, rotateSpeed: 0.7 });
   }
-  camera.near = which === 'seat' ? 0.08 : 0.5; camera.updateProjectionMatrix();
+  camera.near = key === 'eye' ? 0.08 : 0.5; camera.updateProjectionMatrix();
 }
 
 /* ───────────────────────── fades (roof / facade / context) ───────────────────────── */
 function fadeTargets() {
-  const progress = director.progress, moving = travel !== null;
+  const key = camKey(), progress = director.progress, moving = travel !== null;
   let roofTarget = 1, facadeTarget = 1;
-  if (step === 'sector') { roofTarget = 0; facadeTarget = 0; }
-  else if (moving && step === 'seat') roofTarget = progress < 0.78 ? 0 : 1;
-  else if (moving && step === 'explore' && travel.from !== 'explore') roofTarget = progress < 0.68 ? 0 : 1;
-  if (moving && step === 'seat' && travel.from === 'sector') facadeTarget = 0;
+  if (key === 'overview' || key === 'focus' || key === 'drawer') { roofTarget = 0; facadeTarget = 0; }
+  else if (moving && key === 'eye') { roofTarget = progress < 0.78 ? 0 : 1; if (travel.from !== 'eye') facadeTarget = 0; }
+  else if (moving && key === 'explore' && travel.from !== 'explore') roofTarget = progress < 0.68 ? 0 : 1;
   return { roofTarget, facadeTarget };
 }
 function setOpacity(objects, value) {
@@ -289,7 +326,7 @@ function snapFades() {
 function updateContextVisibility() {
   for (const object of urbanMeshes) {
     const far = object.name.includes('BATCH_FAR'), medium = object.name.includes('BATCH_MEDIUM');
-    object.visible = !(profile === 'LOW' && far) && !(step === 'seat' && (far || medium));
+    object.visible = !(profile === 'LOW' && far) && !(camKey() === 'eye' && (far || medium));
   }
 }
 const hazeColor = new THREE.Color();
@@ -302,24 +339,45 @@ function updateContextTint() {
 /* ───────────────────────── UI ───────────────────────── */
 const COPY = {
   explore: ['Vista esterna', 'Stadio Iacovone', 'Gira attorno allo stadio e avvicinati per scoprirne la forma.'],
-  sector: ['Mappa dei settori', 'Scegli il settore', 'Tocca una tribuna sul modello o scegli dall’elenco. La copertura si apre per mostrare le gradinate.'],
-  focus: ['Settore', '', 'Tocca un posto sulla gradinata oppure guarda dal posto suggerito.'],
-  seat: ['Vista dal posto', 'Il tuo posto', 'Trascina per guardarti intorno. La vista è indicativa.'],
+  sector: ['Passo 2 · Scegli il settore', 'Dove vuoi sederti?', 'Tocca una tribuna sul modello o scegli dall’elenco.'],
+  focus: ['Passo 2 · Settore', '', 'Apri la mappa per vedere i posti liberi del settore.'],
 };
 const ui = {
   body: $('#panel-body'), eyebrow: $('#p-eyebrow'), title: $('#p-title'), copy: $('#p-copy'),
-  explore: $('#a-explore'), sector: $('#a-sector'), focus: $('#a-focus'), seat: $('#a-seat'),
-  seatId: $('#seat-id'), seatSector: $('#seat-sector'), markers: $('#markers'), hint: $('#hint'),
+  explore: $('#a-explore'), sector: $('#a-sector'), focus: $('#a-focus'), markers: $('#markers'), hint: $('#hint'),
+  previewId: $('#preview-id'), previewMeta: $('#preview-meta'), previewChips: $('#preview-chips'),
 };
+const fadeCut = document.createElement('div'); fadeCut.className = 'fade-cut'; app.insertBefore(fadeCut, $('.atmosphere'));
+function viewKey() { return step === 'seats' ? (seatsView === 'preview' ? 'preview' : 'seats') : step === 'sector' && sectorFocus ? 'focus' : step; }
+function applyStepUI(next, view, opts = {}, previous) {
+  const key = viewKey();
+  if (key === 'seats' && (booking.sector !== sectorFocus || booking.view === 'done' && previous !== 'seats' || drawerEl.hidden)) booking.open(sectorFocus, view === 'map' ? (opts.bookingView ?? 'map') : 'map');
+  else if (key === 'seats' && opts.bookingView) booking.setView(opts.bookingView);
+  if (key !== 'seats') booking.close();
+  previewEl.hidden = key !== 'preview';
+  if (key === 'preview') renderPreviewBar();
+  renderUI(previous);
+}
+function renderPreviewBar() {
+  ui.previewId.textContent = previewSeat.id;
+  ui.previewMeta.textContent = `${SECTORS[previewSeat.sector].label} · ${previewSeat.tier === 'L' ? 'Anello inferiore' : 'Anello superiore'} · fila ${previewSeat.row + 1}`;
+  const ids = selection.ids(); if (!ids.includes(previewSeat.id)) ids.unshift(previewSeat.id);
+  ui.previewChips.replaceChildren(...ids.map(id => {
+    const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'chip-seat'; chip.dataset.previewSeat = id; chip.textContent = id;
+    chip.setAttribute('aria-label', `Visuale da ${id}`); if (id === previewSeat.id) chip.setAttribute('aria-pressed', 'true'); return chip;
+  }));
+  ui.previewChips.hidden = ids.length < 2;
+}
 function renderUI(previous) {
-  const key = step === 'sector' && sectorFocus ? 'focus' : step;
-  const [eyebrow, title, copy] = COPY[key];
-  if (!reduced) { ui.body.style.animation = 'none'; void ui.body.offsetWidth; ui.body.style.animation = ''; }
-  ui.eyebrow.textContent = eyebrow;
-  ui.title.textContent = key === 'focus' ? SECTORS[sectorFocus].label : title;
-  ui.copy.textContent = copy;
-  ui.explore.hidden = key !== 'explore'; ui.sector.hidden = key !== 'sector';
-  ui.focus.hidden = key !== 'focus'; ui.seat.hidden = key !== 'seat';
+  const key = viewKey(), copyKey = key === 'seats' || key === 'preview' ? null : key;
+  if (copyKey) {
+    const [eyebrow, title, copy] = COPY[copyKey];
+    if (!reduced) { ui.body.style.animation = 'none'; void ui.body.offsetWidth; ui.body.style.animation = ''; }
+    ui.eyebrow.textContent = eyebrow;
+    ui.title.textContent = copyKey === 'focus' ? SECTORS[sectorFocus].label : title;
+    ui.copy.textContent = copy;
+    ui.explore.hidden = copyKey !== 'explore'; ui.sector.hidden = copyKey !== 'sector'; ui.focus.hidden = copyKey !== 'focus';
+  }
   document.querySelectorAll('[data-step-btn]').forEach(button => {
     if (button.dataset.stepBtn === step) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
   });
@@ -327,10 +385,6 @@ function renderUI(previous) {
   document.querySelectorAll('.marker').forEach(marker => marker.setAttribute('aria-pressed', String(marker.dataset.sector === sectorFocus)));
   app.dataset.view = key;
   ui.markers.classList.toggle('on', key === 'sector');
-  if (selectedSeat) {
-    ui.seatId.textContent = selectedSeat.id;
-    ui.seatSector.textContent = `${SECTORS[selectedSeat.sector].label} · fila ${selectedSeat.row + 1}`;
-  }
   updateViewOffset();
 }
 function hideHint() { ui.hint.classList.add('gone'); }
@@ -351,26 +405,15 @@ function projectMarkers() {
 /* ───────────────────────── interaction ───────────────────────── */
 document.querySelectorAll('[data-step-btn]').forEach(button => button.addEventListener('click', () => {
   const target = button.dataset.stepBtn;
-  if (target === 'sector') go('sector'); else if (target === 'seat') go('seat'); else go('explore');
+  if (target === 'seats') { if (sectorFocus) go('seats', { sector: sectorFocus }); else { go('sector'); booking.say('Scegli prima un settore.'); } }
+  else if (target === 'sector') go('sector'); else go('explore');
 }));
 $('#go-sector').addEventListener('click', () => go('sector'));
-$('#go-seat').addEventListener('click', () => go('seat'));
+$('#go-seat').addEventListener('click', () => go('seats', { sector: sectorFocus }));
 $('#back-sectors').addEventListener('click', () => go('sector'));
-$('#leave-seat').addEventListener('click', () => go('sector'));
-$('#to-exterior').addEventListener('click', () => go('explore'));
 document.querySelectorAll('[data-sector]').forEach(el => el.addEventListener('click', () => go('sector', { sector: el.dataset.sector })));
-function stepSeat(delta) {
-  if (!selectedSeat || step !== 'seat' || director.active) return;
-  selectedSeat = seats.neighbour(selectedSeat, delta);
-  seats.setLOD(lod, profile, selectedSeat);
-  renderUI(step);
-  const shot = seatShot(selectedSeat);
-  controls.enabled = false;
-  director.fly({ ...shot, duration: reduced ? 0 : 0.7, easing: ease.outCubic, onDone() { controls.enabled = true; requestRender(); } });
-  requestRender();
-}
-$('#seat-prev').addEventListener('click', () => stepSeat(-1));
-$('#seat-next').addEventListener('click', () => stepSeat(1));
+$('#preview-back').addEventListener('click', () => go('seats', { sector: sectorFocus, view: 'map' }));
+previewEl.addEventListener('click', event => { const chip = event.target.closest('[data-preview-seat]'); if (chip) switchPreviewSeat(seatIndex.byId.get(chip.dataset.previewSeat)); });
 $('#tod').addEventListener('click', event => {
   todTarget = todTarget ? 0 : 1;
   app.dataset.tod = todTarget ? 'night' : 'day';
@@ -383,10 +426,9 @@ creditsBtn.addEventListener('click', () => { creditsPop.hidden = !creditsPop.hid
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (!creditsPop.hidden) { creditsPop.hidden = true; creditsBtn.setAttribute('aria-expanded', 'false'); return; }
-    if (step === 'seat') go('sector', sectorFocus ? { sector: sectorFocus } : {}); else if (step === 'sector') go(sectorFocus ? 'sector' : 'explore');
-  } else if (step === 'seat' && event.key === 'ArrowLeft') stepSeat(-1);
-  else if (step === 'seat' && event.key === 'ArrowRight') stepSeat(1);
-  else if (event.key.toLowerCase() === 'd' && !event.metaKey && !event.ctrlKey) { debugPanel.hidden = !debugPanel.hidden; }
+    if (step === 'seats') { if (seatsView === 'preview') go('seats', { sector: sectorFocus, view: 'map' }); else if (booking.view !== 'map') booking.setView('map'); else go('sector', { sector: sectorFocus }); }
+    else if (step === 'sector') go(sectorFocus ? 'sector' : 'explore');
+  } else if (event.key.toLowerCase() === 'd' && !event.metaKey && !event.ctrlKey && !/input|textarea/i.test(event.target.tagName) && event.target.closest?.('.drawer') == null) { debugPanel.hidden = !debugPanel.hidden; }
 });
 controls.addEventListener('start', () => { autoRotateUntil = 0; hideHint(); });
 controls.addEventListener('change', requestRender);
@@ -394,12 +436,16 @@ controls.addEventListener('change', requestRender);
 const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2(), pointerDown = { x: 0, y: 0 };
 renderer.domElement.addEventListener('pointerdown', event => { pointerDown.x = event.clientX; pointerDown.y = event.clientY; });
 renderer.domElement.addEventListener('pointerup', event => {
-  if (!loaded || step !== 'sector' || director.active || Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 6) return;
+  if (!loaded || director.active || Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 6) return;
+  const key = camKey();
+  if (key !== 'overview' && key !== 'focus' && key !== 'drawer') return;
   const rect = renderer.domElement.getBoundingClientRect();
   pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
   raycaster.setFromCamera(pointer, camera);
   const seat = seats.seatFromHit(raycaster.intersectObjects(seats.bodies, false)[0]);
-  if (seat) { go('seat', { seat }); return; }
+  if (seat && key === 'focus') { go('seats', { sector: seat.sector }); booking.focusSeat(seat); return; }
+  if (seat && key === 'drawer') { booking.focusSeat(seat); const r = selection.toggle(seat.id); if (!r.ok) booking.say('Questo posto non è disponibile.'); return; }
+  if (key === 'drawer') return;
   const rowHit = raycaster.intersectObjects(rowTargets, false)[0];
   if (rowHit) go('sector', { sector: sideFromPoint(rowHit.point) });
 });
@@ -541,6 +587,19 @@ function onModel(gltf) {
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
   seats = createSeatRenderer(scene);
   seats.setLOD(lod, profile);
+  seatIndex = createSeatIndex(seats.seats);
+  const provider = createDemoInventoryProvider({ seats: seats.seats });
+  selection = createSelection({ provider, index: seatIndex });
+  booking = createBookingUI({
+    root: drawerEl, toast: $('#toast'), index: seatIndex, provider, selection,
+    callbacks: {
+      backToSectors: () => go('sector', { sector: sectorFocus }),
+      preview: seat => go('seats', { sector: seat.sector, view: 'preview', seat }),
+      selectionChanged: () => { seats.setSelection(selection.seats()); requestRender(); },
+      viewChanged: () => updateViewOffset(),
+    },
+  });
+  window.__booking = { provider, selection, booking };
   updateContextVisibility(); applyTod(); snapFades(); applyConstraints('explore');
   const hero = heroShot(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix();
   loaded = true; renderUI(); requestRender();
@@ -600,7 +659,7 @@ function publishDebug() {
 /* Test/benchmark hook. GPU time is measured with a synchronous read-back, so it
    does not depend on requestAnimationFrame (throttled in hidden/occluded panes). */
 window.__iacovone = {
-  scene, THREE, go, state: () => ({ step, sectorFocus, seat: selectedSeat?.id ?? null, loaded, tod, introDone, travelling: director.active, roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov }),
+  scene, THREE, camera, controls, renderer, director, seats: () => seats, go, state: () => ({ step, sectorFocus, view: seatsView, seat: previewSeat?.id ?? null, selected: selection?.ids() ?? [], loaded, tod, introDone, travelling: director.active, roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov }),
   diagnostics, snap: snapFades, finishIntro: () => { introSkip(); finishIntro(true); },
   setTod(t) { todTarget = tod = t; app.dataset.tod = t ? 'night' : 'day'; applyTod(); requestRender(); },
   seek(next, opts = {}) { go(next, { ...opts, instant: true }); renderFrame(performance.now()); },
@@ -626,9 +685,10 @@ window.__iacovone = {
   // Sample the planned camera flight and report intersections with stands/concourse geometry.
   checkPath(next, opts = {}) {
     if (!loaded) return null;
-    const saved = { step, sectorFocus, selectedSeat, pos: camera.position.clone() };
-    const seat = opts.seat ?? seats.representative(opts.sector ?? 'west');
-    const flight = plan(next, { sector: opts.sector ?? null, seat });
+    const stepName = next === 'seat' ? 'seats' : next, view = next === 'seat' ? 'preview' : opts.view ?? 'map';
+    const sector = opts.sector ?? sectorFocus ?? 'west', seat = opts.seat ?? previewSeat ?? seats.representative(sector);
+    const fromKey = camKey(), toKey = camKeyOf(stepName, view, stepName === 'explore' ? null : sector);
+    const flight = plan(fromKey, toKey, { sector, seat });
     const curve = flight.via.length ? new THREE.CatmullRomCurve3([camera.position.clone(), ...flight.via, flight.shot.position], false, 'centripetal') : new THREE.LineCurve3(camera.position.clone(), flight.shot.position);
     const n = 160, hits = []; let prev = curve.getPoint(0), minClear = Infinity;
     const down = new THREE.Raycaster();
@@ -639,7 +699,7 @@ window.__iacovone = {
       const below = down.intersectObjects(collision, false)[0]; if (below) minClear = Math.min(minClear, below.distance);
       prev = p;
     }
-    return { from: saved.step, to: next, samples: n, segmentHits: hits, minHeightAboveSurface: Number.isFinite(minClear) ? +minClear.toFixed(2) : null, duration: flight.duration };
+    return { from: fromKey, to: toKey, samples: n, segmentHits: hits, minHeightAboveSurface: Number.isFinite(minClear) ? +minClear.toFixed(2) : null, duration: flight.duration };
   },
 };
 

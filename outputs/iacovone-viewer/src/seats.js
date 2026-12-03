@@ -100,6 +100,17 @@ export function createSeatRenderer(scene) {
   beam.position.y = 3.6;
   marker.add(ring, beam); scene.add(marker);
 
+  // Highlight of the seats currently chosen in the seat map (never moves the camera).
+  const selMax = 64;
+  const selGeometry = mergeGeometries([new THREE.TorusGeometry(0.55, 0.05, 8, 28).rotateX(Math.PI / 2).translate(0, 0.12, 0),
+    new THREE.CylinderGeometry(0.04, 0.04, 6, 8, 1, true).translate(0, 3.1, 0)]);
+  const selMesh = new THREE.InstancedMesh(selGeometry, new THREE.MeshBasicMaterial({ color: 0xff3b52, toneMapped: false, transparent: true, opacity: 0.9, depthWrite: false }), selMax);
+  selMesh.name = 'SEAT_selection'; selMesh.count = 0; selMesh.frustumCulled = false; selMesh.visible = false; scene.add(selMesh);
+  function setSelection(list) {
+    list = list.slice(0, selMax);
+    list.forEach((seat, i) => { dummy.position.set(seat.x, seat.floorY ?? seat.y - 0.12, seat.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); selMesh.setMatrixAt(i, dummy.matrix); });
+    selMesh.count = list.length; selMesh.instanceMatrix.needsUpdate = true; selMesh.visible = list.length > 0;
+  }
   function setLOD(lod, profile, focus = null) {
     if (lod !== 'OVERVIEW') populate(profile, lod === 'SEAT' ? focus : null);
     bodies.forEach((mesh, g) => { mesh.visible = lod !== 'OVERVIEW'; closeups[g].visible = lod === 'SEAT' && closeups[g].count > 0; });
@@ -121,7 +132,7 @@ export function createSeatRenderer(scene) {
     // Step to the next seat that is actually rendered in the current profile.
     return lane[(at + delta + lane.length) % lane.length];
   }
-  return { seats, bodies, byId, marker, setLOD, setSelected, seatFromHit, neighbour,
+  return { seats, bodies, byId, marker, setLOD, setSelected, setSelection, seatFromHit, neighbour,
     get detail() { return detail; },
     representative: sector => representativeSeat(seats, sector) };
 }
