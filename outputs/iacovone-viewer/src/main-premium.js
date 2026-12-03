@@ -20,6 +20,8 @@ import { createSelection } from './selection.js';
 import { createBookingUI } from './booking-ui.js';
 import './premium.css';
 
+const BASE = import.meta.env.BASE_URL;   // '/' for the local launcher, './' for the static (GitHub Pages) build
+
 /* ───────────────────────── setup ───────────────────────── */
 const params = new URLSearchParams(location.search);
 const $ = selector => document.querySelector(selector);
@@ -791,7 +793,7 @@ function loadSurfaceTextures() {
     if (!materials.size) continue;
     const maps = {};
     for (const channel of ['diffuse', 'normal', 'roughness']) {
-      maps[channel] = loader.load(`/textures/${prefix}_${channel}.jpg`, requestRender);
+      maps[channel] = loader.load(`${BASE}textures/${prefix}_${channel}.jpg`, requestRender);
       maps[channel].wrapS = maps[channel].wrapT = THREE.RepeatWrapping; maps[channel].anisotropy = maxAniso();
       if (name === 'M_Asphalt.001') maps[channel].repeat.set(18, 14);
       if (name === 'M_Concrete.004') maps[channel].repeat.set(6, 2);
@@ -872,7 +874,7 @@ camera.aspect = viewport.clientWidth / viewport.clientHeight; camera.updateProje
 camera.position.set(430, 250, -430); controls.target.set(0, 0, 0);
 applyProfile(); applyTod();
 await MeshoptDecoder.ready;
-new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('/iacovone-v5-1-web.glb', onModel,
+new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`${BASE}iacovone-v5-1-web.glb`, onModel,
   event => { if (event.total) progress.style.width = `${Math.round(event.loaded / event.total * 90)}%`; },
   error => { console.error(error); $('.intro .sub').textContent = 'Impossibile caricare il modello 3D.'; });
 progress.style.width = '8%';
