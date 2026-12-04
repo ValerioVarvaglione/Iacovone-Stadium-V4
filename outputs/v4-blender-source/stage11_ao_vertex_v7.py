@@ -1,5 +1,5 @@
 """Stage 11 (V7 · D/F/16) — baked ambient occlusion in vertex colours for the static architecture (stand rakes, concourse, back walls, wedges, plinth, glazing, podium).
-Method (deterministic, no Cycles needed): each mesh is subdivided so that no edge is longer than ~2.5 m (more vertices exactly where the shading changes), then every
+Method (deterministic, no Cycles needed): each mesh is subdivided so that no edge is longer than ~6 m (more vertices exactly where the shading changes), then every
 vertex casts 56 cosine-weighted rays (Fibonacci hemisphere, fixed rotation) against a BVH of the OPEN-SKY occluders — structure, stands, concourse, podium, parapet,
 pillars, seat-row slabs, pitch slab, forecourt. Roof, trusses, floodlights and the façade skin are NOT occluders: the baked term is the occlusion of the architecture
 itself, so it stays correct when the roof fades in sector mode; the shade under the roof is the job of the dynamic sun shadow and the sky light.
@@ -23,7 +23,7 @@ def fib(n):
 DIRS = fib(RAYS)
 live = [o for o in bpy.data.objects if o.type == 'MESH' and not any(c.name.startswith('ARCHIVE') for c in o.users_collection)]
 targets = [o for o in live if o.get('v6_group') in BAKE_GROUPS and o.name not in ('STRUCT_outer_piers',)]
-def subdivide(o, max_len=2.5):
+def subdivide(o, max_len=6.0):
     bm = bmesh.new(); bm.from_mesh(o.data)
     for _ in range(5):
         long_edges = [e for e in bm.edges if e.calc_length() > max_len]
