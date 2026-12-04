@@ -6,14 +6,16 @@ from PIL import Image
 SRCS = sys.argv[1:]; OUT = os.path.dirname(os.path.abspath(__file__))
 # name -> (ambientCG id, role in the model)
 MATS = {'concrete': 'Concrete034', 'galvanized_steel': 'Metal049A', 'roof_ribbed_steel': 'CorrugatedSteel009', 'seat_plastic': 'Plastic017A',
-        'asphalt': 'Asphalt031', 'paving': 'PavingStones136', 'plaster': 'Plaster003'}
+        'asphalt': 'Asphalt031', 'paving': 'PavingStones136', 'plaster': 'Plaster003', 'ground': 'Ground102', 'grass_field': 'Grass005'}
 def square(im):                       # 2:1 tileable maps (2 m x 1 m) are stacked into a 2 m x 2 m square so one UV unit = 2 m in both directions
     if im.width == im.height: return im
     out = Image.new(im.mode, (im.width, im.width)); [out.paste(im, (0, k * im.height)) for k in range(im.width // im.height)]; return out
+DESAT = {'ground': 0.42}           # keep 42 % of the saturation: Ground102 is a saturated ochre that reads as mustard paint once averaged by the mip chain
 report = {}
 for name, aid in MATS.items():
     d = next(os.path.join(S, aid) for S in SRCS if os.path.isdir(os.path.join(S, aid))); p = lambda s: os.path.join(d, f'{aid}_1K-JPG_{s}.jpg')
     color = Image.open(p('Color')).convert('RGB'); size = color.size
+    if name in DESAT: color = Image.blend(color.convert('L').convert('RGB'), color, DESAT[name])
     rough = Image.open(p('Roughness')).convert('L').resize(size)
     metal = Image.open(p('Metalness')).convert('L').resize(size) if os.path.exists(p('Metalness')) else Image.new('L', size, 0)
     ao = Image.open(p('AmbientOcclusion')).convert('L').resize(size) if os.path.exists(p('AmbientOcclusion')) else Image.new('L', size, 255)

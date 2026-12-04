@@ -122,19 +122,54 @@ export function buildSeatLOD2() {
   return merged;
 }
 
-/** Material patch: steel mask, baked AO. Works on any MeshStandardMaterial with these two vertex attributes. */
+/** Material patch: steel mask, baked AO, and (V7) the plastic of the shell: real ambientCG Plastic017A grain (CC0, triplanar in seat space, tile 25 cm) as bump + roughness
+    within ~30 m of the camera, a per-seat tint / roughness drift (hash of the instance position) so a block of seats is never a row of clones.
+    Works on any MeshStandardMaterial with the aMetal / aAO vertex attributes (instancing optional). */
+let seatGrain = null;
+function grainTexture() {
+  if (seatGrain || typeof document === 'undefined') return seatGrain;
+  seatGrain = new THREE.TextureLoader().load(`${import.meta.env?.BASE_URL ?? '/'}textures/seat_plastic_normal.jpg`);
+  seatGrain.wrapS = seatGrain.wrapT = THREE.RepeatWrapping; seatGrain.anisotropy = 4;
+  return seatGrain;
+}
 export function patchSeatMaterial(material) {
   material.onBeforeCompile = shader => {
+    shader.uniforms.uSeatGrain = { value: grainTexture() };
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aMetal;\nattribute float aAO;\nvarying float vMetal;\nvarying float vAO;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvMetal = aMetal; vAO = aAO;');
+      .replace('#include <common>', '#include <common>\nattribute float aMetal;\nattribute float aAO;\nvarying float vMetal;\nvarying float vAO;\nvarying vec3 vSeatLocal;\nvarying vec3 vSeatNormal;\nvarying float vSeatSeed;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vMetal = aMetal; vAO = aAO; vSeatLocal = position; vSeatNormal = normal;
+        #ifdef USE_INSTANCING
+          vSeatSeed = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
+        #else
+          vSeatSeed = 0.5;
+        #endif`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying float vMetal;\nvarying float vAO;')
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.6, 0.62, 0.65), vMetal) * vAO;')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.36, vMetal);')
+      .replace('#include <common>', `#include <common>
+        varying float vMetal; varying float vAO; varying vec3 vSeatLocal; varying vec3 vSeatNormal; varying float vSeatSeed;
+        uniform sampler2D uSeatGrain;
+        vec3 seatBump( vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDirection ) {
+          vec3 vSigmaX = normalize( dFdx( surfPos.xyz ) ), vSigmaY = normalize( dFdy( surfPos.xyz ) );
+          vec3 R1 = cross( vSigmaY, surfNorm ), R2 = cross( surfNorm, vSigmaX );
+          float fDet = dot( vSigmaX, R1 ) * faceDirection;
+          vec3 vGrad = sign( fDet ) * ( dHdxy.x * R1 + dHdxy.y * R2 );
+          return normalize( abs( fDet ) * surfNorm - vGrad );
+        }`)
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb * (0.93 + 0.14 * vSeatSeed), vec3(0.6, 0.62, 0.65), vMetal) * vAO;')
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = mix(roughnessFactor + (vSeatSeed - 0.5) * 0.14, 0.36, vMetal);
+        float seatNear = 1.0 - smoothstep(8.0, 30.0, length( vViewPosition ));
+        float seatGrainH = 0.0;
+        if ( seatNear > 0.0 && vMetal < 0.5 ) {
+          vec3 an = abs( vSeatNormal ); vec2 gp = an.y > max( an.x, an.z ) ? vSeatLocal.xz : ( an.z > an.x ? vSeatLocal.xy : vSeatLocal.zy );
+          seatGrainH = dot( texture2D( uSeatGrain, gp * 4.0 ).rgb, vec3( 0.33 ) ) - 0.5;
+          roughnessFactor = clamp( roughnessFactor + seatGrainH * 0.25 * seatNear, 0.2, 0.95 );
+        }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        if ( seatNear > 0.0 && vMetal < 0.5 ) normal = seatBump( - vViewPosition, normal, vec2( dFdx( seatGrainH ), dFdy( seatGrainH ) ) * 0.9 * seatNear, faceDirection );`)
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 0.85, vMetal);');
   };
-  material.customProgramCacheKey = () => 'iacovone-seat-v2';
+  material.customProgramCacheKey = () => 'iacovone-seat-v3';
   material.needsUpdate = true;
   return material;
 }

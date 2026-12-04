@@ -14,7 +14,7 @@ const fragment = /* glsl */`
   uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGround;
   uniform vec3 uGlow; uniform vec3 uGlowDir; uniform float uGlowPower; uniform float uGlowAmount;
   uniform vec3 uTint; uniform vec3 uTintDir; uniform float uTintAmount;
-  uniform sampler2D uDay; uniform sampler2D uNight; uniform float uTex; uniform float uT; uniform float uSkyGain;
+  uniform sampler2D uDay; uniform float uTex; uniform float uT; uniform float uSkyGain;
   varying vec3 vDir;
   vec2 eqUv(vec3 d){ return vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5); }
   void main(){
@@ -27,8 +27,8 @@ const fragment = /* glsl */`
     col = mix(col, uTint, t * uTintAmount);
     if (uTex > 0.5) {
       vec3 d = normalize(vDir); vec2 uv = eqUv(d);
-      vec3 photo = mix(texture2D(uDay, uv).rgb * uSkyGain, texture2D(uNight, uv).rgb * 1.6, uT);
-      col = mix(photo, uGround, smoothstep(0.0, -0.35, h));
+      vec3 photo = texture2D(uDay, uv).rgb * uSkyGain;                         // night keeps the procedural dome: the only night panorama tried (Poly Haven dikhololo_night) shows trees and a dusk horizon
+      col = mix(mix(photo, col, smoothstep(0.0, 1.0, uT)), uGround, smoothstep(0.0, -0.35, h));
     }
     gl_FragColor = vec4(col, 1.0);
     #include <tonemapping_fragment>
@@ -54,7 +54,7 @@ export function createSky() {
     uGlow: { value: new THREE.Color() }, uGlowDir: { value: new THREE.Vector3(0.52, 0.5, 0.55).normalize() },
     uGlowPower: { value: 24 }, uGlowAmount: { value: 1 },
     uTint: { value: new THREE.Color() }, uTintDir: { value: new THREE.Vector3(-0.8, 0, -0.6).normalize() }, uTintAmount: { value: 0.3 },
-    uDay: { value: null }, uNight: { value: null }, uTex: { value: 0 }, uT: { value: 0 }, uSkyGain: { value: 0.95 },
+    uDay: { value: null }, uTex: { value: 0 }, uT: { value: 0 }, uSkyGain: { value: 0.95 },
   };
   const material = new THREE.ShaderMaterial({ uniforms, vertexShader: vertex, fragmentShader: fragment, side: THREE.BackSide, depthWrite: false, fog: false });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(900, 40, 20), material);
@@ -72,7 +72,7 @@ export function createSky() {
     uniforms.uT.value = t;
   }
   /* V7: switch the dome to the photographic HDRIs (equirectangular, linear) */
-  function useHDRI(day, night) { uniforms.uDay.value = day; uniforms.uNight.value = night; uniforms.uTex.value = 1; }
+  function useHDRI(day) { uniforms.uDay.value = day; uniforms.uTex.value = 1; }
   function horizonColor(target) { return target.copy(uniforms.uHorizon.value); }
 
   // Bake an environment map for the given time of day.

@@ -14,6 +14,7 @@ import { crownFor, isCrown } from './vegetation.js';
 import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
 import { createSign, adoptSign, fitSignPlane } from './signage.js';
 import { categoryOf, channelOfCategory } from './visibility-matrix.js';
+import { applyVertexAO } from './vertex-ao.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
 import { createSeatIndex } from './seat-map-model.js';
@@ -60,7 +61,7 @@ sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; scene.add(sun, sun.targe
 const moon = new THREE.DirectionalLight(0x8fb2ff, 0, 0); moon.position.set(90, 140, 60); scene.add(moon);
 const fieldLights = [];
 const grassMaterials = [];   // lit by the floodlights at night: a soft emissive term keeps the pitch readable
-for (const z of [-45, 45]) { const light = new THREE.PointLight(0xe8f0ff, 0, 150, 1); light.position.set(0, 24, z); scene.add(light); fieldLights.push(light); }
+for (const z of [-45, 45]) { const light = new THREE.PointLight(0xe8f0ff, 0, 105, 1); light.position.set(0, 24, z); scene.add(light); fieldLights.push(light); }
 
 /* ───────────────────────── quality / performance ───────────────────────── */
 const frameIntervals = [], cpuTimes = [];
@@ -110,13 +111,13 @@ const mean = xs => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null
 /* ───────────────────────── time of day ───────────────────────── */
 let tod = 0, todTarget = 0;
 const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };   // procedural first frame
-/* V7: photographic HDRIs (Poly Haven, CC0): sky background + image-based light. Prepared by pbr/prepare_hdri.py (sun rotated to the light's azimuth, solar disc clamped). */
+/* V7: photographic HDRI (Poly Haven, CC0): daytime sky background + image-based light. Prepared by pbr/prepare_hdri.py (sun rotated to the light's azimuth, solar disc clamped). */
 {
   const loader = new RGBELoader(), pmrem = new THREE.PMREMGenerator(renderer);
-  Promise.all(['sky_day_1k.hdr', 'sky_night_1k.hdr'].map(file => loader.loadAsync(`${BASE}hdri/${file}`))).then(([day, night]) => {
-    for (const texture of [day, night]) { texture.mapping = THREE.EquirectangularReflectionMapping; texture.minFilter = texture.magFilter = THREE.LinearFilter; }
-    envs.day = pmrem.fromEquirectangular(day).texture; envs.night = pmrem.fromEquirectangular(night).texture; pmrem.dispose();
-    sky.useHDRI(day, night); scene.environment = null; applyTod(); requestRender();
+  loader.loadAsync(`${BASE}hdri/sky_day_1k.hdr`).then(day => {
+    day.mapping = THREE.EquirectangularReflectionMapping; day.minFilter = day.magFilter = THREE.LinearFilter;
+    envs.day = pmrem.fromEquirectangular(day).texture; pmrem.dispose();      // night keeps the procedural environment
+    sky.useHDRI(day); scene.environment = null; applyTod(); requestRender();
   }).catch(error => console.warn('HDRI not loaded, procedural sky kept', error));
 }
 const roof = [], facade = [], envelopeBase = [], signs = [];   // facade = cladding skin only (fades); envelopeBase = ground-floor plinth/glazing (always drawn)
@@ -130,7 +131,7 @@ function applyTod() {
   scene.environmentIntensity = lerp(1.0, 0.55, tod);
   hemi.color.set(0xdde7f0).lerp(tmpColor.set(0x3a5a96), tod);
   hemi.groundColor.set(0x9a8f78).lerp(tmpColor.set(0x1a1c2c), tod);
-  hemi.intensity = lerp(0.6, 0.32, tod);
+  hemi.intensity = lerp(0.3, 0.32, tod);       // V7: the HDRI carries the sky light by day
   sun.intensity = lerp(2.8, 0, tod); moon.intensity = lerp(0, 0.7, tod);
   fieldLights.forEach(light => { light.intensity = lerp(0, 520, tod); });
   renderer.toneMappingExposure = lerp(1.0, 1.15, tod);
@@ -577,27 +578,12 @@ function finishIntro(skipped) {
 }
 
 /* ───────────────────────── model ───────────────────────── */
-function grassTexture() {
-  let seed = 7; const rand = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 512;
-  const g = canvas.getContext('2d');
-  g.fillStyle = '#7dbb45'; g.fillRect(0, 0, 512, 512);          // lighter yellow-green, as in the Studio 100 interior photo
-  for (let i = 0; i < 16000; i++) {
-    const x = rand() * 512, y = rand() * 512, len = 2 + rand() * 7;
-    g.fillStyle = `rgba(${52 + rand() * 60 | 0},${128 + rand() * 70 | 0},${26 + rand() * 40 | 0},${0.18 + rand() * 0.3})`;
-    g.fillRect(x, y, 1.1, len);
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace; texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  return texture;
-}
 const maxAniso = () => Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 let expandedMaps = null;
 function onModel(gltf) {
   loadedAt = performance.now(); stadium = gltf.scene; scene.add(stadium);
-  const grass = grassTexture(), seen = new Set(), textures = new Set();
+  const seen = new Set(), textures = new Set();
   stadium.traverse(object => {
     if (object.isLight) { object.visible = false; return; }
     if (!object.isMesh) return;
@@ -608,11 +594,6 @@ function onModel(gltf) {
       if (material.name === 'V7_pitch') {      // V7: baked atlas (stripes, wear, FIFA markings) + baked AO from Blender; the blade detail is added here, near the camera only
         material.color.set(0xffffff); material.roughness = 1; if (material.map) material.emissiveMap = material.map;
         patchPitch(material); grassMaterials.push(material); material.needsUpdate = true;
-      }
-      if (material.name === 'M_Grass.004' || material.name === 'M_GrassStripe.004') {
-        material.map = grass; material.color.set(material.name === 'M_Grass.004' ? 0xd2e8bd : 0xf4ffe6);
-        material.roughness = 0.92; material.emissiveMap = grass; material.bumpMap = grass; material.bumpScale = 0.9;
-        patchGrass(material); grassMaterials.push(material); material.needsUpdate = true;
       }
     }
     const category = categoryOf(object), channel = channelOfCategory(category);
@@ -629,6 +610,7 @@ function onModel(gltf) {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide; (channel === 'skin' ? facade : envelopeBase).push(object); object.castShadow = object.name.includes('V51');
       if (object.name === 'FACADE_V51_panels') { projectFacadeUVs(object.geometry); applyExpandedMetal(object.material, expandedMaps ??= createExpandedMetalMaps(renderer)); }
     }
+    if (['STRUCTURE', 'GRANDSTANDS', 'FOUNDATION'].includes(category) && !object.name.startsWith(('LIGHT_')) && !object.name.startsWith('FACADE_')) applyVertexAO(object);   // V7 baked AO (stage11)
     if (object.name.startsWith('ARCH_') || object.name.startsWith('BASE_V51') || object.name.startsWith('STRUCT_') || object.name.startsWith('FOUND_')) { object.castShadow = true; object.receiveShadow = true; }
     if (object.name.startsWith('ENV_') || object.name.startsWith('PITCH_') || object.name.includes('_ROW_')) object.receiveShadow = true;
   });
@@ -653,10 +635,11 @@ function onModel(gltf) {
     if (material && !baseColors.has(material)) baseColors.set(material, material.color.clone());
   }
   ctxMaterials = [...baseColors].map(([material, base]) => ({ material, base }));
-  loadSurfaceTextures();
-  retextureGround();
-  retextureCampoB(grass);
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
+  stadium.traverse(object => {   // paving and asphalt are matte: the roughness of the ORM maps is below 0.6 and turned the floodlights into a hot spot on the forecourt at night
+    if (!object.isMesh) return;
+    for (const m of Array.isArray(object.material) ? object.material : [object.material]) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_asphalt', 'M_Asphalt.001'].includes(m?.name)) { m.roughnessMap = null; m.roughness = 0.93; if (m.name === 'M_Asphalt.001') softenDistantDetail(m); }
+  });
   mountSigns(replacedSigns);
   addStadiumDetails();
   seats = createSeatRenderer(scene);
@@ -779,44 +762,20 @@ function patchPitch(material) {
   };
   material.customProgramCacheKey = () => 'iacovone-pitch-v7';
 }
-/* (V6) Pitch: world-space macro colour variation (wear, patches, light/dark mowing drift) and a second, finer blade layer that
-   fades out with distance, so the turf neither looks like one tiled bitmap nor moirés. */
-function patchGrass(material) {
-  material.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vGrassWorld;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGrassWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>
-        varying vec3 vGrassWorld;
-        float gHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        float gNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-          return mix(mix(gHash(i), gHash(i + vec2(1.0, 0.0)), f.x), mix(gHash(i + vec2(0.0, 1.0)), gHash(i + vec2(1.0, 1.0)), f.x), f.y); }`)
-      .replace('#include <map_fragment>', `
-        #ifdef USE_MAP
-          vec4 sampledDiffuseColor = texture2D( map, vMapUv );
-          vec3 tileAverage = texture2D( map, vMapUv, 8.0 ).rgb;
-          sampledDiffuseColor.rgb = mix( sampledDiffuseColor.rgb, tileAverage, smoothstep( 8.0, 42.0, length( vViewPosition ) ) * 0.85 );
-          diffuseColor *= sampledDiffuseColor;
-        #endif
-        {
-          vec2 wp = vGrassWorld.xz;
-          float macro = gNoise(wp * 0.035) * 0.5 + gNoise(wp * 0.11) * 0.3 + gNoise(wp * 0.45) * 0.2;
-          diffuseColor.rgb *= mix(vec3(0.86, 0.93, 0.82), vec3(1.1, 1.07, 0.95), macro);
-          float near = 1.0 - smoothstep(30.0, 140.0, length(vViewPosition));
-          float blades = texture2D(map, wp * 0.85).g * 0.6 + texture2D(map, wp * 0.21 + 0.37).g * 0.4;
-          diffuseColor.rgb *= mix(1.0, 1.0 + (blades - 0.5) * 1.5, near);
-        }`);
-  };
-  material.customProgramCacheKey = () => 'iacovone-grass-v2';
-}
 /* Baked ground tiles repeat across 2 km and moiré at mid distance: fade their detail into
    the tile's own average colour (a high mip bias) as the surface gets farther away. */
 function softenDistantDetail(material) {
   material.onBeforeCompile = shader => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+      float adHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float adNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(adHash(i), adHash(i + vec2(1.0, 0.0)), f.x), mix(adHash(i + vec2(0.0, 1.0)), adHash(i + vec2(1.0, 1.0)), f.x), f.y); }`)
+      .replace('#include <map_fragment>', `
       #ifdef USE_MAP
+        // V7 anti-tiling: a second sample at another scale and rotation is blended in by a low-frequency noise, so a 3 m tile never reads as a grid
         vec4 sampledDiffuseColor = texture2D( map, vMapUv );
+        vec4 sampledDiffuseB = texture2D( map, mat2( 0.8, -0.6, 0.6, 0.8 ) * vMapUv * 0.37 + 0.173 );
+        sampledDiffuseColor = mix( sampledDiffuseColor, sampledDiffuseB, smoothstep( 0.35, 0.65, adNoise( vMapUv * 0.045 ) ) * 0.6 );
         vec3 tileAverage = texture2D( map, vMapUv, 12.0 ).rgb;
         sampledDiffuseColor.rgb = mix( sampledDiffuseColor.rgb, tileAverage, smoothstep( 70.0, 360.0, length( vViewPosition ) ) * 0.88 );
         diffuseColor *= sampledDiffuseColor;
@@ -827,59 +786,9 @@ function softenDistantDetail(material) {
         gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( 420.0, 900.0, vFogDepth ) );
       #endif`);
   };
-  material.customProgramCacheKey = () => 'soften-distant-detail-v2';
+  material.customProgramCacheKey = () => 'soften-distant-detail-v3';
   material.needsUpdate = true;
 }
-/* The export's open ground is a dark teal-grey bitmap that reads as water or tarmac. Replace its colour map with a procedural
-   dry Mediterranean earth (sandy grey, olive grass patches, pale stones); the tiling and distance fade of the original are kept. */
-function retextureGround() {
-  const materials = new Set();
-  for (const entry of ctxMaterials) if (entry.material.name === 'URB_ground') materials.add(entry.material);
-  stadium.traverse(object => { if (object.isMesh && object.material?.name === 'URB_ground') materials.add(object.material); });
-  let seed = 31; const rand = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const size = 256, canvas = document.createElement('canvas'); canvas.width = canvas.height = size;
-  const g = canvas.getContext('2d'); g.fillStyle = '#a89f8a'; g.fillRect(0, 0, size, size);
-  for (let i = 0; i < 90; i++) { const x = rand() * size, y = rand() * size, r = 10 + rand() * 34; const grad = g.createRadialGradient(x, y, 0, x, y, r); const olive = rand() < 0.55; grad.addColorStop(0, olive ? 'rgba(122,128,86,0.35)' : 'rgba(196,184,158,0.35)'); grad.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = grad; g.fillRect(x - r, y - r, r * 2, r * 2); }
-  for (let i = 0; i < 4200; i++) { const v = 120 + rand() * 90 | 0; g.fillStyle = `rgba(${v},${v - 6},${v - 18},${0.12 + rand() * 0.25})`; g.fillRect(rand() * size, rand() * size, 1 + rand() * 2, 1 + rand() * 2); }
-  const earth = new THREE.CanvasTexture(canvas); earth.colorSpace = THREE.SRGBColorSpace; earth.wrapS = earth.wrapT = THREE.RepeatWrapping; earth.anisotropy = maxAniso();
-  for (const material of materials) {
-    if (material.map) { earth.repeat.copy(material.map.repeat); earth.offset.copy(material.map.offset); }
-    material.map = earth; material.normalMap = null; material.color.setHex(0xffffff); material.needsUpdate = true;
-  }
-}
-/* Campo B: the exported turf is a dark flat bitmap; give it the same lighter yellow-green grass as the main pitch (same texture, own tiling). */
-function retextureCampoB(grass) {
-  const seen = new Set();
-  stadium.traverse(object => {
-    if (!object.isMesh || object.material?.name !== 'URB_field' || seen.has(object.material)) return;
-    const material = object.material; seen.add(material);
-    const map = grass.clone(); map.needsUpdate = true; map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(24, 16);
-    Object.assign(material, { map, normalMap: null, roughness: 0.94 }); material.color.set(0x8cab76); material.needsUpdate = true;
-    const tint = ctxMaterials.find(entry => entry.material === material); if (tint) tint.base.copy(material.color);   // updateContextTint() rebuilds the colour from this base
-  });
-}
-function loadSurfaceTextures() {
-  const loader = new THREE.TextureLoader();
-  for (const [name, prefix] of [['URB_asphalt', 'asphalt'], ['M_Asphalt.001', 'asphalt'], ['M_Concrete.004', 'plaster']]) {
-    const materials = new Set();
-    stadium.traverse(object => { if (object.isMesh) for (const m of Array.isArray(object.material) ? object.material : [object.material]) if (m?.name === name) materials.add(m); });
-    if (!materials.size) continue;
-    const maps = {};
-    for (const channel of ['diffuse', 'normal', 'roughness']) {
-      maps[channel] = loader.load(`${BASE}textures/${prefix}_${channel}.jpg`, requestRender);
-      maps[channel].wrapS = maps[channel].wrapT = THREE.RepeatWrapping; maps[channel].anisotropy = maxAniso();
-      if (name === 'M_Asphalt.001') maps[channel].repeat.set(18, 14);
-      if (name === 'M_Concrete.004') maps[channel].repeat.set(6, 2);
-      if (channel === 'diffuse') maps[channel].colorSpace = THREE.SRGBColorSpace;
-    }
-    for (const material of materials) {
-      Object.assign(material, { map: maps.diffuse, normalMap: maps.normal, roughnessMap: maps.roughness });
-      if (prefix === 'asphalt') material.color.setRGB(...(name === 'M_Asphalt.001' ? [1.9, 1.8, 1.62] : [1.35, 1.3, 1.2])); else material.color.setHex(0xf0efe9);
-      material.needsUpdate = true;
-    }
-  }
-}
-
 /* ───────────────────────── diagnostics (hidden by default) ───────────────────────── */
 const debugPanel = $('#debug-panel'), debugText = $('#debug-metrics');
 debugPanel.hidden = params.get('debug') !== '1';

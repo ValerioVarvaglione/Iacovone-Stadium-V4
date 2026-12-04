@@ -71,13 +71,31 @@ export function applyExpandedMetal(material, maps) {
   material.normalScale.set(1.1, 1.1);
   material.userData.expandedMetal = true;
   material.onBeforeCompile = shader => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <alphamap_fragment>', `
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFacWorld;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFacWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+      varying vec3 vFacWorld;
+      float fcHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float fcNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(fcHash(i), fcHash(i + vec2(1.0, 0.0)), f.x), mix(fcHash(i + vec2(0.0, 1.0)), fcHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+      // 0..1 position round the ring (64 structural bays) and the height: drives panel-to-panel drift and the weathering of the skin
+      float fcBay(){ return atan(vFacWorld.z, vFacWorld.x) * 10.18591636; }`)
+      .replace('#include <alphamap_fragment>', `
       #ifdef USE_ALPHAMAP
         float openCut = texture2D( alphaMap, vAlphaMapUv ).g;
         diffuseColor.a *= mix( openCut, 1.0, smoothstep( 10.0, 60.0, length( vViewPosition ) ) );
-      #endif`);
+      #endif`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      {
+        float bay = floor(fcBay()), panelDrift = fcHash(vec2(bay, floor(vFacWorld.y / 3.0)));
+        float streak = fcNoise(vec2(fcBay() * 7.0, vFacWorld.y * 0.045));                      // long vertical runs of run-off
+        float lowDirt = 1.0 - smoothstep(0.0, 11.0, vFacWorld.y);                                // the skin starts at ~9 m: a little dust and shadow gathers at the lower edge
+        float tone = 0.93 + 0.11 * panelDrift - 0.10 * streak * (0.4 + 0.6 * lowDirt) - 0.07 * lowDirt;
+        diffuseColor.rgb *= tone;
+      }`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      roughnessFactor = clamp( roughnessFactor + (fcHash(vec2(floor(fcBay()), floor(vFacWorld.y / 3.0)) + 7.0) - 0.5) * 0.12 + 0.06 * (1.0 - smoothstep(0.0, 11.0, vFacWorld.y)), 0.18, 0.9 );`);
   };
-  material.customProgramCacheKey = () => 'iacovone-expanded-metal-v1';
+  material.customProgramCacheKey = () => 'iacovone-expanded-metal-v2';
   material.needsUpdate = true;
   return material;
 }

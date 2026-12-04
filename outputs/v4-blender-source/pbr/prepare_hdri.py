@@ -2,7 +2,7 @@
  day  : kloofendal_43d_clear_puresky_1k  — the sun is located (brightest pixel), the panorama is rotated about the vertical axis so that the sun sits at the
         azimuth of the viewer's directional light (south-west, atan2(z, x) = atan2(-90, -120)), and the solar disc is clamped (the directional light carries the sun:
         the image-based light carries the sky only, so the sun is not counted twice).
- night: dikhololo_night_1k — used as is (stars, faint glow).
+ (night: Poly Haven dikhololo_night was evaluated and rejected — it shows trees and a dusk horizon; night keeps the procedural dome and environment.)
 Usage: blender -b --python prepare_hdri.py -- <dir with the two .hdr> <output dir>"""
 import bpy, sys, math, os
 import numpy as np
@@ -25,7 +25,6 @@ peak = float(lum.max()); big = lum > cap
 big = np.roll(big, target_col - col, axis=1); lum = np.roll(lum, target_col - col, axis=1)
 a[..., :3] = np.where(big[..., None], a[..., :3] * (cap / np.maximum(lum, 1e-6))[..., None], a[..., :3])
 save(a, w, h, 'sky_day_1k.hdr')
-b, bw, bh = load('dikhololo_night_1k.hdr'); save(b, bw, bh, 'sky_night_1k.hdr')
 def srgb(c): c = np.clip(c, 0, 1); return int(round(255 * (12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055)))
 ring = lambda el: a[int((el + 90) / 180 * h) % h, :, :3].mean(axis=0)            # mean radiance of the row at elevation `el` (all azimuths): used to tune the dome shader
 samples = {str(el): '#%02x%02x%02x' % tuple(srgb(c) for c in ring(el)) for el in (-10, 2, 10, 25, 45, 70, 88)}

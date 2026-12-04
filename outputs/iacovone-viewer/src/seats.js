@@ -31,7 +31,7 @@ export function createSeatRenderer(scene) {
   for (const list of lanes.values()) list.sort((a, b) => a.index - b.index);
 
   const geometries = [buildSeatLOD0(), buildSeatLOD1(), buildSeatLOD2()];
-  const seatMaterial = patchSeatMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.52, metalness: 0 }));
+  const seatMaterial = patchSeatMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.46, metalness: 0 }));
   const tint = new THREE.Color();
   for (const seat of seats) seat.paint = seatColorHex(seat);
   const dummy = new THREE.Object3D();
