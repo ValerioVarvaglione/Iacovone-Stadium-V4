@@ -1,0 +1,48 @@
+"""Serve the built Iacovone V7 viewer (dist-premium) locally, no npm and no internet needed."""
+from __future__ import annotations
+
+import argparse
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import webbrowser
+
+DIST = Path(__file__).resolve().parent / "dist-premium"
+
+
+class ViewerHandler(SimpleHTTPRequestHandler):
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".glb": "model/gltf-binary", ".hdr": "application/octet-stream", ".js": "text/javascript", ".mjs": "text/javascript"}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(DIST), **kwargs)
+
+    def log_message(self, *args):  # keep the terminal quiet
+        pass
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Avvia il viewer Iacovone V7 (anteprima locale)")
+    parser.add_argument("--no-browser", action="store_true", help="Non aprire il browser automaticamente")
+    args = parser.parse_args()
+    needed = [DIST / "index.html", DIST / "iacovone-v4-professional-web.glb", DIST / "hdri" / "sky_day_1k.hdr"]
+    missing = [p.name for p in needed if not p.is_file()]
+    if missing:
+        raise SystemExit(f"Build incompleta ({', '.join(missing)}): esegui 'npm run build' in outputs/iacovone-viewer.")
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", 8767), ViewerHandler)
+    except OSError:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), ViewerHandler)
+    url = f"http://127.0.0.1:{server.server_port}/"
+    print(f"Viewer Iacovone V7 (anteprima locale): {url}", flush=True)
+    print("Lascia aperta questa finestra; premi Ctrl+C per fermare il viewer.", flush=True)
+    if not args.no_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
