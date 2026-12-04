@@ -110,6 +110,16 @@ const mean = xs => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null
 
 /* ───────────────────────── time of day ───────────────────────── */
 let tod = 0, todTarget = 0;
+let dayHorizon = null;
+function horizonOf(texture) {                 // mean linear colour of the equirect rows between 0.5° and 4.5° elevation, all azimuths
+  const { data, width, height } = texture.image, out = new THREE.Color(0, 0, 0); let n = 0;
+  const half = data instanceof Uint16Array, read = i => (half ? THREE.DataUtils.fromHalfFloat(data[i]) : data[i]);
+  for (let el = 0.5; el <= 4.5; el += 1) {
+    const row = Math.min(height - 1, Math.floor((0.5 - el / 180) * height));
+    for (let x = 0; x < width; x += 4) { const i = (row * width + x) * 4; out.r += read(i); out.g += read(i + 1); out.b += read(i + 2); n++; }
+  }
+  return out.multiplyScalar(1 / n);
+}
 const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };   // procedural first frame
 /* V7: photographic HDRI (Poly Haven, CC0): daytime sky background + image-based light. Prepared by pbr/prepare_hdri.py (sun rotated to the light's azimuth, solar disc clamped). */
 {
@@ -117,6 +127,7 @@ const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment
   loader.loadAsync(`${BASE}hdri/sky_day_1k.hdr`).then(day => {
     day.mapping = THREE.EquirectangularReflectionMapping; day.minFilter = day.magFilter = THREE.LinearFilter;
     envs.day = pmrem.fromEquirectangular(day).texture; pmrem.dispose();      // night keeps the procedural environment
+    dayHorizon = horizonOf(day);        // fog = the HDRI's own haze just above the horizon: the ground fades into the sky without a visible band
     sky.useHDRI(day); scene.environment = null; applyTod(); requestRender();
   }).catch(error => console.warn('HDRI not loaded, procedural sky kept', error));
 }
@@ -125,6 +136,8 @@ const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new
 function applyTod() {
   sky.apply(tod);
   sky.horizonColor(scene.fog.color);
+  if (dayHorizon) scene.fog.color.lerp(dayHorizon, 1 - tod);
+  sky.uniforms.uHaze.value.copy(scene.fog.color);
   scene.fog.density = lerp(0.00052, 0.0007, tod);
   const useNight = tod > 0.5;
   if (scene.environment !== (useNight ? envs.night : envs.day)) scene.environment = useNight ? envs.night : envs.day;
