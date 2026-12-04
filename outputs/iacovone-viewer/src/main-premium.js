@@ -128,11 +128,11 @@ function applyTod() {
   scene.fog.density = lerp(0.00052, 0.0007, tod);
   const useNight = tod > 0.5;
   if (scene.environment !== (useNight ? envs.night : envs.day)) scene.environment = useNight ? envs.night : envs.day;
-  scene.environmentIntensity = lerp(1.0, 0.55, tod);
+  scene.environmentIntensity = lerp(1.0, 0.8, tod);
   hemi.color.set(0xdde7f0).lerp(tmpColor.set(0x3a5a96), tod);
   hemi.groundColor.set(0x9a8f78).lerp(tmpColor.set(0x1a1c2c), tod);
-  hemi.intensity = lerp(0.3, 0.32, tod);       // V7: the HDRI carries the sky light by day
-  sun.intensity = lerp(2.8, 0, tod); moon.intensity = lerp(0, 0.7, tod);
+  hemi.intensity = lerp(0.3, 0.55, tod);       // V7: the HDRI carries the sky light by day
+  sun.intensity = lerp(2.8, 0, tod); moon.intensity = lerp(0, 1.1, tod);
   fieldLights.forEach(light => { light.intensity = lerp(0, 520, tod); });
   renderer.toneMappingExposure = lerp(1.0, 1.15, tod);
   for (const object of roof) {
@@ -152,7 +152,7 @@ function applyTod() {
       material.emissiveIntensity = lerp(0.08, continuous ? 0.75 : 0.22, tod);
     }
   }
-  for (const material of grassMaterials) { material.emissive.copy(material.color); material.emissiveIntensity = lerp(0, 0.34, tod); }
+  for (const material of grassMaterials) { material.emissive.set(0xcfe0d0); material.emissiveIntensity = lerp(0, 0.06, tod); material.color.setScalar(lerp(1, 0.27, tod)); }   // V7: the pitch atlas is the emissive map, kept low so the floodlights (not a flat glow) shape the night grass
   for (const sign of signs) sign.setNight(tod);
   updateContextTint();
   shadowDirty = true;
@@ -600,7 +600,7 @@ function onModel(gltf) {
     if (channel === 'roof') {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
       if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
-        Object.assign(object.material, { roughnessMap: null, metalnessMap: null, roughness: 0.58, envMapIntensity: 0.5 }); object.material.color.set(0x6a7076); object.userData.dayMetalness = 0.35;
+        Object.assign(object.material, { map: null, roughnessMap: null, metalnessMap: null, roughness: 0.66, envMapIntensity: 0.3 }); object.material.color.set(0x6c747b); object.userData.dayMetalness = 0.22;
       }
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       if (object.material.metalnessMap) object.userData.dayMetalness = 0.95;   // PBR steel (V6): metalness comes from the ORM map, the factor only attenuates it
@@ -777,7 +777,10 @@ function softenDistantDetail(material) {
         vec4 sampledDiffuseB = texture2D( map, mat2( 0.8, -0.6, 0.6, 0.8 ) * vMapUv * 0.37 + 0.173 );
         sampledDiffuseColor = mix( sampledDiffuseColor, sampledDiffuseB, smoothstep( 0.35, 0.65, adNoise( vMapUv * 0.045 ) ) * 0.6 );
         vec3 tileAverage = texture2D( map, vMapUv, 12.0 ).rgb;
-        sampledDiffuseColor.rgb = mix( sampledDiffuseColor.rgb, tileAverage, smoothstep( 70.0, 360.0, length( vViewPosition ) ) * 0.88 );
+        sampledDiffuseColor.rgb = mix( sampledDiffuseColor.rgb, tileAverage, smoothstep( 120.0, 520.0, length( vViewPosition ) ) * 0.75 );
+        // V7 macro variation: patches of wear, damp and repair at 15-60 m scale keep a large surface from reading as one flat tint at any distance
+        float macroN = adNoise( vMapUv * 0.09 + 7.3 ) * 0.6 + adNoise( vMapUv * 0.33 + 1.7 ) * 0.4;
+        sampledDiffuseColor.rgb *= 0.80 + 0.40 * macroN;
         diffuseColor *= sampledDiffuseColor;
       #endif`)
       // The ground is a finite 1.8 km square: dissolve it into the horizon colour before its edge so the scene never shows a border.
@@ -786,7 +789,7 @@ function softenDistantDetail(material) {
         gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( 420.0, 900.0, vFogDepth ) );
       #endif`);
   };
-  material.customProgramCacheKey = () => 'soften-distant-detail-v3';
+  material.customProgramCacheKey = () => 'soften-distant-detail-v4';
   material.needsUpdate = true;
 }
 /* ───────────────────────── diagnostics (hidden by default) ───────────────────────── */

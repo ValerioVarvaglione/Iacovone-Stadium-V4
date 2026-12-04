@@ -66,7 +66,7 @@ export function projectFacadeUVs(geometry, tile = EXPANDED_METAL.tile) {
 export function applyExpandedMetal(material, maps) {
   Object.assign(material, {
     map: maps.color, roughnessMap: maps.roughness, normalMap: maps.normal, alphaMap: maps.alpha, alphaTest: 0.5,
-    color: new THREE.Color(0xd9dee1), metalness: 0.9, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.85,
+    color: new THREE.Color(0xaab3b9), metalness: 0.85, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.6,
   });
   material.normalScale.set(1.1, 1.1);
   material.userData.expandedMetal = true;
@@ -95,7 +95,7 @@ export function applyExpandedMetal(material, maps) {
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       roughnessFactor = clamp( roughnessFactor + (fcHash(vec2(floor(fcBay()), floor(vFacWorld.y / 3.0)) + 7.0) - 0.5) * 0.12 + 0.06 * (1.0 - smoothstep(0.0, 11.0, vFacWorld.y)), 0.18, 0.9 );`);
   };
-  material.customProgramCacheKey = () => 'iacovone-expanded-metal-v2';
+  material.customProgramCacheKey = () => 'iacovone-expanded-metal-v3';
   material.needsUpdate = true;
   return material;
 }
