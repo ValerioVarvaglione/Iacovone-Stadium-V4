@@ -26,7 +26,7 @@ const NAME_RULES = [
   [/^FOUND_/, 'foundation'], [/^STRUCT_outer_piers/, 'pillars'], [/^(STRUCT_|BASE_V51)/, 'structure'],
   [/^ARCH_lower_rake/, 'lower_stand'], [/^ARCH_(upper_rake|mid_concourse|concourse_guard)/, 'upper_stand'], [/^ARCH_pitch_parapet/, 'pitch'],
   [/^FACADE_(base_plinth|dark_glazing|glass_reveal)/, 'envelope_base'], [/^FACADE_/, 'facade_skin'],
-  [/^ROOF_/, 'roof'], [/^TRUSS_/, 'trusses'], [/^LIGHT_V4_floodlight/, 'trusses'], [/^SIGN/, 'facade_skin'],
+  [/^ROOF_/, 'roof'], [/^TRUSS_/, 'trusses'], [/^LIGHT_V4_floodlight/, 'trusses'], [/^SIGN_screen/, 'trusses'], [/^SIGN/, 'facade_skin'],
   [/^(PITCH_|ENV_|GOAL_|DETAIL_corner)/, 'pitch'], [/^DETAIL_player_tunnel/, 'accesses'], [/^(URB_|CAMPO_B)/, 'urban'], [/_ROW_|^SEAT/, 'seats'],
 ];
 export function groupOf(object) {

@@ -48,3 +48,12 @@ test('esploratore: tutto visibile; la matrice copre tutte le chiavi di camera de
   assert.deepEqual(Object.keys(MATRIX).sort(), ['drawer', 'explore', 'eye', 'focus', 'overview']);
   for (const g of GROUPS) assert.ok(visibleIn(g, 'explore'));
 });
+
+test('nessuna geometria sospesa in modalità settore: ciò che è appeso al tetto (tabellone LED) sparisce con tetto e tralicci', () => {
+  const screens = meshNodes.filter(n => /^SIGN_screen/.test(n.getName()));
+  assert.ok(screens.length >= 2, 'tabellone LED presente');
+  for (const n of screens) { const g = groupOf(asObject(n)); assert.equal(channelOf(g), 'roof', `${n.getName()} è nel gruppo ${g}`); assert.equal(visibleIn(g, 'focus'), false); assert.equal(visibleIn(g, 'explore'), true); }
+  // generic guard: every mesh above 20 m that is not part of the roof/skin channels must have a structural body under it in the same group family (stand bodies, back wall)
+  const high = meshNodes.filter(n => { const g = groupOf(asObject(n)); if (channelOf(g)) return false; if (['seats', 'urban', 'pitch', 'accesses'].includes(g)) return false; const acc = n.getMesh().listPrimitives()[0].getAttribute('POSITION'); const w = n.getWorldMatrix(), v = [0, 0, 0]; let min = Infinity; for (let i = 0; i < acc.getCount(); i++) { acc.getElement(i, v); min = Math.min(min, w[1] * v[0] + w[5] * v[1] + w[9] * v[2] + w[13]); } return min > 20; });
+  assert.deepEqual(high.map(n => n.getName()), [], `oggetti sopra i 20 m che restano in modalità settore: ${high.map(n => n.getName())}`);
+});

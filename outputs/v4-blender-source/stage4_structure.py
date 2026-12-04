@@ -131,7 +131,7 @@ make('FOUND_pier_footings', bf, [CONC], SRC, 'foundation', {'evidence': PLH, 'fo
 # ---- 5. tag every exported object with its structural group (glTF extras) ------------------------------------------------------
 RULES = [(r'^(FOUND_)', 'foundation'), (r'^STRUCT_outer_piers', 'pillars'), (r'^(STRUCT_|BASE_V51)', 'structure'), (r'^ARCH_lower_rake', 'lower_stand'), (r'^ARCH_upper_rake', 'upper_stand'),
          (r'^ARCH_(mid_concourse|concourse_guard)', 'upper_stand'), (r'^ARCH_pitch_parapet', 'pitch'), (r'^FACADE_(base_plinth|dark_glazing|glass_reveal)', 'envelope_base'), (r'^FACADE_', 'facade_skin'),
-         (r'^ROOF_', 'roof'), (r'^TRUSS_', 'trusses'), (r'^LIGHT_V4_floodlight', 'trusses'), (r'^LIGHT_', 'envelope_base'), (r'^SIGN_|^SIGN', 'facade_skin'), (r'^(PITCH_|ENV_|GOAL_)', 'pitch'),
+         (r'^ROOF_', 'roof'), (r'^TRUSS_', 'trusses'), (r'^LIGHT_V4_floodlight', 'trusses'), (r'^LIGHT_', 'envelope_base'), (r'^SIGN_screen', 'trusses'), (r'^SIGN_|^SIGN', 'facade_skin'), (r'^(PITCH_|ENV_|GOAL_)', 'pitch'),
          (r'^DETAIL_player_tunnel', 'accesses'), (r'^DETAIL_', 'pitch'), (r'^(URB_|CAMPO_B)', 'urban')]
 tagged = {}
 for o in bpy.data.objects:
