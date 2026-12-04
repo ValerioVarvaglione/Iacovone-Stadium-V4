@@ -606,6 +606,7 @@ function onModel(gltf) {
         Object.assign(object.material, { roughnessMap: null, metalnessMap: null, roughness: 0.58, envMapIntensity: 0.5 }); object.material.color.set(0x6a7076); object.userData.dayMetalness = 0.35;
       }
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
+      if (object.material.metalnessMap) object.userData.dayMetalness = 0.95;   // PBR steel (V6): metalness comes from the ORM map, the factor only attenuates it
       object.userData.dayColor = object.material.color.clone(); roof.push(object); object.castShadow = true;
     }
     if (object.name.startsWith('FACADE_')) {          // only the cladding skin fades; plinth, glazing and reveal are structure of the ground floor and stay (V6 visibility matrix)

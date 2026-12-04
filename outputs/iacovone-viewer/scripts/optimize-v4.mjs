@@ -13,6 +13,10 @@ const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCom
   .registerDependencies({'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder});
 const doc = await io.read(source);
 const before = getBounds(doc.getRoot().listScenes()[0]);
+for (const material of doc.getRoot().listMaterials()) {            // the ORM texture packs occlusion (R), roughness (G), metalness (B): reuse it as the occlusion map
+  const mr = material.getMetallicRoughnessTexture();
+  if (mr && material.getExtras()?.v6_pbr && !material.getOcclusionTexture()) { material.setOcclusionTexture(mr); material.setOcclusionStrength(1); }
+}
 await doc.transform(dedup(), prune(), unweld(), tangents({generateTangents}), weld());
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method: EXTMeshoptCompression.EncoderMethod.FILTER});
 await io.write(output, doc);
