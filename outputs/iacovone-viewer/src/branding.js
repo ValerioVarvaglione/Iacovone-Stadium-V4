@@ -3,8 +3,8 @@
  name) can be configured without touching the renderer. The multi-stadium architecture reads the same shape.
 
  Classification of what is configured (see docs/ARCHITECTURAL_VISUAL_FIDELITY_V3.md):
-   - stadium name and the position / colour of the exterior sign ........... PROPOSAL (not an official design)
-   - seat colours and the TARANTO mosaic ................................... OBSERVED in a public video frame, rebuilt by hand
+   - stadium name, colour and size of the exterior sign ................... PROPOSAL (not an official design); its SIDE (Tribuna Ovest) is VERIFIED by the commissioner's announcement
+   - seat colours and the TARANTO mosaic design ........................... OBSERVED in public photos, rebuilt by hand; the mosaic's STAND (Gradinata = Tribuna Est, lower ring) is VERIFIED by two press reports
    - sign typeface ......................................................... ORIGINAL procedural glyphs (no third-party font)
 */
 export const BRANDING = {
@@ -14,7 +14,7 @@ export const BRANDING = {
   sign: {
     enabled: true,
     text: 'IACOVONE STADIUM',
-    sides: ['east'],            // façades that carry the sign: Tribuna Est side (three.js +z), the side Campo B (OSM way 85729793) lies on; the choice of side is a PROPOSAL
+    sides: ['west'],            // façade that carries the sign: Tribuna Ovest side (three.js -z), the side of via Ancona and the entrances, opposite to Campo B. SOURCE: Commissario Ferrarese, RaiNews/ANSA 09.10.2026 ('la scritta "Iacovone Stadium" sulla facciata esterna, illuminata sul lato della tribuna Ovest'). It was a PLANNED work at that date: wording, colour and size remain a PROPOSAL
     color: 0x1a4bd0,            // royal blue
     nightEmissive: 0x2a5cff,    // faint backlight so the sign stays readable after dark
     capHeight: 5.9,             // letter height
@@ -43,7 +43,7 @@ export const BRANDING = {
   mosaic: {
     enabled: true,
     text: 'TARANTO',
-    sector: 'west',             // Tribuna Ovest (three.js -z; OSM way 397712072 'Tribuna'), facing Tribuna Est across the pitch. Sector keys are verified against OSM: test/geo-orientation.test.js
+    sector: 'east',             // Tribuna Est = the 'Gradinata' (three.js +z, Campo B side), lower ring. SOURCES: MondoRossoBlu 2026 ('nel settore inferiore della Gradinata (la nuova "Tribuna Est")'), AntennaSud 18.05.2026 ('settore inferiore della Gradinata'). Read from the opposite stand (Tribuna Ovest). Sector keys: test/geo-orientation.test.js, test/orientation-v6.test.js
     tier: 'L',
     rowStart: 1,                // first row of the artwork
     cellMetres: 2.7,            // width of one mosaic pixel along the stand: three seats (0.9 m pitch), so pixels are ≈ square (2 rows ≈ 2.7 m of rake)

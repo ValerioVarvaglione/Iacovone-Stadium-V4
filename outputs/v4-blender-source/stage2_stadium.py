@@ -34,15 +34,19 @@ for o in list(bpy.data.objects):
     if o.name.startswith('URB_brand_'): archive(o); report['old_sign_archived']=o.name
 if 'ARCH_player_tunnel_void' in bpy.data.objects: archive(bpy.data.objects['ARCH_player_tunnel_void']); report['tunnel_void_archived']=True
 dump=json.load(open(HERE+'/sign_world_three.json'))[0]
-pos=dump['pos']; verts=[to_blender(pos[i],pos[i+1],pos[i+2]) for i in range(0,len(pos),3)]
+# V6 orientation fix: the sign was baked on the +z (east) façade; the sources put it on the Tribuna Ovest side (RaiNews/ANSA 09.10.2026), i.e. -z.
+# The plan of the stadium is symmetric under a 180° turn about the vertical axis, so the baked letters are rotated (x,z)->(-x,-z): a proper rotation, the text still reads correctly from outside.
+SIGN_SIDE='west'
+pos=dump['pos']; rot=(-1.0,-1.0) if SIGN_SIDE=='west' else (1.0,1.0)
+verts=[to_blender(pos[i]*rot[0],pos[i+1],pos[i+2]*rot[1]) for i in range(0,len(pos),3)]
 faces=[(i,i+1,i+2) for i in range(0,len(verts),3)]
 me=bpy.data.meshes.new('SIGN_IACOVONE_STADIUM'); me.from_pydata(verts,[],faces); me.update()
 for p in me.polygons: p.use_smooth=True
 if hasattr(bpy.ops.object,'shade_auto_smooth'): pass
 ob=bpy.data.objects.new('SIGN_IACOVONE_STADIUM',me); BR=mk('BRANDING_SIGN'); BR.objects.link(ob)
 me.materials.append(mat('M_SignBlue','1A4BD0',0.4,0.12))
-ob['text']='IACOVONE STADIUM'; ob['side']='east'; ob['evidence']='PROPOSAL (name, colour and position are a concept, not official signage)'; ob['glyphs']='original procedural, extruded + bevelled; no third-party font'
-ob['source']='baked from src/signage.js fit on the measured façade profile (width 88.6 m, 10 deg tilt)'
+ob['text']='IACOVONE STADIUM'; ob['side']=SIGN_SIDE; ob['evidence']='SIDE verified (commissioner announcement 09.10.2026: sign on the exterior façade, lit, Tribuna Ovest side; a planned work at that date); name, colour, size and exact placement are a PROPOSAL'; ob['glyphs']='original procedural, extruded + bevelled; no third-party font'
+ob['source']='baked from src/signage.js fit on the measured façade profile (width 88.6 m, 10 deg tilt), then rotated 180 deg about the vertical axis to the west façade'
 bpy.context.view_layer.objects.active=ob
 for c in me.polygons: c.use_smooth=True
 bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True)

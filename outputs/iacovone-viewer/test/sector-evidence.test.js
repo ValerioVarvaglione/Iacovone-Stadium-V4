@@ -11,9 +11,9 @@ test('i quattro nomi pubblici dei settori coincidono con quelli del documento de
 test('ogni voce ha stato valido e fonte; ciò che non ha fonte non può essere VERIFIED', () => {
   for (const e of SECTOR_EVIDENCE) { assert.ok(EVIDENCE[e.status], e.item); assert.ok(e.source && e.note, e.item); if (e.source === 'none') assert.notEqual(e.status, EVIDENCE.VERIFIED, e.item); }
 });
-test('blocchi, perimetro del settore ospiti, capienze e mosaico restano non verificati', () => {
+test('blocchi, perimetro del settore ospiti, capienze ed estensione esatta del mosaico restano non verificati (la sua tribuna è verificata)', () => {
   const open = unverifiedItems().map(e => e.item).join('|');
-  for (const key of ['Perimeter of the guest sector', 'Blocks / subsectors', 'Seat count per sector', 'TARANTO mosaic']) assert.ok(open.includes(key), `${key} deve restare non verificato`);
+  for (const key of ['Perimeter of the guest sector', 'Blocks / subsectors', 'Seat count per sector', 'TARANTO mosaic: exact extent']) assert.ok(open.includes(key), `${key} deve restare non verificato`);
   assert.ok(verifiedItems().length >= 8);
 });
 test('l\'interfaccia continua a dichiarare indicativi blocchi, ospiti e accessi', () => {

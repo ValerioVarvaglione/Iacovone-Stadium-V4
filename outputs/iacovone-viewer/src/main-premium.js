@@ -49,12 +49,14 @@ controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan
 controls.rotateSpeed = 0.7; controls.autoRotateSpeed = 0.35;
 const director = createDirector({ camera, controls });
 
+/* V6 orientation fix: day lighting turned 180° about the vertical axis (+x = north): the sun now stands in the south-west, as an afternoon sun in Taranto does,
+   and lights the Tribuna Ovest façade that carries the sign; the hero camera and the intro flight were turned with it so the composition is unchanged. */
 const hemi = new THREE.HemisphereLight(0xdde7f0, 0x9a8f78, 0.6); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(120, 170, 90);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(-120, 170, -90);
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 130, bottom: -130, near: 20, far: 460 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; scene.add(sun, sun.target);
-const moon = new THREE.DirectionalLight(0x8fb2ff, 0, 0); moon.position.set(-90, 140, -60); scene.add(moon);
+const moon = new THREE.DirectionalLight(0x8fb2ff, 0, 0); moon.position.set(90, 140, 60); scene.add(moon);
 const fieldLights = [];
 const grassMaterials = [];   // lit by the floodlights at night: a soft emissive term keeps the pitch readable
 for (const z of [-45, 45]) { const light = new THREE.PointLight(0xe8f0ff, 0, 150, 1); light.position.set(0, 24, z); scene.add(light); fieldLights.push(light); }
@@ -84,7 +86,7 @@ function applyProfile() {
 let shadowDirty = true, seats = null, terraces = null;
 /* The sun never moves, so the shadow frustum can be tightened around the seat being looked at: ~4 cm per texel there
    instead of ~15 cm for the whole stadium. */
-const SHADOW_FULL = { half: 150, halfZ: 130 }, sunOffset = new THREE.Vector3(120, 170, 90);
+const SHADOW_FULL = { half: 150, halfZ: 130 }, sunOffset = new THREE.Vector3(-120, 170, -90);
 function setShadowFocus(centre = null, radius = 75) {
   const cam = sun.shadow.camera;
   if (centre) { sun.target.position.copy(centre); cam.left = -radius; cam.right = radius; cam.top = radius; cam.bottom = -radius; sun.position.copy(centre).add(sunOffset); }
@@ -178,9 +180,9 @@ function compose(shot, amount = 0.09) {
 }
 const portrait = () => camera.aspect < 0.8;
 function heroShot() {
-  // The sign (east façade, +z) must read from the very first frame: the camera sits closer to the façade axis than before,
+  // The sign (west façade, -z, Tribuna Ovest side) must read from the very first frame: the camera sits closer to the façade axis than before,
   // and on phones it comes in tighter so the lettering is about half the screen width.
-  const fov = portrait() ? 50 : 36, target = V(0, 9, 0), dir = (portrait() ? V(78, 50, 190) : V(118, 55, 190)).normalize();
+  const fov = portrait() ? 50 : 36, target = V(0, 9, 0), dir = (portrait() ? V(-78, 50, -190) : V(-118, 55, -190)).normalize();
   const distance = Math.min(Math.max(fitDistance(portrait() ? 86 : 122, fov), portrait() ? 150 : 205), 560);
   return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
 }
@@ -547,13 +549,13 @@ async function maybeFinishIntro() {
   introStarted = true;
   try { await document.fonts.ready; } catch { /* fonts optional */ }
   const hero = heroShot();
-  const startShot = { position: V(430, 250, -430), target: V(0, 0, 0), fov: 30 };
+  const startShot = { position: V(-430, 250, 430), target: V(0, 0, 0), fov: 30 };
   if (params.get('intro') === '0' || reduced) { director.cancel(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix(); finishIntro(true); return; }
   camera.position.copy(startShot.position); controls.target.copy(startShot.target); camera.fov = startShot.fov; camera.updateProjectionMatrix();
   intro.classList.add('done'); introDone = true;
   controls.enabled = false;
   director.fly({ position: hero.position, target: hero.target, fov: hero.fov, duration: 5.2, easing: ease.inOutCubic, lead: 0.12,
-    via: [V(330, 160, -170), V(250, 105, 70)], onDone() { finishIntro(false); } });
+    via: [V(-330, 160, 170), V(-250, 105, -70)], onDone() { finishIntro(false); } });
   requestRender();
 }
 function finishIntro(skipped) {
@@ -899,7 +901,7 @@ window.__iacovone = {
 
 /* ───────────────────────── boot ───────────────────────── */
 camera.aspect = viewport.clientWidth / viewport.clientHeight; camera.updateProjectionMatrix();
-camera.position.set(430, 250, -430); controls.target.set(0, 0, 0);
+camera.position.set(-430, 250, 430); controls.target.set(0, 0, 0);
 applyProfile(); applyTod();
 await MeshoptDecoder.ready;
 new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`${BASE}iacovone-v4-professional-web.glb`, onModel,

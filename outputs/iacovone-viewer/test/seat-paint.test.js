@@ -5,6 +5,7 @@ import { BRANDING } from '../src/branding.js';
 import { seatColorName, inMosaicField, mosaicWidth, mosaicPixel, readingCoordinate } from '../src/seat-paint.js';
 
 const seats = createSeatLayout();
+const MS = BRANDING.mosaic.sector;            // V6 orientation fix: the TARANTO mosaic is in the Gradinata = Tribuna Est ('east'), read from the Tribuna Ovest
 
 test('seat ids and count are untouched by the colour pattern', () => {
   const ids = new Set(seats.map(seat => seat.id));
@@ -13,11 +14,12 @@ test('seat ids and count are untouched by the colour pattern', () => {
   assert.ok(seats.every(seat => /^[LU]-\d\d-\d{4}$/.test(seat.id)));
 });
 
-test('the artwork fits inside the straight run of the west lower ring', () => {
+test('the artwork fits inside the straight run of the lower ring of the mosaic stand (Tribuna Est)', () => {
   assert.ok(mosaicWidth() <= 100, `artwork ${mosaicWidth()} m`);
   const field = seats.filter(seat => inMosaicField(seat));
   assert.ok(field.length > 800);
-  assert.ok(field.every(seat => seat.sector === 'west' && seat.tier === 'L'));
+  assert.equal(MS, 'east');
+  assert.ok(field.every(seat => seat.sector === MS && seat.tier === 'L'));
 });
 
 test('TARANTO is built from blue letter seats with a white outline on a mostly red field', () => {
@@ -30,16 +32,17 @@ test('TARANTO is built from blue letter seats with a white outline on a mostly r
 });
 
 test('letters are interrupted by the aisles (no seats there), never by missing letters', () => {
-  const letterSeats = seats.filter(seat => inMosaicField(seat) && mosaicPixel(readingCoordinate('west', seat.x, seat.z), seat.row));
+  const letterSeats = seats.filter(seat => inMosaicField(seat) && mosaicPixel(readingCoordinate(MS, seat.x, seat.z), seat.row));
   assert.ok(letterSeats.every(seat => Math.abs(Math.abs(seat.x) - 20) >= 0.68 && Math.abs(Math.abs(seat.x) - 40) >= 0.68 && Math.abs(seat.x) >= 0.68));
 });
 
-test('reading direction: T is left of O when seen from the east stand looking at the west stand', () => {
-  const xs = letter => seats.filter(seat => inMosaicField(seat) && seatColorName(seat) === 'letterBlue' && mosaicPixel(readingCoordinate('west', seat.x, seat.z), seat.row)).map(seat => seat.x);
+test('reading direction: T is left of O when seen from the opposite stand (Tribuna Ovest looking east, so the first letter is at +x)', () => {
+  const xs = letter => seats.filter(seat => inMosaicField(seat) && seatColorName(seat) === 'letterBlue' && mosaicPixel(readingCoordinate(MS, seat.x, seat.z), seat.row)).map(seat => seat.x);
   const all = xs(), min = Math.min(...all), max = Math.max(...all);
-  const firstPixelRow = (x0, x1) => seats.filter(seat => seat.row === BRANDING.mosaic.rowStart + 12 && seat.sector === 'west' && seat.tier === 'L' && seat.x > x0 && seat.x < x1 && seatColorName(seat) === 'letterBlue');
+  const firstPixelRow = (x0, x1) => seats.filter(seat => seat.row === BRANDING.mosaic.rowStart + 12 && seat.sector === MS && seat.tier === 'L' && seat.x > x0 && seat.x < x1 && seatColorName(seat) === 'letterBlue');
   // top row of the first letter (T) is a full bar: many blue seats at the minimum-x end
-  assert.ok(firstPixelRow(min - 0.5, min + 9).length > 6, 'the bar of T at the −x end');
+  // spectator on the west stand looks towards +z: his right-hand side is −x, so the word reads from +x (T) to −x (O)
+  assert.ok(firstPixelRow(max - 9, max + 0.5).length > 6, 'the bar of T at the +x end');
   assert.ok(max - min > 80);
 });
 

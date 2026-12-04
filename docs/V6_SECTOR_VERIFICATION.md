@@ -1,5 +1,7 @@
 # V6 · C — Verifica dei nomi e della suddivisione dei settori
 
+> **Aggiornamento:** le voci su «Gradinata», mosaico TARANTO e scritta esterna sono state superate da [V6_ORIENTATION_CORRECTION.md](V6_ORIENTATION_CORRECTION.md) (nuove fonti: mappa ufficiale, MondoRossoBlù, Antenna Sud, RaiNews).
+
 Registro per voce: [`src/sector-evidence.js`](../outputs/iacovone-viewer/src/sector-evidence.js) (testato da `sector-evidence.test.js`). La correzione geografica di V5 prova **dove** stanno le tribune, non come è divisa commercialmente: qui ogni voce ha una fonte o resta «indicativa».
 
 ## Fonte nuova
