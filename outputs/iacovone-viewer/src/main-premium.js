@@ -12,6 +12,7 @@ import { buildTunnel, buildCornerFlags } from './stadium-details.js';
 import { crownFor, isCrown } from './vegetation.js';
 import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
 import { createSign, adoptSign, fitSignPlane } from './signage.js';
+import { groupOf, channelOf } from './visibility-matrix.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
 import { createSeatIndex } from './seat-map-model.js';
@@ -106,7 +107,7 @@ const mean = xs => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null
 /* ───────────────────────── time of day ───────────────────────── */
 let tod = 0, todTarget = 0;
 const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };
-const roof = [], facade = [], signs = [];
+const roof = [], facade = [], envelopeBase = [], signs = [];   // facade = cladding skin only (fades); envelopeBase = ground-floor plinth/glazing (always drawn)
 const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new THREE.Color();
 function applyTod() {
   sky.apply(tod);
@@ -126,7 +127,7 @@ function applyTod() {
     material.color.copy(object.userData.dayColor).multiplyScalar(lerp(1, object.name.includes('perimeter_skin') ? 0.16 : 0.5, tod));
     material.metalness = lerp(object.userData.dayMetalness ?? (object.name.includes('V51') ? 0.38 : 0.55), 0.2, tod);
   }
-  for (const object of facade) {
+  for (const object of [...facade, ...envelopeBase]) {
     const material = object.material;
     if (object.name.includes('V51')) {
       material.metalness = lerp(0.9, 0.55, tod);
@@ -184,7 +185,7 @@ function heroShot() {
   return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
 }
 function overviewShot() {
-  const fov = portrait() ? 50 : 40, dir = V(0, 0.58, 0.81).normalize(), target = V(0, 2, 0);
+  const fov = portrait() ? 50 : 40, dir = V(0, 1.0, 0.64).normalize(), target = V(0, 2, 0);   // V6: ~57° elevation (was 35°) so every stand reads from above, not as a foreshortened strip
   const distance = Math.min(Math.max(fitDistance(portrait() ? 116 : 112, fov), 250), 600);
   return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
 }
@@ -194,7 +195,7 @@ function focusShot(sector, { drawer = false } = {}) {
   const info = SECTORS[sector], n = V(...info.n), perp = V(n.z, 0, -n.x);
   const centre = n.clone().multiplyScalar(sector === 'north' || sector === 'south' ? 68 : 52).setY(7);
   const f = Math.max(1, 1.1 / camera.aspect);
-  const position = centre.clone().addScaledVector(n, -112 * f).addScaledVector(perp, 26).setY(66 * f);
+  const position = centre.clone().addScaledVector(n, -104 * f).addScaledVector(perp, 22).setY(92 * f);   // V6: raised (66→92 m) to look down onto the whole stand
   const shot = { position, target: centre.clone().addScaledVector(n, 8).setY(5), fov: 40 };
   // Panel bottom-left → subject slightly right; seat-map drawer on the right → subject to the left.
   return compose(shot, drawer ? -(0.5 - (1 - drawerFraction()) / 2) * 0.82 : 0.06);
@@ -598,7 +599,8 @@ function onModel(gltf) {
         patchGrass(material); grassMaterials.push(material); material.needsUpdate = true;
       }
     }
-    if (object.name.startsWith('ROOF_') || object.name.startsWith('TRUSS_V51_') || object.name.startsWith('TRUSS_V4_') || object.name.startsWith('LIGHT_V4_floodlight')) {
+    const group = groupOf(object), channel = channelOf(group);
+    if (channel === 'roof') {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
       if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
         Object.assign(object.material, { roughnessMap: null, metalnessMap: null, roughness: 0.58, envMapIntensity: 0.5 }); object.material.color.set(0x6a7076); object.userData.dayMetalness = 0.35;
@@ -606,11 +608,11 @@ function onModel(gltf) {
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       object.userData.dayColor = object.material.color.clone(); roof.push(object); object.castShadow = true;
     }
-    if (object.name.startsWith('FACADE_')) {
-      object.material = object.material.clone(); object.material.side = THREE.DoubleSide; facade.push(object); object.castShadow = object.name.includes('V51');
+    if (object.name.startsWith('FACADE_')) {          // only the cladding skin fades; plinth, glazing and reveal are structure of the ground floor and stay (V6 visibility matrix)
+      object.material = object.material.clone(); object.material.side = THREE.DoubleSide; (channel === 'skin' ? facade : envelopeBase).push(object); object.castShadow = object.name.includes('V51');
       if (object.name === 'FACADE_V51_panels') { projectFacadeUVs(object.geometry); applyExpandedMetal(object.material, expandedMaps ??= createExpandedMetalMaps(renderer)); }
     }
-    if (object.name.startsWith('ARCH_') || object.name.startsWith('BASE_V51')) { object.castShadow = true; object.receiveShadow = true; }
+    if (object.name.startsWith('ARCH_') || object.name.startsWith('BASE_V51') || object.name.startsWith('STRUCT_') || object.name.startsWith('FOUND_')) { object.castShadow = true; object.receiveShadow = true; }
     if (object.name.startsWith('ENV_') || object.name.startsWith('PITCH_') || object.name.includes('_ROW_')) object.receiveShadow = true;
   });
   textures.forEach(texture => { texture.anisotropy = maxAniso(); });
