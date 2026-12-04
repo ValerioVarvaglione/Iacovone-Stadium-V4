@@ -18,7 +18,7 @@ I tempi del software GL variano di ±1 ms tra le esecuzioni: le differenze di 0,
 | | V6 | V7 |
 |---|---|---|
 | GLB web | 6,7 MB | 7,7 MB (ottimizzatore: texture 6,6 → 3,2 MB; da 12,3 MB della prima versione V7) |
-| Draw call (esplora) | 112 | 105 (−50 mesh di strisce/linee del campo) |
+| Draw call (esplora) | 112 | 105 (−15 mesh di strisce/linee del campo, più batching) |
 | Triangoli (esplora) | 206 k | 231 k (+25 k: subdivisione a 6 m per l'AO per-vertice + dettaglio) |
 
 **Giudizio onesto**: la V7 è visivamente più ricca con un costo di CPU/draw invariato e di triangoli e payload leggermente superiore (+12 % GLB, +12 % triangoli). **L'obiettivo «più leggera della V6» non è raggiunto sul payload e sui triangoli**; è raggiunto solo sulle draw call. Margini non sfruttati: KTX2/Basis (non eseguito), LOD più aggressivo dei sedili, profilo LOW distinto per mobile (invariato rispetto alla V6).
