@@ -1,0 +1,1584 @@
+{
+ "generated_by": "stage5_small_structures.py",
+ "sources": [
+  "OpenStreetMap snapshot 2026-12-03 (ODbL)",
+  "Esri World Imagery orthophoto, consulted for reference only (capture date not stated by the service), not stored in the repository"
+ ],
+ "notes": "osm_last_edit is the last OSM edit, NOT a survey date. No street-level photographs were collected: function is UNKNOWN unless an OSM tag states it.",
+ "objects": [
+  {
+   "osm_id": "397710646",
+   "zone": "OBSOLETE",
+   "lat": 40.45195,
+   "lon": 17.270578,
+   "footprint_m2": 121,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 0.0,
+   "decision": "ARCHIVED (not exported): inside the footprint of the new stadium; belonged to the pre-renovation complex (OSM 2016)",
+   "old_sports_complex": "PROBABLE (inside the old stadium area)"
+  },
+  {
+   "osm_id": "397711074",
+   "zone": "OBSOLETE",
+   "lat": 40.451955,
+   "lon": 17.27077,
+   "footprint_m2": 169,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 0.0,
+   "decision": "ARCHIVED (not exported): inside the footprint of the new stadium; belonged to the pre-renovation complex (OSM 2016)",
+   "old_sports_complex": "PROBABLE (inside the old stadium area)"
+  },
+  {
+   "osm_id": "397711114",
+   "zone": "OBSOLETE",
+   "lat": 40.452164,
+   "lon": 17.270988,
+   "footprint_m2": 17,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 2.7,
+   "decision": "ARCHIVED (not exported): inside the footprint of the new stadium; belonged to the pre-renovation complex (OSM 2016)",
+   "old_sports_complex": "PROBABLE (inside the old stadium area)"
+  },
+  {
+   "osm_id": "397712292",
+   "zone": "ADJACENT",
+   "lat": 40.453814,
+   "lon": 17.270785,
+   "footprint_m2": 1044,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 17.2,
+   "dist_to_campo_b_m": 87.9,
+   "dist_to_old_stadium_features_m": 39.9,
+   "before": {
+    "height_m": 15.5,
+    "components": "balcony,door,rail,window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397709778",
+   "zone": "ADJACENT",
+   "lat": 40.453226,
+   "lon": 17.268631,
+   "footprint_m2": 70,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 17.5,
+   "dist_to_campo_b_m": 187.5,
+   "dist_to_old_stadium_features_m": 20.5,
+   "before": {
+    "height_m": 15.5,
+    "components": "balcony,rail,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397711733",
+   "zone": "ADJACENT",
+   "lat": 40.451631,
+   "lon": 17.269601,
+   "footprint_m2": 24,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 18.0,
+   "dist_to_campo_b_m": 133.6,
+   "dist_to_old_stadium_features_m": 18.3,
+   "before": {
+    "height_m": 6.2,
+    "components": "door,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397711571",
+   "zone": "ADJACENT",
+   "lat": 40.452041,
+   "lon": 17.271202,
+   "footprint_m2": 18,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 24.5,
+   "dist_to_campo_b_m": 6.0,
+   "dist_to_old_stadium_features_m": 36.8,
+   "before": {
+    "height_m": 6.2,
+    "components": "door,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397710161",
+   "zone": "ADJACENT",
+   "lat": 40.451875,
+   "lon": 17.271405,
+   "footprint_m2": 571,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 27.4,
+   "dist_to_campo_b_m": 27.3,
+   "dist_to_old_stadium_features_m": 61.8,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397710948",
+   "zone": "ADJACENT",
+   "lat": 40.453901,
+   "lon": 17.269521,
+   "footprint_m2": 49,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 28.3,
+   "dist_to_campo_b_m": 148.1,
+   "dist_to_old_stadium_features_m": 29.8,
+   "before": {
+    "height_m": 15.5,
+    "components": "balcony,door,rail,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397711299",
+   "zone": "ADJACENT",
+   "lat": 40.452068,
+   "lon": 17.271263,
+   "footprint_m2": 17,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 28.6,
+   "dist_to_campo_b_m": 4.0,
+   "dist_to_old_stadium_features_m": 39.1,
+   "before": {
+    "height_m": 15.5,
+    "components": "balcony,door,rail,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397711233",
+   "zone": "ADJACENT",
+   "lat": 40.454205,
+   "lon": 17.270289,
+   "footprint_m2": 476,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 35.2,
+   "dist_to_campo_b_m": 139.8,
+   "dist_to_old_stadium_features_m": 62.2,
+   "before": {
+    "height_m": 15.5,
+    "components": "balcony,door,rail,window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710809",
+   "zone": "ADJACENT",
+   "lat": 40.453148,
+   "lon": 17.271286,
+   "footprint_m2": 59,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 46.1,
+   "dist_to_campo_b_m": 7.6,
+   "dist_to_old_stadium_features_m": 51.4,
+   "before": {
+    "height_m": 6.2,
+    "components": "door,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "PROBABLE (<=40 m from Campo B or the old stands; function unknown)"
+  },
+  {
+   "osm_id": "397710526",
+   "zone": "ADJACENT",
+   "lat": 40.452925,
+   "lon": 17.268049,
+   "footprint_m2": 1103,
+   "osm_tags": {
+    "building": "yes",
+    "name": "ex scuola"
+   },
+   "osm_last_edit": "2018-08-24",
+   "dist_to_new_stadium_m": 54.0,
+   "dist_to_campo_b_m": 235.5,
+   "dist_to_old_stadium_features_m": 74.8,
+   "before": {
+    "height_m": 9.3,
+    "components": "door,window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710401",
+   "zone": "ADJACENT",
+   "lat": 40.453531,
+   "lon": 17.271698,
+   "footprint_m2": 1063,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 55.2,
+   "dist_to_campo_b_m": 45.6,
+   "dist_to_old_stadium_features_m": 93.1,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397709786",
+   "zone": "ADJACENT",
+   "lat": 40.45431,
+   "lon": 17.270829,
+   "footprint_m2": 1058,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 57.8,
+   "dist_to_campo_b_m": 141.1,
+   "dist_to_old_stadium_features_m": 93.4,
+   "before": {
+    "height_m": 18.6,
+    "components": "door,window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397712252",
+   "zone": "ADJACENT",
+   "lat": 40.454548,
+   "lon": 17.269777,
+   "footprint_m2": 1022,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 62.1,
+   "dist_to_campo_b_m": 191.9,
+   "dist_to_old_stadium_features_m": 96.5,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711532",
+   "zone": "ADJACENT",
+   "lat": 40.451324,
+   "lon": 17.270931,
+   "footprint_m2": 395,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 63.4,
+   "dist_to_campo_b_m": 83.9,
+   "dist_to_old_stadium_features_m": 78.5,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710706",
+   "zone": "ADJACENT",
+   "lat": 40.450821,
+   "lon": 17.270261,
+   "footprint_m2": 824,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 73.0,
+   "dist_to_campo_b_m": 154.6,
+   "dist_to_old_stadium_features_m": 116.2,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710836",
+   "zone": "ADJACENT",
+   "lat": 40.45443,
+   "lon": 17.270566,
+   "footprint_m2": 73,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 74.0,
+   "dist_to_campo_b_m": 158.3,
+   "dist_to_old_stadium_features_m": 95.2,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710289",
+   "zone": "ADJACENT",
+   "lat": 40.454011,
+   "lon": 17.2717,
+   "footprint_m2": 845,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 78.2,
+   "dist_to_campo_b_m": 98.2,
+   "dist_to_old_stadium_features_m": 110.4,
+   "before": {
+    "height_m": 12.4,
+    "components": "window"
+   },
+   "height_m": 12.4,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711600",
+   "zone": "ADJACENT",
+   "lat": 40.451082,
+   "lon": 17.270034,
+   "footprint_m2": 266,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 79.3,
+   "dist_to_campo_b_m": 140.4,
+   "dist_to_old_stadium_features_m": 84.4,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397712202",
+   "zone": "ADJACENT",
+   "lat": 40.450859,
+   "lon": 17.269734,
+   "footprint_m2": 689,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 81.8,
+   "dist_to_campo_b_m": 175.7,
+   "dist_to_old_stadium_features_m": 104.4,
+   "before": {
+    "height_m": 15.5,
+    "components": "door,window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711550",
+   "zone": "ADJACENT",
+   "lat": 40.450963,
+   "lon": 17.271165,
+   "footprint_m2": 1052,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 81.9,
+   "dist_to_campo_b_m": 123.2,
+   "dist_to_old_stadium_features_m": 122.7,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711332",
+   "zone": "ADJACENT",
+   "lat": 40.453,
+   "lon": 17.267862,
+   "footprint_m2": 85,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 84.9,
+   "dist_to_campo_b_m": 251.2,
+   "dist_to_old_stadium_features_m": 89.0,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710801",
+   "zone": "ADJACENT",
+   "lat": 40.453387,
+   "lon": 17.267738,
+   "footprint_m2": 50,
+   "osm_tags": {
+    "building": "yes",
+    "power": "substation",
+    "substation": "minor_distribution"
+   },
+   "osm_last_edit": "2016-05-12",
+   "dist_to_new_stadium_m": 92.2,
+   "dist_to_campo_b_m": 264.9,
+   "dist_to_old_stadium_features_m": 96.1,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 3.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> SUBSTATION 3.5 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711721",
+   "zone": "ADJACENT",
+   "lat": 40.451037,
+   "lon": 17.268435,
+   "footprint_m2": 972,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 96.7,
+   "dist_to_campo_b_m": 250.8,
+   "dist_to_old_stadium_features_m": 116.2,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710783",
+   "zone": "ADJACENT",
+   "lat": 40.452829,
+   "lon": 17.267768,
+   "footprint_m2": 43,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 97.9,
+   "dist_to_campo_b_m": 259.9,
+   "dist_to_old_stadium_features_m": 100.1,
+   "before": {
+    "height_m": 15.5,
+    "components": "door,window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397709985",
+   "zone": "ADJACENT",
+   "lat": 40.452779,
+   "lon": 17.267635,
+   "footprint_m2": 410,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 100.5,
+   "dist_to_campo_b_m": 271.6,
+   "dist_to_old_stadium_features_m": 112.1,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710658",
+   "zone": "ADJACENT",
+   "lat": 40.452536,
+   "lon": 17.267738,
+   "footprint_m2": 140,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 102.8,
+   "dist_to_campo_b_m": 266.8,
+   "dist_to_old_stadium_features_m": 108.3,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710724",
+   "zone": "ADJACENT",
+   "lat": 40.450905,
+   "lon": 17.271609,
+   "footprint_m2": 1059,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 107.6,
+   "dist_to_campo_b_m": 135.8,
+   "dist_to_old_stadium_features_m": 150.7,
+   "before": {
+    "height_m": 9.3,
+    "components": "door,window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711637",
+   "zone": "ADJACENT",
+   "lat": 40.450669,
+   "lon": 17.270564,
+   "footprint_m2": 475,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 111.7,
+   "dist_to_campo_b_m": 161.2,
+   "dist_to_old_stadium_features_m": 137.2,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710452",
+   "zone": "ADJACENT",
+   "lat": 40.451816,
+   "lon": 17.267428,
+   "footprint_m2": 1224,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 118.2,
+   "dist_to_campo_b_m": 308.0,
+   "dist_to_old_stadium_features_m": 148.1,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710995",
+   "zone": "ADJACENT",
+   "lat": 40.451175,
+   "lon": 17.272053,
+   "footprint_m2": 411,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 119.7,
+   "dist_to_campo_b_m": 113.7,
+   "dist_to_old_stadium_features_m": 156.0,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710130",
+   "zone": "ADJACENT",
+   "lat": 40.453613,
+   "lon": 17.267056,
+   "footprint_m2": 824,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 136.7,
+   "dist_to_campo_b_m": 326.3,
+   "dist_to_old_stadium_features_m": 156.7,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710600",
+   "zone": "ADJACENT",
+   "lat": 40.454307,
+   "lon": 17.267542,
+   "footprint_m2": 446,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 144.2,
+   "dist_to_campo_b_m": 312.9,
+   "dist_to_old_stadium_features_m": 150.5,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710598",
+   "zone": "ADJACENT",
+   "lat": 40.454434,
+   "lon": 17.267748,
+   "footprint_m2": 21,
+   "osm_tags": {
+    "building": "shed"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 145.3,
+   "dist_to_campo_b_m": 304.6,
+   "dist_to_old_stadium_features_m": 146.5,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 3.0,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> SHED 3.0 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710746",
+   "zone": "CONTEXT",
+   "lat": 40.454967,
+   "lon": 17.269127,
+   "footprint_m2": 15,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 154.3,
+   "dist_to_campo_b_m": 259.9,
+   "dist_to_old_stadium_features_m": 151.7,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711828",
+   "zone": "CONTEXT",
+   "lat": 40.454365,
+   "lon": 17.266754,
+   "footprint_m2": 1036,
+   "osm_tags": {
+    "building": "apartments"
+   },
+   "osm_last_edit": "2022-01-27",
+   "dist_to_new_stadium_m": 157.6,
+   "dist_to_campo_b_m": 376.1,
+   "dist_to_old_stadium_features_m": 209.8,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711949",
+   "zone": "CONTEXT",
+   "lat": 40.455083,
+   "lon": 17.269,
+   "footprint_m2": 217,
+   "osm_tags": {
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "building": "yes",
+    "cuisine": "burger",
+    "name": "Burger King",
+    "takeaway": "yes"
+   },
+   "osm_last_edit": "2025-01-08",
+   "dist_to_new_stadium_m": 158.2,
+   "dist_to_campo_b_m": 276.5,
+   "dist_to_old_stadium_features_m": 166.3,
+   "before": {
+    "height_m": 6.2,
+    "components": "door,window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710239",
+   "zone": "CONTEXT",
+   "lat": 40.454038,
+   "lon": 17.266666,
+   "footprint_m2": 796,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 162.1,
+   "dist_to_campo_b_m": 370.3,
+   "dist_to_old_stadium_features_m": 201.3,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711430",
+   "zone": "CONTEXT",
+   "lat": 40.450211,
+   "lon": 17.269058,
+   "footprint_m2": 523,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 163.2,
+   "dist_to_campo_b_m": 267.3,
+   "dist_to_old_stadium_features_m": 178.6,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710104",
+   "zone": "CONTEXT",
+   "lat": 40.450263,
+   "lon": 17.269926,
+   "footprint_m2": 878,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 164.1,
+   "dist_to_campo_b_m": 222.5,
+   "dist_to_old_stadium_features_m": 172.0,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397709887",
+   "zone": "CONTEXT",
+   "lat": 40.453005,
+   "lon": 17.266575,
+   "footprint_m2": 626,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 165.4,
+   "dist_to_campo_b_m": 360.1,
+   "dist_to_old_stadium_features_m": 196.3,
+   "before": {
+    "height_m": 12.4,
+    "components": "window"
+   },
+   "height_m": 12.4,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710827",
+   "zone": "CONTEXT",
+   "lat": 40.454815,
+   "lon": 17.267872,
+   "footprint_m2": 114,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 167.6,
+   "dist_to_campo_b_m": 320.1,
+   "dist_to_old_stadium_features_m": 172.4,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 3.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> AUXILIARY_SMALL 3.2 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397712105",
+   "zone": "CONTEXT",
+   "lat": 40.453178,
+   "lon": 17.27295,
+   "footprint_m2": 515,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 168.8,
+   "dist_to_campo_b_m": 113.1,
+   "dist_to_old_stadium_features_m": 190.8,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711060",
+   "zone": "CONTEXT",
+   "lat": 40.454767,
+   "lon": 17.267298,
+   "footprint_m2": 657,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 175.2,
+   "dist_to_campo_b_m": 356.5,
+   "dist_to_old_stadium_features_m": 199.5,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710565",
+   "zone": "CONTEXT",
+   "lat": 40.450746,
+   "lon": 17.272547,
+   "footprint_m2": 954,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 179.2,
+   "dist_to_campo_b_m": 170.5,
+   "dist_to_old_stadium_features_m": 219.2,
+   "before": {
+    "height_m": 12.4,
+    "components": "door,window"
+   },
+   "height_m": 12.4,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710879",
+   "zone": "CONTEXT",
+   "lat": 40.450084,
+   "lon": 17.270978,
+   "footprint_m2": 694,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 187.6,
+   "dist_to_campo_b_m": 220.3,
+   "dist_to_old_stadium_features_m": 207.4,
+   "before": {
+    "height_m": 15.5,
+    "components": "door,window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710722",
+   "zone": "CONTEXT",
+   "lat": 40.450054,
+   "lon": 17.270549,
+   "footprint_m2": 1116,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 187.8,
+   "dist_to_campo_b_m": 227.8,
+   "dist_to_old_stadium_features_m": 203.9,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711617",
+   "zone": "CONTEXT",
+   "lat": 40.450427,
+   "lon": 17.272135,
+   "footprint_m2": 399,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 188.6,
+   "dist_to_campo_b_m": 196.2,
+   "dist_to_old_stadium_features_m": 219.8,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397712334",
+   "zone": "CONTEXT",
+   "lat": 40.455242,
+   "lon": 17.267834,
+   "footprint_m2": 1013,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 189.5,
+   "dist_to_campo_b_m": 353.8,
+   "dist_to_old_stadium_features_m": 214.2,
+   "before": {
+    "height_m": 15.5,
+    "components": "door,window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711103",
+   "zone": "CONTEXT",
+   "lat": 40.450145,
+   "lon": 17.268709,
+   "footprint_m2": 251,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 190.0,
+   "dist_to_campo_b_m": 292.3,
+   "dist_to_old_stadium_features_m": 193.1,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397709930",
+   "zone": "CONTEXT",
+   "lat": 40.453741,
+   "lon": 17.26647,
+   "footprint_m2": 445,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 191.8,
+   "dist_to_campo_b_m": 377.7,
+   "dist_to_old_stadium_features_m": 208.1,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711249",
+   "zone": "CONTEXT",
+   "lat": 40.45534,
+   "lon": 17.269064,
+   "footprint_m2": 107,
+   "osm_tags": {
+    "addr:street": "Via Ancona",
+    "amenity": "car_wash",
+    "building": "yes",
+    "name": "Magic Wash"
+   },
+   "osm_last_edit": "2018-07-30",
+   "dist_to_new_stadium_m": 191.8,
+   "dist_to_campo_b_m": 297.7,
+   "dist_to_old_stadium_features_m": 193.2,
+   "before": {
+    "height_m": 12.4,
+    "components": "window"
+   },
+   "height_m": 4.0,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> COMMERCIAL_CAR_WASH 4.0 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711377",
+   "zone": "CONTEXT",
+   "lat": 40.450991,
+   "lon": 17.273002,
+   "footprint_m2": 433,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 192.8,
+   "dist_to_campo_b_m": 165.1,
+   "dist_to_old_stadium_features_m": 228.3,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397709995",
+   "zone": "CONTEXT",
+   "lat": 40.452808,
+   "lon": 17.266086,
+   "footprint_m2": 742,
+   "osm_tags": {
+    "building": "apartments"
+   },
+   "osm_last_edit": "2022-10-28",
+   "dist_to_new_stadium_m": 196.7,
+   "dist_to_campo_b_m": 402.1,
+   "dist_to_old_stadium_features_m": 240.7,
+   "before": {
+    "height_m": 12.4,
+    "components": "door,window"
+   },
+   "height_m": 12.4,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710180",
+   "zone": "CONTEXT",
+   "lat": 40.453187,
+   "lon": 17.27343,
+   "footprint_m2": 910,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 199.8,
+   "dist_to_campo_b_m": 153.2,
+   "dist_to_old_stadium_features_m": 231.0,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710143",
+   "zone": "CONTEXT",
+   "lat": 40.453818,
+   "lon": 17.273259,
+   "footprint_m2": 706,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 199.9,
+   "dist_to_campo_b_m": 159.8,
+   "dist_to_old_stadium_features_m": 228.8,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710784",
+   "zone": "CONTEXT",
+   "lat": 40.450015,
+   "lon": 17.268384,
+   "footprint_m2": 397,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 201.9,
+   "dist_to_campo_b_m": 321.8,
+   "dist_to_old_stadium_features_m": 216.1,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397712175",
+   "zone": "CONTEXT",
+   "lat": 40.452381,
+   "lon": 17.266414,
+   "footprint_m2": 369,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 207.3,
+   "dist_to_campo_b_m": 380.2,
+   "dist_to_old_stadium_features_m": 221.7,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710279",
+   "zone": "CONTEXT",
+   "lat": 40.453461,
+   "lon": 17.266033,
+   "footprint_m2": 689,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 207.8,
+   "dist_to_campo_b_m": 409.1,
+   "dist_to_old_stadium_features_m": 240.8,
+   "before": {
+    "height_m": 15.5,
+    "components": "window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710101",
+   "zone": "CONTEXT",
+   "lat": 40.44998,
+   "lon": 17.271503,
+   "footprint_m2": 699,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 208.5,
+   "dist_to_campo_b_m": 234.6,
+   "dist_to_old_stadium_features_m": 232.6,
+   "before": {
+    "height_m": 6.2,
+    "components": "door,window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710147",
+   "zone": "CONTEXT",
+   "lat": 40.452748,
+   "lon": 17.27386,
+   "footprint_m2": 891,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 215.2,
+   "dist_to_campo_b_m": 179.5,
+   "dist_to_old_stadium_features_m": 258.3,
+   "before": {
+    "height_m": 15.5,
+    "components": "door,window"
+   },
+   "height_m": 15.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711643",
+   "zone": "CONTEXT",
+   "lat": 40.455002,
+   "lon": 17.272464,
+   "footprint_m2": 151,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 215.3,
+   "dist_to_campo_b_m": 219.9,
+   "dist_to_old_stadium_features_m": 230.8,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 6.2,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397710619",
+   "zone": "CONTEXT",
+   "lat": 40.455158,
+   "lon": 17.272233,
+   "footprint_m2": 73,
+   "osm_tags": {
+    "building": "shed"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 215.8,
+   "dist_to_campo_b_m": 231.0,
+   "dist_to_old_stadium_features_m": 231.4,
+   "before": {
+    "height_m": 12.4,
+    "components": "window"
+   },
+   "height_m": 3.0,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> SHED 3.0 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711043",
+   "zone": "CONTEXT",
+   "lat": 40.449806,
+   "lon": 17.269097,
+   "footprint_m2": 31,
+   "osm_tags": {
+    "building": "yes",
+    "power": "substation",
+    "substation": "minor_distribution"
+   },
+   "osm_last_edit": "2016-05-12",
+   "dist_to_new_stadium_m": 223.5,
+   "dist_to_campo_b_m": 301.3,
+   "dist_to_old_stadium_features_m": 222.3,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 3.5,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> SUBSTATION 3.5 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397709848",
+   "zone": "CONTEXT",
+   "lat": 40.453966,
+   "lon": 17.266217,
+   "footprint_m2": 166,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 224.3,
+   "dist_to_campo_b_m": 404.5,
+   "dist_to_old_stadium_features_m": 235.2,
+   "before": {
+    "height_m": 9.3,
+    "components": "window"
+   },
+   "height_m": 9.3,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397711433",
+   "zone": "CONTEXT",
+   "lat": 40.455227,
+   "lon": 17.272272,
+   "footprint_m2": 33,
+   "osm_tags": {
+    "building": "shed"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 226.6,
+   "dist_to_campo_b_m": 239.2,
+   "dist_to_old_stadium_features_m": 239.5,
+   "before": {
+    "height_m": 6.2,
+    "components": "window"
+   },
+   "height_m": 3.0,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "CORRECTED -> SHED 3.0 m, flat roof, no balconies",
+   "old_sports_complex": "NOT ESTABLISHED"
+  },
+  {
+   "osm_id": "397712030",
+   "zone": "CONTEXT",
+   "lat": 40.455623,
+   "lon": 17.268334,
+   "footprint_m2": 317,
+   "osm_tags": {
+    "building": "yes"
+   },
+   "osm_last_edit": "2016-02-13",
+   "dist_to_new_stadium_m": 229.1,
+   "dist_to_campo_b_m": 357.8,
+   "dist_to_old_stadium_features_m": 236.6,
+   "before": {
+    "height_m": 18.6,
+    "components": "window"
+   },
+   "height_m": 18.6,
+   "height_evidence": "ESTIMATED",
+   "footprint_evidence": "VERIFIED (OSM)",
+   "decision": "KEEP (typology unchanged)",
+   "old_sports_complex": "NOT ESTABLISHED"
+  }
+ ]
+}

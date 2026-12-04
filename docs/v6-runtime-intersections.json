@@ -1,0 +1,22 @@
+{
+ "buildings": 66,
+ "solids": 29,
+ "runtimeObjects": [
+  "SEATS_north-L_LOD2 (instanced) 26x7x118 m",
+  "SEATS_east-L_LOD2 (instanced) 153x7x24 m",
+  "SEATS_south-L_LOD2 (instanced) 26x7x118 m",
+  "SEATS_west-L_LOD2 (instanced) 153x7x24 m",
+  "SEATS_north-U_LOD2 (instanced) 21x6x138 m",
+  "SEATS_east-U_LOD2 (instanced) 175x6x19 m",
+  "SEATS_south-U_LOD2 (instanced) 21x6x138 m",
+  "SEATS_west-U_LOD2 (instanced) 175x6x19 m",
+  "Mesh 1x0x1 m",
+  "Mesh 0x7x0 m",
+  "TERRACE_L 164x7x126 m",
+  "TERRACE_U 189x6x149 m",
+  "TERRACE_aisle_rails 188x17x148 m"
+ ],
+ "overlaps": [],
+ "tooClose": [],
+ "minDistanceToStadiumHull": 8.76
+}
