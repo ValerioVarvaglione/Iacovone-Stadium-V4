@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 
-// Procedural sky dome. It is both the visible background and the source of the
-// image-based lighting, so reflections on roof/facade always match the sky the
-// viewer sees. No photographs or external HDRIs are involved.
+// Sky dome: visible background and source of the image-based lighting.
+// V6: fully procedural. V7: Poly Haven HDRIs (CC0, see docs/V7_ASSET_MANIFEST.md) drive the visible sky and the IBL once loaded; the procedural
+// gradient stays as the instant first frame, as the fallback and for the ground/horizon blend below the horizon.
 const vertex = /* glsl */`
   varying vec3 vDir;
   void main(){
@@ -14,7 +14,9 @@ const fragment = /* glsl */`
   uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGround;
   uniform vec3 uGlow; uniform vec3 uGlowDir; uniform float uGlowPower; uniform float uGlowAmount;
   uniform vec3 uTint; uniform vec3 uTintDir; uniform float uTintAmount;
+  uniform sampler2D uDay; uniform sampler2D uNight; uniform float uTex; uniform float uT; uniform float uSkyGain;
   varying vec3 vDir;
+  vec2 eqUv(vec3 d){ return vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5); }
   void main(){
     float h = vDir.y;
     vec3 col = mix(uHorizon, uTop, pow(smoothstep(-0.02, 0.75, h), 0.62));
@@ -23,6 +25,11 @@ const fragment = /* glsl */`
     col += uGlow * g * uGlowAmount;
     float t = pow(max(dot(normalize(vDir), uTintDir), 0.0), 2.2) * (1.0 - smoothstep(0.0, 0.55, max(h, 0.0)));
     col = mix(col, uTint, t * uTintAmount);
+    if (uTex > 0.5) {
+      vec3 d = normalize(vDir); vec2 uv = eqUv(d);
+      vec3 photo = mix(texture2D(uDay, uv).rgb * uSkyGain, texture2D(uNight, uv).rgb * 1.6, uT);
+      col = mix(photo, uGround, smoothstep(0.0, -0.35, h));
+    }
     gl_FragColor = vec4(col, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -47,6 +54,7 @@ export function createSky() {
     uGlow: { value: new THREE.Color() }, uGlowDir: { value: new THREE.Vector3(0.52, 0.5, 0.55).normalize() },
     uGlowPower: { value: 24 }, uGlowAmount: { value: 1 },
     uTint: { value: new THREE.Color() }, uTintDir: { value: new THREE.Vector3(-0.8, 0, -0.6).normalize() }, uTintAmount: { value: 0.3 },
+    uDay: { value: null }, uNight: { value: null }, uTex: { value: 0 }, uT: { value: 0 }, uSkyGain: { value: 0.95 },
   };
   const material = new THREE.ShaderMaterial({ uniforms, vertexShader: vertex, fragmentShader: fragment, side: THREE.BackSide, depthWrite: false, fog: false });
   const mesh = new THREE.Mesh(new THREE.SphereGeometry(900, 40, 20), material);
@@ -61,7 +69,10 @@ export function createSky() {
     uniforms.uGlowAmount.value = THREE.MathUtils.lerp(a.glowAmount, b.glowAmount, t);
     uniforms.uGlowPower.value = THREE.MathUtils.lerp(a.glowPower, b.glowPower, t);
     uniforms.uTintAmount.value = THREE.MathUtils.lerp(a.tintAmount, b.tintAmount, t);
+    uniforms.uT.value = t;
   }
+  /* V7: switch the dome to the photographic HDRIs (equirectangular, linear) */
+  function useHDRI(day, night) { uniforms.uDay.value = day; uniforms.uNight.value = night; uniforms.uTex.value = 1; }
   function horizonColor(target) { return target.copy(uniforms.uHorizon.value); }
 
   // Bake an environment map for the given time of day.
@@ -75,5 +86,5 @@ export function createSky() {
     pmrem.dispose();
     return target.texture;
   }
-  return { mesh, apply, horizonColor, bakeEnvironment, uniforms };
+  return { mesh, apply, horizonColor, bakeEnvironment, useHDRI, uniforms };
 }

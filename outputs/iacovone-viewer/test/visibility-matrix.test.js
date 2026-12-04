@@ -3,57 +3,78 @@ import assert from 'node:assert/strict';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
-import { GROUPS, MATRIX, groupOf, visibleIn, channelOf } from '../src/visibility-matrix.js';
+import { CATEGORIES, GROUPS, HOST_OF, MATRIX, categoryOf, channelOfCategory, groupOf, hostOf, visibleIn } from '../src/visibility-matrix.js';
 
-/* V6 P0: in sector mode only the roof system and the cladding skin may disappear; foundations, pillars, walls and stand bodies must stay. */
+/* V7: visibility is decided by semantic category + host, never by size, height or position. These tests run on the exported GLB. */
 const GLB = new URL('../public/iacovone-v4-professional-web.glb', import.meta.url).pathname;
 await MeshoptDecoder.ready;
 const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder }).read(GLB);
 const meshNodes = doc.getRoot().listNodes().filter(n => n.getMesh());
 const asObject = n => ({ name: n.getName(), userData: n.getExtras() ?? {} });
-const byGroup = new Map();
-for (const n of meshNodes) { const g = groupOf(asObject(n)); (byGroup.get(g) ?? byGroup.set(g, []).get(g)).push(n.getName()); }
+const byCategory = new Map();
+for (const n of meshNodes) { const c = categoryOf(asObject(n)); (byCategory.get(c) ?? byCategory.set(c, []).get(c)).push(n.getName()); }
+const MODES = ['explore', 'overview', 'focus', 'drawer', 'eye'];
+const SECTOR_MODES = ['overview', 'focus', 'drawer'];
 
-test('ogni mesh esportata appartiene a un gruppo strutturale dichiarato (nessuna mesh senza classificazione)', () => {
-  const unknown = [...byGroup.keys()].filter(g => !GROUPS.includes(g));
-  assert.deepEqual(unknown, [], `gruppi non dichiarati: ${unknown}`);
-  assert.equal(byGroup.get(null)?.length ?? 0, 0, `mesh senza gruppo: ${(byGroup.get(null) ?? []).slice(0, 8)}`);
+test('le 13 categorie semantiche sono dichiarate e la matrice le elenca tutte, esplicitamente, per ogni modalità', () => {
+  assert.deepEqual([...CATEGORIES].sort(), ['FACADE', 'FLOODLIGHTS', 'FOUNDATION', 'GRANDSTANDS', 'PITCH', 'ROOF', 'ROOF_ATTACHMENTS', 'ROOF_TRUSSES', 'SCOREBOARD', 'SEATS', 'SIGNAGE', 'STRUCTURE', 'URBAN_CONTEXT']);
+  assert.deepEqual(Object.keys(MATRIX).sort(), [...MODES].sort());
+  for (const mode of MODES) assert.deepEqual(Object.keys(MATRIX[mode]).sort(), [...CATEGORIES].sort(), `${mode}: categorie mancanti o in più`);
 });
 
-test('il gruppo è scritto da Blender (extras v6_group), non dedotto dal nome', () => {
-  const tagged = meshNodes.filter(n => n.getExtras()?.v6_group).length;
-  assert.ok(tagged >= meshNodes.length * 0.9, `solo ${tagged}/${meshNodes.length} mesh hanno v6_group`);
+test('ogni mesh esportata ha una categoria semantica scritta da Blender (v7_category) e nessuna resta senza classificazione', () => {
+  assert.equal(byCategory.get(null)?.length ?? 0, 0, `mesh senza categoria: ${(byCategory.get(null) ?? []).slice(0, 8)}`);
+  const tagged = meshNodes.filter(n => n.getExtras()?.v7_category).length;
+  assert.equal(tagged, meshNodes.length, `solo ${tagged}/${meshNodes.length} mesh hanno v7_category`);
+  assert.deepEqual([...byCategory.keys()].filter(c => !CATEGORIES.includes(c)), []);
+  for (const n of meshNodes) assert.equal(n.getExtras().v7_host, hostOf(n.getExtras().v7_category), `${n.getName()}: v7_host incoerente con la matrice`);
 });
 
 test('la struttura portante esiste nel modello: fondazione, pilastri, muro posteriore, corpi degli anelli', () => {
-  for (const [group, minimum] of [['foundation', 2], ['pillars', 1], ['structure', 3], ['lower_stand', 1], ['upper_stand', 3]]) assert.ok((byGroup.get(group)?.length ?? 0) >= minimum, `gruppo ${group}: ${byGroup.get(group)?.length ?? 0}`);
+  for (const [category, minimum] of [['FOUNDATION', 2], ['STRUCTURE', 8], ['GRANDSTANDS', 4], ['ROOF', 2], ['ROOF_TRUSSES', 3], ['FLOODLIGHTS', 1], ['SCOREBOARD', 2], ['SIGNAGE', 1], ['PITCH', 3], ['URBAN_CONTEXT', 10]]) assert.ok((byCategory.get(category)?.length ?? 0) >= minimum, `categoria ${category}: ${byCategory.get(category)?.length ?? 0}`);
   for (const name of ['FOUND_podium_slab', 'STRUCT_outer_piers', 'STRUCT_outer_lintel', 'STRUCT_rear_wall', 'STRUCT_lower_stand_body', 'STRUCT_upper_stand_wedge', 'STRUCT_upper_back_wall', 'STRUCT_mezzanine_slab']) assert.ok(meshNodes.some(n => n.getName() === name), `manca ${name}`);
 });
 
-test('modalità settore: spariscono solo tetto, tralicci e rivestimento; tutto il resto della struttura resta visibile', () => {
-  for (const key of ['overview', 'focus', 'drawer']) {
-    const hidden = GROUPS.filter(g => !visibleIn(g, key)).sort();
-    assert.deepEqual(hidden, ['facade_skin', 'roof', 'trusses'], `${key}: nascosti ${hidden}`);
+test('modalità settore: spariscono soltanto gli elementi che coprono le tribune; fondazioni, struttura, tribune, posti, campo e contesto restano', () => {
+  const HIDDEN = ['FACADE', 'FLOODLIGHTS', 'ROOF', 'ROOF_ATTACHMENTS', 'ROOF_TRUSSES', 'SCOREBOARD', 'SIGNAGE'];
+  const ALWAYS = ['FOUNDATION', 'GRANDSTANDS', 'PITCH', 'SEATS', 'STRUCTURE', 'URBAN_CONTEXT'];
+  for (const mode of SECTOR_MODES) {
+    assert.deepEqual(CATEGORIES.filter(c => !visibleIn(c, mode)).sort(), HIDDEN, `${mode}: nascosti diversi dall'atteso`);
+    for (const c of ALWAYS) assert.equal(MATRIX[mode][c], 1, `${mode}: ${c} deve restare visibile`);
   }
-  for (const g of ['foundation', 'structure', 'pillars', 'lower_stand', 'upper_stand', 'envelope_base', 'seats', 'accesses', 'pitch', 'urban']) assert.equal(channelOf(g), null, `${g} non deve avere un canale di dissolvenza`);
+  for (const c of ALWAYS) for (const mode of MODES) assert.equal(channelOfCategory(c), null, `${c} non deve avere un canale di dissolvenza (${mode})`);
 });
 
-test('zoccolo, vetrata e riflesso del vetro (piano terra) non sono più rivestimento: restano in modalità settore', () => {
-  for (const name of ['FACADE_base_plinth', 'FACADE_dark_glazing', 'FACADE_glass_reveal']) assert.equal(groupOf({ name, userData: {} }), 'envelope_base');
-  assert.equal(groupOf({ name: 'FACADE_V51_panels', userData: {} }), 'facade_skin');
-  assert.equal(groupOf({ name: 'LIGHT_V4_floodlight_gantries', userData: {} }), 'trusses');
+test('esplora e vista dal posto: tutto visibile', () => {
+  for (const mode of ['explore', 'eye']) for (const c of CATEGORIES) assert.equal(visibleIn(c, mode), true, `${mode}/${c}`);
 });
 
-test('esploratore: tutto visibile; la matrice copre tutte le chiavi di camera del viewer', () => {
-  assert.deepEqual(Object.keys(MATRIX).sort(), ['drawer', 'explore', 'eye', 'focus', 'overview']);
-  for (const g of GROUPS) assert.ok(visibleIn(g, 'explore'));
+test('ciò che è appeso segue la visibilità del suo ospite in ogni modalità (nessuna geometria sospesa)', () => {
+  for (const [hung, host] of Object.entries(HOST_OF)) {
+    assert.ok(CATEGORIES.includes(host) && !HOST_OF[host], `${hung}: l'ospite ${host} deve essere una categoria portante`);
+    for (const mode of MODES) assert.equal(MATRIX[mode][hung], MATRIX[mode][host], `${mode}: ${hung} deve seguire ${host}`);
+  }
+  assert.equal(HOST_OF.SCOREBOARD, 'ROOF'); assert.equal(HOST_OF.FLOODLIGHTS, 'ROOF'); assert.equal(HOST_OF.SIGNAGE, 'FACADE');
 });
 
-test('nessuna geometria sospesa in modalità settore: ciò che è appeso al tetto (tabellone LED) sparisce con tetto e tralicci', () => {
-  const screens = meshNodes.filter(n => /^SIGN_screen/.test(n.getName()));
-  assert.ok(screens.length >= 2, 'tabellone LED presente');
-  for (const n of screens) { const g = groupOf(asObject(n)); assert.equal(channelOf(g), 'roof', `${n.getName()} è nel gruppo ${g}`); assert.equal(visibleIn(g, 'focus'), false); assert.equal(visibleIn(g, 'explore'), true); }
-  // generic guard: every mesh above 20 m that is not part of the roof/skin channels must have a structural body under it in the same group family (stand bodies, back wall)
-  const high = meshNodes.filter(n => { const g = groupOf(asObject(n)); if (channelOf(g)) return false; if (['seats', 'urban', 'pitch', 'accesses'].includes(g)) return false; const acc = n.getMesh().listPrimitives()[0].getAttribute('POSITION'); const w = n.getWorldMatrix(), v = [0, 0, 0]; let min = Infinity; for (let i = 0; i < acc.getCount(); i++) { acc.getElement(i, v); min = Math.min(min, w[1] * v[0] + w[5] * v[1] + w[9] * v[2] + w[13]); } return min > 20; });
-  assert.deepEqual(high.map(n => n.getName()), [], `oggetti sopra i 20 m che restano in modalità settore: ${high.map(n => n.getName())}`);
+test('tabellone LED, riflettori e lettere esterne hanno la categoria giusta nel GLB (non per altezza)', () => {
+  const find = rx => meshNodes.filter(n => rx.test(n.getName()));
+  for (const n of find(/^SIGN_screen/)) { assert.equal(n.getExtras().v7_category, 'SCOREBOARD', n.getName()); assert.equal(n.getExtras().v7_host, 'ROOF'); }
+  assert.ok(find(/^SIGN_screen/).length >= 2);
+  for (const n of find(/^LIGHT_V4_floodlight/)) assert.equal(n.getExtras().v7_category, 'FLOODLIGHTS', n.getName());
+  for (const n of meshNodes.filter(n => /^SIGN(?!_screen)/.test(n.getName()))) assert.equal(n.getExtras().v7_category, 'SIGNAGE', n.getName());
+  for (const n of find(/^TRUSS_V6/)) assert.equal(n.getExtras().v7_category, 'ROOF_TRUSSES', n.getName());
+});
+
+test('zoccolo, vetrata e riflesso del vetro (piano terra) sono STRUCTURE: restano in modalità settore; il rivestimento è FACADE', () => {
+  for (const name of ['FACADE_base_plinth', 'FACADE_dark_glazing', 'FACADE_glass_reveal']) assert.equal(categoryOf({ name, userData: {} }), 'STRUCTURE');
+  assert.equal(categoryOf({ name: 'FACADE_V51_panels', userData: {} }), 'FACADE');
+});
+
+test('compatibilità: i gruppi fini V6 restano mappati e il fallback per nome riproduce le categorie', () => {
+  assert.ok(GROUPS.length >= 13);
+  assert.equal(categoryOf({ name: 'LIGHT_V4_floodlight_gantries', userData: {} }), 'FLOODLIGHTS');
+  assert.equal(categoryOf({ name: 'SIGN_screen_body', userData: {} }), 'SCOREBOARD');
+  assert.equal(categoryOf({ name: 'SIGN_letters', userData: {} }), 'SIGNAGE');
+  assert.equal(groupOf({ name: 'ROOF_V51_panels', userData: {} }), 'roof');
 });

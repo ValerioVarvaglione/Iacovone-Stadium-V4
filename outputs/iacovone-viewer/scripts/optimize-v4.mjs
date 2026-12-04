@@ -17,7 +17,10 @@ for (const material of doc.getRoot().listMaterials()) {            // the ORM te
   const mr = material.getMetallicRoughnessTexture();
   if (mr && material.getExtras()?.v6_pbr && !material.getOcclusionTexture()) { material.setOcclusionTexture(mr); material.setOcclusionStrength(1); }
 }
-await doc.transform(dedup(), prune(), unweld(), tangents({generateTangents}), weld());
+// prune() would treat the nearly uniform ORM maps (grass roughness) as "solid", delete them and bake roughness 0: keep solid textures, then drop only the tiny flat normal placeholders (< 1 KB PNG)
+await doc.transform(dedup(), prune({keepSolidTextures: true}));
+for (const material of doc.getRoot().listMaterials()) { const n = material.getNormalTexture(); if (n && !material.getExtras()?.v6_pbr && n.getImage().byteLength < 1000) material.setNormalTexture(null); }
+await doc.transform(prune({keepSolidTextures: true}), unweld(), tangents({generateTangents}), weld());
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method: EXTMeshoptCompression.EncoderMethod.FILTER});
 await io.write(output, doc);
 const after = getBounds((await io.read(output)).getRoot().listScenes()[0]);

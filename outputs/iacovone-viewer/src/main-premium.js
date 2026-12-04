@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { batchStatic, instanceColumns } from './batch-static.js';
@@ -12,7 +13,7 @@ import { buildTunnel, buildCornerFlags } from './stadium-details.js';
 import { crownFor, isCrown } from './vegetation.js';
 import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
 import { createSign, adoptSign, fitSignPlane } from './signage.js';
-import { groupOf, channelOf } from './visibility-matrix.js';
+import { categoryOf, channelOfCategory } from './visibility-matrix.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
 import { createSeatIndex } from './seat-map-model.js';
@@ -52,7 +53,7 @@ const director = createDirector({ camera, controls });
 /* V6 orientation fix: day lighting turned 180° about the vertical axis (+x = north): the sun now stands in the south-west, as an afternoon sun in Taranto does,
    and lights the Tribuna Ovest façade that carries the sign; the hero camera and the intro flight were turned with it so the composition is unchanged. */
 const hemi = new THREE.HemisphereLight(0xdde7f0, 0x9a8f78, 0.6); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(-120, 170, -90);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(-120, 141, -90);
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 130, bottom: -130, near: 20, far: 460 });
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; scene.add(sun, sun.target);
@@ -86,7 +87,7 @@ function applyProfile() {
 let shadowDirty = true, seats = null, terraces = null;
 /* The sun never moves, so the shadow frustum can be tightened around the seat being looked at: ~4 cm per texel there
    instead of ~15 cm for the whole stadium. */
-const SHADOW_FULL = { half: 150, halfZ: 130 }, sunOffset = new THREE.Vector3(-120, 170, -90);
+const SHADOW_FULL = { half: 150, halfZ: 130 }, sunOffset = new THREE.Vector3(-120, 141, -90);
 function setShadowFocus(centre = null, radius = 75) {
   const cam = sun.shadow.camera;
   if (centre) { sun.target.position.copy(centre); cam.left = -radius; cam.right = radius; cam.top = radius; cam.bottom = -radius; sun.position.copy(centre).add(sunOffset); }
@@ -108,7 +109,16 @@ const mean = xs => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null
 
 /* ───────────────────────── time of day ───────────────────────── */
 let tod = 0, todTarget = 0;
-const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };
+const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };   // procedural first frame
+/* V7: photographic HDRIs (Poly Haven, CC0): sky background + image-based light. Prepared by pbr/prepare_hdri.py (sun rotated to the light's azimuth, solar disc clamped). */
+{
+  const loader = new RGBELoader(), pmrem = new THREE.PMREMGenerator(renderer);
+  Promise.all(['sky_day_1k.hdr', 'sky_night_1k.hdr'].map(file => loader.loadAsync(`${BASE}hdri/${file}`))).then(([day, night]) => {
+    for (const texture of [day, night]) { texture.mapping = THREE.EquirectangularReflectionMapping; texture.minFilter = texture.magFilter = THREE.LinearFilter; }
+    envs.day = pmrem.fromEquirectangular(day).texture; envs.night = pmrem.fromEquirectangular(night).texture; pmrem.dispose();
+    sky.useHDRI(day, night); scene.environment = null; applyTod(); requestRender();
+  }).catch(error => console.warn('HDRI not loaded, procedural sky kept', error));
+}
 const roof = [], facade = [], envelopeBase = [], signs = [];   // facade = cladding skin only (fades); envelopeBase = ground-floor plinth/glazing (always drawn)
 const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new THREE.Color();
 function applyTod() {
@@ -595,13 +605,17 @@ function onModel(gltf) {
       if (seen.has(material)) continue;
       seen.add(material);
       for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap']) if (material[key]) textures.add(material[key]);
+      if (material.name === 'V7_pitch') {      // V7: baked atlas (stripes, wear, FIFA markings) + baked AO from Blender; the blade detail is added here, near the camera only
+        material.color.set(0xffffff); material.roughness = 1; if (material.map) material.emissiveMap = material.map;
+        patchPitch(material); grassMaterials.push(material); material.needsUpdate = true;
+      }
       if (material.name === 'M_Grass.004' || material.name === 'M_GrassStripe.004') {
         material.map = grass; material.color.set(material.name === 'M_Grass.004' ? 0xd2e8bd : 0xf4ffe6);
         material.roughness = 0.92; material.emissiveMap = grass; material.bumpMap = grass; material.bumpScale = 0.9;
         patchGrass(material); grassMaterials.push(material); material.needsUpdate = true;
       }
     }
-    const group = groupOf(object), channel = channelOf(group);
+    const category = categoryOf(object), channel = channelOfCategory(category);
     if (channel === 'roof') {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
       if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
@@ -736,7 +750,36 @@ function prewarmInteriors() {
   fading.forEach((material, i) => { [material.transparent, material.opacity, material.depthWrite] = saved[i]; });
   setSeatLOD('OVERVIEW', profile);
 }
-/* Pitch: world-space macro colour variation (wear, patches, light/dark mowing drift) and a second, finer blade layer that
+/* V7 pitch: the Blender atlas carries everything the eye reads from afar. Close up, a tiled blade-detail layer (ambientCG Grass005, CC0) modulates the
+   colour and tilts the normal in world space; it fades out between 12 and 60 m, so there is no tiling, no moiré and no cost at distance. */
+let pitchDetail = null;
+function patchPitch(material) {
+  if (!pitchDetail) {
+    const loader = new THREE.TextureLoader();
+    pitchDetail = { color: loader.load(`${BASE}textures/grass_detail_color.jpg`, requestRender), normal: loader.load(`${BASE}textures/grass_detail_normal.jpg`, requestRender) };
+    for (const t of Object.values(pitchDetail)) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso(); }
+    pitchDetail.color.colorSpace = THREE.SRGBColorSpace;
+  }
+  material.onBeforeCompile = shader => {
+    shader.uniforms.uGrassColor = { value: pitchDetail.color }; shader.uniforms.uGrassNormal = { value: pitchDetail.normal };
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPitchWorld;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPitchWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPitchWorld; uniform sampler2D uGrassColor; uniform sampler2D uGrassNormal;')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        float pitchNear = 1.0 - smoothstep(12.0, 60.0, length(vViewPosition));
+        vec2 pw = vPitchWorld.xz / 1.7;
+        vec3 blades = texture2D(uGrassColor, pw).rgb, blades2 = texture2D(uGrassColor, pw * 0.23 + 0.31).rgb;
+        float lum = dot(mix(blades, blades2, 0.4), vec3(0.299, 0.587, 0.114));
+        diffuseColor.rgb *= mix(1.0, clamp(0.42 + lum * 1.45, 0.55, 1.5), pitchNear);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        {
+          vec3 dn = texture2D(uGrassNormal, vPitchWorld.xz / 1.7).xyz * 2.0 - 1.0;
+          normal = normalize(normal + (viewMatrix * vec4(dn.x * 0.22, 0.0, -dn.y * 0.22, 0.0)).xyz * pitchNear);
+        }`);
+  };
+  material.customProgramCacheKey = () => 'iacovone-pitch-v7';
+}
+/* (V6) Pitch: world-space macro colour variation (wear, patches, light/dark mowing drift) and a second, finer blade layer that
    fades out with distance, so the turf neither looks like one tiled bitmap nor moirés. */
 function patchGrass(material) {
   material.onBeforeCompile = shader => {

@@ -10,5 +10,7 @@ $B -b --python stage4_structure.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage5_small_structures.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage6_pbr_sample.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage7_roof_trusses.py | grep -E "^JSON|Error|Traceback" || true
+$B -b --python stage9_pitch_v7.py | grep -E "^JSON|Error|Traceback" || true
+$B -b --python stage8_semantic_categories.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage3_export.py  | grep -E 'EXPORTED|Error|Traceback' || true
 (cd ../../outputs/iacovone-viewer && node scripts/optimize-v4.mjs ../iacovone-v4-professional.glb ../iacovone-v4-professional-web.glb | tail -1)
