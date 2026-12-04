@@ -1,0 +1,64 @@
+{
+ "config": {
+  "exclusion_margin": 3.0,
+  "adjacent_max": 150.0,
+  "context_max": 230.0
+ },
+ "hull_points": 80,
+ "buildings": 661,
+ "zones": {
+  "ARCHIVE": 592,
+  "ADJACENT": 33,
+  "CONTEXT": 33,
+  "OBSOLETE": 3
+ },
+ "parts": {
+  "body": 661,
+  "roof": 129,
+  "window": 20328,
+  "balcony": 1704,
+  "rail": 1704,
+  "door": 246
+ },
+ "unassigned": [],
+ "unassigned_n": 0,
+ "nearest": [
+  [
+   0.0,
+   "397710646",
+   "OBSOLETE"
+  ],
+  [
+   0.0,
+   "397711074",
+   "OBSOLETE"
+  ],
+  [
+   2.7,
+   "397711114",
+   "OBSOLETE"
+  ],
+  [
+   17.2,
+   "397712292",
+   "ADJACENT"
+  ],
+  [
+   17.5,
+   "397709778",
+   "ADJACENT"
+  ],
+  [
+   18.0,
+   "397711733",
+   "ADJACENT"
+  ]
+ ],
+ "counts_by_radius": {
+  "150": 36,
+  "200": 58,
+  "230": 69,
+  "260": 98,
+  "330": 142
+ }
+}

@@ -1,5 +1,14 @@
 # Iacovone — riferimento architettonico 3D
 
+## Milestone V4 — ricostruzione del sorgente Blender (branch `milestone/v4-blender-source-reconstruction`)
+
+Avvio: **`Avvia-Iacovone-Premium.command`** (doppio clic, Terminale aperto). Il viewer carica ora **`iacovone-v4-professional-web.glb`**, esportato da **`iacovone-v4-professional.blend`**; i file V5.1 restano invariati. Pipeline: `outputs/v4-blender-source/run_all.sh` (Blender 4.5 headless + `scripts/optimize-v4.mjs`).
+
+- Causa dei balconi e finestre sospesi: finestre/balconi/ringhiere/porte erano mesh aggregate e il filtro della V3 escludeva solo i corpi degli edifici. Ora ogni edificio è un'entità completa; 139 → 66 edifici attivi; alberi, panchine e lampioni non documentati archiviati (non esportati, non cancellati).
+- Scritta, tunnel, bandierine, profondità delle reticolari e supporti dei proiettori sono nel `.blend` (proposta/placeholder dichiarati).
+- Materiali professionali con baking, verifica geografica esterna e miglioramento delle facciate urbane **non fatti**: vedi [docs/V4_BLENDER_SOURCE_RECONSTRUCTION.md](../docs/V4_BLENDER_SOURCE_RECONSTRUCTION.md). Screenshot reali in `docs/v4-screenshots/`.
+- Licenze: nessun nuovo asset scaricato; impronte © OpenStreetMap contributors (ODbL); texture PBR/HDRI CC0 già presenti come in `V4_VISUAL_REPORT.md`.
+
 ## Milestone V3 — fedeltà architettonica e visiva (viewer premium)
 
 Branch `milestone/architectural-visual-fidelity-v3`. Avvio: **`Avvia-Iacovone-Premium.command`** (doppio clic, Terminale aperto). Tutte le modifiche sono **runtime Three.js**: `.blend` e GLB non sono stati modificati.

@@ -1,0 +1,9 @@
+#!/bin/zsh
+# Rebuilds outputs/iacovone-v4-professional.blend / .glb / -web.glb from the untouched outputs/iacovone-v5-1.blend (Blender 4.5 headless).
+set -e
+cd "$(dirname "$0")"
+B=/Applications/Blender.app/Contents/MacOS/Blender
+$B -b --python stage1_urban.py   | grep -E '^JSON|Error|Traceback' || true
+$B -b --python stage2_stadium.py | grep -E '^JSON|Error|Traceback' || true
+$B -b --python stage3_export.py  | grep -E 'EXPORTED|Error|Traceback' || true
+(cd ../../outputs/iacovone-viewer && node scripts/optimize-v4.mjs ../iacovone-v4-professional.glb ../iacovone-v4-professional-web.glb | tail -1)

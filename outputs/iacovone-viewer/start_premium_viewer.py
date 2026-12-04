@@ -20,8 +20,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Avvia la preview premium di Iacovone Stadium")
     parser.add_argument("--no-browser", action="store_true", help="Non aprire il browser automaticamente")
     args = parser.parse_args()
-    if not (DIST / "index.html").is_file() or not (DIST / "iacovone-v5-1-web.glb").is_file():
-        raise SystemExit("Build incompleta: mancano dist-premium/index.html o il modello GLB V5.1 (esegui: npm run build).")
+    if not (DIST / "index.html").is_file() or not (DIST / "iacovone-v4-professional-web.glb").is_file():
+        raise SystemExit("Build incompleta: mancano dist-premium/index.html o il modello GLB V4 professional (esegui: npm run build).")
 
     try:
         server = ThreadingHTTPServer(("127.0.0.1", 8765), ViewerHandler)

@@ -146,3 +146,18 @@ export function createSign(config) {
     },
   };
 }
+
+/** Adopts the sign that ships inside the Blender export (SIGN_IACOVONE_STADIUM, baked from the same procedural glyphs and façade fit),
+    so the runtime never builds a second copy. Same interface as createSign. */
+export function adoptSign(mesh, config) {
+  const material = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
+  Object.assign(material, { roughness: 0.4, metalness: 0.12 });
+  if (!material.emissive) material.emissive = new THREE.Color(0x000000);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  mesh.geometry.computeBoundingBox(); const box = mesh.geometry.boundingBox;
+  return {
+    group: mesh, mesh, material, width: box.max.x - box.min.x, missing: [], source: 'blender',
+    setNight(t) { material.emissive.set(config.nightEmissive); material.emissiveIntensity = THREE.MathUtils.lerp(0, 0.5, t); },
+    setOpacity(value) { mesh.visible = value > 0.025; material.opacity = value; material.transparent = value < 0.995; material.depthWrite = value > 0.7; },
+  };
+}

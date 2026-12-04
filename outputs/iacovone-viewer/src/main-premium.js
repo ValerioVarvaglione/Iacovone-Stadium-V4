@@ -11,7 +11,7 @@ import { BRANDING } from './branding.js';
 import { buildTunnel, buildCornerFlags } from './stadium-details.js';
 import { crownFor, isCrown } from './vegetation.js';
 import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
-import { createSign, fitSignPlane } from './signage.js';
+import { createSign, adoptSign, fitSignPlane } from './signage.js';
 import { createSky } from './sky.js';
 import { createDirector, ease } from './director.js';
 import { createSeatIndex } from './seat-map-model.js';
@@ -598,7 +598,7 @@ function onModel(gltf) {
         patchGrass(material); grassMaterials.push(material); material.needsUpdate = true;
       }
     }
-    if (object.name.startsWith('ROOF_') || object.name.startsWith('TRUSS_V51_')) {
+    if (object.name.startsWith('ROOF_') || object.name.startsWith('TRUSS_V51_') || object.name.startsWith('TRUSS_V4_') || object.name.startsWith('LIGHT_V4_floodlight')) {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
       if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
         Object.assign(object.material, { roughnessMap: null, metalnessMap: null, roughness: 0.58, envMapIntensity: 0.5 }); object.material.color.set(0x6a7076); object.userData.dayMetalness = 0.35;
@@ -670,6 +670,10 @@ function removeLegacySigns() {
 }
 /* The export's player tunnel is an empty dark box: hide it and build a portal with a lit corridor instead; add corner flags. */
 function addStadiumDetails() {
+  // the Blender export now carries the tunnel and the flags: build them here only for older models, never twice
+  let shippedTunnel = false, shippedFlags = false;
+  stadium.traverse(object => { if (object.name === 'DETAIL_player_tunnel') shippedTunnel = true; if (object.name === 'DETAIL_corner_flags') shippedFlags = true; });
+  if (shippedTunnel && shippedFlags) { window.__details = { source: 'blender', tunnel: 'DETAIL_player_tunnel', flags: 'DETAIL_corner_flags' }; return; }
   stadium.traverse(object => { if (object.name === 'ARCH_player_tunnel_void') object.visible = false; });
   const tunnel = buildTunnel(), flags = buildCornerFlags();
   scene.add(tunnel, flags);
@@ -682,6 +686,14 @@ function mountSigns(replaced = []) {
   const config = BRANDING.sign, report = { enabled: config.enabled, replaced, sides: [] };
   window.__signage = report;
   if (!config.enabled) return;
+  // the Blender export carries the sign itself (one source of truth); the procedural builder below is only the fallback for older models
+  let shipped = null; stadium.traverse(object => { if (object.isMesh && object.name === 'SIGN_IACOVONE_STADIUM') shipped = object; });
+  if (shipped) {
+    const sign = adoptSign(shipped, config); signs.push(sign);
+    report.source = 'blender'; report.sides.push({ side: config.sides[0], width: +sign.width.toFixed(1), source: 'SIGN_IACOVONE_STADIUM' });
+    return;
+  }
+  report.source = 'runtime';
   stadium.updateMatrixWorld(true);
   const targets = []; stadium.traverse(object => { if (object.isMesh && object.name.startsWith('FACADE_')) targets.push(object); });
   const ray = new THREE.Raycaster();
@@ -874,7 +886,7 @@ camera.aspect = viewport.clientWidth / viewport.clientHeight; camera.updateProje
 camera.position.set(430, 250, -430); controls.target.set(0, 0, 0);
 applyProfile(); applyTod();
 await MeshoptDecoder.ready;
-new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`${BASE}iacovone-v5-1-web.glb`, onModel,
+new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(`${BASE}iacovone-v4-professional-web.glb`, onModel,
   event => { if (event.total) progress.style.width = `${Math.round(event.loaded / event.total * 90)}%`; },
   error => { console.error(error); $('.intro .sub').textContent = 'Impossibile caricare il modello 3D.'; });
 progress.style.width = '8%';
