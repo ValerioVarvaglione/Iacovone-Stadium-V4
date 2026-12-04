@@ -30,7 +30,7 @@ const fragment = /* glsl */`
       vec3 photo = texture2D(uDay, uv).rgb * uSkyGain;                         // night keeps the procedural dome: the only night panorama tried (Poly Haven dikhololo_night) shows trees and a dusk horizon
       col = mix(photo, col, smoothstep(0.0, 1.0, uT));
       col = mix(col, uGround, smoothstep(0.0, -0.35, h) * smoothstep(0.0, 1.0, uT));
-      col = mix(col, uHaze, smoothstep(0.05, -0.09, h) * (1.0 - smoothstep(0.0, 1.0, uT)));   // by day the dome below/at the horizon is the fog colour: the far end of the ground melts into it
+      col = mix(col, uHaze, smoothstep(0.12, -0.03, h) * (1.0 - smoothstep(0.0, 1.0, uT)));   // by day the dome at/below the horizon is the fog colour (fogged ground and dome go through the same tone mapping): the far end of the ground melts into the sky
     }
     gl_FragColor = vec4(col, 1.0);
     #include <tonemapping_fragment>
