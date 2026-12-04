@@ -603,6 +603,7 @@ function onModel(gltf) {
       if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
         Object.assign(object.material, { roughnessMap: null, metalnessMap: null, roughness: 0.58, envMapIntensity: 0.5 }); object.material.color.set(0x6a7076); object.userData.dayMetalness = 0.35;
       }
+      if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       object.userData.dayColor = object.material.color.clone(); roof.push(object); object.castShadow = true;
     }
     if (object.name.startsWith('FACADE_')) {
@@ -635,6 +636,7 @@ function onModel(gltf) {
   ctxMaterials = [...baseColors].map(([material, base]) => ({ material, base }));
   loadSurfaceTextures();
   retextureGround();
+  retextureCampoB(grass);
   for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
   mountSigns(replacedSigns);
   addStadiumDetails();
@@ -796,6 +798,17 @@ function retextureGround() {
     if (material.map) { earth.repeat.copy(material.map.repeat); earth.offset.copy(material.map.offset); }
     material.map = earth; material.normalMap = null; material.color.setHex(0xffffff); material.needsUpdate = true;
   }
+}
+/* Campo B: the exported turf is a dark flat bitmap; give it the same lighter yellow-green grass as the main pitch (same texture, own tiling). */
+function retextureCampoB(grass) {
+  const seen = new Set();
+  stadium.traverse(object => {
+    if (!object.isMesh || object.material?.name !== 'URB_field' || seen.has(object.material)) return;
+    const material = object.material; seen.add(material);
+    const map = grass.clone(); map.needsUpdate = true; map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(24, 16);
+    Object.assign(material, { map, normalMap: null, roughness: 0.94 }); material.color.set(0x8cab76); material.needsUpdate = true;
+    const tint = ctxMaterials.find(entry => entry.material === material); if (tint) tint.base.copy(material.color);   // updateContextTint() rebuilds the colour from this base
+  });
 }
 function loadSurfaceTextures() {
   const loader = new THREE.TextureLoader();

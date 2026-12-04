@@ -157,7 +157,7 @@ export function adoptSign(mesh, config) {
   mesh.geometry.computeBoundingBox(); const box = mesh.geometry.boundingBox;
   return {
     group: mesh, mesh, material, width: box.max.x - box.min.x, missing: [], source: 'blender',
-    setNight(t) { material.emissive.set(config.nightEmissive); material.emissiveIntensity = THREE.MathUtils.lerp(0, 0.5, t); },
+    setNight(t) { material.emissive.set(config.nightEmissive); material.emissiveIntensity = THREE.MathUtils.lerp(0, 1.0, t); },   // back-lit letters at night: twice the previous glow so the sign stays the brightest element of the façade
     setOpacity(value) { mesh.visible = value > 0.025; material.opacity = value; material.transparent = value < 0.995; material.depthWrite = value > 0.7; },
   };
 }

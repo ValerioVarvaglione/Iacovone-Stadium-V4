@@ -49,7 +49,9 @@ const toModel = f => { const [x, yb] = fit.map(enu(f)); return { x, z: -yb }; };
 const stand = name => toModel(GEO.features.find(f => f.properties.name === name && f.properties.building === 'grandstand'));
 const campoB = toModel(byId.get('way/85729793')), pitchOsm = toModel(byId.get('way/298330262'));
 
-test('il contesto OSM si registra sul modello con la sola rotazione (nessuna riflessione): niente mondo speculare', () => {
+test('il contesto OSM si registra sul modello con la sola rotazione (nessuna riflessione): niente mondo speculare', t => {
+  const fmt = o => `(${o.x.toFixed(0)}, ${o.z.toFixed(0)})`;
+  t.diagnostic(`edifici abbinati ${pairs.length}, RMS ${fit.rms.toFixed(2)} m, rotazione ${fit.th.toFixed(1)}°; Curva Nord ${fmt(stand('Curva Nord'))} Curva Sud ${fmt(stand('Curva Sud'))} Gradinata Est ${fmt(stand('Gradinata Est'))} Tribuna ${fmt(stand('Tribuna'))} Campo B ${fmt(campoB)} (x, z three.js)`);
   assert.ok(pairs.length >= 60, `edifici abbinati: ${pairs.length}`);
   assert.ok(fit.rms < 12, `scarto RMS ${fit.rms.toFixed(1)} m: il contesto non coincide con l'OSM (rotazione ${fit.th.toFixed(1)}°)`);
 });

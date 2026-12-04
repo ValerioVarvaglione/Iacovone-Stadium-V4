@@ -62,7 +62,7 @@ export function projectFacadeUVs(geometry, tile = EXPANDED_METAL.tile) {
   return geometry;
 }
 
-/** Applies the expanded-metal look to a (cloned) façade material. The openings dissolve into solid metal beyond ~130 m. */
+/** Applies the expanded-metal look to a (cloned) façade material. The openings dissolve into solid metal beyond ~60 m (from the outside the interior must not read through the skin as speckle). */
 export function applyExpandedMetal(material, maps) {
   Object.assign(material, {
     map: maps.color, roughnessMap: maps.roughness, normalMap: maps.normal, alphaMap: maps.alpha, alphaTest: 0.5,
@@ -74,7 +74,7 @@ export function applyExpandedMetal(material, maps) {
     shader.fragmentShader = shader.fragmentShader.replace('#include <alphamap_fragment>', `
       #ifdef USE_ALPHAMAP
         float openCut = texture2D( alphaMap, vAlphaMapUv ).g;
-        diffuseColor.a *= mix( openCut, 1.0, smoothstep( 45.0, 130.0, length( vViewPosition ) ) );
+        diffuseColor.a *= mix( openCut, 1.0, smoothstep( 10.0, 60.0, length( vViewPosition ) ) );
       #endif`);
   };
   material.customProgramCacheKey = () => 'iacovone-expanded-metal-v1';

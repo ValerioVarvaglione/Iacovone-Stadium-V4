@@ -5,14 +5,14 @@ import { BRANDING } from './branding.js';
  pattern is deterministic, testable, and has nothing to do with seat availability or selection.
  The TARANTO mosaic is made of real seats: every pixel of the artwork is decided seat by seat.
 */
-const FONT = {
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
+const FONT = {                                            // 4 × 7 pixels: narrow enough for 3-seat strokes (≈ square pixels) inside the straight run of the stand
+  T: ['1111', '0110', '0110', '0110', '0110', '0110', '0110'],
+  A: ['0110', '1001', '1001', '1111', '1001', '1001', '1001'],
+  R: ['1110', '1001', '1001', '1110', '1010', '1001', '1001'],
+  N: ['1001', '1101', '1101', '1011', '1011', '1001', '1001'],
+  O: ['0110', '1001', '1001', '1001', '1001', '1001', '0110'],
 };
-const GLYPH_COLS = 5, GLYPH_ROWS = 7;
+const GLYPH_COLS = 4, GLYPH_ROWS = 7;
 
 function hash01(text, seed) {
   let h = 2166136261 ^ seed;
@@ -54,8 +54,9 @@ export function seatColorName(seat, branding = BRANDING) {
   if (inMosaicField(seat, mosaic)) {
     const u = readingCoordinate(seat.sector, seat.x, seat.z);
     if (mosaicPixel(u, seat.row, mosaic)) return mosaic.letter;
-    for (let dr = -1; dr <= 1; dr++) for (let du = -1; du <= 1; du++) {
-      if ((du || dr) && mosaicPixel(u + du * 1.0, seat.row + dr, mosaic)) return mosaic.outline;
+    const rows = mosaic.outlineRows ?? 1;
+    for (let dr = -rows; dr <= rows; dr++) for (let du = -1; du <= 1; du++) {
+      if ((du || dr) && mosaicPixel(u + du * (mosaic.outlineMetres ?? 0.9), seat.row + dr, mosaic)) return mosaic.outline;
     }
     return hash01(seat.id, palette.seed + 31) < mosaic.fieldBlueRatio ? 'blue' : mosaic.field;
   }

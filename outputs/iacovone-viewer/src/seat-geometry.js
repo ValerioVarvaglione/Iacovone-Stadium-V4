@@ -74,7 +74,15 @@ export function buildSeatLOD0() {
   back.rotateX(-backTilt);                                       // reclined: top leans towards +z
   back.translate(0, panTop + 0.02 + backH / 2 * Math.cos(backTilt), panDepth / 2 - 0.02 + backH / 2 * Math.sin(backTilt));
   shade(tag(back, { ao: 1 }), { under: 0.55, rear: 0.78 });
-  const parts = [pan, back];
+  // moulded side cheeks (the raised edge of a stadium shell) and a rolled top rim on the backrest: they catch light and give the seat a thickness instead of two plates
+  const cheeks = [-1, 1].map(side => {
+    const cheek = new RoundedBoxGeometry(0.034, 0.1, panDepth - 0.08, 1, 0.014); cheek.translate(side * (width / 2 - 0.02), panTop + 0.015, -0.03);
+    return shade(tag(cheek, { ao: 1 }), { under: 0.55, rear: 0.85 });
+  });
+  const rim = new RoundedBoxGeometry(width - 0.04, 0.04, 0.062, 1, 0.019);
+  rim.rotateX(-backTilt); rim.translate(0, backTop - 0.012, panDepth / 2 - 0.02 + (backH + 0.02) / 2 * Math.sin(backTilt) * 2 - 0.004);
+  shade(tag(rim, { ao: 1 }), { under: 0.55, rear: 0.8 });
+  const parts = [pan, back, ...cheeks, rim];
   // steel: two side stanchions angled slightly forward, a rear cross-brace, floor plates with fixings
   for (const side of [-1, 1]) {
     const x = side * (width / 2 - 0.05);

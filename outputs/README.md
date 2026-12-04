@@ -1,5 +1,10 @@
 # Iacovone — riferimento architettonico 3D
 
+## Milestone V5 — correzione spaziale e fedeltà visiva (branch `milestone/spatial-correction-visual-fidelity`)
+- **Contesto urbano specchiato corretto**: Campo B, strade e isolati ora coincidono con l'OSM rispetto allo stadio (`v4-blender-source/stage1b_geo_mirror.py`). Audit e mappatura dei settori: [docs/SECTOR_ORIENTATION_AUDIT.md](../docs/SECTOR_ORIENTATION_AUDIT.md); report completo: [docs/SPATIAL_CORRECTION_VISUAL_FIDELITY_V5.md](../docs/SPATIAL_CORRECTION_VISUAL_FIDELITY_V5.md).
+- Piazzale ritagliato attorno a edifici e Campo B; posti LOD0 con spessore; mosaico TARANTO più leggibile; lamiera stirata coerente con la distanza; scritta retroilluminata di notte.
+- Rigenerazione del GLB: `zsh v4-blender-source/run_all.sh`. Test: `cd iacovone-viewer && npm test` (62).
+
 ## Milestone V4 — ricostruzione del sorgente Blender (branch `milestone/v4-blender-source-reconstruction`)
 
 Avvio: **`Avvia-Iacovone-Premium.command`** (doppio clic, Terminale aperto). Il viewer carica ora **`iacovone-v4-professional-web.glb`**, esportato da **`iacovone-v4-professional.blend`**; i file V5.1 restano invariati. Pipeline: `outputs/v4-blender-source/run_all.sh` (Blender 4.5 headless + `scripts/optimize-v4.mjs`).
