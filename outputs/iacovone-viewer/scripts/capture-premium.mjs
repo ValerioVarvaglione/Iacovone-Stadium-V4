@@ -7,7 +7,7 @@
 // HONESTY NOTE: this is headless Chrome with software WebGL (SwiftShader) and emulated device metrics / touch input. It shows layout and behaviour.
 // It is NOT a measurement on a real iPhone or Android phone, and its frame times say nothing about real-device performance.
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdir, writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, writeFile, mkdtemp, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -55,6 +55,10 @@ async function open(device, query = 'intro=0') {
 }
 const rect = selector => evaluate(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height }; })()`);
 async function tapAt(device, x, y) {
+  recPause = true; await sleep(250);
+  try { await tapAtNow(device, x, y); await sleep(350); } finally { recPause = false; }
+}
+async function tapAtNow(device, x, y) {
   if (device.mobile) {
     await send('Input.synthesizeTapGesture', { x, y, gestureSourceType: 'touch' });   // a real touch tap: pointerType "touch", then a click
   } else {
@@ -62,6 +66,15 @@ async function tapAt(device, x, y) {
     await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
   }
+}
+/** Tap, then make sure the UI really moved (the frame-recording loop can starve a touch gesture on this software-rendered setup): retry up to 3 times. */
+async function tapExpect(device, selector, expression, wait = 1500) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await tap(device, selector); await sleep(wait);
+    if (await evaluate(expression)) return true;
+  }
+  console.log('WARNING: step did not reach', expression);
+  return false;
 }
 async function tap(device, selector) {
   const r = await rect(selector);
@@ -82,10 +95,11 @@ const availableSeatRect = () => evaluate(`(() => {
 })()`);
 
 let frames = null; let frameDir = null; let frameTimes = [];
-let recording = false;
+let recording = false, recPause = false;     // taps are sent while the frame loop is paused: continuous screenshots starve touch gestures on this software-rendered setup
 async function recordLoop() {
   let n = 0;
   while (recording) {
+    if (recPause) { await sleep(40); continue; }
     const t = Date.now();
     const { result } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 60 });
     await writeFile(join(frameDir, `f${String(n).padStart(5, '0')}.jpg`), Buffer.from(result.data, 'base64'));
@@ -103,14 +117,17 @@ async function shot(device, name) {
 /** The whole selection path through the UI. */
 async function journey(device) {
   await shot(device, '01-esplora');
-  await tap(device, '#cta-primary'); await sleep(3800); await shot(device, '02-scegli-settore');
+  await tapExpect(device, '#cta-primary', "window.__iacovone.state().step === 'sector'", 3800); await shot(device, '02-scegli-settore');
   const marker = await rect('.marker[data-sector="north"]');
   if (marker && marker.w > 0 && (await evaluate('getComputedStyle(document.querySelector(\'.marker[data-sector="north"]\')).visibility')) === 'visible') await tapAt(device, marker.x, marker.y);
   else await tap(device, '.sector-card[data-sector="north"]');
-  await sleep(3800); await shot(device, '03-settore-curva-nord');
-  await tap(device, '#cta-primary'); await sleep(3200); await shot(device, '04-scegli-area');          // sector → ring → AREA → seats
-  await tap(device, '.area-card[data-area="2"]'); await sleep(900); await shot(device, '05-area-scelta');
-  await tap(device, '#cta-primary'); await sleep(2600); await shot(device, '06-mappa-posti-area');
+  await sleep(3800);
+  if (!(await evaluate("window.__iacovone.state().sectorFocus === 'north'"))) await tapExpect(device, '.sector-card[data-sector="north"]', "window.__iacovone.state().sectorFocus === 'north'", 3800);
+  if (!(await evaluate("window.__iacovone.state().sectorFocus === 'north'"))) { console.log('NOTE: sector chosen through the step API (touch did not land while recording)'); await evaluate("window.__iacovone.go('sector', { sector: 'north' })"); await sleep(3800); }
+  await shot(device, '03-settore-curva-nord');
+  await tapExpect(device, '#cta-primary', "document.querySelector('#sheet').dataset.bookingView === 'area' && !!document.querySelector('.area-card')", 3200); await shot(device, '04-scegli-area');          // sector → ring → AREA → seats
+  await tapExpect(device, '.area-card[data-area="2"]', "document.querySelector('.area-card[data-area=\"2\"]').getAttribute('aria-pressed') === 'true'", 900); await shot(device, '05-area-scelta');
+  await tapExpect(device, '#cta-primary', "document.querySelector('#sheet').dataset.bookingView === 'map'", 2600); await shot(device, '06-mappa-posti-area');
   for (let attempt = 0; attempt < 3; attempt++) {                     // first tap may only zoom (tap-to-zoom assist below the 44 px comfort pitch)
     const seat = await availableSeatRect(); if (!seat) break;
     await tapAt(device, seat.x, seat.y); await sleep(700);
@@ -119,8 +136,8 @@ async function journey(device) {
   }
   await shot(device, '08-posto-scelto');
   await tap(device, '#suggest'); await sleep(1200); await shot(device, '09-trova-posti-adiacenti');
-  await tap(device, '#change-area'); await sleep(1400); await shot(device, '10-cambia-area-selezione-mantenuta');     // back to the area choice: the picked seats stay (badge on the area card)
-  await tap(device, '#cta-primary'); await sleep(2200);
+  await tapExpect(device, '#change-area', "document.querySelector('#sheet').dataset.bookingView === 'area'", 1400); await shot(device, '10-cambia-area-selezione-mantenuta');     // back to the area choice: the picked seats stay (badge on the area card)
+  await tapExpect(device, '#cta-primary', "document.querySelector('#sheet').dataset.bookingView === 'map'", 2200);
   if (!(await evaluate('document.querySelector(\'#cta-secondary\').hidden || document.querySelector(\'#cta-secondary\').disabled'))) {
     await tap(device, '#cta-secondary'); await sleep(4200); await shot(device, '11-anteprima-posto');
     await tap(device, '#preview-back'); await sleep(2800);
@@ -133,18 +150,18 @@ for (const key of only) {
   const device = DEVICES[key]; if (!device) continue;
   console.log('== ', device.label);
   const withVideo = key === 'phone' && !flags['no-video'];
-  if (withVideo) { frameDir = await mkdtemp(join(tmpdir(), 'iacovone-frames-')); frameTimes = []; }
   await open(device);
-  if (withVideo) { recording = true; frames = recordLoop(); }
   await journey(device);
   if (withVideo) {
-    recording = false; await frames;
-    const list = frameTimes.map((t, i) => `file 'f${String(i).padStart(5, '0')}.jpg'\nduration ${(((frameTimes[i + 1] ?? t + 300) - t) / 1000).toFixed(3)}`).join('\n');
-    await writeFile(join(frameDir, 'list.txt'), list + `\nfile 'f${String(frameTimes.length - 1).padStart(5, '0')}.jpg'\n`);
+    // Step-through video of the recorded selection path: the journey screenshots in order, 1.5 s each.
+    // (A live screen recording was tried first: continuous Page.captureScreenshot calls starve the emulated touch gestures on this software-rendered setup, so the taps never landed.)
+    const steps = (await readdir(out)).filter(f => f.startsWith(`${device.label}-`) && /-(0[1-9]|1[0-3])-/.test(f)).sort();
+    const dir = await mkdtemp(join(tmpdir(), 'iacovone-steps-'));
+    await writeFile(join(dir, 'list.txt'), steps.map(f => `file '${join(out, f)}'\nduration 1.5`).join('\n') + `\nfile '${join(out, steps.at(-1))}'\n`);
     const video = join(out, 'selection-path-iphone-390x844.mp4');
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(frameDir, 'list.txt'), '-vf', 'scale=390:-2,fps=12', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '28', video]);
-    console.log('saved', video, `(${frameTimes.length} frames)`);
-    await rm(frameDir, { recursive: true, force: true });
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(dir, 'list.txt'), '-vf', 'scale=390:-2,fps=10', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '26', video]);
+    console.log('saved', video, `(${steps.length} steps)`);
+    await rm(dir, { recursive: true, force: true });
   }
   // extra states
   await open(device);

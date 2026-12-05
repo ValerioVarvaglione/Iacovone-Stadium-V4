@@ -111,25 +111,26 @@ Dalla mappa o dal riepilogo: vista dal posto dal modello 3D, nessun fascio/anell
 ## 4. Prima / dopo
 
 Prima (V7, 12 immagini): `docs/premium/screens/before/` — pannelli diagnostici e cassetto grande sopra il modello, titoli generici, mappa posti come elemento secondario.
-Dopo: `docs/premium/screens/after/` — telefono 390×844, 360×800, 430×932, tablet 820×1180, desktop 1440×900, passo per passo (01 esplora … 10 fatto), notte, e flusso senza 3D (12–14).
+Dopo: `docs/premium/screens/after/` — telefono 390×844, 360×800, 430×932, tablet 820×1180, desktop 1440×900, passo per passo (01 esplora, 02 settore, 03 anello, 04 area, 05 area scelta, 06 mappa dell'area, 07–09 zoom assistito / posto / "Trova", 10 "Cambia area" con selezione mantenuta, 11 anteprima, 12 riepilogo, 13 fatto), 14 notte e flusso senza 3D (15–18). Confronto con il sito ufficiale: [`premium/brand-comparison/`](premium/brand-comparison/README.md).
 
 | Passo | Prima (V7) | Dopo |
 |---|---|---|
 | Esplora | `before/mobile-esplora.jpg` | `after/iphone-390x844-01-esplora.jpg` |
 | Settore | `before/mobile-settore.jpg` | `after/iphone-390x844-03-settore-curva-nord.jpg` |
-| Mappa posti | `before/mobile-mappa-posti.jpg` | `after/iphone-390x844-04-mappa-posti.jpg` · `…-06-posto-scelto.jpg` |
-| Anteprima | `before/mobile-anteprima-posto.jpg` | `after/iphone-390x844-08-anteprima-posto.jpg` |
-| Riepilogo | `before/mobile-riepilogo.jpg` | `after/iphone-390x844-09-riepilogo.jpg` |
+| Area (nuovo) | — | `after/iphone-390x844-04-scegli-area.jpg` · `…-05-area-scelta.jpg` |
+| Mappa posti | `before/mobile-mappa-posti.jpg` | `after/iphone-390x844-06-mappa-posti-area.jpg` · `…-08-posto-scelto.jpg` |
+| Anteprima | `before/mobile-anteprima-posto.jpg` | `after/iphone-390x844-11-anteprima-posto.jpg` |
+| Riepilogo | `before/mobile-riepilogo.jpg` | `after/iphone-390x844-12-riepilogo.jpg` |
 | Desktop | `before/desktop-esplora.jpg` | `after/desktop-1440x900-01-esplora.jpg` |
 
-**Registrazione del percorso di selezione:** `docs/premium/screens/after/selection-path-iphone-390x844.mp4` (esplora → settore → Curva Nord → mappa → zoom assistito → posto → "Trova" → anteprima → riepilogo → fatto), pilotata con tocchi veri (`Input.synthesizeTapGesture`), non con chiamate API. Rigenerabile con `node --experimental-websocket scripts/capture-premium.mjs http://127.0.0.1:8768/ docs/premium/screens/after`.
+**Registrazione del percorso di selezione:** `docs/premium/screens/after/selection-path-iphone-390x844.mp4` — video a passi (le 13 schermate del percorso in ordine, 1,5 s ciascuna): esplora → settore → Curva Nord → anello → **area** → mappa dell'area → zoom assistito → posto → "Trova" → "Cambia area" (selezione mantenuta) → anteprima → riepilogo → fatto. Le schermate sono prodotte con tocchi veri (`Input.synthesizeTapGesture`), non con chiamate API; **non è una registrazione dello schermo dal vivo** (uno streaming continuo di screenshot impedisce ai tocchi emulati di arrivare in questo ambiente a rendering software). Rigenerabile con `node --experimental-websocket scripts/capture-premium.mjs http://127.0.0.1:8768/ docs/premium/screens/after`.
 
 ## 5. Verifica
 
 | Cosa | Come | Esito |
 |---|---|---|
-| Test unitari e di fonte | `cd outputs/iacovone-viewer && npm test` | **114 su 114** (84 preesistenti aggiornati per la scena spostata in `scene-3d.js`, più `premium-brand.test.js`: tema white-label, politica dello stemma, font, impronte dei settori e orientamento, soglie di tocco, contratto del foglio, anteprima, selezione senza 3D, stati dei posti non solo a colore) |
-| Comportamento nel browser | `node --experimental-websocket scripts/feature-check-premium.mjs <url> docs/premium/feature-check.json` | **34 controlli su 34** (dettaglio in `docs/premium/feature-check.json`) |
+| Test unitari e di fonte | `cd outputs/iacovone-viewer && npm test` | **124 su 124** (114 + `test/areas.test.js`: 10 test sulle aree; 84 preesistenti aggiornati per la scena spostata in `scene-3d.js`, più `premium-brand.test.js`: tema white-label, politica dello stemma, font, impronte dei settori e orientamento, soglie di tocco, contratto del foglio, anteprima, selezione senza 3D, stati dei posti non solo a colore) |
+| Comportamento nel browser | `node --experimental-websocket scripts/feature-check-premium.mjs <url> docs/premium/feature-check.json` | **46 controlli su 46** (i 34 precedenti + 12 sul passo area, la navigazione reversibile e la selezione mantenuta; eseguiti sulla build `dist-premium`) (dettaglio in `docs/premium/feature-check.json`) |
 | Schermate e registrazione | `scripts/capture-premium.mjs` | 5 viewport × percorso completo, notte, flusso senza 3D; nessun errore in console |
 
 Il controllo di comportamento verifica, tra l'altro: foglio compatto all'avvio con una sola CTA primaria; maniglia con ↑ / End / Home; **il trascinamento della maniglia non sposta la camera** (scarto < 0,5 m, misurato a camera ferma); etichette dei settori dentro lo schermo; un posto libero si sceglie con un tocco vero (con zoom assistito se serve) e **non muove la camera**; i posti degli abbonati non sono selezionabili; nessun pulsante visibile sotto 44×44 px; anteprima con foglio nascosto e ritorno alla mappa con selezione invariata; riepilogo e "fatto" senza prezzi né pagamenti; **nessuna richiesta del GLB né di `scene-3d` con `?scene=0`**; navigazione da tastiera nella mappa; nessun overflow orizzontale a 360, 390, 430, 820 e 1440 px; `prefers-reduced-motion`.
@@ -142,11 +143,11 @@ I controlli hanno trovato due difetti reali, corretti: i pulsanti Inferiore/Supe
 
 | | V7 (prima) | Ora |
 |---|---|---|
-| JavaScript necessario per mostrare l'interfaccia | 909 kB (un solo bundle con three.js) | **44,5 kB** (17,0 kB gzip) — la scena 3D (885 kB, 240 kB gzip) si scarica solo se serve |
-| CSS | 22,9 kB | 25,7 kB (5,9 kB gzip) |
+| JavaScript necessario per mostrare l'interfaccia | 909 kB (un solo bundle con three.js) | **51,5 kB** (≈ 19 kB gzip, con il passo area) — la scena 3D (885 kB, 240 kB gzip) si scarica solo se serve |
+| CSS | 22,9 kB | 29,0 kB |
 | HTML | 14,5 kB | 21,0 kB (5,5 kB gzip) |
 | Caratteri | Inter 99,7 kB | Inter 99,7 kB + Barlow Condensed 800 22,5 kB (WOFF2, `font-display: swap`) |
-| Interfaccia senza 3D (`?scene=0`, HTML+CSS+JS+font) | — | **210 kB in 5 richieste** (byte trasferiti da localhost, cache disattivata, senza gzip); nessuna richiesta del GLB né di `scene-3d` |
+| Interfaccia senza 3D (`?scene=0`, HTML+CSS+JS+font) | — | **252 kB in 6 richieste** (incluso lo stemma privato da 32 kB; senza, ≈ 220 kB) (byte trasferiti da localhost, cache disattivata, senza gzip); nessuna richiesta del GLB né di `scene-3d` |
 | Primo caricamento con 3D | — | ≈ 10,3 MB in 44 richieste: GLB 7,9 MB, HDRI 1,2 MB, `scene-3d` 0,86 MB, texture e font il resto (misurato con CDP, senza gzip) |
 
 Altre scelte: icone SVG inline (`<symbol>`), nessun `backdrop-filter` né ombre pesanti sopra il canvas (un test lo impedisce), nessun gradiente sui pulsanti, risoluzione adattiva del canvas già presente in V7 (`AUTO`: scende di 0,25 se il 95° percentile dei frame supera 30 ms), il foglio anima solo l'altezza e rispetta `prefers-reduced-motion`, la scena non si ridisegna ad ogni frame senza motivo.

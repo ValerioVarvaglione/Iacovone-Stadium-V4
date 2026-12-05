@@ -15,7 +15,8 @@ export function createSheet({ app, root, grab, head, body, foot, appbar, onSettl
   const chrome = () => grab.offsetHeight + head.offsetHeight + (root.querySelector('.sheet-progress')?.offsetHeight ?? 0) + foot.offsetHeight;
   const bounds = () => {
     const viewport = app.clientHeight, top = appbar.getBoundingClientRect().bottom;
-    const compact = Math.ceil(chrome() + 4);
+    const pad = parseFloat(getComputedStyle(body).paddingTop) + parseFloat(getComputedStyle(body).paddingBottom);   // the body cannot shrink below its padding: without it the footer was pushed under the screen edge
+    const compact = Math.ceil(chrome() + pad + 2);
     const expanded = Math.max(compact + 120, Math.floor(viewport - top - 8));
     // data-fit="content": the pane (e.g. the area choice) wants its whole content visible; capped at 62 % of the screen, the body scrolls beyond that
     const fit = root.dataset.fit === 'content' ? Math.min(Math.round(viewport * 0.62), Math.ceil(chrome() + body.scrollHeight + 2)) : 0;
