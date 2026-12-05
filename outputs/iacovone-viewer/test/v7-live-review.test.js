@@ -27,8 +27,10 @@ test('P1: tunnel giocatori contenuto (apertura ~4 m × 2,7 m, portale < 3,5 m, n
   assert.ok(hi[1] <= 3.6, `altezza massima ${hi[1].toFixed(2)} m`);
 });
 
-test('P1: cordoli e marciapiedi lungo le strade attive (derivati dalle strisce OSM, stimati)', () => {
-  const walk = nodes.find(n => n.getName() === 'URB_sidewalks'), curb = nodes.find(n => n.getName() === 'URB_curbs');
+test('P1: cordoli e marciapiedi lungo le strade attive (stimati) — V9: ricostruiti alla radice come URB_ground_walk / URB_ground_kerb', () => {
+  // V9 repoint (reason): the V7 pieces URB_sidewalks / URB_curbs were per-way strips and are replaced by the junction-aware surfaces of stage14 (docs/V9_ENVIRONMENT_PILOT.md).
+  // The intent of the check is unchanged: pavement and kerb exist, are ESTIMATED, belong to URBAN_CONTEXT and use the PBR pavement material.
+  const walk = nodes.find(n => n.getName() === 'URB_ground_walk'), curb = nodes.find(n => n.getName() === 'URB_ground_kerb');
   assert.ok(walk && curb);
   const tris = n => n.getMesh().listPrimitives().reduce((t, p) => t + p.getIndices().getCount() / 3, 0);
   assert.ok(tris(walk) > 1500 && tris(walk) < 12000, `marciapiedi ${tris(walk)} tri`);
