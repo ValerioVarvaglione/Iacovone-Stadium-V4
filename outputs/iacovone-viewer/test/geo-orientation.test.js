@@ -32,7 +32,7 @@ const byId = new Map(GEO.features.map(f => [f.id ?? f.properties['@id'], f]));
 const pairs = [];
 for (const f of GEO.features) {
   const id = String(f.id ?? f.properties['@id']).replace('way/', '');
-  const n = node(`URB_building_${id}`);
+  const n = node(`URB_building_${id}`) ?? node(`URB_pilot_${id}_LOD2`);      // V9: the 8 pilot/extension buildings ship as URB_pilot_<id>_LOD* on the same verified footprint
   if (n && f.properties.building && f.geometry.type === 'Polygon') { const [x, z] = centroidXZ(n); pairs.push({ id, a: enu(f), b: [x, -z] }); }
 }
 function fitRotation(P) {                                      // 2D Procrustes, rotation + translation only

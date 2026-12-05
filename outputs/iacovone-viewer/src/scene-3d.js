@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { batchStatic, instanceColumns } from './batch-static.js';
 import { batchUrban } from './batch-urban.js';
+import { createPilotLod } from './lod-pilot.js';
 import { createUrbanPolicy } from './urban-filter.js';
 import { createSeatRenderer } from './seats.js';
 import { createTerraces } from './terraces.js';
@@ -32,6 +33,8 @@ const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = reducedQuery.matches;
 reducedQuery.addEventListener('change', event => { reduced = event.matches; });
 
+/* V9: the haze is lighter (live-build review: too milky). Geometry defects are fixed in the model, never hidden by fog. */
+const FOG_DAY = 0.00036, FOG_NIGHT = 0.00058;
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;      // keeps club colours saturated; ACES washed them out
@@ -43,7 +46,7 @@ viewport.append(renderer.domElement);
 
 const scene = new THREE.Scene();
 const sky = createSky(); scene.add(sky.mesh);
-scene.fog = new THREE.FogExp2(0xdbe7f1, 0.00052);
+scene.fog = new THREE.FogExp2(0xdbe7f1, FOG_DAY);
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 2400);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.09; controls.enablePan = false;
@@ -137,7 +140,7 @@ function applyTod() {
   sky.horizonColor(scene.fog.color);
   if (dayHorizon) scene.fog.color.lerp(dayHorizon, 1 - tod);
   sky.uniforms.uHaze.value.copy(scene.fog.color);
-  scene.fog.density = lerp(0.00052, 0.0007, tod);
+  scene.fog.density = lerp(FOG_DAY, FOG_NIGHT, tod);
   const useNight = tod > 0.5;
   if (scene.environment !== (useNight ? envs.night : envs.day)) scene.environment = useNight ? envs.night : envs.day;
   scene.environmentIntensity = lerp(1.0, 0.8, tod);
@@ -205,13 +208,50 @@ function compose(shot) {
   return shot;
 }
 const portrait = () => camera.aspect < 0.8;
+/* V9: the hero is SOLVED, not tuned per device. The stadium's plan-view bounding corners (roof and base) are projected through the candidate camera; the distance is the
+   smallest one for which they fit the area the UI leaves free (viewport minus app bar, minus side panel on desktop or bottom sheet on phones), with a margin.
+   V7 used fixed multipliers: right on 16:10 desktops, but on phones and 4:3 tablets the stadium was cropped at the sides (live-build regression). */
+let stadiumCorners = null;
+function stadiumBounds() {
+  if (stadiumCorners || !stadium) return stadiumCorners;
+  const box = new THREE.Box3(); stadium.updateMatrixWorld(true);
+  stadium.traverse(object => { if (object.isMesh && /^(FACADE_|ROOF_|TRUSS_|BASE_V51)/.test(object.name)) box.expandByObject(object); });
+  if (box.isEmpty()) return null;
+  stadiumCorners = [];
+  for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) stadiumCorners.push(V(x, y, z));
+  return stadiumCorners;
+}
+const HERO_MARGIN = 0.94, HERO_MAX_DISTANCE = 470;
+function fitHero(target, dir, fov0) {
+  const corners = stadiumBounds(); if (!corners) return null;
+  const L = host.layout(), W = viewport.clientWidth, H = viewport.clientHeight;
+  const freeW = L.mode === 'panel' ? W - L.left : W, freeH = H - L.top - (L.mode === 'sheet' ? L.bottom : 0);
+  const probe = camera.clone(); probe.aspect = W / H; probe.near = 1; probe.far = 3000; probe.clearViewOffset?.();
+  const extent = (distance, fov) => {
+    probe.fov = fov; probe.updateProjectionMatrix(); probe.position.copy(target).addScaledVector(dir, distance); probe.lookAt(target); probe.updateMatrixWorld(true);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const c of corners) { const p = c.clone().project(probe); x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); }
+    return { w: (x1 - x0) / 2 * W, h: (y1 - y0) / 2 * H, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  };
+  const fits = (d, fov) => { const e = extent(d, fov); return e.w <= freeW * HERO_MARGIN && e.h <= freeH * HERO_MARGIN; };
+  let fov = fov0, lo = 120, hi = HERO_MAX_DISTANCE;
+  while (!fits(hi, fov) && fov < fov0 + 14) fov += 2;                 // very narrow screens: widen the lens before leaving the orbit limit
+  if (fits(lo, fov)) hi = lo; else for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (fits(mid, fov)) hi = mid; else lo = mid; }
+  // recentre: slide camera and target together so the middle of the stadium sits in the middle of the free area
+  const e = extent(hi, fov), tan = Math.tan(THREE.MathUtils.degToRad(fov) / 2), right = V().crossVectors(V(0, 1, 0), dir).normalize(), up = V().crossVectors(dir, right).normalize();
+  const shift = right.multiplyScalar(e.cx * tan * (W / H) * hi).addScaledVector(up, e.cy * tan * hi);
+  return { distance: hi, fov, shift };
+}
 function heroShot() {
-  // V7 live review: cinematic three-quarter aerial. The camera sits on the west/north-west diagonal (sign readable, orientation unchanged) at ~23° elevation, close enough that the stadium
-  // covers ~75 % of the width on desktop (~88 % on phones) with the first ring of neighbouring buildings visible and little empty sky or ground.
-  const fov = portrait() ? 50 : 36, target = V(0, 6, 0), dir = (portrait() ? V(-95, 105, -210) : V(-120, 105, -215)).normalize();
-  const widen = 1 + 0.8 * panelFraction();                 // the stadium has to fit the area the side panel leaves free
-  const distance = portrait() ? Math.min(Math.max(fitDistance(86, fov) * 1.24, 200), 470) : Math.min(Math.max(290 * (1.6 / camera.aspect) * widen, 235), 430);
-  return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
+  // V7 live review: cinematic three-quarter aerial on the west/north-west diagonal (sign readable, orientation unchanged) at ~23° elevation. V9: distance and lens solved by fitHero().
+  let fov = portrait() ? 50 : 36; const target = V(0, 6, 0), dir = (portrait() ? V(-95, 105, -210) : V(-120, 105, -215)).normalize();
+  let distance;
+  const solved = fitHero(target, dir, fov);
+  let shift = null;
+  if (solved) ({ distance, fov, shift } = solved);
+  else { const widen = 1 + 0.8 * panelFraction(); distance = portrait() ? Math.min(Math.max(fitDistance(86, fov) * 1.24, 200), 470) : Math.min(Math.max(290 * (1.6 / camera.aspect) * widen, 235), 430); }
+  const centre = shift ? target.clone().add(shift) : target;
+  return compose({ position: centre.clone().addScaledVector(dir, distance), target: centre, fov });
 }
 function overviewShot() {
   const fov = portrait() ? 50 : 40, dir = V(0, 1.0, 0.64).normalize(), target = V(0, 2, 0);   // V6: ~57° elevation (was 35°) so every stand reads from above, not as a foreshortened strip
@@ -402,13 +442,13 @@ function snapFades() {
    Per camera mode: explore A+B+C · sector overview A+B · sector focus / drawer A · seat preview none (the ground stays: the camera is inside the bowl). */
 const ENV_LAYERS = { explore: 'ABC', overview: 'AB', focus: 'A', drawer: 'A', eye: '' };
 const layerOf = name => (name.includes('BATCH_MEDIUM') || name.includes('BATCH_FAR') ? 'B' : 'A');
-let backdrop = null;
+let backdrop = null, pilotLod = null;
 function updateContextVisibility() {
   const on = ENV_LAYERS[camKey()] ?? 'ABC';
   for (const object of urbanMeshes) {
     if (object.name.includes('URB_terrain')) { object.visible = true; continue; }       // the ground never disappears
     const layer = layerOf(object.name);
-    object.visible = on.includes(layer) && !(profile === 'LOW' && object.name.includes('BATCH_FAR'));
+    object.visible = on.includes(layer) && !(profile === 'LOW' && object.name.includes('BATCH_FAR')) && !object.userData.lodOff;
   }
   if (backdrop) { backdrop.userData.wanted = on.includes('C') && profile !== 'LOW'; updateContextTint(); }
 }
@@ -419,7 +459,7 @@ function prepareBackdrop(mesh) {                            // layer C: matte, u
   material.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `#include <fog_fragment>
       #ifdef USE_FOG
-        gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( 240.0, 720.0, vFogDepth ) * 0.9 );
+        gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( 300.0, 800.0, vFogDepth ) * 0.78 );
       #endif`);
   };
   material.customProgramCacheKey = () => 'iacovone-backdrop-v7';
@@ -489,6 +529,7 @@ function renderFrame(now) {
   if (!flying) controls.update();            // the director is the only controller while a flight runs
   if (stepViewOffset(dt)) active = true;
   sky.mesh.position.copy(camera.position);
+  if (pilotLod?.update(camera.position)) updateContextVisibility();      // V9: building pilot LOD (hysteresis inside)
   host.onFrame({ camera, width: viewport.clientWidth, height: viewport.clientHeight, key: camKey() });
   if (shadowDirty && sun.castShadow) { renderer.shadowMap.needsUpdate = true; } shadowDirty = false;
   renderer.render(scene, camera);
@@ -588,6 +629,7 @@ function onModel(gltf) {
   const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide, replace: object => (isCrown(object) ? crownFor(object) : null) });
   window.__urban = { report: urbanPolicy.report, dropped: urban.dropped.length };
   urbanMeshes = [...urban.batches, ...urban.remaining];
+  pilotLod = createPilotLod(stadium);
   const impostors = stadium.getObjectByName('URB_backdrop_impostors'); if (impostors) prepareBackdrop(impostors);
   const baseColors = new Map();
   for (const object of urbanMeshes) {
@@ -762,6 +804,7 @@ const api = {
   setTod(t) { todTarget = tod = t; applyTod(); requestRender(); },
   setTodTarget(t) { todTarget = t; requestRender(); },
   skipIntro,
+  pilotLevels: () => pilotLod?.currentLevels() ?? {},
   switchPreviewSeat,
   updateViewOffset,
   /* the UI owns the commercial selection; this only mirrors it in the model (beams, rings and markers stay off inside the seat view) */

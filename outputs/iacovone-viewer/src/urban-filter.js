@@ -40,7 +40,7 @@ export function createUrbanPolicy(root, config = URBAN_CONFIG) {
   const entityFootprint = id => entities.get(id).flatMap(mesh => footprintOf(mesh, 80));
   const decide = object => {
     if (!object.name.startsWith('URB_') || object.name.startsWith('URB_brand_') || object.name.startsWith('URB_campoB_')) return null;
-    if (/^URB_terrain/.test(object.name)) return null;
+    if (/^URB_terrain/.test(object.name) || /^URB_pilot_/.test(object.name)) return null;
     const id = entityOf(object.name);
     const { zone, distance } = classifyUrban(object.name, id ? entityFootprint(id) : footprintOf(object), hull, config);
     if (zone === 'EXCLUDED') { report.excluded.push({ name: object.name, distance: +distance.toFixed(1) }); return { action: 'drop', zone, distance }; }

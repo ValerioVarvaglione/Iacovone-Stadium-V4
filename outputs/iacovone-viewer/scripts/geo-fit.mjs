@@ -42,7 +42,7 @@ function fitRotation(P) {
 export async function registerContext(doc) {
   const pairs = [];
   for (const f of GEO.features) {
-    const n = findNode(doc, `URB_building_${featureId(f)}`);
+    const n = findNode(doc, `URB_building_${featureId(f)}`) ?? findNode(doc, `URB_pilot_${featureId(f)}_LOD2`);      // V9 pilot/extension buildings: same verified OSM footprint
     if (n && f.properties.building && f.geometry.type === 'Polygon') { const c = centroidXYZ(n); pairs.push({ id: featureId(f), a: enuCentroid(f), b: [c[0], -c[2]] }); }
   }
   const fit = fitRotation(pairs);

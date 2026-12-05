@@ -7,7 +7,7 @@ export function batchUrban(root,scene,options={}){
   root.updateMatrixWorld(true);
   root.traverse(object=>{
     if(!object.isMesh||!object.name.startsWith('URB_'))return;
-    if(object.name.startsWith('URB_brand_')){remaining.push(object);return}
+    if(object.name.startsWith('URB_brand_')||object.name.startsWith('URB_pilot_')){remaining.push(object);return}      // pilots keep their own LOD levels (src/lod-pilot.js)
     if(options.decide){const verdict=options.decide(object);if(verdict&&verdict.action==='drop'){object.visible=false;dropped.push({name:object.name,...verdict});return}}
     const material=object.material;
     if(Array.isArray(material)||!material)return;

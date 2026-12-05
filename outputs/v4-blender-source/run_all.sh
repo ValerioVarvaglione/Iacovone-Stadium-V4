@@ -20,6 +20,8 @@ $B -b --python stage13_ground_v7.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage14_ground_v9.py | grep -E "^JSON|Error|Traceback" || true
 ../../work/venv-geo/bin/python terrain_geometry_v9.py | grep -E "^TERRAIN|Error|Traceback" || true
 $B -b --python stage15_terrain_v9.py | grep -E "^JSON|Error|Traceback" || true
+# V9 building pilot + extension (needs work/v9 footprints: extract_footprints_v9.py output is frozen in v9_data/footprints.json, atlas in pbr/)
+$B -b --python stage16_building_pilot_v9.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage8_semantic_categories.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage3_export.py  | grep -E 'EXPORTED|Error|Traceback' || true
 (cd ../../outputs/iacovone-viewer && node scripts/optimize-v4.mjs ../iacovone-v4-professional.glb ../iacovone-v4-professional-web.glb | tail -1)

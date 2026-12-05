@@ -39,13 +39,21 @@ for (const texture of doc.getRoot().listTextures()) {
 }
 for (const mesh of doc.getRoot().listMeshes()) for (const prim of mesh.listPrimitives()) {
   const color = prim.getAttribute('COLOR_0');
-  if (color && color.getComponentType() === 5126) {
-    const n = color.getCount(), src = color.getArray(), size = color.getElementSize(), out = new Uint8Array(n * 4);
-    for (let i = 0; i < n; i++) { for (let k = 0; k < 4; k++) out[i * 4 + k] = Math.round(Math.min(1, Math.max(0, k < size ? src[i * size + k] : 1)) * 255); }
+  if (color && (color.getComponentType() === 5126 || (color.getComponentType() === 5123 && color.getNormalized()))) {   // float32 or normalised uint16 (Blender 4.5 writes the latter) -> normalised uint8
+    const n = color.getCount(), src = color.getArray(), size = color.getElementSize(), out = new Uint8Array(n * 4), scale = color.getComponentType() === 5123 ? 1 / 65535 : 1;
+    for (let i = 0; i < n; i++) { for (let k = 0; k < 4; k++) out[i * 4 + k] = Math.round(Math.min(1, Math.max(0, k < size ? src[i * size + k] * scale : 1)) * 255); }
     prim.setAttribute('COLOR_0', doc.createAccessor().setType('VEC4').setArray(out).setNormalized(true).setBuffer(color.getBuffer())); stats.colorAttributes++;
   }
 }
 await doc.transform(prune({keepSolidTextures: true}), unweld(), tangents({generateTangents}), weld());
+// V9 payload: the building pilot is far from the camera (LOD0 >= 150 m of facade detail at most): its tiny atlas normal map is shaded with screen-space derivatives (three.js does this when no TANGENT is present), which saves 4 B per vertex
+let tangentsDropped = 0;
+for (const node of doc.getRoot().listNodes()) {
+  if (!/^URB_pilot_/.test(node.getName()) || !node.getMesh()) continue;
+  for (const prim of node.getMesh().listPrimitives()) { const t = prim.getAttribute('TANGENT'); if (t) { prim.setAttribute('TANGENT', null); tangentsDropped++; } }
+}
+await doc.transform(prune({keepSolidTextures: true}));
+stats.pilotTangentsDropped = tangentsDropped;
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method: EXTMeshoptCompression.EncoderMethod.FILTER});
 await io.write(output, doc);
 const after = getBounds((await io.read(output)).getRoot().listScenes()[0]);
