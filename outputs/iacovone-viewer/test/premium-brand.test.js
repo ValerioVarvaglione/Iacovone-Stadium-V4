@@ -39,13 +39,15 @@ test('cambiare tema cambia solo le variabili CSS, con le stesse chiavi', () => {
   const a = themeVariables(taranto), b = themeVariables(neutral);
   assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort());
   assert.notEqual(a['--color-primary'], b['--color-primary']);
-  assert.equal(a['--color-primary'], '#980719');
+  assert.equal(a['--color-primary'], '#2569b2', 'il primario (CTA) è il blu istituzionale');
+  assert.equal(a['--color-identity'], '#980719', 'il rosso resta solo come accento di identità');
   assert.equal(resolveTheme('inesistente').id, 'taranto', 'tema sconosciuto → predefinito');
   assert.equal(resolveTheme('neutral').id, 'neutral');
 });
 
 test('i colori del Taranto sono quelli misurati sul sito del club e il CTA è tinta unita', () => {
-  assert.deepEqual([taranto.colors.primary, taranto.colors.secondary, taranto.colors.accent, taranto.colors.background], ['#980719', '#122f4e', '#2569b2', '#0e263e']);
+  assert.deepEqual([taranto.colors.primary, taranto.colors.identity, taranto.colors.secondary, taranto.colors.accent, taranto.colors.background], ['#2569b2', '#980719', '#122f4e', '#2569b2', '#0e263e']);
+  assert.notEqual(taranto.colors.primary.toLowerCase(), taranto.colors.identity.toLowerCase(), 'il pulsante primario non è rosso');
   const vars = themeVariables(taranto);
   assert.equal(vars['--cta-bg'], taranto.colors.primary);
   assert.ok(!/gradient/.test(JSON.stringify(vars)));

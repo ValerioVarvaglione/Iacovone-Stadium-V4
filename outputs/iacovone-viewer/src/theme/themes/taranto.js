@@ -11,22 +11,31 @@ export default {
     name: 'SS Taranto Calcio',
     short: 'Taranto',
     crest: {
-      // The new crest ("Stemma 6", chosen by the supporters' vote that closed on 22 Aug 2025) is NOT bundled: the club has not published a file with a usage licence.
-      // `src` stays null and `authorised` false, so the public build draws the neutral placeholder below. Never the previous crest, never recoloured or deformed.
+      // OFFICIAL asset (found with DevTools on https://www.sstarantocalcio.it/ : the header <img>), see docs/CLUB_BRAND_AUDIT.md §Stemma:
+      //   https://slyvi-tstorage.slyvi.it/tli_2180419401473_6be02649a3d0e5dfc732355e3653502eaece1ebb_1759343253878949.png  (PNG, RGBA, 300 × 399 px, 32.6 kB, last-modified 2025-10-01)
+      // The user authorised it for their PRIVATE LOCAL preview only. The file is therefore NOT in the repository: it lives in the gitignored folder `private/`
+      // (served at /private/taranto-crest.png by `npm run dev` and by Avvia-Iacovone-Premium-Brand.command). A public build has no such file, the <img> fails to load
+      // and the neutral placeholder is drawn instead. `authorised: true` (= the file is committed and cleared for public use) is deliberately NOT set.
+      // Never redrawn, recoloured or stretched; ?crest=0 forces the placeholder.
       src: null,
       authorised: false,
+      privatePreview: 'private/taranto-crest.png',
+      natural: [300, 399],
       monogram: 'T',
-      alt: 'Segnaposto dello stemma del club',
+      alt: 'Stemma SS Taranto Calcio',
+      placeholderAlt: 'Segnaposto dello stemma del club',
       placements: ['header', 'loading', 'summary'],
-      source: 'https://www.sstarantocalcio.it/news/458602483206/ss-taranto-calcio-chiusa-la-consultazione-online-ecco-il-nuovo-logo-scelto-dai-tifosi',
+      source: 'https://www.sstarantocalcio.it/',
+      newsSource: 'https://www.sstarantocalcio.it/news/458602483206/ss-taranto-calcio-chiusa-la-consultazione-online-ecco-il-nuovo-logo-scelto-dai-tifosi',
     },
   },
   stadium: { name: 'Stadio Iacovone', line1: 'Stadio', line2: 'Iacovone', city: 'Taranto' },
   notice: 'Concept visivo non ufficiale',
   colors: {
-    primary: '#980719',        // CTA, selection (club --secondary_color)
+    primary: '#2569b2',        // primary CTA: the club's institutional blue (club --border_color), solid, no gradient
+    identity: '#980719',       // the club red: identity accent only (progress, badges, selection accents, never a primary button) (club --secondary_color)
     secondary: '#122f4e',      // app bar, headings on light surfaces (club --primary_color)
-    accent: '#2569b2',         // links, available seats, focus ring (club --border_color)
+    accent: '#2569b2',         // links, available seats, focus ring (same blue as primary in this theme, kept as a separate token)
     background: '#0e263e',     // loading screen, canvas backdrop (club --tertiary_color)
     surface: '#ffffff',
     onSurface: '#0e263e',

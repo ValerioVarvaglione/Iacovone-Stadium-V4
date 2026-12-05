@@ -10,7 +10,8 @@
 
 :root {
   /* Layer 1 — theme defaults (Taranto) */
-  --color-primary: #980719;
+  --color-primary: #2569b2;
+  --color-identity: #980719;
   --color-secondary: #122f4e;
   --color-accent: #2569b2;
   --color-bg: #0e263e;

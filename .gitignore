@@ -7,3 +7,8 @@ work/
 
 # third-party reference thumbnails (rights belong to their authors): keep local only
 docs/reference-board/thumbs/
+
+# PRIVATE preview assets / third-party captures: local only, never committed to a public branch
+outputs/iacovone-viewer/private/
+outputs/iacovone-viewer/dist-premium/private/
+docs/premium/brand-comparison/official/
