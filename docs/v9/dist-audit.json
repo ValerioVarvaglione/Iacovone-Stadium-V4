@@ -1,0 +1,80 @@
+{
+  "dist": "/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/dist-pages",
+  "files": 19,
+  "totalBytes": 15350953,
+  "transferEstimateBytes": 14629381,
+  "byType": {
+    "": 0,
+    ".woff2": 144640,
+    ".css": 28993,
+    ".js": 949009,
+    ".hdr": 1183701,
+    ".glb": 9406488,
+    ".html": 21986,
+    ".jpg": 3616136
+  },
+  "biggest": [
+    {
+      "path": "iacovone-v4-professional-web.glb",
+      "bytes": 9406488
+    },
+    {
+      "path": "hdri/sky_day_1k.hdr",
+      "bytes": 1183701
+    },
+    {
+      "path": "textures/plaster_normal.jpg",
+      "bytes": 900461
+    },
+    {
+      "path": "assets/scene-3d-0hVLkn5H.js",
+      "bytes": 897238
+    },
+    {
+      "path": "textures/plaster_diffuse.jpg",
+      "bytes": 686726
+    },
+    {
+      "path": "textures/asphalt_diffuse.jpg",
+      "bytes": 635143
+    }
+  ],
+  "duplicates": [],
+  "glbFiles": [
+    {
+      "path": "iacovone-v4-professional-web.glb",
+      "bytes": 9406488
+    }
+  ],
+  "glbReferencedInCode": [
+    "${cc}iacovone-v4-professional-web.glb"
+  ],
+  "fonts": [
+    {
+      "file": "assets/InterVariable-subset-BEj7YJOv.woff2",
+      "bytes": 99732
+    },
+    {
+      "file": "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+      "bytes": 22444
+    },
+    {
+      "file": "assets/barlow-condensed-latin-800-normal-BKzMuPgK.woff2",
+      "bytes": 22464
+    }
+  ],
+  "forbiddenCodeFound": {
+    "babylon": false,
+    "webgpuRenderer": false,
+    "ktx2": false,
+    "tsl": false,
+    "gltfValidator": false,
+    "labImport": false
+  },
+  "privateOrCrestFiles": [],
+  "absolutePathsInHtml": [],
+  "absolutePathsInJs": [],
+  "noJekyll": true,
+  "note": "absolutePathsInJs lists default fallbacks of import.meta.env.BASE_URL (the Pages build sets BASE_URL to ./); GLTFLoader contains the word KTX2Loader but no transcoder is shipped",
+  "ok": true
+}

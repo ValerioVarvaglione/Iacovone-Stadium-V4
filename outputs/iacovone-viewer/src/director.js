@@ -4,6 +4,9 @@ export const ease = {
   inOutCubic: t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
   inOutQuart: t => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2),
   outCubic: t => 1 - Math.pow(1 - t, 3),
+  /* Cinematic reveal: the camera is already gliding on the first frame (slope 0.65 of the mean speed, no stall), peaks mid-way and ends at rest
+     with a long, soft deceleration. C1-continuous: no jerk at either end. */
+  reveal: t => speedProfile(t, 0.65),
 };
 
 /*

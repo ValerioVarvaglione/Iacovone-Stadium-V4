@@ -1,0 +1,125 @@
+{
+  "schema": "iacovone-tod-probe/1",
+  "date": "2026-12-05T16:22:11.951Z",
+  "emulated": {
+    "mobile": false
+  },
+  "results": [
+    {
+      "view": "explore",
+      "direction": "day->night",
+      "frames": 80,
+      "p50": 16.7,
+      "p95": 17.5,
+      "p99": 17.7,
+      "max": 17.7,
+      "cpuP50": 1.5,
+      "cpuMax": 6.2,
+      "newProgramsTotal": 0,
+      "programsRange": [
+        36,
+        36
+      ],
+      "shadowUpdatesEveryFrame": 0,
+      "flaggedFrames": []
+    },
+    {
+      "view": "explore",
+      "direction": "night->day",
+      "frames": 80,
+      "p50": 16.7,
+      "p95": 17.6,
+      "p99": 17.9,
+      "max": 18.2,
+      "cpuP50": 2.2,
+      "cpuMax": 3.6,
+      "newProgramsTotal": 0,
+      "programsRange": [
+        36,
+        36
+      ],
+      "shadowUpdatesEveryFrame": 0,
+      "flaggedFrames": []
+    },
+    {
+      "view": "sector",
+      "direction": "day->night",
+      "frames": 80,
+      "p50": 16.7,
+      "p95": 17.4,
+      "p99": 17.6,
+      "max": 17.7,
+      "cpuP50": 0.9,
+      "cpuMax": 2.3,
+      "newProgramsTotal": 0,
+      "programsRange": [
+        36,
+        36
+      ],
+      "shadowUpdatesEveryFrame": 0,
+      "flaggedFrames": []
+    },
+    {
+      "view": "sector",
+      "direction": "night->day",
+      "frames": 80,
+      "p50": 16.7,
+      "p95": 17.4,
+      "p99": 17.7,
+      "max": 17.8,
+      "cpuP50": 1.2,
+      "cpuMax": 4.1,
+      "newProgramsTotal": 0,
+      "programsRange": [
+        36,
+        36
+      ],
+      "shadowUpdatesEveryFrame": 0,
+      "flaggedFrames": []
+    },
+    {
+      "view": "immersive",
+      "direction": "day->night",
+      "frames": 79,
+      "p50": 16.6,
+      "p95": 17.5,
+      "p99": 20.3,
+      "max": 45.1,
+      "cpuP50": 2.1,
+      "cpuMax": 3.2,
+      "newProgramsTotal": 0,
+      "programsRange": [
+        38,
+        38
+      ],
+      "shadowUpdatesEveryFrame": 0,
+      "flaggedFrames": [
+        {
+          "i": 3,
+          "tod": 0.12,
+          "interval": 45.1,
+          "cpu": 1.9,
+          "newPrograms": 0
+        }
+      ]
+    },
+    {
+      "view": "immersive",
+      "direction": "night->day",
+      "frames": 80,
+      "p50": 16.6,
+      "p95": 17.5,
+      "p99": 17.7,
+      "max": 17.8,
+      "cpuP50": 1.1,
+      "cpuMax": 5,
+      "newProgramsTotal": 0,
+      "programsRange": [
+        38,
+        38
+      ],
+      "shadowUpdatesEveryFrame": 0,
+      "flaggedFrames": []
+    }
+  ]
+}

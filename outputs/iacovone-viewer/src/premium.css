@@ -281,7 +281,7 @@ svg { flex: none; }
 #info .btn { width: 100%; }
 
 /* Loading screen: one sober linear gradient in the institutional navy tones (no glow, no blur, no heavy shadow) */
-.intro { position: absolute; inset: 0; z-index: var(--z-intro); display: grid; place-items: center; text-align: center; background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-bg) 100%); color: #fff; transition: opacity 900ms ease, visibility 0s linear 900ms; }
+.intro { position: absolute; inset: 0; z-index: var(--z-intro); display: grid; place-items: center; text-align: center; background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-bg) 100%); color: #fff; will-change: opacity; transition: opacity 520ms ease, visibility 0s linear 520ms; }
 .intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
 .intro-inner { padding: var(--space-5); display: flex; flex-direction: column; align-items: center; }
 .intro .eyebrow { color: rgb(255 255 255 / 0.8); margin-bottom: var(--space-2); }

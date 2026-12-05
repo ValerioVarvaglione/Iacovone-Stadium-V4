@@ -1,0 +1,155 @@
+{
+  "url": "http://127.0.0.1:8790/Iacovone-Stadium-V4/?debug=1",
+  "date": "2026-12-05T16:28:32.628Z",
+  "emulated": {
+    "mobile": false
+  },
+  "loaded": true,
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8790/Iacovone-Stadium-V4/private/taranto-crest.png",
+      "status": 404
+    },
+    {
+      "url": "http://127.0.0.1:8790/favicon.ico",
+      "status": 404
+    }
+  ],
+  "consoleErrors": [],
+  "requests": 51,
+  "transferredBytes": 11881719,
+  "crestRequests": [
+    {
+      "url": "http://127.0.0.1:8790/Iacovone-Stadium-V4/private/taranto-crest.png",
+      "status": 404
+    }
+  ],
+  "introReport": {
+    "interrupted": false,
+    "durationMs": 3808,
+    "plannedMs": 3800,
+    "frames": 228,
+    "p50": 16.7,
+    "p95": 17.5,
+    "p99": 17.9,
+    "max": 53.5,
+    "arc": "desktop"
+  },
+  "panelHidden": false,
+  "panelText": "WebGL2 (webgl) · richiesto auto\nApple, ANGLE Metal Renderer: Apple M1, Unsp…\nfps 60.0 · frame p50 16.7 / p95 17.6 ms\ndraw 108 · tri 289.460 · cpu 1.9 ms\ndpr 1 · MEDIUM · explore · geo 104 · tex 60\nmemoria JS 62.6 MB",
+  "report": {
+    "schema": "iacovone-debug-report/1",
+    "generatedAt": "2026-12-05T16:28:32.624Z",
+    "page": "http://127.0.0.1:8790/Iacovone-Stadium-V4/",
+    "device": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "viewport": [
+        1440,
+        900
+      ],
+      "devicePixelRatio": 1,
+      "deviceMemory": 8,
+      "hardwareConcurrency": 8,
+      "coarsePointer": false,
+      "reducedMotion": false
+    },
+    "renderer": {
+      "requested": "auto",
+      "active": "webgl",
+      "backend": "WebGL2",
+      "reason": "auto: WebGL2 is the production backend",
+      "hasWebGPU": true,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "contextLosses": 0,
+      "contextRestored": 0
+    },
+    "quality": {
+      "choice": "AUTO",
+      "profile": "MEDIUM",
+      "dpr": 1,
+      "governorLog": []
+    },
+    "frame": {
+      "samples": 180,
+      "p50": 16.7,
+      "p95": 17.6,
+      "p99": 17.9,
+      "fps": 60,
+      "cpuP50": 1.9
+    },
+    "scene": {
+      "step": "explore",
+      "camera": "explore",
+      "drawCalls": 108,
+      "triangles": 289460,
+      "geometries": 104,
+      "textures": 60,
+      "programs": 36,
+      "seatInstances": 15512,
+      "seatDetail": "MEDIUM",
+      "seatLevels": [
+        0,
+        0,
+        15512
+      ],
+      "pilotLod": {
+        "397709786": 2,
+        "397710526": 0,
+        "397710706": 1,
+        "397711233": 1,
+        "397711532": 1,
+        "397711550": 1,
+        "397712202": 1,
+        "397712252": 1
+      }
+    },
+    "memory": {
+      "usedJSHeapMB": 62.69,
+      "totalJSHeapMB": 86.89
+    },
+    "loading": {
+      "glbLoadMs": 231.90000009536743
+    },
+    "intro": {
+      "interrupted": false,
+      "durationMs": 3808,
+      "plannedMs": 3800,
+      "frames": 228,
+      "p50": 16.7,
+      "p95": 17.5,
+      "p99": 17.9,
+      "max": 53.5,
+      "arc": "desktop"
+    },
+    "longTasks": [
+      {
+        "at": 452,
+        "ms": 114
+      },
+      {
+        "at": 672,
+        "ms": 52
+      },
+      {
+        "at": 773,
+        "ms": 217
+      },
+      {
+        "at": 991,
+        "ms": 279
+      }
+    ],
+    "note": "Measured on the device that produced it. Not sent anywhere: copied to the clipboard only."
+  },
+  "crestImg": null,
+  "crestImgVisible": null,
+  "glbEntries": [
+    {
+      "url": "http://127.0.0.1:8790/Iacovone-Stadium-V4/iacovone-v4-professional-web.glb",
+      "transfer": 9406788,
+      "decoded": 9406488
+    }
+  ],
+  "title": "Stadio Iacovone — Anteprima biglietti · SS Taranto Calcio",
+  "version": null
+}

@@ -41,5 +41,6 @@ test('P1: cordoli e marciapiedi lungo le strade attive (stimati) — V9: ricostr
 test('P1: hero cinematica e orbita limitata (fonte)', () => {
   const main = src('scene-3d.js');
   assert.match(main, /maxDistance: 470/); assert.match(main, /maxPolarAngle: Math\.PI \* 0\.42/);
-  assert.match(main, /dir = \(portrait\(\) \? V\(-95, 105, -210\) : V\(-120, 105, -215\)\)/);
+  // V9 intro: the same hero direction vectors now live in heroDirection() (shared by the hero and the intro arc); the values are unchanged
+  assert.match(main, /heroDirection = \(\) => \(portrait\(\) \? V\(-95, 105, -210\) : V\(-120, 105, -215\)\)/);
 });

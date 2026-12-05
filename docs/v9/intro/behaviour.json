@@ -1,0 +1,98 @@
+{
+  "schema": "iacovone-intro-behaviour/1",
+  "date": "2026-12-05T16:23:58.512Z",
+  "base": "http://127.0.0.1:8767/",
+  "results": {
+    "mouse-interrupts-intro": {
+      "ok": true,
+      "before": true,
+      "after": false
+    },
+    "camera-holds-after-interrupt": {
+      "ok": true,
+      "jumpMetres": 0,
+      "driftAfterMs400": 0
+    },
+    "interrupt-recorded": {
+      "ok": true,
+      "rep": {
+        "interrupted": true,
+        "durationMs": 1525,
+        "plannedMs": 3800,
+        "frames": 91,
+        "p50": 16.7,
+        "p95": 17.5,
+        "p99": 18.4,
+        "max": 18.4,
+        "arc": "desktop"
+      }
+    },
+    "manual-orbit-after-interrupt": {
+      "ok": true,
+      "movedMetres": 348.7
+    },
+    "wheel-interrupts-intro": {
+      "ok": true,
+      "intro": false
+    },
+    "touch-interrupts-intro-mobile": {
+      "ok": true,
+      "intro": false
+    },
+    "sector-selection-mid-intro": {
+      "ok": true,
+      "step": "sector",
+      "intro": false,
+      "travelling": true
+    },
+    "return-explore-does-not-replay-intro": {
+      "ok": true,
+      "intro": false
+    },
+    "render-on-demand-after-return (no auto-rotate)": {
+      "ok": true,
+      "framesIn2500ms": 0
+    },
+    "intro-report-unchanged-after-return": {
+      "ok": true,
+      "rep": {
+        "interrupted": true,
+        "durationMs": 1315,
+        "plannedMs": 3800,
+        "frames": 79,
+        "p50": 16.7,
+        "p95": 17.5,
+        "p99": 17.7,
+        "max": 17.7,
+        "arc": "desktop"
+      }
+    },
+    "intro-ends-on-hero-pose": {
+      "ok": true,
+      "metresFromHero": 0.04
+    },
+    "no-auto-rotation-0-idle-frames-after-intro": {
+      "ok": true,
+      "framesIn3s": 0
+    },
+    "intro-duration-3-4s": {
+      "ok": true,
+      "rep": {
+        "interrupted": false,
+        "durationMs": 3805,
+        "plannedMs": 3800,
+        "frames": 229,
+        "p50": 16.7,
+        "p95": 17.5,
+        "p99": 17.8,
+        "max": 17.9,
+        "arc": "desktop"
+      }
+    },
+    "reduced-motion-skips-intro": {
+      "ok": true,
+      "intro": false,
+      "metresFromHero": 0.04
+    }
+  }
+}

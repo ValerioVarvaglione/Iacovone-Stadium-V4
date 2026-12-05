@@ -142,6 +142,7 @@ const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment
 }
 const roof = [], facade = [], envelopeBase = [], signs = [];   // facade = cladding skin only (fades); envelopeBase = ground-floor plinth/glazing (always drawn)
 const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new THREE.Color();
+const ENV_SWAP = { day: 0.04, night: 1.0 };      // calibrated with scripts/v9/tod-continuity.mjs
 function applyTod() {
   sky.apply(tod);
   sky.horizonColor(scene.fog.color);
@@ -150,7 +151,9 @@ function applyTod() {
   scene.fog.density = lerp(FOG_DAY, FOG_NIGHT, tod);
   const useNight = tod > 0.5;
   if (scene.environment !== (useNight ? envs.night : envs.day)) scene.environment = useNight ? envs.night : envs.day;
-  scene.environmentIntensity = lerp(1.0, 0.8, tod);
+  // V9: the day→night switch of the IBL map used to be a hard cut at tod 0.5 (mean image luminance dropped ~18 % between two consecutive 0.01 steps). Each side now meets
+  // the other at the same lighting energy: the day map (which carries almost all the IBL energy) fades out between tod 0.1 and 0.5 down to ENV_SWAP.day, and the night map starts at ENV_SWAP.night.
+  scene.environmentIntensity = tod <= 0.5 ? lerp(1.0, ENV_SWAP.day, THREE.MathUtils.smoothstep(tod, 0.1, 0.5)) : lerp(ENV_SWAP.night, 0.8, (tod - 0.5) / 0.5);
   hemi.color.set(0xdde7f0).lerp(tmpColor.set(0x3a5a96), tod);
   hemi.groundColor.set(0x9a8f78).lerp(tmpColor.set(0x1a1c2c), tod);
   hemi.intensity = lerp(0.3, 0.55, tod);       // V7: the HDRI carries the sky light by day
@@ -177,7 +180,8 @@ function applyTod() {
   for (const material of grassMaterials) { material.emissive.set(0xcfe0d0); material.emissiveIntensity = lerp(0, 0.06, tod); material.color.setScalar(lerp(1, 0.27, tod)); }   // V7: the pitch atlas is the emissive map, kept low so the floodlights (not a flat glow) shape the night grass
   for (const sign of signs) sign.setNight(tod);
   updateContextTint();
-  shadowDirty = true;
+  // V9: no shadowDirty here. The shadow map depends only on casters and focus (the sun never moves), not on the time of day: re-rendering it on every frame of the
+  // transition (80 of 80 frames measured) was the avoidable cost behind the stutter on slow GPUs.
 }
 
 /* ───────────────────────── scene state ───────────────────────── */
@@ -249,16 +253,40 @@ function fitHero(target, dir, fov0) {
   const shift = right.multiplyScalar(e.cx * tan * (W / H) * hi).addScaledVector(up, e.cy * tan * hi);
   return { distance: hi, fov, shift };
 }
-function heroShot() {
+/* Hero direction as (azimuth, elevation). Azimuth is measured from the -z axis (Tribuna Ovest, the façade with the sign) towards -x. */
+const heroDirection = () => (portrait() ? V(-95, 105, -210) : V(-120, 105, -215)).normalize();
+const heroAngles = () => { const d = heroDirection(); return { az: Math.atan2(-d.x, -d.z), el: Math.asin(d.y) }; };
+const directionFrom = (az, el) => V(-Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+/* `pose` (V9 intro) offsets the hero: { az, el } absolute angles in radians and `scale` multiplying the solved distance. The stadium is always fitted
+   by the same solver, so every pose of the intro keeps the whole structure inside the area the UI leaves free. */
+function heroShot(pose = null) {
   // V7 live review: cinematic three-quarter aerial on the west/north-west diagonal (sign readable, orientation unchanged) at ~23° elevation. V9: distance and lens solved by fitHero().
-  let fov = portrait() ? 50 : 36; const target = V(0, 6, 0), dir = (portrait() ? V(-95, 105, -210) : V(-120, 105, -215)).normalize();
+  let fov = portrait() ? 50 : 36; const target = V(0, 6, 0), dir = pose ? directionFrom(pose.az, pose.el) : heroDirection();
   let distance;
   const solved = fitHero(target, dir, fov);
   let shift = null;
   if (solved) ({ distance, fov, shift } = solved);
   else { const widen = 1 + 0.8 * panelFraction(); distance = portrait() ? Math.min(Math.max(fitDistance(86, fov) * 1.24, 200), 470) : Math.min(Math.max(290 * (1.6 / camera.aspect) * widen, 235), 430); }
+  const scale = pose?.scale ?? 1;
+  distance *= scale; if (shift) shift.multiplyScalar(scale);            // recentring offset is proportional to the distance
   const centre = shift ? target.clone().add(shift) : target;
   return compose({ position: centre.clone().addScaledVector(dir, distance), target: centre, fov });
+}
+/* ───── V9 cinematic intro: ONE sequence (replaces the 5.2 s flight from 650 m and the 7 s auto-rotation) ─────
+   The stadium is the subject from the first frame: the camera starts LOW and CLOSE on the façade with the sign (about 77 % of the free width on desktop),
+   drifts along a short orbital arc towards the hero azimuth while climbing a few degrees and gliding in, and comes to rest exactly on the hero shot.
+   Every pose is solved by the hero solver, so the whole structure stays in frame and clear of the UI. Desktop and phones have their own arcs. */
+const rad = THREE.MathUtils.degToRad;
+const INTRO_ARCS = {
+  desktop: { az0: rad(-6), el0: rad(15), scale0: 1.2, duration: 3.8 },     // landscape: wide, low reveal, 35° of orbit, +8° of elevation, 20 % dolly
+  phone: { az0: rad(6), el0: rad(19), scale0: 1.12, duration: 3.0 },         // portrait: shorter, 18° of orbit, +6° of elevation, 12 % dolly
+};
+const CAMERA_FLOOR = 30;                                                     // metres above the ground: collision guard (the planned arc stays above ~80 m)
+function introPlan() {
+  const arc = portrait() ? INTRO_ARCS.phone : INTRO_ARCS.desktop, end = heroAngles();
+  const poseAt = u => heroShot({ az: THREE.MathUtils.lerp(arc.az0, end.az, u), el: THREE.MathUtils.lerp(arc.el0, end.el, u), scale: THREE.MathUtils.lerp(arc.scale0, 1, u) * (1 + 0.05 * Math.sin(Math.PI * u)) });   // +5 % bulge mid-arc: a diagonal view of the rectangle is wider than either end pose
+  const shots = [poseAt(0), poseAt(0.34), poseAt(0.67), poseAt(1)];
+  return { duration: arc.duration, start: shots[0], via: shots.slice(1, 3), end: shots[3], arc };
 }
 function overviewShot() {
   const fov = portrait() ? 50 : 40, dir = V(0, 1.0, 0.64).normalize(), target = V(0, 2, 0);   // V6: ~57° elevation (was 35°) so every stand reads from above, not as a foreshortened strip
@@ -378,7 +406,7 @@ function go(next, opts = {}) {
     position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: 0.7, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
     onDone() {
       travel = null;
-      if (toKey === 'explore') { lod = 'OVERVIEW'; setSeatLOD(lod, profile); updateContextVisibility(); autoRotateUntil = reduced ? 0 : performance.now() + 7000; }
+      if (toKey === 'explore') { lod = 'OVERVIEW'; setSeatLOD(lod, profile); updateContextVisibility(); autoRotateUntil = 0; }
       applyConstraints(toKey);
       if (toKey === 'eye') setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
       controls.enabled = true; shadowDirty = true; requestRender();
@@ -518,7 +546,7 @@ function requestRender() { if (!frameQueued) { frameQueued = true; requestAnimat
 function renderFrame(now) {
   frameQueued = false;
   const t0 = performance.now(), dt = Math.min(0.1, (now - lastTime) / 1000); lastTime = now;
-  if (lastFrame !== null && t0 - lastFrame < 200 && !document.hidden) { pushLimited(frameIntervals, t0 - lastFrame); governor?.observe(t0 - lastFrame); }
+  if (lastFrame !== null && t0 - lastFrame < 200 && !document.hidden) { pushLimited(frameIntervals, t0 - lastFrame); governor?.observe(t0 - lastFrame); if (introRunning) introIntervals.push(t0 - lastFrame); }
   lastFrame = t0;
   let active = director.update(now);
   const flying = director.active;
@@ -557,27 +585,53 @@ function adaptResolution() {
 }
 
 /* ───────────────────────── intro ───────────────────────── */
-let introStarted = false;
-function introSkip() { if (!introDone) { introDone = true; host.hideIntro(); } }
+let introStarted = false, introRunning = false, introT0 = 0, introIntervals = [], introReport = null, introPlanned = null;
+function introSkip() { if (!introDone) { introDone = true; host.hideIntro(); } if (introRunning) endIntro(true); }
 function skipIntro() { if (loaded) { director.cancel(); const hero = heroShot(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix(); finishIntro(true); } }
+const INTRO_INPUTS = ['pointerdown', 'wheel', 'touchstart'];
+/* The user can stop the sequence at once by touching, dragging or scrolling the 3D view (UI buttons use go(), which blends into its own flight). */
+function interruptIntro() {
+  if (!introRunning) return;
+  // keep the camera exactly where it is: the orbit pivot becomes the point straight ahead at the current distance to the target
+  const distance = Math.max(80, camera.position.distanceTo(controls.target));
+  controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(V()), distance);
+  director.cancel(); finishIntro(true);
+}
+function endIntro(interrupted) {
+  if (!introRunning) return;
+  introRunning = false;
+  for (const name of INTRO_INPUTS) renderer.domElement.removeEventListener(name, interruptIntro);
+  const iv = introIntervals.filter(v => v < 200);
+  introReport = { interrupted, durationMs: Math.round(performance.now() - introT0), plannedMs: Math.round((introPlanned?.duration ?? 0) * 1000), frames: iv.length,
+    p50: percentile(iv, 0.5), p95: percentile(iv, 0.95), p99: percentile(iv, 0.99), max: iv.length ? Math.max(...iv) : null, arc: portrait() ? 'phone' : 'desktop' };
+  for (const key of ['p50', 'p95', 'p99', 'max']) if (introReport[key] != null) introReport[key] = +introReport[key].toFixed(2);
+}
 async function maybeFinishIntro() {
   if (introStarted || !loaded || renderedFrames < 3) return;
   introStarted = true;
   try { await document.fonts.ready; } catch { /* fonts optional */ }
   const hero = heroShot();
-  const startShot = { position: V(-430, 250, 430), target: V(0, 0, 0), fov: 30 };
   if (params.get('intro') === '0' || reduced) { director.cancel(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix(); finishIntro(true); return; }
-  camera.position.copy(startShot.position); controls.target.copy(startShot.target); camera.fov = startShot.fov; camera.updateProjectionMatrix();
+  const plan = introPlan(); introPlanned = plan;
+  // Warm-up behind the institutional loader: draw the start, middle and end poses once, so textures, programs and buffers are on the GPU before anything moves.
+  for (const shot of [plan.end, ...plan.via, plan.start]) { camera.position.copy(shot.position); controls.target.copy(shot.target); camera.fov = shot.fov; camera.updateProjectionMatrix(); camera.lookAt(shot.target);
+    if (pilotLod?.update(camera.position)) updateContextVisibility();      // building LODs of that pose are selected and drawn now, not on the first moving frame
+    renderer.render(scene, camera); }
+  camera.lookAt(plan.start.target);                                      // the take-off orientation must be the start framing (the old intro kept the hero orientation)
   host.hideIntro(); introDone = true;
-  controls.enabled = false;
-  director.fly({ position: hero.position, target: hero.target, fov: hero.fov, duration: 5.2, easing: ease.inOutCubic, lead: 0.12,
-    via: [V(-330, 160, 170), V(-250, 105, -70)], onDone() { finishIntro(false); } });
+  controls.enabled = false; introRunning = true; introT0 = performance.now(); introIntervals = []; lastFrame = null;
+  for (const name of INTRO_INPUTS) renderer.domElement.addEventListener(name, interruptIntro, { passive: true });
+  director.fly({ position: plan.end.position, target: plan.end.target, fov: plan.end.fov, duration: plan.duration, easing: ease.reveal, lead: 0.1,
+    via: plan.via.map(shot => shot.position), targetVia: plan.via.map(shot => shot.target), subject: plan.via[0].target, frame: 0.6,
+    onUpdate() { if (camera.position.y < CAMERA_FLOOR) camera.position.y = CAMERA_FLOOR; },
+    onDone() { finishIntro(false); } });
   requestRender();
 }
 function finishIntro(skipped) {
   introDone = true; introStarted = true; host.hideIntro();
+  endIntro(skipped);
   controls.enabled = true; applyConstraints('explore');
-  autoRotateUntil = reduced ? 0 : performance.now() + 7000;
+  autoRotateUntil = 0;                                                   // V9: no auto-rotation after the intro: the camera rests and the render loop idles (render on demand)
   setTimeout(host.hideHint, 9000);
   requestRender();
 }
@@ -810,7 +864,7 @@ function perfReport() {
     frame: { samples: iv.length, p50: fixed(percentile(iv, 0.5)), p95: fixed(percentile(iv, 0.95)), p99: fixed(percentile(iv, 0.99)), fps: fixed(d.fps), cpuP50: fixed(d.cpuMs) },
     scene: { step, camera: camKey(), drawCalls: d.drawCalls, triangles: d.triangles, geometries: d.geometries, textures: d.textures, programs: renderer.info.programs?.length ?? null, seatInstances: d.seatInstances, seatDetail: d.seatDetail, seatLevels: d.seatLevels, pilotLod: pilotLod?.currentLevels() ?? {} },
     memory: mem ? { usedJSHeapMB: fixed(mem.usedJSHeapSize / 1048576), totalJSHeapMB: fixed(mem.totalJSHeapSize / 1048576) } : null,
-    loading: { glbLoadMs: d.glbLoadMs }, longTasks: longTasks.slice(-20), note: 'Measured on the device that produced it. Not sent anywhere: copied to the clipboard only.' };
+    loading: { glbLoadMs: d.glbLoadMs }, intro: introReport, longTasks: longTasks.slice(-20), note: 'Measured on the device that produced it. Not sent anywhere: copied to the clipboard only.' };
 }
 if (!debugPanel.hidden) {
   const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copia report JSON'; copy.id = 'debug-copy';
@@ -824,18 +878,25 @@ if (!debugPanel.hidden) {
   debugPanel.append(copy); debugPanel.setAttribute('aria-hidden', 'false');
 }
 function publishDebug() {
-  const d = diagnostics(), f = x => (x == null ? '—' : Number(x).toFixed(1));
-  debugText.textContent = `fps ${f(d.fps)} · p95 ${f(d.p95)} ms · cpu ${f(d.cpuMs)} ms\ndraw ${d.drawCalls} · tri ${d.triangles.toLocaleString('it-IT')}\ndpr ${d.dpr} · ${d.profile} · ${d.step}`;
+  const d = diagnostics(), f = x => (x == null ? '—' : Number(x).toFixed(1)), mem = performance.memory;
+  const iv = frameIntervals.filter(v => v < 200), gpu = (rendererReport.gpu ?? '').replace(/^ANGLE \((.*)\)$/, '$1');
+  // V9: everything a phone test needs on one screen. Memory is shown only where the browser exposes it (Chrome/Android: JS heap; iOS Safari does not).
+  debugText.textContent = `${rendererReport.backend} (${rendererReport.active}) · richiesto ${rendererReport.requested}\n${gpu.length > 44 ? `${gpu.slice(0, 43)}…` : gpu || 'GPU n/d'}\n`
+    + `fps ${f(d.fps)} · frame p50 ${f(percentile(iv, 0.5))} / p95 ${f(d.p95)} ms\n`
+    + `draw ${d.drawCalls} · tri ${d.triangles.toLocaleString('it-IT')} · cpu ${f(d.cpuMs)} ms\n`
+    + `dpr ${d.dpr} · ${d.profile} · ${d.step} · geo ${d.geometries} · tex ${d.textures}\n`
+    + `memoria JS ${mem ? `${f(mem.usedJSHeapSize / 1048576)} MB` : 'n/d (non esposta dal browser)'}`;
 }
+if (!debugPanel.hidden) setInterval(() => { if (!document.hidden && loaded) publishDebug(); }, 1000);          // render on demand: the panel must also update while the scene rests
 
 /* Test/benchmark hook. GPU time is measured with a synchronous read-back, so it
    does not depend on requestAnimationFrame (throttled in hidden/occluded panes). */
 const api = {
-  scene, THREE, camera, controls, renderer, director, seats: () => seats, go, state: () => ({ step, sectorFocus, view: seatsView, seat: previewSeat?.id ?? null, loaded, tod, introDone, travelling: director.active, roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov }),
+  scene, THREE, camera, controls, renderer, director, seats: () => seats, go, state: () => ({ step, sectorFocus, view: seatsView, seat: previewSeat?.id ?? null, loaded, tod, introDone, travelling: director.active, roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov, intro: introRunning }),
   diagnostics, report: perfReport, snap: snapFades, finishIntro: () => { introSkip(); finishIntro(true); },
   setTod(t) { todTarget = tod = t; applyTod(); requestRender(); },
   setTodTarget(t) { todTarget = t; requestRender(); },
-  skipIntro,
+  envSwap: ENV_SWAP, skipIntro, introPlan, introReport: () => introReport, interruptIntro,
   pilotLevels: () => pilotLod?.currentLevels() ?? {},
   switchPreviewSeat,
   updateViewOffset,

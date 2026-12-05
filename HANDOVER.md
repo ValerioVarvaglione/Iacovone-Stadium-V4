@@ -1,0 +1,65 @@
+# HANDOVER.md — stato e ripresa del progetto
+
+Scritto alla chiusura della V9 (2026-12-05). Autosufficiente: non serve la conversazione che l'ha prodotto. Regole: `CLAUDE.md`. Cronologia: `PROGRESS.md`. Lavoro aperto: `ROADMAP.md`.
+
+## Stato in una frase
+La V9 è completa, testata (153/153) e **pubblicata** su https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/ con stemma neutro. La V10 non è iniziata e non esistono rami V10.
+
+## Dove sta cosa (verificare sempre con git, i riferimenti qui sotto sono quelli di chiusura)
+```bash
+cd ~/Desktop/Iacovone-Stadium-V4
+git status --short                 # atteso: pulito, salvo outputs/iacovone-viewer/.DS_Store (non tracciato, non committare)
+git describe --tags                # v9-stable sul commit sorgente finale della V9
+git log --oneline -5
+git log origin/gh-pages -1         # commit pubblicato; il messaggio cita il commit sorgente
+```
+- Ramo di lavoro: `milestone/v9-advanced-graphics-performance` (da 7b49ba5 = tag `v9-baseline-premium-mobile`). Altri tag: `v5.1-stable`, `v9-stable`.
+- Build online precedente (con stemma ufficiale): `gh-pages` f7433d8, sorgente 46a8873. La V9 la sostituisce; per tornare indietro serve un push forzato esplicito (`git push origin f7433d8:gh-pages --force-with-lease`), **solo su richiesta del proprietario**.
+- Il ramo sorgente V9 e il tag `v9-stable` risultano **solo locali** (nessun push dei rami sorgente è stato richiesto; `origin` ha solo i rami fino a V7 e `gh-pages`). Pubblicarli è una decisione del proprietario.
+- Non esiste un ramo `main` locale.
+
+## Come riprendere (5 minuti)
+```bash
+cd outputs/iacovone-viewer
+npm install && npm test                        # 153/153
+python3 start_viewer_v9.py                     # http://127.0.0.1:8767/  (stemma ufficiale solo qui, da private/)
+npm run build                                  # dist-premium
+node scripts/v9/build-pages.mjs dist-pages && node scripts/v9/audit-dist.mjs dist-pages ../../docs/v9/dist-audit.json
+```
+Aprire `http://127.0.0.1:8767/?debug=1` per il pannello diagnostico (renderer, backend, GPU, FPS, frame P50/P95, draw call, triangoli, DPR, profilo, memoria JS se misurabile). `window.__iacovone` espone lo stato (`state()`, `introReport()`, `perfReport()`, `skipIntro()`, `setTodTarget()`…) usato dagli script di validazione.
+
+## Che cosa è stato consegnato in V9 (dettagli nei documenti)
+- Ambiente: suolo/strade/marciapiedi/cordoli ricostruiti alla radice, terreno graduato, 8 edifici professionali (pilota + 7, LOD0/1/2, **stimati**), 18 strutture piccole (`docs/V9_ENVIRONMENT_PILOT.md`).
+- Prestazioni: render a richiesta, gestione memoria (0 crescita in 20 cicli), profili e governor adattivo, adattatore renderer, diagnostica (`docs/V9_PERFORMANCE_BASELINE.md`, `V9_MOBILE_COMPATIBILITY.md`).
+- Asset: GLB valido (0 errori Khronos), un solo GLB, nessun duplicato (`docs/V9_ASSET_PIPELINE.md`, `docs/v9/dist-audit.json`).
+- Intro cinematografica 3,8 s / 3,0 s, interrompibile, senza replay (`docs/V9_CINEMATIC_INTRO.md`).
+- Giorno/notte: salto di luminanza a tod 0,5 eliminato; niente passata ombre per frame (`docs/V9_INTEGRATION_AND_DEPLOY.md` §4).
+- Valutati e **non adottati** in produzione: WebGPU, Babylon, KTX2 (`docs/V9_RENDERER_COMPARISON.md`, `V9_ASSET_PIPELINE.md`).
+
+## Decisioni e perché
+| Decisione | Motivo |
+|---|---|
+| Build pubblica con **scudo neutro** | Nessuna autorizzazione scritta del club; il brief V9 chiedeva di verificare e in mancanza usare il placeholder. Il proprietario in precedenza (2026-12-05) aveva scelto di pubblicare lo stemma sotto la propria responsabilità: se lo conferma, vedi ROADMAP P0.1. |
+| WebGL2 in produzione | WebGPU alla pari su questa scena (hero 7,3 vs 7,5 ms), Babylon più lento; copertura browser e rischio. |
+| Nessun KTX2 | ETC1S −0,6 MB ma +0,6 MB di decoder e perdita qualità; UASTC +4,6 MB. |
+| Intro unica e breve, senza rotazione | Brief V9: stadio grande dal primo frame, 3–4 s, niente 360°, interrompibile. |
+| `ENV_SWAP` invece di crossfade fra ambienti | Fix minimo senza nuovi asset; il crossfade completo (e il cielo notturno) sono in ROADMAP P1.4. |
+| gh-pages via worktree separato | Non cambiare ramo nella cartella condivisa. |
+
+## Limiti noti (onesti)
+- **Nessun telefono reale misurato.** «Mobile» = viewport 390×844, DPR 2, touch emulati su GPU Apple M1 reale (ANGLE/Metal), non SwiftShader.
+- Online sparisce lo stemma ufficiale (regressione voluta, vedi sopra).
+- Cielo notturno senza stelle; nessuna finestra illuminata di notte; hero piccola in orizzontale su telefono (844×390); un frame da 33–41 ms nel mobile emulato sotto il loader; un frame da 45 ms mai riprodotto in immersiva notte; favicon 404 (preesistente).
+- Payload gzip +17 % rispetto alla build pre-V9. GLB a ~30 KB dal budget.
+- Altezze e facciate degli 8 edifici pilota: stime. Orientamento: ingresso reale da verificare (audit aperto, non invertire).
+- `npm audit` (solo dev): 4 moderate in strumenti a riga di comando, correzioni non applicate perché comportano rotture.
+
+## Prove (tutte versionate in `docs/v9/`)
+`intro/` (MP4, fotogrammi, confronti prima/dopo, `behaviour.json` 14/14) · `flow/` (percorso UI completo, console senza errori) · `final/` (hero, incroci, strada, orbita 360° a due elevazioni) · `pilot/`, `before/`, `small/` (confronti) · `perf/` (baseline per fase, idle, memoria, `tod-*`) · `dist-audit.json`, `smoke-local-*.json`, `live-smoke-*.json` (build pubblicata).
+
+## Trappole già incontrate
+- I test «di fonte» cercano pattern nel codice (es. `heroDirection = (…)` in `test/v7-live-review.test.js`): rifattorizzando, aggiornare il test con motivazione, non indebolirlo.
+- Per un primo frame deterministico dell'intro usare `introPlan()`; il loader svanisce in 520 ms.
+- Misure di frame: a 60 Hz P50 = 16,7 ms significa «nessun frame perso», non «la GPU impiega 16,7 ms»; il costo reale è la colonna «fermo» (render + `readPixels`).
+- `sed -i` su macOS richiede `''`; usare Python per edit di testo.
+- Comandi lunghi in background; mai `stash`/`reset`/cambio ramo nella cartella condivisa.
