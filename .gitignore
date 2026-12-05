@@ -4,3 +4,6 @@
 work/
 *.log
 *.blend1
+
+# third-party reference thumbnails (rights belong to their authors): keep local only
+docs/reference-board/thumbs/

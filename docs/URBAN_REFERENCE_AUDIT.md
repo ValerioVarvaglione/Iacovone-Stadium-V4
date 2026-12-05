@@ -38,3 +38,6 @@ Nessuna immagine generata con AI è usata come prova; nessuna texture di Google 
 ## Per migliorare la fedeltà (richiede azioni esterne)
 1. Foto di facciata con licenza compatibile (Commons/Mapillary) per i 5–8 edifici più visibili dall'hero, da usare come riferimento per colori e ritmo delle aperture.
 2. Altezze: rilievo o stima fotografica per edificio; oggi sono ipotesi.
+
+## Aggiornamento V7 (2026-12-05)
+Audit completo dei riferimenti e strati ambientali: vedi [V7_REFERENCE_REGISTRY.md](V7_REFERENCE_REGISTRY.md), [V7_URBAN_REFERENCE_BOARD.md](V7_URBAN_REFERENCE_BOARD.md), [V7_ENVIRONMENT_LAYERS.md](V7_ENVIRONMENT_LAYERS.md). Esito invariato: nessuna foto stradale disponibile; facciate PLACEHOLDER, altezze STIMATE.
