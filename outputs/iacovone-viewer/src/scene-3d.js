@@ -956,8 +956,8 @@ camera.aspect = viewport.clientWidth / viewport.clientHeight; camera.updateProje
 camera.position.set(-430, 250, 430); controls.target.set(0, 0, 0);
 applyProfile(); applyTod();
 await MeshoptDecoder.ready;
-// V10: pilot models live in public/v10/ and are selectable with ?glb=<name> in the Vite dev server ONLY (stripped from production builds: one GLB ships).
-const PILOT_GLB = import.meta.env.DEV ? new URLSearchParams(location.search).get('glb') : null;
+// V10: pilot models live in public/v10/ and are selectable with ?glb=<name> in the Vite dev server and in the LAN preview build (VITE_PILOT_PREVIEW=1) ONLY; stripped from the public build (one GLB ships).
+const PILOT_GLB = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') ? new URLSearchParams(location.search).get('glb') : null;
 const MODEL_URL = PILOT_GLB && /^[\w-]+$/.test(PILOT_GLB) ? `${BASE}v10/${PILOT_GLB}-web.glb` : `${BASE}iacovone-v4-professional-web.glb`;
 new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(MODEL_URL, onModel,
   event => { if (event.total) host.onProgress(event.loaded / event.total * 0.9); },

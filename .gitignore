@@ -20,3 +20,4 @@ docs/premium/brand-comparison/compare-*
 # V10 pilot GLBs (reproducible from stage17, dev-only)
 outputs/iacovone-viewer/public/v10/
 work/
+outputs/iacovone-viewer/dist-lan-v10/
