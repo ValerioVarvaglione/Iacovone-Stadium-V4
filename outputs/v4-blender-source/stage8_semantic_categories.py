@@ -6,7 +6,7 @@ and, for everything that hangs from something else, the category of its host (`v
 (no geometric/height threshold is involved: V6 regression "LED screen floating in sector mode" came from a missing host, not from a height).
 Run: blender -b --python stage8_semantic_categories.py   (last stage before the export)"""
 import bpy, json, os, re
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); P = ROOT + '/outputs/iacovone-v4-professional.blend'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); P = os.environ.get('IAC_BLEND', ROOT + '/outputs/iacovone-v4-professional.blend')   # V10: IAC_BLEND lets a pilot run on a copy
 bpy.ops.wm.open_mainfile(filepath=P)
 
 # fine group (v6_group, written by stage4/stage7) → semantic category. envelope_base (ground-floor plinth, glazing, reveal) is load-bearing envelope: STRUCTURE.

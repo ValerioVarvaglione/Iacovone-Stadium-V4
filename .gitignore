@@ -16,3 +16,7 @@ docs/premium/brand-comparison/compare-*
 
 # V10 private reference archive (real photos/videos, derived frames): never committed
 /private/
+
+# V10 pilot GLBs (reproducible from stage17, dev-only)
+outputs/iacovone-viewer/public/v10/
+work/
