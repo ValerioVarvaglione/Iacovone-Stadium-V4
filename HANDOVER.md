@@ -9,11 +9,11 @@ La V9 è completa, testata (153/153) e **pubblicata** su https://valeriovarvagli
 ```bash
 cd ~/Desktop/Iacovone-Stadium-V4
 git status --short                 # atteso: pulito, salvo outputs/iacovone-viewer/.DS_Store (non tracciato, non committare)
-git describe --tags                # v9-stable sul commit sorgente finale della V9
+git rev-parse v9-stable^{commit}   # 242b587 = commit sorgente della build pubblicata (seguito da un commit di sole prove/documenti live)
 git log --oneline -5
-git log origin/gh-pages -1         # commit pubblicato; il messaggio cita il commit sorgente
+git log origin/gh-pages -1         # 37938cd = build pubblicata; il messaggio cita il sorgente 242b587
 ```
-- Ramo di lavoro: `milestone/v9-advanced-graphics-performance` (da 7b49ba5 = tag `v9-baseline-premium-mobile`). Altri tag: `v5.1-stable`, `v9-stable`.
+- Ramo di lavoro: `milestone/v9-advanced-graphics-performance` (da 7b49ba5 = tag `v9-baseline-premium-mobile`). Altri tag: `v5.1-stable`, `v9-stable` (annotato, su 242b587).
 - Build online precedente (con stemma ufficiale): `gh-pages` f7433d8, sorgente 46a8873. La V9 la sostituisce; per tornare indietro serve un push forzato esplicito (`git push origin f7433d8:gh-pages --force-with-lease`), **solo su richiesta del proprietario**.
 - Il ramo sorgente V9 e il tag `v9-stable` risultano **solo locali** (nessun push dei rami sorgente è stato richiesto; `origin` ha solo i rami fino a V7 e `gh-pages`). Pubblicarli è una decisione del proprietario.
 - Non esiste un ramo `main` locale.

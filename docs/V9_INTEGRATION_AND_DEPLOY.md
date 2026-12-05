@@ -1,6 +1,6 @@
 # V9 — Integrazione finale e pubblicazione su GitHub Pages
 
-Questo documento registra l'audit di integrazione con la build online, la decisione sullo stemma, il controllo degli asset, l'indagine giorno/notte e la procedura di pubblicazione. Il commit sorgente, il commit `gh-pages` e il tag sono nel messaggio del commit `gh-pages` (`git log origin/gh-pages -1`) e in `HANDOVER.md`.
+Questo documento registra l'audit di integrazione con la build online, la decisione sullo stemma, il controllo degli asset, l'indagine giorno/notte e la procedura di pubblicazione. Commit sorgente **242b587** (tag `v9-stable`), commit `gh-pages` **37938cd** (il messaggio cita il sorgente), URL https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/ .
 
 ## 1. Audit di integrazione con la build online
 - Build online precedente: `origin/gh-pages` f7433d8, costruita dal sorgente **46a8873** (ramo con intestazione, tipografia, CTA blu istituzionali, loader, foglio mobile, scelta area, mappa posti, hero desktop, anteprima immersiva e stemma ufficiale).
@@ -60,3 +60,17 @@ Il pannello `#debug-metrics` (aggiornato ogni secondo) riporta: renderer richies
 
 ## 7. Limiti residui
 Nessuna misura su telefono reale; payload gzip +17 % rispetto alla build precedente; nessuna finestra illuminata di notte; telefono orizzontale con hero piccolo; favicon 404 (preesistente); facciate e altezze degli 8 edifici pilota **stimate**.
+
+## 8. Verifica sulla build pubblicata (2026-12-05, Chrome headless su GPU Apple M1; mobile = emulato)
+Script: `scripts/v9/pages-smoke.mjs` (con `?debug=1`) e `scripts/v9/live-shots.mjs`. Dati: `docs/v9/live-smoke-desktop.json`, `live-smoke-mobile.json`; immagini: `docs/v9/live/`.
+| | Desktop 1440×900 | Mobile emulato 390×844 @2 |
+|---|---|---|
+| Scena caricata, errori di console | sì, 0 | sì, 0 |
+| Richieste / byte trasferiti | 50 / 7,03 MB | 50 / 7,02 MB (GLB 5,78 MB gzip) |
+| Richieste fallite | solo `favicon.ico` 404 (preesistente) | idem |
+| Richieste allo stemma | **0** (scudo neutro; `crest/` → 404) | **0** |
+| Intro (durata, P95) | 3809 ms, 17,5 ms | 3004 ms, 17,5 ms (3 prove su 4: 17,4–17,5) |
+| Pannello `?debug=1` | WebGL2 (webgl), GPU, fps 60, frame P50 16,7 / P95 17,5 ms, draw 108, tri 289.460, cpu 1,8 ms, DPR 1, MEDIUM, geo 104, tex 60, memoria JS 64 MB | stessi campi, DPR 1,5 |
+| Report JSON | `renderer.backend/active/gpu`, `quality.profile/dpr`, `frame.p50/p95/p99/fps/cpuP50`, `scene.drawCalls/triangles`, `memory.usedJSHeapMB` presenti | idem |
+
+Una prova mobile su quattro (la prima, `docs/v9/live-smoke-mobile-first-attempt-unloaded.json`) è terminata con la scena non caricata dopo 60 s: il GLB era ancora in trasferimento (la richiesta non risulta fra quelle completate) — **probabile stallo di rete transitorio**, non riprodotto nelle tre prove successive; non verificato altrimenti. Screenshot della build online (hero giorno/notte, desktop e mobile): `docs/v9/live/v9-live-*-hero-{day,night}.jpg`. La registrazione video dell'intro online non è stata rifatta: `intro-validate.mjs` presuppone il server locale (analisi del percorso con `introPlan()` prima della fine dell'intro); le registrazioni dell'intro sono quelle della build locale identica (`docs/v9/intro/`).

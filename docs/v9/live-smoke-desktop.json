@@ -1,0 +1,150 @@
+{
+  "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?debug=1",
+  "date": "2026-12-05T16:31:21.267Z",
+  "emulated": {
+    "mobile": false
+  },
+  "loaded": true,
+  "failedRequests": [
+    {
+      "url": "https://valeriovarvaglione.github.io/favicon.ico",
+      "status": 404
+    }
+  ],
+  "consoleErrors": [],
+  "requests": 50,
+  "transferredBytes": 7026776,
+  "crestRequests": [],
+  "introReport": {
+    "interrupted": false,
+    "durationMs": 3809,
+    "plannedMs": 3800,
+    "frames": 229,
+    "p50": 16.7,
+    "p95": 17.5,
+    "p99": 17.7,
+    "max": 20.7,
+    "arc": "desktop"
+  },
+  "panelHidden": false,
+  "panelText": "WebGL2 (webgl) · richiesto auto\nApple, ANGLE Metal Renderer: Apple M1, Unsp…\nfps 60.0 · frame p50 16.7 / p95 17.5 ms\ndraw 108 · tri 289.460 · cpu 1.8 ms\ndpr 1 · MEDIUM · explore · geo 104 · tex 60\nmemoria JS 64.3 MB",
+  "report": {
+    "schema": "iacovone-debug-report/1",
+    "generatedAt": "2026-12-05T16:31:21.257Z",
+    "page": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/",
+    "device": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "viewport": [
+        1440,
+        900
+      ],
+      "devicePixelRatio": 1,
+      "deviceMemory": 8,
+      "hardwareConcurrency": 8,
+      "coarsePointer": false,
+      "reducedMotion": false
+    },
+    "renderer": {
+      "requested": "auto",
+      "active": "webgl",
+      "backend": "WebGL2",
+      "reason": "auto: WebGL2 is the production backend",
+      "hasWebGPU": true,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "contextLosses": 0,
+      "contextRestored": 0
+    },
+    "quality": {
+      "choice": "AUTO",
+      "profile": "MEDIUM",
+      "dpr": 1,
+      "governorLog": []
+    },
+    "frame": {
+      "samples": 180,
+      "p50": 16.7,
+      "p95": 17.5,
+      "p99": 17.7,
+      "fps": 60,
+      "cpuP50": 1.8
+    },
+    "scene": {
+      "step": "explore",
+      "camera": "explore",
+      "drawCalls": 108,
+      "triangles": 289460,
+      "geometries": 104,
+      "textures": 60,
+      "programs": 36,
+      "seatInstances": 15512,
+      "seatDetail": "MEDIUM",
+      "seatLevels": [
+        0,
+        0,
+        15512
+      ],
+      "pilotLod": {
+        "397709786": 2,
+        "397710526": 0,
+        "397710706": 1,
+        "397711233": 1,
+        "397711532": 1,
+        "397711550": 1,
+        "397712202": 1,
+        "397712252": 1
+      }
+    },
+    "memory": {
+      "usedJSHeapMB": 64.35,
+      "totalJSHeapMB": 77.01
+    },
+    "loading": {
+      "glbLoadMs": 71221.69999980927
+    },
+    "intro": {
+      "interrupted": false,
+      "durationMs": 3809,
+      "plannedMs": 3800,
+      "frames": 229,
+      "p50": 16.7,
+      "p95": 17.5,
+      "p99": 17.7,
+      "max": 20.7,
+      "arc": "desktop"
+    },
+    "longTasks": [
+      {
+        "at": 6488,
+        "ms": 112
+      },
+      {
+        "at": 12319,
+        "ms": 60
+      },
+      {
+        "at": 77652,
+        "ms": 87
+      },
+      {
+        "at": 77797,
+        "ms": 237
+      },
+      {
+        "at": 78035,
+        "ms": 324
+      }
+    ],
+    "note": "Measured on the device that produced it. Not sent anywhere: copied to the clipboard only."
+  },
+  "crestImg": null,
+  "crestImgVisible": null,
+  "glbEntries": [
+    {
+      "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/iacovone-v4-professional-web.glb",
+      "transfer": 5781649,
+      "decoded": 9406488
+    }
+  ],
+  "title": "Stadio Iacovone — Anteprima biglietti · SS Taranto Calcio",
+  "version": null
+}
