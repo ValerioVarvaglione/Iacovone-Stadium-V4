@@ -8,18 +8,27 @@ Documenti collegati: [audit UX concorrenti](COMPETITOR_UX_AUDIT.md) · [audit br
 
 ## 1. Cosa cambia per l'utente
 
-Il percorso resta in tre passi, ma ora è un'interfaccia da biglietteria sportiva, non un pannello tecnico sopra un modello 3D:
+Il percorso ora ha **quattro passi** (settore → anello → area → posti), in un'interfaccia da biglietteria sportiva, non un pannello tecnico sopra un modello 3D:
 
-1. **Esplora lo stadio** — il modello è protagonista; un solo pulsante pieno "Scegli il settore".
-2. **Scegli il settore** — toccando la tribuna sul modello (etichette leggibili, impronta evidenziata, bussola, "reimposta vista") o dall'elenco. Gradinata = Tribuna Est; nessun sotto-settore inventato.
-3. **Scegli i posti** — mappa SVG con zoom a pizzico, trascinamento, selezione multipla, ricerca di posti adiacenti, riepilogo sempre visibile e CTA persistente. L'anteprima della visuale è facoltativa e immersiva (nessun fascio, anello o marcatore 3D) con "Torna alla mappa".
+1. **Esplora lo stadio** — il modello è protagonista; un solo pulsante pieno "Scegli il settore". *(Passo 1 di 4)*
+2. **Scegli il settore e l'anello** — toccando la tribuna sul modello (etichette leggibili, impronta evidenziata, bussola, "reimposta vista") o dall'elenco, poi anello inferiore/superiore. Gradinata = Tribuna Est; nessun sotto-settore ufficiale inventato. *(Passo 2 di 4)*
+3. **Scegli l'area** — il settore non apre più una mappa con centinaia di posti: l'anello è diviso in **3–6 aree indicative** (fasce laterali contigue, numerate da sinistra a destra guardando il campo, con i posti liberi di ciascuna). L'area scelta è evidenziata sul modello 3D. *(Passo 3 di 4)*
+4. **Scegli i posti** — la mappa mostra **solo l'area scelta**, con "Cambia area" per tornare indietro; mappa SVG con zoom a pizzico, trascinamento, selezione multipla, ricerca di posti adiacenti, riepilogo sempre visibile e CTA persistente. L'anteprima della visuale è facoltativa e immersiva (nessun fascio, anello o marcatore 3D) con "Torna alla mappa".
+
+### Le aree sono indicative, non blocchi ufficiali
+
+Il club non pubblica una suddivisione in blocchi: le aree sono ricavate **solo dalla disposizione dei posti** del modello (`src/areas.js`, funzione pura e testata). Per ogni anello i posti sono ordinati lungo la fila (da sinistra a destra, visti dal campo) e divisi in `n = clamp(ceil(posti / 350), 3, 6)` fasce contigue con lo stesso numero di posti (±1). Nomi neutri: "Area 1 · sinistra" … "Area 6 · destra"; nessun nome ufficiale inventato. L'interfaccia lo dice: *"Le aree sono suddivisioni indicative del settore, ricavate dalla disposizione dei posti: non sono blocchi ufficiali."*
+
+**Limite dichiarato:** gli anelli del modello hanno 1.606–2.342 posti (12–17 file), quindi con 3–6 aree ogni area contiene **circa 270–390 posti**, non "qualche decina–150". La mappa si apre comunque già ingrandita sulla migliore proposta di posti adiacenti nell'area (alla scala di tocco comoda si vedono circa 50–80 posti), e prima di scegliere l'area non viene disegnata nessuna mappa. Per avere ≤ 150 posti per area servirebbero ~16 aree o una suddivisione anche per file: è una costante (`SEATS_PER_AREA_TARGET`, `MAX_AREAS` in `src/areas.js`) da decidere con il prodotto, non un limite tecnico.
+
+Navigazione reversibile: freccia indietro mappa → area → anello → settore, "Cambia area" nella mappa, anello modificabile anche nel passo area (si resta nella stessa zona della fila), Esc come freccia. **La selezione dei posti non viene mai azzerata** cambiando area, anello o settore (i posti scelti restano nei chip del footer e nel riepilogo; le card delle aree mostrano un badge con i posti scelti); anche l'ultima area di ogni anello viene ricordata. Etichette per tecnologie assistive: ogni card dice "Area 3 · centro, Tribuna Ovest, anello inferiore: 154 posti liberi su 390, file 1–17", la mappa è nominata con l'area ("Mappa dei posti, Area 3 · centro, …"), il nome dell'area scelta è in una regione `aria-live`.
 
 Stati dei posti (mai solo colore): **Libero** (blu), **Scelto** (rosso + spunta), **Abbonati** (blu scuro + tratteggio, non selezionabili), **Venduto** (grigio + ×), **Trattenuto** (ambra + punto), **Non vendibile** (tratteggio). L'inventario è dichiarato **dimostrativo** ("Demo") in ogni passo: nessun prezzo, nessun pagamento.
 
 ### Wireframe mobile (390 × 844)
 
 ```
-┌──────────────────────────────┐   barra app 56 px: stemma (segnaposto), club, stadio, giorno/notte, info
+┌──────────────────────────────┐   barra app 52 px: stemma, club, stadio, giorno/notte, info
 │ ◻ SS Taranto Calcio     ☀  ⓘ │
 │   STADIO IACOVONE            │
 ├──────────────────────────────┤
@@ -30,17 +39,17 @@ Stati dei posti (mai solo colore): **Libero** (blu), **Scelto** (rosso + spunta)
 │   [Tribuna Est]       (N)(↺) │   bussola + reimposta (44 px)
 ├──────────────────────────────┤
 │ ───  maniglia (snap 0/1/2)   │   foglio: compatto · intermedio · esteso
-│ PASSO 2 DI 3         [Demo]  │
-│ DOVE VUOI SEDERTI?           │   titolo in carattere condensato (solo titoli)
-│ ▬▬▬ ▬▬▬ ▬▬▬                  │   avanzamento a 3 passi
-│ [elenco settori / mappa SVG] │   corpo con scorrimento interno
+│ PASSO 3 DI 4 · TRIB. OVEST   │
+│ SCEGLI L'AREA        [Demo]  │   titolo in carattere condensato (solo titoli)
+│ ▬▬▬ ▬▬▬ ▬▬▬ ▬▬▬              │   avanzamento a 4 passi (rosso = accento di identità)
+│ [aree 1–6 / mappa SVG]       │   corpo con scorrimento interno
 ├──────────────────────────────┤
 │ [F10·444 ×] [F10·445 ×]      │   chip dei posti scelti (rimovibili)
-│ [Anteprima] [Rivedi (2)]     │   footer persistente: una CTA primaria piena
+│ [Visuale] [Rivedi (2)]       │   footer persistente: CTA primaria blu piena, secondaria più stretta
 └──────────────────────────────┘   padding inferiore = safe area iOS
 ```
 
-Desktop (≥ 900 px): barra compatta con stepper a tre passi, pannello informativo a sinistra (stesso componente del foglio), stadio al centro dell'area libera, barra di anteprima in basso a sinistra.
+Desktop (≥ 900 px): barra compatta con stepper, pannello informativo a sinistra (stesso componente del foglio), stadio al centro dell'area libera, barra di anteprima in basso a sinistra.
 
 ## 2. Design token e tema white-label
 
@@ -54,15 +63,15 @@ Tre livelli in `src/theme/tokens.css`:
 
 Un tema è **solo dati**: nome club e stadio, stemma (con regole di autorizzazione), colori primario/secondario/accento/sfondo, caratteri titoli/testo, trattamento CTA, schema chiaro/scuro, colori dei posti, avviso. **Non contiene geometria né inventario** (stanno in `seat-layout.js` / `inventory.js`): cambiare club o stadio significa aggiungere un file accanto a `taranto.js`. Prova: `themes/neutral.js` (altro nome, schema scuro, verde) cambia l'intera interfaccia con `?theme=neutral` senza toccare altro; un test verifica che i due temi espongano le stesse variabili.
 
-Valori Taranto (misurati sul sito del club, vedi audit): primario `#980719` (CTA, selezione), secondario `#122f4e` (barra app, titoli), accento `#2569b2` (link, posti liberi, focus), sfondo `#0e263e`. Angoli: 4 px sui controlli (il sito usa 0 px; 4 px migliora il bersaglio visivo al tocco), 16 px sul foglio. Pulsanti a tinta unita, nessun gradiente.
+Valori Taranto (misurati sul sito del club, vedi audit): **primario `#2569b2` = blu istituzionale (tutte le CTA primarie, a tinta unita)**, **identità `#980719` = rosso solo come accento** (segmenti di avanzamento, selezione, piccoli badge: mai fondo di un pulsante primario; token `--color-identity`), secondario `#122f4e` (barra app, titoli, pulsanti compatti), sfondo `#0e263e`. Caricamento: un solo gradiente lineare sobrio `#122f4e → #0e263e`, senza alone, blur o ombra pesante. Angoli: 4 px sui controlli (il sito usa 0 px; 4 px migliora il bersaglio visivo al tocco), 16 px sul foglio. Pulsanti a tinta unita, nessun gradiente.
 
 ### Stemma
 
-Il nuovo stemma del club (scelto con la votazione chiusa il 22 agosto 2025, [comunicato ufficiale](https://www.sstarantocalcio.it/news/458602483206/ss-taranto-calcio-chiusa-la-consultazione-online-ecco-il-nuovo-logo-scelto-dai-tifosi)) **non è incluso**: il club non pubblica un file con licenza d'uso. Il tema ha `crest: { src: null, authorised: false, placements: ['header','loading','summary'] }`; finché `src` e `authorised` non sono entrambi veri viene disegnato lo **scudo neutro con monogramma** (mai lo stemma precedente). Quando arriverà il file autorizzato: copiarlo in `src/assets/`, impostare `src` e `authorised: true`; viene mostrato com'è (nessuna ricolorazione, nessuna deformazione: `<img>` con proporzioni naturali) in intestazione, caricamento e riepilogo. L'avviso "Concept visivo non ufficiale" resta.
+Lo **stemma ufficiale** (PNG RGBA 300×399, 32,6 kB, preso dall'`<img>` della testata di sstarantocalcio.it il 2026-12-05; URL e dettagli in [CLUB_BRAND_AUDIT.md](CLUB_BRAND_AUDIT.md) § Stemma) è usato **solo come anteprima privata locale, autorizzata dall'utente**: il file sta in `outputs/iacovone-viewer/private/taranto-crest.png`, **gitignored**, servito su `/private/taranto-crest.png` dal dev server e da `Avvia-Iacovone-Premium-Brand.command`. Compare in intestazione, caricamento e riepilogo com'è: nessuna ridisegnatura, ricolorazione o deformazione (`<img>` con proporzioni naturali 300:399). **Il default pubblico resta il segnaposto neutro** (scudo con monogramma): `crest.authorised` è `false`, la build (`dist-premium`) non contiene il file, e se il file manca l'`<img>` ricade da solo sul segnaposto; `?crest=0` forza il segnaposto. Per pubblicare con lo stemma serve un'autorizzazione scritta del club. Resta da confermare con il club se lo stemma sul sito sia quello scelto con la votazione chiusa il 22 agosto 2025 ([comunicato](https://www.sstarantocalcio.it/news/458602483206/ss-taranto-calcio-chiusa-la-consultazione-online-ecco-il-nuovo-logo-scelto-dai-tifosi)). L'avviso "Concept visivo non ufficiale" resta ovunque (caricamento, info, riepilogo).
 
 ### Caratteri
 
-Inter (testo, numeri, controlli) + Barlow Condensed ExtraBold (solo titoli brevi), entrambi OFL, WOFF2 self-hosted. Bison non è incluso (nessuna licenza web). Dettagli: [FONT_MANIFEST.md](FONT_MANIFEST.md).
+Inter (testo, numeri, controlli) + Barlow Condensed ExtraBold (solo titoli brevi), entrambi OFL, WOFF2 self-hosted. I titoli del sito ufficiale dichiarano "Bison" ma **renderizzano Xhers** (7NTypes, non ridistribuibile): non incluso. La sonda DevTools sulla nostra UI conferma `Barlow Condensed ExtraBold (custom)` per i titoli e `Inter Variable (custom)` per tutto il resto, nessun fallback. Dettagli e tabella ufficiale-vs-nostro: [FONT_MANIFEST.md](FONT_MANIFEST.md), [CLUB_BRAND_AUDIT.md](CLUB_BRAND_AUDIT.md).
 
 ## 3. Componenti principali
 
@@ -149,15 +158,16 @@ Altre scelte: icone SVG inline (`<symbol>`), nessun `backdrop-filter` né ombre 
 - Bersagli di tocco ≥ 44 px (token `--tap`); posti: ≥ 44 × 66 px dopo lo zoom assistito (il tocco sotto soglia non indovina).
 - Stato dei posti con **forma oltre al colore** (spunta, ×, tratteggio, punto, trattino) e legenda; nome accessibile per ogni posto ("Fila 10 · Posto 444 · Libero").
 - Tastiera: ordine di tabulazione coerente; maniglia del foglio con frecce/Home/End/Invio; mappa con roving tabindex e frecce; Esc chiude finestra info e anteprima; il corpo del foglio compatto è `inert`; anello di focus visibile (`--focus`).
-- Contrasti calcolati (WCAG): testo bianco su CTA `#980719` 8,8:1; testo `#0e263e` su bianco 15,4:1; testo secondario `#44556a` su bianco 7,6:1; link `#2569b2` 5,6:1; barra app 13,6:1; posto libero su bianco 5,6:1; segno × del venduto su grigio 3,8:1. Il corpo del posto venduto (`#b4bec9`) ha solo 1,9:1 su bianco: lo stato è comunque letto dal segno ×, non dal colore.
+- Contrasti calcolati (WCAG): testo bianco su CTA blu `#2569b2` 5,6:1 (la CTA rossa precedente aveva 8,8:1; il blu istituzionale resta sopra il minimo AA di 4,5:1); testo bianco su rosso d'identità `#980719` 8,8:1 (badge); testo `#0e263e` su bianco 15,4:1; testo secondario `#44556a` su bianco 7,6:1; link `#2569b2` 5,6:1; barra app 13,6:1; posto libero su bianco 5,6:1; segno × del venduto su grigio 3,8:1. Il corpo del posto venduto (`#b4bec9`) ha solo 1,9:1 su bianco: lo stato è comunque letto dal segno ×, non dal colore.
 - `prefers-reduced-motion`: niente animazioni del foglio, niente rotazione automatica, spostamenti di camera istantanei.
 - Non verificato: lettori di schermo reali (VoiceOver/TalkBack) — le etichette ARIA ci sono ma non sono state ascoltate; zoom del testo al 200 % su dispositivo.
 
 ## 8. Limiti noti e passi successivi
 
 1. **Prova su dispositivi reali** (iPhone 11 e un Android medio): prestazioni, tocco, pizzico, barra di Safari, notch. Tutto ciò che è qui dichiarato come verificato lo è solo in emulazione.
-2. **Stemma**: serve il file autorizzato dal club (vedi §2). **Bison**: serve una licenza web (vedi `FONT_MANIFEST.md`).
+2. **Stemma**: l'anteprima privata usa il file ufficiale; per una build pubblica serve l'autorizzazione scritta del club (vedi §2). **Xhers/Bison**: serve una licenza web per usarlo davvero (vedi `FONT_MANIFEST.md`).
 3. **Panorami 360°** (§3): idea documentata, non implementata.
 4. Il messaggio temporaneo (toast) si sovrappone alla testata del foglio per ~3 s; innocuo ma migliorabile (spostarlo sopra il footer).
+4b. Le aree contengono ~270–390 posti (vedi §1): per scendere a ≤ 150 servono più aree o una suddivisione per file (decisione di prodotto).
 5. Testi solo in italiano (come nelle versioni precedenti); il tema non contiene ancora le stringhe.
 6. L'inventario resta dimostrativo e deterministico; nessun pagamento, prenotazione o dato reale. Nessuna pubblicazione su GitHub Pages è stata fatta o richiesta in questo lavoro.

@@ -17,7 +17,9 @@ export function createSheet({ app, root, grab, head, body, foot, appbar, onSettl
     const viewport = app.clientHeight, top = appbar.getBoundingClientRect().bottom;
     const compact = Math.ceil(chrome() + 4);
     const expanded = Math.max(compact + 120, Math.floor(viewport - top - 8));
-    const intermediate = Math.min(expanded - 40, Math.max(compact + 150, Math.round(viewport * 0.5)));
+    // data-fit="content": the pane (e.g. the area choice) wants its whole content visible; capped at 62 % of the screen, the body scrolls beyond that
+    const fit = root.dataset.fit === 'content' ? Math.min(Math.round(viewport * 0.62), Math.ceil(chrome() + body.scrollHeight + 2)) : 0;
+    const intermediate = Math.min(expanded - 40, Math.max(compact + 150, Math.round(viewport * 0.5), fit));
     return { compact, intermediate, expanded };
   };
   const targetHeight = name => bounds()[name];

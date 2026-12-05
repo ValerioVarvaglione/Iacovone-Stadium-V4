@@ -100,14 +100,38 @@ await tap('.sector-card[data-sector="north"]'); await sleep(3800);
 const camSector = await camera();
 check('passo 2: scegliere Curva Nord evidenzia l’anello scelto sul modello', (await evaluate("document.querySelectorAll('#sector-overlay polygon.ring[points]').length")) === 1);
 
-// step 3: seats
+// step 3: AREA (indicative lateral slice of the ring), step 4: seats
 await tap('#cta-primary'); await sleep(3000);
+const areaState = await evaluate(`(() => ({ pane: document.querySelector('#sheet').dataset.bookingView, eyebrow: document.querySelector('#sheet-eyebrow').textContent, cards: document.querySelectorAll('.area-card').length, cells: document.querySelectorAll('#seatmap rect.c').length, disabled: document.querySelector('#cta-primary').disabled, progress: document.querySelector('.sheet-progress').dataset.step, note: document.querySelector('#area-note').textContent, areaOutline: document.querySelectorAll('#sector-overlay polygon.area[points]').length }))()`);
+check('passo 3: dall’anello si va alla scelta dell’area (non alla mappa), "Passo 3 di 4"', areaState.pane === 'area' && /Passo 3 di 4/.test(areaState.eyebrow) && areaState.progress === '3', JSON.stringify(areaState));
+check('passo 3: 3–6 aree indicative, CTA disattiva finché non se ne sceglie una, nota "non sono blocchi ufficiali"', areaState.cards >= 3 && areaState.cards <= 6 && areaState.disabled && /non sono blocchi ufficiali/.test(areaState.note), `${areaState.cards} aree`);
+check('passo 3: nessuna mappa con centinaia di posti prima di scegliere l’area', areaState.cells === 0, `${areaState.cells} posti disegnati`);
+await tap('.area-card[data-area="2"]'); await sleep(500);
+check('passo 3: l’area scelta è evidenziata sul modello 3D', (await evaluate("document.querySelectorAll('#sector-overlay polygon.area[points]').length")) === 1);
+await tap('#cta-primary'); await sleep(3000);
+const mapState = await evaluate(`(() => ({ pane: document.querySelector('#sheet').dataset.bookingView, eyebrow: document.querySelector('#sheet-eyebrow').textContent, title: document.querySelector('#sheet-title').textContent, cells: document.querySelectorAll('#seatmap rect.c').length, progress: document.querySelector('.sheet-progress').dataset.step }))()`);
+check('passo 4: la mappa mostra solo l’area scelta, "Passo 4 di 4"', mapState.pane === 'map' && /Passo 4 di 4/.test(mapState.eyebrow) && /^Area 3/.test(mapState.title) && mapState.cells > 0 && mapState.cells < 500 && mapState.progress === '4', JSON.stringify(mapState));
 const camSeats = await camera();
 for (let i = 0; i < 3; i++) { const s = await seatRect('a'); if (!s) break; await tapAt(s.x, s.y); await sleep(700); if ((await evaluate('window.__iacovone.state().selected.length')) > 0) break; }
 check('mappa posti: un posto libero si sceglie con tap (al massimo dopo lo zoom assistito)', (await evaluate('window.__iacovone.state().selected.length')) === 1);
 check('mappa posti: scegliere un posto non muove la camera 3D (scarto < 0,5 m)', drift(camSeats, await camera()) < 0.5, `${camSeats} → ${await camera()}`);
 const ctaLabel = await evaluate("document.querySelector('#cta-primary').textContent.trim()");
 check('footer: la CTA primaria mostra il numero di posti', /\(1\)/.test(ctaLabel), ctaLabel);
+// reversible navigation, selection kept when the area / ring / sector change
+await tap('#change-area'); await sleep(900);
+check('"Cambia area": si torna alla scelta dell’area e il posto scelto resta (badge sulla card)', (await evaluate("document.querySelector('#sheet').dataset.bookingView")) === 'area' && (await evaluate('window.__iacovone.state().selected.length')) === 1 && (await evaluate("document.querySelectorAll('.area-card .badge').length")) === 1);
+await tap('.area-card[data-area="4"]'); await sleep(300); await tap('#cta-primary'); await sleep(1200);
+const afterAreaChange = await evaluate("({ title: document.querySelector('#sheet-title').textContent, view: document.querySelector('#sheet').dataset.bookingView, selected: window.__iacovone.state().selected.length, card: (() => { const r = document.querySelector('.area-card[data-area=\"4\"]')?.getBoundingClientRect(); return r && [Math.round(r.y), Math.round(r.bottom)]; })(), foot: Math.round(document.querySelector('#sheet-foot').getBoundingClientRect().y) })");
+check('cambiando area la selezione è mantenuta e la mappa cambia area', afterAreaChange.selected === 1 && /^Area 5/.test(afterAreaChange.title), JSON.stringify(afterAreaChange));
+await tap('.seg [data-tier="U"]'); await sleep(900);
+check('cambiando anello la selezione è mantenuta e si resta nella stessa zona della fila', (await evaluate('window.__iacovone.state().selected.length')) === 1 && /^Area \d/.test(await evaluate("document.querySelector('#sheet-title').textContent")));
+await tap('.seg [data-tier="L"]'); await sleep(600);
+await tap('#sheet-back'); await sleep(800);
+check('freccia indietro: mappa → area → anello (reversibile)', (await evaluate("document.querySelector('#sheet').dataset.bookingView")) === 'area');
+await tap('#sheet-back'); await sleep(3200);
+check('freccia indietro: area → scelta anello ("Passo 2 di 4")', /Passo 2 di 4/.test(await evaluate("document.querySelector('#sheet-eyebrow').textContent")));
+await tap('#cta-primary'); await sleep(2800); await tap('#cta-primary'); await sleep(2500);   // ring → area (area kept) → map again
+check('si riapre la mappa della stessa area scelta in precedenza', /^Area 5/.test(await evaluate("document.querySelector('#sheet-title').textContent")));
 const sub = await seatRect('u');
 if (sub) {
   const before = await evaluate('window.__iacovone.state().selected.length');
@@ -140,6 +164,8 @@ check('senza 3D: la pagina è utilizzabile (stato flat)', await evaluate('window
 check('senza 3D: nessuna richiesta del modello 3D', !(await evaluate("performance.getEntriesByType('resource').some(e => /\\.glb|scene-3d/.test(e.name))")));
 await tap('.sector-card[data-sector="east"]'); await sleep(700);
 await tap('#cta-primary'); await sleep(1200);
+check('senza 3D: anche qui settore → anello → area → posti', (await evaluate("document.querySelector('#sheet').dataset.bookingView")) === 'area');
+await tap('.area-card[data-area="1"]'); await sleep(300); await tap('#cta-primary'); await sleep(1200);
 for (let i = 0; i < 3; i++) { const s = await seatRect('a'); if (!s) break; await tapAt(s.x, s.y); await sleep(600); if ((await evaluate('window.__iacovone.state().selected.length')) > 0) break; }
 check('senza 3D: si sceglie un posto sulla mappa SVG', (await evaluate('window.__iacovone.state().selected.length')) === 1);
 check('senza 3D: payload iniziale piccolo (HTML+CSS+JS+font, nessun GLB)', payload.kB > 100 && payload.kB < 400, `${payload.kB} kB, ${payload.requests} richieste (byte trasferiti da localhost, cache disattivata, senza gzip)`);

@@ -101,7 +101,8 @@ svg { flex: none; }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-4) var(--space-3); -webkit-overflow-scrolling: touch; }
 .pane { animation: pane-in var(--dur-base) var(--ease-out) both; }
 .pane[data-pane='map']:not([hidden]) { display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
-.pane[data-pane='area']:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-3); }
+.pane[data-pane='area']:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-2); }
+.pane[data-pane='area'] .fine { margin: 0; }
 .sheet-foot { flex: none; padding: var(--space-2) var(--space-4) calc(var(--space-3) + var(--safe-bottom)); border-top: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: var(--space-2); }
 .foot-actions { display: flex; gap: var(--space-2); }
 .foot-actions .btn { min-width: 0; white-space: nowrap; }
@@ -171,7 +172,7 @@ svg { flex: none; }
 .area-strip i.on { background: var(--color-identity); }
 .area-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
 .area-list[data-count='4'] { grid-template-columns: repeat(2, 1fr); }
-.area-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 84px; padding: 10px 10px 12px; text-align: left; border: 2px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+.area-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 80px; padding: 8px 10px 10px; text-align: left; border: 2px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
   transition: background var(--dur-fast), border-color var(--dur-fast); }
 .area-card:active { background: var(--tint-strong); }
 .area-card strong { font-size: var(--text-ui); font-weight: 700; line-height: 1.2; }

@@ -52,7 +52,7 @@ const booking = createBookingUI({
     footerChanged: () => renderFooter(),
     viewChanged: () => { render(); sheet.snapTo(seatSnap()); scene?.updateViewOffset(); },
     tierChanged: tier => { state.ring = tier; updateRingCards(); },
-    areaChanged: () => renderFooter(),
+    areaChanged: () => { renderFooter(); scene?.updateViewOffset(); },     // updateViewOffset also asks for a frame, which redraws the area outline
   },
 });
 window.__booking = { provider, selection, booking };
@@ -113,6 +113,7 @@ function updateRingCards() {
 function render() {
   const key = viewKey();
   app.dataset.step = state.step; app.dataset.view = key;
+  sheetEl.dataset.fit = key === 'seats' && booking.view === 'area' ? 'content' : '';
   const h = headerFor(key);
   els.eyebrow.textContent = h.eyebrow; els.title.textContent = h.title; els.back.hidden = !h.back; els.demo.hidden = !h.demo;
   els.progress.dataset.step = state.step === 'explore' ? '1' : state.step === 'sector' ? '2' : booking.view === 'area' && key !== 'preview' ? '3' : '4';

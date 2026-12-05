@@ -108,21 +108,25 @@ async function journey(device) {
   if (marker && marker.w > 0 && (await evaluate('getComputedStyle(document.querySelector(\'.marker[data-sector="north"]\')).visibility')) === 'visible') await tapAt(device, marker.x, marker.y);
   else await tap(device, '.sector-card[data-sector="north"]');
   await sleep(3800); await shot(device, '03-settore-curva-nord');
-  await tap(device, '#cta-primary'); await sleep(3200); await shot(device, '04-mappa-posti');
+  await tap(device, '#cta-primary'); await sleep(3200); await shot(device, '04-scegli-area');          // sector → ring → AREA → seats
+  await tap(device, '.area-card[data-area="2"]'); await sleep(900); await shot(device, '05-area-scelta');
+  await tap(device, '#cta-primary'); await sleep(2600); await shot(device, '06-mappa-posti-area');
   for (let attempt = 0; attempt < 3; attempt++) {                     // first tap may only zoom (tap-to-zoom assist below the 44 px comfort pitch)
     const seat = await availableSeatRect(); if (!seat) break;
     await tapAt(device, seat.x, seat.y); await sleep(700);
     if ((await evaluate('window.__iacovone.state().selected.length')) > 0) break;
-    if (attempt === 0) await shot(device, '05-zoom-assistito');
+    if (attempt === 0) await shot(device, '07-zoom-assistito');
   }
-  await shot(device, '06-posto-scelto');
-  await tap(device, '#suggest'); await sleep(1200); await shot(device, '07-trova-posti-adiacenti');
+  await shot(device, '08-posto-scelto');
+  await tap(device, '#suggest'); await sleep(1200); await shot(device, '09-trova-posti-adiacenti');
+  await tap(device, '#change-area'); await sleep(1400); await shot(device, '10-cambia-area-selezione-mantenuta');     // back to the area choice: the picked seats stay (badge on the area card)
+  await tap(device, '#cta-primary'); await sleep(2200);
   if (!(await evaluate('document.querySelector(\'#cta-secondary\').hidden || document.querySelector(\'#cta-secondary\').disabled'))) {
-    await tap(device, '#cta-secondary'); await sleep(4200); await shot(device, '08-anteprima-posto');
+    await tap(device, '#cta-secondary'); await sleep(4200); await shot(device, '11-anteprima-posto');
     await tap(device, '#preview-back'); await sleep(2800);
   }
-  await tap(device, '#cta-primary'); await sleep(1500); await shot(device, '09-riepilogo');
-  await tap(device, '#cta-primary'); await sleep(1200); await shot(device, '10-fatto');
+  await tap(device, '#cta-primary'); await sleep(1500); await shot(device, '12-riepilogo');
+  await tap(device, '#cta-primary'); await sleep(1200); await shot(device, '13-fatto');
 }
 
 for (const key of only) {
@@ -144,12 +148,13 @@ for (const key of only) {
   }
   // extra states
   await open(device);
-  await evaluate("document.querySelector('#tod').click()"); await sleep(2500); await shot(device, '11-notte');
+  await evaluate("document.querySelector('#tod').click()"); await sleep(2500); await shot(device, '14-notte');
   // 3D off: the seat flow must work without WebGL / the scene
   await open(device, 'scene=0');
-  await shot(device, '12-senza-3d-settori');
-  await tap(device, '.sector-card[data-sector="east"]'); await sleep(900); await shot(device, '13-senza-3d-tribuna-est');
-  await tap(device, '#cta-primary'); await sleep(1200); await shot(device, '14-senza-3d-mappa');
+  await shot(device, '15-senza-3d-settori');
+  await tap(device, '.sector-card[data-sector="east"]'); await sleep(900); await shot(device, '16-senza-3d-anello');
+  await tap(device, '#cta-primary'); await sleep(1200); await shot(device, '17-senza-3d-area');
+  await tap(device, '.area-card[data-area="1"]'); await sleep(300); await tap(device, '#cta-primary'); await sleep(1200); await shot(device, '18-senza-3d-mappa-area');
 }
 console.log(consoleErrors.length ? `CONSOLE ERRORS (${consoleErrors.length}):\n${consoleErrors.slice(0, 10).join('\n')}` : 'no console errors');
 await writeFile(join(out, 'console-errors.json'), JSON.stringify(consoleErrors, null, 2));

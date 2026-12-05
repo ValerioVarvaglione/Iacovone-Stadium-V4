@@ -14,7 +14,7 @@ export function createBookingUI({ root, toast, index, provider, selection, callb
     tiers: [...root.querySelectorAll('[data-tier]')], onlyFree: $(root, '#only-free'),
     minus: $(root, '#count-minus'), plus: $(root, '#count-plus'), count: $(root, '#count-value'), suggest: $(root, '#suggest'),
     info: $(root, '#seat-info'), summary: $(root, '#summary-list'), doneText: $(root, '#done-text'),
-    areaList: $(root, '#area-list'), areaStrip: $(root, '#area-strip'), areaCopy: $(root, '#area-copy'), areaNote: $(root, '#area-note'),
+    areaList: $(root, '#area-list'), areaStrip: $(root, '#area-strip'), areaNote: $(root, '#area-note'),
     areaName: $(root, '#area-name'), changeArea: $(root, '#change-area'),
   };
   // area: the chosen indicative area (see areas.js) of the current ring; memory: last area per sector+ring, so going back and forth keeps the choice.
@@ -62,8 +62,7 @@ export function createBookingUI({ root, toast, index, provider, selection, callb
   function renderAreas() {
     if (!state.sector) return;
     const plan = planOf();
-    ui.areaCopy.textContent = `${plan.areas.length} aree. ${AREA_ORIENTATION}`;
-    ui.areaNote.textContent = AREA_NOTE;
+    ui.areaNote.textContent = `${AREA_NOTE} ${AREA_ORIENTATION}`;
     ui.areaList.dataset.count = String(plan.areas.length);
     ui.areaList.replaceChildren(...plan.areas.map(area => {
       const { free, selected } = statsOf(area), button = document.createElement('button');
