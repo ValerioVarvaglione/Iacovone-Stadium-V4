@@ -32,7 +32,7 @@ svg { flex: none; }
   font-family: var(--font-heading); font-weight: var(--heading-weight); text-transform: var(--heading-transform); letter-spacing: var(--heading-tracking);
   font-feature-settings: normal;
 }
-.eyebrow { margin: 0 0 2px; font-size: var(--text-small); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-surface-muted); }
+.eyebrow { margin: 0 0 3px; font-size: var(--text-small); font-weight: 600; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase; color: var(--on-surface-muted); }
 .copy { margin: 0 0 var(--space-3); font-size: var(--text-body); line-height: 1.45; }
 .fine { margin: var(--space-3) 0 0; font-size: var(--text-small); line-height: 1.45; color: var(--on-surface-muted); }
 
@@ -40,12 +40,12 @@ svg { flex: none; }
 .appbar { position: fixed; z-index: var(--z-appbar); top: 0; left: 0; right: 0; height: calc(var(--appbar-h) + var(--safe-top)); padding: var(--safe-top) calc(var(--space-3) + var(--safe-right)) 0 calc(var(--space-3) + var(--safe-left));
   display: flex; align-items: center; gap: var(--space-3); background: var(--appbar-bg); color: var(--appbar-fg); }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-.crest { display: inline-grid; place-items: center; width: 32px; height: 42px; color: #fff; flex: none; }
+.crest { display: inline-grid; place-items: center; width: 28px; height: 37px; color: #fff; flex: none; }
 .crest svg, .crest img { width: 100%; height: 100%; object-fit: contain; }
 .crest.big { width: 90px; height: 120px; margin-bottom: var(--space-3); }
 .brand-text { display: flex; flex-direction: column; min-width: 0; margin: 0; line-height: 1.05; }
 .brand-text .club { font-size: var(--text-small); font-weight: 600; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-text .stadium { font-size: 1.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1; margin-top: 1px; }
+.brand-text .stadium { font-size: 1.375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1; margin-top: 1px; }
 .appbar-actions { display: flex; gap: 2px; }
 .icon-btn { width: var(--tap); height: var(--tap); border-radius: var(--radius-control); display: grid; place-items: center; transition: background var(--dur-fast); }
 .icon-btn svg { width: 22px; height: 22px; }
@@ -74,7 +74,7 @@ svg { flex: none; }
 .btn.primary:active { background: var(--cta-press); }
 .btn.secondary { background: var(--tint-strong); color: var(--on-surface); }
 .btn.secondary:hover { background: color-mix(in srgb, var(--on-surface) 20%, var(--surface)); }
-.btn.compact { min-height: var(--tap); padding: 0 var(--space-4); background: var(--color-secondary); color: #fff; }
+.btn.compact { min-height: var(--tap); padding: 0 var(--space-4); white-space: nowrap; background: var(--color-secondary); color: #fff; }
 .btn.compact:hover { background: color-mix(in srgb, var(--color-secondary) 84%, white); }
 .btn:disabled { background: var(--disabled-bg); color: var(--disabled-fg); cursor: default; transform: none; }
 .btn.primary:disabled:hover { background: var(--disabled-bg); }
@@ -89,23 +89,25 @@ svg { flex: none; }
 .sheet-grab i { width: 40px; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--on-surface) 32%, var(--surface)); }
 .sheet-grab:focus-visible { outline-offset: -4px; }
 .sheet.dragging .sheet-grab { cursor: grabbing; }
-.sheet-head { flex: none; display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4) var(--space-2); touch-action: none; user-select: none; -webkit-user-select: none; min-height: 56px; }
+.sheet-head { flex: none; display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4) var(--space-2); touch-action: none; user-select: none; -webkit-user-select: none; min-height: 56px; }
 .sheet-titles { flex: 1; min-width: 0; }
 .sheet-titles .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sheet-titles h2 { margin: 0; font-size: var(--title-sheet); line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sheet-titles h2 { margin: 0; font-size: var(--title-sheet); line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .demo-pill { flex: none; padding: 6px 10px; border-radius: var(--radius-control); border: 1px solid var(--line); background: var(--tint); font-size: var(--text-small); font-weight: 600; color: var(--on-surface); }
 .demo-pill .short { display: none; }
 .sheet-progress { flex: none; display: flex; gap: 4px; padding: 0 var(--space-4) var(--space-2); }
 .sheet-progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--tint-strong); }
 .sheet-progress[data-step='1'] i:nth-child(1), .sheet-progress[data-step='2'] i:nth-child(-n+2), .sheet-progress[data-step='3'] i:nth-child(-n+3), .sheet-progress[data-step='4'] i { background: var(--color-identity); }
-.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--space-4) var(--space-3); -webkit-overflow-scrolling: touch; }
+.sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-4) var(--space-3); -webkit-overflow-scrolling: touch; }
 .pane { animation: pane-in var(--dur-base) var(--ease-out) both; }
 .pane[data-pane='map']:not([hidden]) { display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
 .pane[data-pane='area']:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-3); }
 .sheet-foot { flex: none; padding: var(--space-2) var(--space-4) calc(var(--space-3) + var(--safe-bottom)); border-top: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: var(--space-2); }
 .foot-actions { display: flex; gap: var(--space-2); }
-.foot-actions .btn { flex: 1; min-width: 0; }
-.foot-actions .btn.primary { flex: 1.6; }
+.foot-actions .btn { min-width: 0; white-space: nowrap; }
+.foot-actions .btn.primary { flex: 1 1 0; }
+/* The secondary action is always narrower than the primary one and never wraps onto two lines (labels are short by design) */
+.foot-actions .btn.secondary { flex: 0 0 auto; max-width: 38%; padding: 0 var(--space-4); font-size: var(--text-label); overflow: hidden; text-overflow: ellipsis; }
 @keyframes pane-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Sector and ring choice */
@@ -299,7 +301,7 @@ svg { flex: none; }
 }
 @media (max-width: 379px) {                      /* 360 px phones: the longest step title ("Dove vuoi sederti?") must not be cut by the Demo pill */
   .sheet-titles h2 { font-size: 1.4rem; }
-  .sheet-head { gap: 6px; }
+  .sheet-head { gap: 8px; }
 }
 @media (max-width: 380px) {
   .sector-card > svg:first-child { display: none; }

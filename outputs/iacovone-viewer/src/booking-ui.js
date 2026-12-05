@@ -175,7 +175,7 @@ export function createBookingUI({ root, toast, index, provider, selection, callb
     footer() {
       const n = count(), canPreview = callbacks.canPreview?.() ?? false;
       if (state.view === 'area') return { primary: state.area ? { label: `Vedi i posti · ${state.area.name}`, arrow: true } : { label: 'Scegli un’area', disabled: true }, secondary: n ? { label: `Riepilogo (${n})` } : null, chips: selection.ids(), removable: true };
-      if (state.view === 'map') return { primary: { label: n ? `Rivedi la selezione (${n})` : 'Scegli un posto', disabled: n === 0 }, secondary: canPreview ? { label: 'Anteprima visuale', disabled: !(state.focus || n) } : null, chips: selection.ids(), removable: true };
+      if (state.view === 'map') return { primary: { label: n ? `Rivedi la selezione (${n})` : 'Scegli un posto', disabled: n === 0 }, secondary: canPreview ? { label: 'Visuale', disabled: !(state.focus || n) } : null, chips: selection.ids(), removable: true };
       if (state.view === 'summary') return { primary: { label: 'Conferma selezione', disabled: n === 0 }, secondary: { label: 'Modifica posti', disabled: false }, chips: selection.ids(), removable: true };
       return { primary: { label: 'Nuova selezione', disabled: false }, secondary: null, chips: [], removable: false };
     },
