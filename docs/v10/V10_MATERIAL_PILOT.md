@@ -1,6 +1,6 @@
 # V10 — Campione 1: rivestimento metallico (Checkpoint C)
 
-Stato: **campione consegnato, in attesa di approvazione visiva del proprietario.** Nessuna variante è attiva di default: senza parametro il viewer mostra ancora la pelle V9 (lamiera stirata). Si confrontano con `?clad=A`, `?clad=B`, `?clad=C` (produzione e dev server).
+Stato: **campione consegnato, in attesa di approvazione visiva del proprietario.** Nessuna variante è attiva di default: senza parametro il viewer mostra ancora la pelle V9 (lamiera stirata). Si confrontano con `?clad=A`, `?clad=B`, `?clad=C` (dev server e build di produzione: il codice delle varianti è nel bundle di produzione dietro un parametro URL; la pelle predefinita non cambia).
 
 ## Evidenza fotografica (privata, vedi `V10_PHOTOGRAPHIC_AUDIT.md`)
 Foto 3, 5, 7 e filmato 14 (tagli 3–8 s e 71–77 s): la pelle reale è **alluminio argentato pieno** con micro-rilievo/«trapuntatura» fine, giunti verticali lunghi e curvi che seguono la curvatura del guscio, forte variazione di luminosità da pannello a pannello e un tetto in lamiera chiara a nervature con giunti. **Non è una rete forata**: la V9 (alpha-cut a rombi con vetro scuro dietro) produceva dominante blu-grigia e moiré. (OSSERVATO.) Passo dei pannelli (1,2 m), passo del rilievo (7,5 cm) e distanza dei giunti sono **STIMATI** dalle foto senza riferimento dimensionale: valori di taratura, non rilievo.
