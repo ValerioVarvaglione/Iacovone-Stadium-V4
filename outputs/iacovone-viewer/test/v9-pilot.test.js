@@ -47,3 +47,18 @@ test('V9 pilot LOD: isteresi ±7 %, nessun flicker intorno alla soglia, livelli 
   assert.equal(nextLevel(0, 400, [460, Infinity]), 0);
   assert.equal(nextLevel(0, 600, [460, Infinity]), 1);
 });
+
+/* Small structures (stage5 sheds/kiosks/substations, height 3.0-4.0 m ESTIMATED on VERIFIED OSM footprints): one light level that stays in the normal urban batches. */
+const allNodes = doc.getRoot().listNodes().filter(n => n.getMesh());
+const small = allNodes.filter(n => n.getExtras().v9_small === true);
+
+test('V9 strutture piccole: dettaglio (zoccolo, porta, finestra/griglia, solaio con gocciolatoio) senza costo di draw call', () => {
+  assert.ok(small.length >= 16, `${small.length} strutture`);
+  for (const n of small) {
+    assert.match(n.getName(), /^URB_building_\d+$/, 'restano edifici urbani ordinari: finiscono nei batch, nessuna draw call in più');
+    assert.equal(n.getExtras().evidence, 'estimated'); assert.match(String(n.getExtras().footprint_evidence), /verified/);
+    assert.ok(tris(n) >= 20 && tris(n) <= 130, `${n.getName()} ${tris(n)} tri`);
+    assert.ok(n.getExtras().height_m <= 4.0);
+  }
+  assert.equal(small.filter(n => PILOT_NAME.test(n.getName())).length, 0);
+});

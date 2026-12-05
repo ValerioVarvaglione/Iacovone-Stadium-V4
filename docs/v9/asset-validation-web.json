@@ -3,8 +3,8 @@
     "file": "../public/iacovone-v4-professional-web.glb",
     "validatorVersion": "2.0.0-dev.3.10",
     "decodedFromMeshopt": true,
-    "fileBytes": 9364364,
-    "decodedBytes": 15513420,
+    "fileBytes": 9406488,
+    "decodedBytes": 15572332,
     "errors": 0,
     "warnings": 34,
     "infos": 7,
@@ -15,15 +15,159 @@
       "KHR_materials_specular",
       "KHR_mesh_quantization"
     ],
-    "drawCallCount": 511,
-    "totalVertexCount": 391676,
-    "totalTriangleCount": 234503,
+    "drawCallCount": 493,
+    "totalVertexCount": 393250,
+    "totalTriangleCount": 235301,
     "issueCodes": {
       "warning:MESH_PRIMITIVE_GENERATED_TANGENT_SPACE": 34,
       "info:IMAGE_NPOT_DIMENSIONS": 7
     }
   },
   "firstMessages": [
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/201/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/201/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/202/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/202/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/203/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/203/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/204/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/204/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/205/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/205/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/206/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/206/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/207/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/207/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/208/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/208/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/209/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/209/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/210/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/210/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/211/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/211/primitives/1/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/212/primitives/0/material"
+    },
+    {
+      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
+      "severity": 1,
+      "pointer": "/meshes/212/primitives/1/material"
+    },
     {
       "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
       "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
@@ -85,150 +229,6 @@
       "pointer": "/meshes/217/primitives/1/material"
     },
     {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/218/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/218/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/219/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/219/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/220/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/220/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/221/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/221/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/222/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/222/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/223/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/223/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/224/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/224/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/225/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/225/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/226/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/226/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/227/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/227/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/228/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/228/primitives/1/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/229/primitives/0/material"
-    },
-    {
-      "code": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
-      "message": "Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations.",
-      "severity": 1,
-      "pointer": "/meshes/229/primitives/1/material"
-    },
-    {
       "code": "IMAGE_NPOT_DIMENSIONS",
       "message": "Image has non-power-of-two dimensions: 2560x1700.",
       "severity": 2,
@@ -238,7 +238,7 @@
       "code": "IMAGE_NPOT_DIMENSIONS",
       "message": "Image has non-power-of-two dimensions: 384x384.",
       "severity": 2,
-      "pointer": "/images/25"
+      "pointer": "/images/24"
     },
     {
       "code": "IMAGE_NPOT_DIMENSIONS",

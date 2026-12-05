@@ -17,6 +17,7 @@ TARGET = os.environ.get('PILOT_IDS', '397710526,397711233,397709786,397712252,39
 PALETTE = [(0.93, 0.89, 0.80), (0.92, 0.82, 0.64), (0.88, 0.70, 0.56), (0.84, 0.84, 0.82), (0.90, 0.86, 0.72), (0.95, 0.93, 0.88)]      # cream · ochre · terracotta-pink · grey-white · sand · white (aerial references, docs/V7_REFERENCE_REGISTRY.md)
 FOOT = json.load(open(HERE + '/v9_data/footprints.json'))
 GP = json.load(open(ROOT + '/work/v9/ground_polys.json'))
+SMALL_IDS = [k for k, v in FOOT.items() if v['zmax'] <= 4.0 and k not in TARGET]
 bpy.ops.wm.open_mainfile(filepath=P)
 
 # ---- parameters (metres) -------------------------------------------------------------------------------------------------------------------
@@ -211,6 +212,64 @@ def build(osm_id, lod, seed):
     B.bm.normal_update()                                  # windings are set by construction (the shell is open: recalc_face_normals would guess wrongly)
     return B, ring, H
 
+
+SMALL_H = 4.0           # footprints already classified as single-storey sheds/kiosks/substations by stage5 (height 3.0-4.0 m, ESTIMATED) get the small-structure typology
+def build_small(osm_id, lod, seed):
+    """Single-storey flat-roofed structure on a VERIFIED footprint (ESTIMATED height): stone plinth, plaster walls, one door (street side), one window or louvre,
+    roof slab with a small overhang and a drip edge, service unit on the larger ones. LOD1 = decals + slab, LOD2 = block + roof."""
+    rec = FOOT[osm_id]; ring = [tuple(p) for p in rec['rings'][0]]; H = rec['zmax']
+    if sum(ring[i][0] * ring[(i + 1) % len(ring)][1] - ring[(i + 1) % len(ring)][0] * ring[i][1] for i in range(len(ring))) < 0: ring.reverse()
+    rnd = random.Random(seed); B = Builder(); n = len(ring); SLAB, OVER, PL = 0.20, 0.12, 0.32; zw = H - SLAB
+    lens = [math.dist(ring[i], ring[(i + 1) % n]) for i in range(n)]
+    cand = [(street_facing(ring[i], ring[(i + 1) % n]), -lens[i], i) for i in range(n) if lens[i] >= 2.4]
+    door_i = min(cand)[2] if cand else None
+    rest = [(lens[i], i) for i in range(n) if i != door_i and lens[i] >= 3.0]
+    win_i = max(rest)[1] if rest else None
+    louvre = H >= 3.45                                           # 3.5 m: transformer-type structure -> louvre panel instead of a window
+    for i in range(n):
+        a, b = ring[i], ring[(i + 1) % n]; L = lens[i]
+        if L < 0.05: continue
+        F = Frame(a, b); P = F.P
+        if lod <= 1: atlas_quad(B, P(0, 0), P(L, 0), P(L, PL), P(0, PL), 'stone')
+        zb = PL if lod <= 1 else 0.0
+        op = None
+        if lod <= 1 and i == door_i: w = 1.0; sc = L * (0.5 if L < 4 else 0.3); op = (sc - w / 2, sc + w / 2, zb, min(2.1, zw - 0.25), 'door')
+        elif lod <= 1 and i == win_i:
+            sc = L * 0.5
+            op = (sc - 0.7, sc + 0.7, 1.55, 1.55 + 0.9, 'window') if not louvre else (sc - 0.6, sc + 0.6, 1.1, 2.3, 'louvre')
+        if op:
+            s0, s1, zs, zh, kind = op
+            plaster_quad(B, P(0, zb), P(s0, zb), P(s0, zw), P(0, zw), 0, s0, zb, zw)
+            plaster_quad(B, P(s1, zb), P(L, zb), P(L, zw), P(s1, zw), s1, L, zb, zw)
+            if zs > zb + 1e-3: plaster_quad(B, P(s0, zb), P(s1, zb), P(s1, zs), P(s0, zs), s0, s1, zb, zs)
+            if zw > zh + 1e-3: plaster_quad(B, P(s0, zh), P(s1, zh), P(s1, zw), P(s0, zw), s0, s1, zh, zw)
+            face = {'door': 'metal', 'window': 'winface', 'louvre': 'slats'}[kind]
+            atlas_quad(B, P(s0, zs, 0.015), P(s1, zs, 0.015), P(s1, zh, 0.015), P(s0, zh, 0.015), face, repeat=(1, 3) if kind == 'louvre' else (1, 1))
+            if kind == 'door': atlas_quad(B, P(s0 - 0.06, zh, 0.02), P(s1 + 0.06, zh, 0.02), P(s1 + 0.06, zh + 0.07, 0.02), P(s0 - 0.06, zh + 0.07, 0.02), 'concrete')      # lintel
+            if kind == 'window': atlas_quad(B, P(s0 - 0.05, zs - 0.06, 0.03), P(s1 + 0.05, zs - 0.06, 0.03), P(s1 + 0.05, zs, 0.03), P(s0 - 0.05, zs, 0.03), 'concrete')       # sill
+        else: plaster_quad(B, P(0, zb), P(L, zb), P(L, zw), P(0, zw), 0, L, zb, zw)
+    # roof slab on the outset ring: drip edge (outer face), underside, top
+    out = inset_ring(ring, -OVER)
+    for i in range(n):
+        a, b = Vector((*out[i], 0)), Vector((*out[(i + 1) % n], 0)); d = b - a; L = d.length
+        if L < 0.05: continue
+        atlas_quad(B, a + Vector((0, 0, zw)), b + Vector((0, 0, zw)), b + Vector((0, 0, H)), a + Vector((0, 0, H)), 'concrete')
+    flat_u = [Vector((x, y, zw)) for x, y in out]
+    for ai, bi_, ci in geometry.tessellate_polygon([flat_u]):
+        tri = [flat_u[ai], flat_u[bi_], flat_u[ci]]
+        if (tri[1] - tri[0]).cross(tri[2] - tri[0]).z > 0: tri.reverse()          # underside faces down
+        B.face(tri, M_ATLAS, [cell_uv('concrete', 0.5, 0.5)] * 3)
+    flat = [Vector((x, y, H)) for x, y in out]
+    for ai, bi_, ci in geometry.tessellate_polygon([flat]):
+        tri = [flat[ai], flat[bi_], flat[ci]]
+        if (tri[1] - tri[0]).cross(tri[2] - tri[0]).z < 0: tri.reverse()          # roof faces up
+        B.face(tri, M_ATLAS, [cell_uv('roof', 0.5, 0.5)] * 3)
+    cx = sum(p[0] for p in ring) / n; cy = sum(p[1] for p in ring) / n
+    if lod <= 1 and sum(lens) > 14.0:                                             # service unit on the larger structures
+        atlas_box(B, (cx - 0.45, cy - 0.3, H), (cx + 0.45, cy + 0.3, H + 0.42), 'unit', faces='lrtbfk')
+    B.bm.normal_update()
+    return B, ring, H
+
 def bake_color(B, ring, rng_seed, tint):
     bm = B.bm; bm.faces.ensure_lookup_table()
     verts = [Vector(v.co) for v in bm.verts]; tris = []
@@ -259,24 +318,26 @@ m_pl = bpy.data.materials.get('URB_pilot_plaster') or bpy.data.materials.new('UR
 m_at = bpy.data.materials.get('URB_pilot_atlas') or bpy.data.materials.new('URB_pilot_atlas'); make_pbr(m_at, 'pilot_atlas', normal_strength=1.0)
 m_pl['v9'] = 'plaster ambientCG CC0, tiled 2 m, tint baked in material'; m_at['v9'] = 'procedural atlas (original), 4x4 cells'
 report = {}
-for osm_id in TARGET:
+for osm_id in TARGET + SMALL_IDS:
+    small = osm_id in SMALL_IDS
     for name in ('URB_building_' + osm_id,) + tuple(f'URB_pilot_{osm_id}_LOD{k}' for k in range(3)):
         if name in bpy.data.objects: bpy.data.objects.remove(bpy.data.objects[name], do_unlink=True)
     seed = int(osm_id) % 100000
     props = {'v6_group': 'urban', 'evidence': 'estimated', 'osm_id': osm_id, 'v7_layer': 'A', 'footprint_evidence': 'verified (OSM)', 'height_evidence': 'estimated',
              'v9_reconstruction': 'ESTIMATED Mediterranean reconstruction; no photograph available; not a replica of the real building', 'zone': FOOT[osm_id].get('zone'), 'height_m': FOOT[osm_id]['zmax']}
-    for lod in ((0, 1, 2) if osm_id == TARGET[0] else (1, 2)):        # only the pilot ships the full-detail LOD0; extensions start at LOD1 (decals, slabs, roof terrace)
-        B, ring, H = build(osm_id, lod, seed)
+    for lod in ((1,) if small else (0, 1, 2) if osm_id == TARGET[0] else (1, 2)):        # pilot: LOD0/1/2; residential extensions: LOD1/2 (decals, slabs, roof terrace); small structures: ONE ~60-triangle level that stays in the normal urban batches (no extra draw calls)
+        B, ring, H = (build_small if small else build)(osm_id, lod, seed)
         if lod == 2:   # block only: the walls of build() are already plain plaster quads
             pass
         tint = TINT if osm_id == TARGET[0] else PALETTE[seed % len(PALETTE)]
+        if small: tint = tuple(c * 0.96 for c in PALETTE[(seed // 7) % len(PALETTE)])
         if lod < 2: bake_color(B, ring, seed, tint)
         else:
             for f in B.bm.faces:
                 k = 0.82 if abs(f.normal.z) < 0.5 else 1.0
                 for l in f.loops: l[B.col] = (tint[0] * k, tint[1] * k, tint[2] * k, 1.0)
         tri = B.tris; wr = winding_report(B, ring) if lod == 0 else None
-        ob = to_object(B, f'URB_pilot_{osm_id}_LOD{lod}', [m_pl, m_at] if lod < 2 else [m_pl, m_at], dict(props, v9_lod=lod, v9_lod_max_m=([280, 520 if osm_id == TARGET[0] else 460, 99999][lod]), v9_pilot=(osm_id == TARGET[0]), v9_extension=(osm_id != TARGET[0])))
-        report[f'{osm_id}_LOD{lod}'] = {'tris': tri, 'verts': len(ob.data.vertices), 'winding': wr}
+        ob = to_object(B, (f'URB_building_{osm_id}' if small else f'URB_pilot_{osm_id}_LOD{lod}'), [m_pl, m_at] if lod < 2 else [m_pl, m_at], dict(props, v9_lod=lod, v9_lod_max_m=(([280, 520, 99999][lod]) if osm_id == TARGET[0] else ([0, 240, 99999][lod] if small else [0, 460, 99999][lod])), v9_pilot=(osm_id == TARGET[0]), v9_extension=(osm_id != TARGET[0] and not small), v9_small=small))
+        report[f'{osm_id}_LOD{lod}' if not small else f'{osm_id}_small'] = {'tris': tri, 'verts': len(ob.data.vertices), 'winding': wr}
 bpy.ops.wm.save_as_mainfile(filepath=P)
 print('JSON' + json.dumps(report)); print('DBG', [d for d in DEBUG if d[1] == 0])

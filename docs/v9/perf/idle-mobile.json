@@ -1,0 +1,19 @@
+{
+  "schema": "iacovone-idle/1",
+  "date": "2026-12-05T11:17:01.522Z",
+  "emulated": {
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "mobile": true
+  },
+  "framesIn3sAtRest": {
+    "explore (dopo 9 s)": 0,
+    "sector-choice": 0,
+    "sector-focus": 0,
+    "area-seatmap": 0,
+    "immersive": 0
+  }
+}

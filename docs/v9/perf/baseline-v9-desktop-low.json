@@ -1,0 +1,508 @@
+{
+  "schema": "iacovone-perf-baseline/1",
+  "label": "v9-desktop-LOW",
+  "url": "http://127.0.0.1:8767/",
+  "quality": "LOW",
+  "date": "2026-12-05T11:14:27.816Z",
+  "emulated": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "mobile": false
+  },
+  "note": "Measured in headless Chrome on the machine/GPU below. Mobile = emulated viewport, DPR and touch only: it is NOT a phone GPU/CPU measurement.",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "hardwareConcurrency": 8,
+    "deviceMemory": 8,
+    "viewport": [
+      1440,
+      900
+    ],
+    "devicePixelRatio": 1,
+    "glbTransferBytes": 9406788,
+    "glbDecodedBytes": 9406488,
+    "resources": {
+      "count": 11,
+      "bytes": 11858053
+    },
+    "firstFrameMs": 238.90000009536743
+  },
+  "loadMs": 3133,
+  "idleFramesIn3s": 180,
+  "phases": [
+    {
+      "phase": "explore-hero",
+      "description": "Esterno: hero cinematica a riposo + 2 s di movimento libero",
+      "motion": {
+        "frames": 259,
+        "p50": 16.7,
+        "p95": 17.9,
+        "p99": 18.5,
+        "max": 18.7,
+        "cpuP50": 1.7,
+        "cpuP95": 2.7,
+        "fpsMedian": 59.9,
+        "durationMs": 4000,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 7.3,
+        "min": 7.1,
+        "max": 10.5
+      },
+      "draw": 217,
+      "tri": 208392,
+      "lines": 0,
+      "points": 0,
+      "geometries": 227,
+      "textures": 57,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 38.8,
+      "step": "explore",
+      "camera": [
+        188,
+        144.5,
+        279.3
+      ]
+    },
+    {
+      "phase": "orbit",
+      "description": "Esterno: orbita continua attorno allo stadio",
+      "motion": {
+        "frames": 240,
+        "p50": 16.7,
+        "p95": 17.8,
+        "p99": 18.4,
+        "max": 18.7,
+        "cpuP50": 1.5,
+        "cpuP95": 2,
+        "fpsMedian": 59.9,
+        "durationMs": 4000,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 9,
+        "min": 8.7,
+        "max": 10.5
+      },
+      "draw": 212,
+      "tri": 211152,
+      "lines": 0,
+      "points": 0,
+      "geometries": 227,
+      "textures": 57,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 45.8,
+      "step": "explore",
+      "camera": [
+        -149.6,
+        144.5,
+        -305.8
+      ]
+    },
+    {
+      "phase": "sector-choice",
+      "description": "Scelta settore: volo da esterno a vista settori",
+      "motion": {
+        "frames": 124,
+        "p50": 16.7,
+        "p95": 18.2,
+        "p99": 18.5,
+        "max": 389.5,
+        "cpuP50": 1.3,
+        "cpuP95": 1.7,
+        "fpsMedian": 59.9,
+        "durationMs": 3270,
+        "longTasks": 1,
+        "longTaskMsTotal": 390
+      },
+      "static": {
+        "median": 7.4,
+        "min": 6.2,
+        "max": 9
+      },
+      "draw": 96,
+      "tri": 162626,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 41.1,
+      "step": "sector",
+      "camera": [
+        -45.3,
+        212.6,
+        134.8
+      ]
+    },
+    {
+      "phase": "sector-focus",
+      "description": "Settore selezionato (Tribuna Ovest): volo e anello",
+      "motion": {
+        "frames": 118,
+        "p50": 16.7,
+        "p95": 17.2,
+        "p99": 17.2,
+        "max": 17.6,
+        "cpuP50": 1.1,
+        "cpuP95": 2,
+        "fpsMedian": 59.9,
+        "durationMs": 2661,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 6.1,
+        "min": 5.4,
+        "max": 7.4
+      },
+      "draw": 50,
+      "tri": 136734,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 39.8,
+      "step": "sector",
+      "camera": [
+        -47.5,
+        92,
+        47
+      ]
+    },
+    {
+      "phase": "area-seatmap",
+      "description": "Mappa posti: volo alla vista area/posti (mosaico, istanze)",
+      "motion": {
+        "frames": 63,
+        "p50": 16.7,
+        "p95": 17,
+        "p99": 17.2,
+        "max": 19.5,
+        "cpuP50": 0.8,
+        "cpuP95": 1.9,
+        "fpsMedian": 59.9,
+        "durationMs": 1750,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 5,
+        "min": 4.8,
+        "max": 6.5
+      },
+      "draw": 50,
+      "tri": 136734,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 48.2,
+      "step": "seats",
+      "camera": [
+        -47.5,
+        92,
+        47
+      ]
+    },
+    {
+      "phase": "seat-flight",
+      "description": "Volo verso l'anteprima immersiva",
+      "motion": {
+        "frames": 228,
+        "p50": 16.7,
+        "p95": 17.1,
+        "p99": 19.2,
+        "max": 88.2,
+        "cpuP50": 0.9,
+        "cpuP95": 2.3,
+        "fpsMedian": 59.9,
+        "durationMs": 3881,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 8.2,
+        "min": 7.7,
+        "max": 9.6
+      },
+      "draw": 68,
+      "tri": 189760,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 45.5,
+      "step": "seats",
+      "camera": [
+        -10.4,
+        6.6,
+        -53
+      ]
+    },
+    {
+      "phase": "immersive",
+      "description": "Anteprima immersiva a riposo (rotazione a 360°)",
+      "motion": {
+        "frames": 239,
+        "p50": 16.7,
+        "p95": 16.9,
+        "p99": 17.1,
+        "max": 17.5,
+        "cpuP50": 1.3,
+        "cpuP95": 2.3,
+        "fpsMedian": 59.9,
+        "durationMs": 4000,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 6.9,
+        "min": 6,
+        "max": 9.4
+      },
+      "draw": 46,
+      "tri": 169904,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 37.7,
+      "step": "seats",
+      "camera": [
+        -10.4,
+        6.6,
+        -53
+      ]
+    },
+    {
+      "phase": "night-immersive",
+      "description": "Notte nell'anteprima immersiva",
+      "motion": {
+        "frames": 1,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "cpuP50": 1.9,
+        "cpuP95": 1.9,
+        "fpsMedian": null,
+        "durationMs": 1800,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 5.5,
+        "min": 4.9,
+        "max": 7.1
+      },
+      "draw": 46,
+      "tri": 169904,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 38.3,
+      "step": "seats",
+      "camera": [
+        -10.4,
+        6.6,
+        -53
+      ]
+    },
+    {
+      "phase": "return-explore",
+      "description": "Ritorno all'esterno",
+      "motion": {
+        "frames": 261,
+        "p50": 16.7,
+        "p95": 17.2,
+        "p99": 17.4,
+        "max": 19.1,
+        "cpuP50": 1.6,
+        "cpuP95": 2.7,
+        "fpsMedian": 59.9,
+        "durationMs": 4336,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 9.7,
+        "min": 8.5,
+        "max": 10.5
+      },
+      "draw": 212,
+      "tri": 214504,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 47.7,
+      "step": "explore",
+      "camera": [
+        -101.8,
+        92.8,
+        -222.4
+      ]
+    },
+    {
+      "phase": "night-explore",
+      "description": "Notte all'esterno (hero)",
+      "motion": {
+        "frames": 108,
+        "p50": 16.7,
+        "p95": 17.3,
+        "p99": 17.4,
+        "max": 17.5,
+        "cpuP50": 2,
+        "cpuP95": 2.9,
+        "fpsMedian": 59.9,
+        "durationMs": 1800,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 8.6,
+        "min": 7.9,
+        "max": 32.2
+      },
+      "draw": 213,
+      "tri": 214521,
+      "lines": 0,
+      "points": 0,
+      "geometries": 233,
+      "textures": 59,
+      "programs": 35,
+      "dpr": 1,
+      "profile": "LOW",
+      "seatLevels": [
+        0,
+        0,
+        8703
+      ],
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 49.4,
+      "step": "explore",
+      "camera": [
+        -81.5,
+        92.8,
+        -231.4
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 // Minimal headless-Chrome CDP helper shared by the V9 scripts (Node ≥ 22: global WebSocket via --experimental-websocket).
-// Chrome flags use SwiftShader (software GL): every number measured through it is a SOFTWARE-rendering number, not a GPU or phone number.
+// The flags allow a SwiftShader fallback, but on this Mac headless Chrome renders with the real GPU (ANGLE/Metal, Apple M1): every report records the GPU string it actually got (UNMASKED_RENDERER_WEBGL).
+// Numbers are therefore desktop-GPU numbers, never phone numbers; "mobile" only means emulated viewport, DPR and touch.
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

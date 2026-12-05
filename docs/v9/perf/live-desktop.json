@@ -3,7 +3,7 @@
   "label": "live-desktop",
   "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/",
   "quality": "default",
-  "date": "2026-12-05T10:44:56.908Z",
+  "date": "2026-12-05T11:11:06.014Z",
   "emulated": {
     "viewport": [
       1440,
@@ -29,9 +29,9 @@
       "count": 11,
       "bytes": 6174384
     },
-    "firstFrameMs": 3159.5
+    "firstFrameMs": 2552.5
   },
-  "loadMs": 4393,
+  "loadMs": 4002,
   "idleFramesIn3s": 180,
   "phases": [
     {
@@ -40,20 +40,20 @@
       "motion": {
         "frames": 259,
         "p50": 16.7,
-        "p95": 18,
-        "p99": 18.4,
+        "p95": 18.1,
+        "p99": 18.6,
         "max": 18.8,
-        "cpuP50": 1.4,
-        "cpuP95": 2.6,
+        "cpuP50": 1.3,
+        "cpuP95": 2.5,
         "fpsMedian": 59.9,
         "durationMs": 4000,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 9.4,
-        "min": 8.5,
-        "max": 10.6
+        "median": 8.9,
+        "min": 7.8,
+        "max": 10.3
       },
       "draw": 109,
       "tri": 247174,
@@ -68,34 +68,34 @@
         1440,
         900
       ],
-      "heapMB": 58.5,
+      "heapMB": 39.2,
       "step": "explore",
       "camera": [
-        180.3,
+        180.6,
         148.1,
-        278.6
+        278.4
       ]
     },
     {
       "phase": "orbit",
       "description": "Esterno: orbita continua attorno allo stadio",
       "motion": {
-        "frames": 239,
+        "frames": 241,
         "p50": 16.7,
-        "p95": 17.8,
-        "p99": 18.5,
-        "max": 18.5,
-        "cpuP50": 1.5,
-        "cpuP95": 1.9,
+        "p95": 18.4,
+        "p99": 18.6,
+        "max": 21.1,
+        "cpuP50": 1.2,
+        "cpuP95": 1.6,
         "fpsMedian": 59.9,
         "durationMs": 4000,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 9.8,
-        "min": 8.8,
-        "max": 10.6
+        "median": 9.9,
+        "min": 9,
+        "max": 11.5
       },
       "draw": 109,
       "tri": 247182,
@@ -110,12 +110,12 @@
         1440,
         900
       ],
-      "heapMB": 41,
+      "heapMB": 47.2,
       "step": "explore",
       "camera": [
-        -153,
+        -146.9,
         148.1,
-        -291.8
+        -296.4
       ]
     },
     {
@@ -124,20 +124,20 @@
       "motion": {
         "frames": 147,
         "p50": 16.7,
-        "p95": 18,
-        "p99": 18.7,
-        "max": 18.7,
-        "cpuP50": 1.4,
-        "cpuP95": 1.9,
+        "p95": 18.7,
+        "p99": 19.2,
+        "max": 19.9,
+        "cpuP50": 1.3,
+        "cpuP95": 2,
         "fpsMedian": 59.9,
-        "durationMs": 3288,
+        "durationMs": 3296,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 7.6,
+        "median": 8,
         "min": 7.5,
-        "max": 11.5
+        "max": 9.4
       },
       "draw": 93,
       "tri": 161120,
@@ -152,7 +152,7 @@
         1440,
         900
       ],
-      "heapMB": 38.3,
+      "heapMB": 46,
       "step": "sector",
       "camera": [
         -45.3,
@@ -164,22 +164,22 @@
       "phase": "sector-focus",
       "description": "Settore selezionato (Tribuna Ovest): volo e anello",
       "motion": {
-        "frames": 117,
-        "p50": 16.7,
-        "p95": 18.5,
-        "p99": 18.7,
-        "max": 18.8,
-        "cpuP50": 1.4,
-        "cpuP95": 2.3,
-        "fpsMedian": 59.9,
-        "durationMs": 2657,
+        "frames": 118,
+        "p50": 16.6,
+        "p95": 18.4,
+        "p99": 18.6,
+        "max": 18.6,
+        "cpuP50": 0.8,
+        "cpuP95": 1.9,
+        "fpsMedian": 60.2,
+        "durationMs": 2662,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 7.6,
-        "min": 6.9,
-        "max": 8.8
+        "median": 7.8,
+        "min": 7,
+        "max": 9.8
       },
       "draw": 52,
       "tri": 286046,
@@ -194,7 +194,7 @@
         1440,
         900
       ],
-      "heapMB": 38.3,
+      "heapMB": 45.4,
       "step": "sector",
       "camera": [
         -47.5,
@@ -208,20 +208,20 @@
       "motion": {
         "frames": 64,
         "p50": 16.7,
-        "p95": 18.1,
-        "p99": 18.3,
+        "p95": 18.2,
+        "p99": 18.6,
         "max": 18.6,
-        "cpuP50": 0.9,
-        "cpuP95": 1.7,
+        "cpuP50": 1.2,
+        "cpuP95": 2.5,
         "fpsMedian": 59.9,
-        "durationMs": 1745,
+        "durationMs": 1771,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 7.2,
-        "min": 6.7,
-        "max": 8.7
+        "median": 7.5,
+        "min": 6.9,
+        "max": 10.3
       },
       "draw": 52,
       "tri": 286046,
@@ -236,7 +236,7 @@
         1440,
         900
       ],
-      "heapMB": 35.6,
+      "heapMB": 40.8,
       "step": "seats",
       "camera": [
         -47.5,
@@ -250,107 +250,23 @@
       "motion": {
         "frames": 224,
         "p50": 16.7,
-        "p95": 17.2,
-        "p99": 18.5,
-        "max": 18.7,
-        "cpuP50": 1,
-        "cpuP95": 2.2,
+        "p95": 18.2,
+        "p99": 18.8,
+        "max": 31.7,
+        "cpuP50": 1.8,
+        "cpuP95": 2.8,
         "fpsMedian": 59.9,
-        "durationMs": 3743,
+        "durationMs": 3746,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 11.2,
-        "min": 9.9,
-        "max": 14.4
+        "median": 12.6,
+        "min": 12.2,
+        "max": 14.2
       },
       "draw": 72,
       "tri": 853136,
-      "lines": 0,
-      "points": 0,
-      "geometries": 102,
-      "textures": 53,
-      "programs": 36,
-      "dpr": 1,
-      "profile": "MEDIUM",
-      "canvas": [
-        1440,
-        900
-      ],
-      "heapMB": 47.6,
-      "step": "seats",
-      "camera": [
-        -10.4,
-        6.6,
-        -53
-      ]
-    },
-    {
-      "phase": "immersive",
-      "description": "Anteprima immersiva a riposo (rotazione a 360°)",
-      "motion": {
-        "frames": 240,
-        "p50": 16.7,
-        "p95": 16.8,
-        "p99": 16.8,
-        "max": 17.9,
-        "cpuP50": 0.9,
-        "cpuP95": 1.2,
-        "fpsMedian": 59.9,
-        "durationMs": 4000,
-        "longTasks": 0,
-        "longTaskMsTotal": 0
-      },
-      "static": {
-        "median": 10.1,
-        "min": 9.1,
-        "max": 14.5
-      },
-      "draw": 52,
-      "tri": 841480,
-      "lines": 0,
-      "points": 0,
-      "geometries": 102,
-      "textures": 53,
-      "programs": 36,
-      "dpr": 1,
-      "profile": "MEDIUM",
-      "canvas": [
-        1440,
-        900
-      ],
-      "heapMB": 40,
-      "step": "seats",
-      "camera": [
-        -10.4,
-        6.6,
-        -53
-      ]
-    },
-    {
-      "phase": "night-immersive",
-      "description": "Notte nell'anteprima immersiva",
-      "motion": {
-        "frames": 1,
-        "p50": null,
-        "p95": null,
-        "p99": null,
-        "max": null,
-        "cpuP50": 1.7,
-        "cpuP95": 1.7,
-        "fpsMedian": null,
-        "durationMs": 1800,
-        "longTasks": 0,
-        "longTaskMsTotal": 0
-      },
-      "static": {
-        "median": 9.6,
-        "min": 9.1,
-        "max": 11.6
-      },
-      "draw": 52,
-      "tri": 841480,
       "lines": 0,
       "points": 0,
       "geometries": 102,
@@ -371,25 +287,109 @@
       ]
     },
     {
+      "phase": "immersive",
+      "description": "Anteprima immersiva a riposo (rotazione a 360°)",
+      "motion": {
+        "frames": 240,
+        "p50": 16.7,
+        "p95": 18.3,
+        "p99": 18.8,
+        "max": 19.1,
+        "cpuP50": 1.7,
+        "cpuP95": 2.6,
+        "fpsMedian": 59.9,
+        "durationMs": 4000,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 11.5,
+        "min": 10.2,
+        "max": 12.9
+      },
+      "draw": 52,
+      "tri": 841480,
+      "lines": 0,
+      "points": 0,
+      "geometries": 102,
+      "textures": 53,
+      "programs": 36,
+      "dpr": 1,
+      "profile": "MEDIUM",
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 46.6,
+      "step": "seats",
+      "camera": [
+        -10.4,
+        6.6,
+        -53
+      ]
+    },
+    {
+      "phase": "night-immersive",
+      "description": "Notte nell'anteprima immersiva",
+      "motion": {
+        "frames": 1,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "cpuP50": 2.4,
+        "cpuP95": 2.4,
+        "fpsMedian": null,
+        "durationMs": 1800,
+        "longTasks": 0,
+        "longTaskMsTotal": 0
+      },
+      "static": {
+        "median": 9.5,
+        "min": 8.8,
+        "max": 12.1
+      },
+      "draw": 52,
+      "tri": 841480,
+      "lines": 0,
+      "points": 0,
+      "geometries": 102,
+      "textures": 53,
+      "programs": 36,
+      "dpr": 1,
+      "profile": "MEDIUM",
+      "canvas": [
+        1440,
+        900
+      ],
+      "heapMB": 47.2,
+      "step": "seats",
+      "camera": [
+        -10.4,
+        6.6,
+        -53
+      ]
+    },
+    {
       "phase": "return-explore",
       "description": "Ritorno all'esterno",
       "motion": {
         "frames": 259,
-        "p50": 16.7,
-        "p95": 17.3,
-        "p99": 18.1,
-        "max": 54.2,
-        "cpuP50": 1.8,
-        "cpuP95": 3.4,
-        "fpsMedian": 59.9,
-        "durationMs": 4356,
+        "p50": 16.6,
+        "p95": 18.5,
+        "p99": 19.1,
+        "max": 54.4,
+        "cpuP50": 1.9,
+        "cpuP95": 2.8,
+        "fpsMedian": 60.2,
+        "durationMs": 4348,
         "longTasks": 1,
         "longTaskMsTotal": 54
       },
       "static": {
-        "median": 10.5,
-        "min": 9.3,
-        "max": 12.3
+        "median": 9.4,
+        "min": 8.1,
+        "max": 11.7
       },
       "draw": 109,
       "tri": 247179,
@@ -404,7 +404,7 @@
         1440,
         900
       ],
-      "heapMB": 42.5,
+      "heapMB": 48.1,
       "step": "explore",
       "camera": [
         -119.1,
@@ -418,20 +418,20 @@
       "motion": {
         "frames": 109,
         "p50": 16.7,
-        "p95": 17.4,
-        "p99": 17.6,
-        "max": 17.6,
-        "cpuP50": 1.6,
-        "cpuP95": 3,
+        "p95": 18.2,
+        "p99": 19.1,
+        "max": 19.2,
+        "cpuP50": 2.1,
+        "cpuP95": 2.6,
         "fpsMedian": 59.9,
         "durationMs": 1800,
         "longTasks": 0,
         "longTaskMsTotal": 0
       },
       "static": {
-        "median": 10.3,
-        "min": 8.9,
-        "max": 17.1
+        "median": 9.8,
+        "min": 8.6,
+        "max": 24.6
       },
       "draw": 110,
       "tri": 247199,
@@ -446,7 +446,7 @@
         1440,
         900
       ],
-      "heapMB": 40.2,
+      "heapMB": 37.7,
       "step": "explore",
       "camera": [
         -96.3,
