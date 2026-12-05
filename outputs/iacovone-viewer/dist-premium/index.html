@@ -14,8 +14,8 @@
         });
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-DYCH2KIp.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-qS2BjyiR.css">
+    <script type="module" crossorigin src="/assets/index-m6qtkZSJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B6ez6NmH.css">
   </head>
   <body>
     <!-- SVG sprite: icons, sector pictograms and the seat-state patterns (the glyph inside each seat is part of its state: never colour alone) -->
@@ -91,10 +91,10 @@
         <div class="sheet-grab" id="sheet-grab" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Altezza del pannello: freccia su per aprire, freccia giù per chiudere" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Compatto"><i></i></div>
         <header class="sheet-head" id="sheet-head">
           <button type="button" class="icon-btn quiet" id="sheet-back" aria-label="Indietro" hidden><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-          <div class="sheet-titles"><p class="eyebrow" id="sheet-eyebrow">Passo 1 di 3</p><h2 id="sheet-title" data-theme-text="stadium.name">Stadio Iacovone</h2></div>
+          <div class="sheet-titles"><p class="eyebrow" id="sheet-eyebrow">Passo 1 di 4</p><h2 id="sheet-title" data-theme-text="stadium.name">Stadio Iacovone</h2></div>
           <span class="demo-pill" id="demo-pill" title="I dati di disponibilità sono generati per la demo: nessun posto è realmente in vendita." hidden><span class="full">Inventario dimostrativo</span><span class="short">Demo</span></span>
         </header>
-        <div class="sheet-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
         <div class="sheet-body" id="sheet-body">
           <div class="pane" data-pane="explore">
@@ -121,7 +121,23 @@
             </div>
           </div>
 
+          <div class="pane" data-pane="area" hidden>
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Anello">
+                <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
+                <button type="button" data-tier="U" aria-pressed="false">Superiore</button>
+              </div>
+            </div>
+            <div class="area-strip" id="area-strip" aria-hidden="true"></div>
+            <div class="area-list" id="area-list" role="group" aria-label="Aree del settore"></div>
+            <p class="fine" id="area-note"></p>
+          </div>
+
           <div class="pane" data-pane="map" hidden>
+            <div class="area-bar">
+              <p id="area-name" aria-live="polite"></p>
+              <button type="button" class="btn tonal" id="change-area">Cambia area</button>
+            </div>
             <div class="toolbar">
               <div class="seg" role="group" aria-label="Anello">
                 <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
@@ -153,7 +169,7 @@
           <div class="pane" data-pane="summary" hidden>
             <div class="summary-brand"><span class="crest" data-crest="summary"></span><p><span data-theme-text="club.name">SS Taranto Calcio</span><strong data-theme-text="stadium.name">Stadio Iacovone</strong></p></div>
             <ul class="summary-list" id="summary-list"></ul>
-            <p class="fine">Inventario dimostrativo: nessun pagamento, nessuna prenotazione reale. Gli identificativi dei posti sono quelli del modello 3D, non numeri ufficiali.</p>
+            <p class="fine">Concept visivo non ufficiale. Inventario dimostrativo: nessun pagamento, nessuna prenotazione reale. Gli identificativi dei posti sono quelli del modello 3D, non numeri ufficiali.</p>
           </div>
 
           <div class="pane" data-pane="done" hidden>
@@ -198,6 +214,7 @@
           <p class="eyebrow" data-theme-text="club.name">SS Taranto Calcio</p>
           <h1 data-theme-title>Stadio<br />Iacovone</h1>
           <p class="sub">Esplora lo stadio, scegli il settore, scopri il tuo posto.</p>
+          <p class="intro-notice" data-theme-text="notice">Concept visivo non ufficiale</p>
           <div class="progress" aria-hidden="true"><i id="progress"></i></div>
           <button type="button" class="btn secondary" id="skip-3d" hidden>Continua senza 3D</button>
         </div>
