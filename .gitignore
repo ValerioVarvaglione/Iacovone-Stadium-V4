@@ -13,3 +13,6 @@ outputs/iacovone-viewer/private/
 outputs/iacovone-viewer/dist-premium/private/
 docs/premium/brand-comparison/official/
 docs/premium/brand-comparison/compare-*
+
+# V10 private reference archive (real photos/videos, derived frames): never committed
+/private/
