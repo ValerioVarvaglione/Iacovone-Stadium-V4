@@ -13,6 +13,7 @@ $B -b --python stage7_roof_trusses.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage9_pitch_v7.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage10_surfaces_v7.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage11_ao_vertex_v7.py | grep -E "^JSON|Error|Traceback" || true
+$B -b --python stage12_backdrop_v7.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage8_semantic_categories.py | grep -E "^JSON|Error|Traceback" || true
 $B -b --python stage3_export.py  | grep -E 'EXPORTED|Error|Traceback' || true
 (cd ../../outputs/iacovone-viewer && node scripts/optimize-v4.mjs ../iacovone-v4-professional.glb ../iacovone-v4-professional-web.glb | tail -1)

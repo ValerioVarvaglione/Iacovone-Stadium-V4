@@ -386,14 +386,42 @@ function snapFades() {
   roofOpacity = roofTarget; facadeOpacity = facadeTarget; ctxDim = ctxDimTarget;
   setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity); for (const sign of signs) sign.setOpacity(facadeOpacity); updateContextTint();
 }
+/* V7 environment layers (see docs/V7_ENVIRONMENT_LAYERS.md):
+   A  immediate surroundings  ≈ ≤100 m from the stadium edge: detailed buildings, roads, Campo B  (URBAN_BATCH_NEAR / FIELD, loose objects)
+   B  mid distance            ≈ 100–330 m (+ far batch): simplified shared-material batches        (URBAN_BATCH_MEDIUM / FAR)
+   C  distant backdrop        one impostor mesh from archived OSM footprints, hazed into the fog    (URB_backdrop_impostors)
+   Per camera mode: explore A+B+C · sector overview A+B · sector focus / drawer A · seat preview none (the ground stays: the camera is inside the bowl). */
+const ENV_LAYERS = { explore: 'ABC', overview: 'AB', focus: 'A', drawer: 'A', eye: '' };
+const layerOf = name => (name.includes('BATCH_MEDIUM') || name.includes('BATCH_FAR') ? 'B' : 'A');
+let backdrop = null;
 function updateContextVisibility() {
+  const on = ENV_LAYERS[camKey()] ?? 'ABC';
   for (const object of urbanMeshes) {
-    const far = object.name.includes('BATCH_FAR'), medium = object.name.includes('BATCH_MEDIUM');
-    object.visible = !(profile === 'LOW' && far) && !(camKey() === 'eye' && (far || medium));
+    if (object.name.includes('URB_terrain')) { object.visible = true; continue; }       // the ground never disappears
+    const layer = layerOf(object.name);
+    object.visible = on.includes(layer) && !(profile === 'LOW' && object.name.includes('BATCH_FAR'));
   }
+  if (backdrop) { backdrop.userData.wanted = on.includes('C') && profile !== 'LOW'; updateContextTint(); }
+}
+function prepareBackdrop(mesh) {                            // layer C: matte, unlit by shadows, melts into the haze with distance, fades out with the context dim
+  backdrop = mesh; mesh.castShadow = mesh.receiveShadow = false; mesh.frustumCulled = true; mesh.renderOrder = -1;
+  const material = mesh.material = mesh.material.clone();
+  material.fog = true; material.roughness = 1; material.metalness = 0; material.envMapIntensity = 0.5; material.transparent = false;
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `#include <fog_fragment>
+      #ifdef USE_FOG
+        gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, smoothstep( 240.0, 720.0, vFogDepth ) * 0.9 );
+      #endif`);
+  };
+  material.customProgramCacheKey = () => 'iacovone-backdrop-v7';
+  mesh.userData.wanted = true;
 }
 const hazeColor = new THREE.Color();
 function updateContextTint() {
+  if (backdrop) {                                      // layer C leaves smoothly while the camera flies away from the explore view
+    const opacity = backdrop.userData.wanted ? THREE.MathUtils.clamp(1 - ctxDim * 2.2, 0, 1) : 0;
+    backdrop.material.opacity = opacity; backdrop.material.transparent = opacity < 0.999; backdrop.material.depthWrite = true; backdrop.visible = opacity > 0.01;
+  }
   if (!ctxMaterials.length) return;
   sky.horizonColor(hazeColor);
   for (const entry of ctxMaterials) entry.material.color.copy(entry.base).lerp(hazeColor, ctxDim * 0.7);
@@ -613,7 +641,7 @@ function onModel(gltf) {
     if (channel === 'roof') {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
       if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
-        Object.assign(object.material, { map: null, roughnessMap: null, metalnessMap: null, roughness: 0.66, envMapIntensity: 0.3 }); object.material.color.set(0x6c747b); object.userData.dayMetalness = 0.22;
+        Object.assign(object.material, { map: null, normalMap: null, roughnessMap: null, metalnessMap: null, roughness: 0.55, envMapIntensity: 0.5 });   // normalMap off: its tangent frame made the whole roof shade as if facing away from the sun (read as navy since V5.1) object.material.color.set(0xa3adb6); object.userData.dayMetalness = 0.3;   // as-built drone photo (TSPORT, Aug 2026): pale blue-silver standing-seam roof, not the dark grey of the executive renders
       }
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       if (object.material.metalnessMap) object.userData.dayMetalness = 0.95;   // PBR steel (V6): metalness comes from the ORM map, the factor only attenuates it
@@ -642,6 +670,7 @@ function onModel(gltf) {
   const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide, replace: object => (isCrown(object) ? crownFor(object) : null) });
   window.__urban = { report: urbanPolicy.report, dropped: urban.dropped.length };
   urbanMeshes = [...urban.batches, ...urban.remaining];
+  const impostors = stadium.getObjectByName('URB_backdrop_impostors'); if (impostors) prepareBackdrop(impostors);
   const baseColors = new Map();
   for (const object of urbanMeshes) {
     const material = Array.isArray(object.material) ? object.material[0] : object.material;

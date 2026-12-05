@@ -56,3 +56,23 @@ test('la firma resta in categoria SIGNAGE e le 64 capriate (ROOF_TRUSSES) restan
   const truss = meshNodes.filter(n => n.getExtras().v7_category === 'ROOF_TRUSSES');
   assert.ok(truss.length >= 3);
 });
+
+/* V7 environment layer C: the distant backdrop is ONE low-cost impostor mesh built from OSM footprints that the scene already left out. */
+test('fondale (layer C): una sola mesh, leggera, lontana dallo stadio, marcata come stimata e senza sovrapporsi agli edifici attivi', () => {
+  const backdrop = meshNodes.filter(n => n.getName() === 'URB_backdrop_impostors');
+  assert.equal(backdrop.length, 1, 'un solo oggetto di fondale');
+  const node = backdrop[0], extras = node.getExtras();
+  assert.equal(extras.v7_layer, 'C'); assert.equal(extras.height_evidence, 'estimated'); assert.match(extras.footprint_evidence, /OSM/); assert.equal(extras.v7_category, 'URBAN_CONTEXT');
+  const prims = node.getMesh().listPrimitives(); assert.equal(prims.length, 1, 'un solo materiale = una sola draw call');
+  let tris = 0, minR = Infinity, minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity; const pos = prims[0].getAttribute('POSITION'), v = [];
+  tris = prims[0].getIndices().getCount() / 3;
+  for (let i = 0; i < pos.getCount(); i++) { pos.getElement(i, v); minR = Math.min(minR, Math.hypot(v[0], v[2])); }
+  assert.ok(tris <= 12000, `triangoli fondale: ${tris}`);
+  assert.ok(minR >= 230, `il fondale non entra nell'anello vicino (raggio minimo ${minR.toFixed(0)} m)`);
+  assert.ok(prims[0].getAttribute('COLOR_0'), 'colore per edificio in vertex colour (nessuna texture)');
+  // nessun edificio attivo dentro il fondale: i bounding box in pianta non si intersecano
+  const box = n => { const p = n.getMesh().listPrimitives()[0].getAttribute('POSITION'), w = [], b = [Infinity, Infinity, -Infinity, -Infinity]; for (let i = 0; i < p.getCount(); i++) { p.getElement(i, w); b[0] = Math.min(b[0], w[0]); b[1] = Math.min(b[1], w[2]); b[2] = Math.max(b[2], w[0]); b[3] = Math.max(b[3], w[2]); } return b; };
+  const active = meshNodes.filter(n => /^URB_building_\d+/.test(n.getName())).map(box);
+  let inside = 0; for (let i = 0; i < pos.getCount(); i++) { pos.getElement(i, v); if (active.some(b => v[0] > b[0] && v[0] < b[2] && v[2] > b[1] && v[2] < b[3])) inside++; }
+  assert.equal(inside, 0, `${inside} vertici del fondale cadono dentro edifici attivi`);
+});
