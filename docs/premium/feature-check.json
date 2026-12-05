@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-05T02:03:43.553Z",
+  "environment": "headless Chrome (CDP), emulated viewport + touch, software WebGL — not real devices",
+  "results": [
+    {
+      "name": "3D: la scena si carica lazy e lo stato è \"loaded\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "foglio: parte compatto, con una sola CTA primaria visibile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nessun overflow orizzontale (esplora)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "foglio: la maniglia risponde a ↑ / End / Home (snap 1 → 2 → 0)",
+      "ok": true,
+      "detail": "1/2/0"
+    },
+    {
+      "name": "trascinare la maniglia non muove la camera (durante e dopo, scarto < 0,5 m)",
+      "ok": true,
+      "detail": "[-71.4,200.8,-421.7] → [-71.4,200.8,-421.7] → [-71.4,200.8,-421.7]"
+    },
+    {
+      "name": "trascinare la maniglia porta il foglio a uno snap",
+      "ok": true,
+      "detail": "expanded"
+    },
+    {
+      "name": "passo 2: 4 settori selezionabili, nomi ufficiali",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passo 2: nessun overflow orizzontale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passo 2: le etichette dei settori restano dentro lo schermo",
+      "ok": true,
+      "detail": "[[126,264],[136,254],[265,384],[6,118]]"
+    },
+    {
+      "name": "passo 2: scegliere Curva Nord evidenzia l’anello scelto sul modello",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mappa posti: un posto libero si sceglie con tap (al massimo dopo lo zoom assistito)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mappa posti: scegliere un posto non muove la camera 3D (scarto < 0,5 m)",
+      "ok": true,
+      "detail": "[-251.5,282.9,-21.5] → [-251.5,282.9,-21.5]"
+    },
+    {
+      "name": "footer: la CTA primaria mostra il numero di posti",
+      "ok": true,
+      "detail": "Rivedi la selezione (1)"
+    },
+    {
+      "name": "abbonati: un posto riservato non è selezionabile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "controlli: nessun pulsante visibile sotto 44×44 px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mappa posti: sotto il passo comodo la selezione diretta è disattivata (zoom assistito)",
+      "ok": true,
+      "detail": "comfort=yes"
+    },
+    {
+      "name": "anteprima: il foglio è nascosto e restano solo la barra e \"Torna alla mappa\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anteprima: nessun fascio/cerchio di selezione 3D",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anteprima: tornando alla mappa la selezione è invariata",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "riepilogo: elenco dei posti scelti e conferma",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "riepilogo: nessun overflow orizzontale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fine: nessun pagamento, solo “selezione pronta”",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "senza 3D: la pagina è utilizzabile (stato flat)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "senza 3D: nessuna richiesta del modello 3D",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "senza 3D: si sceglie un posto sulla mappa SVG",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "senza 3D: payload iniziale piccolo (HTML+CSS+JS+font, nessun GLB)",
+      "ok": true,
+      "detail": "210 kB, 5 richieste (byte trasferiti da localhost, cache disattivata, senza gzip)"
+    },
+    {
+      "name": "mappa posti: navigazione da tastiera (roving tabindex)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nessun overflow orizzontale (senza 3D)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "small 360×800: nessun overflow e CTA primaria dentro il viewport",
+      "ok": true,
+      "detail": "{\"x\":251.078125,\"y\":762,\"w\":185.84375,\"h\":52}"
+    },
+    {
+      "name": "large 430×932: nessun overflow e CTA primaria dentro il viewport",
+      "ok": true,
+      "detail": "{\"x\":299.5390625,\"y\":894,\"w\":228.921875,\"h\":52}"
+    },
+    {
+      "name": "tablet 820×1180: nessun overflow e CTA primaria dentro il viewport",
+      "ok": true,
+      "detail": "{\"x\":550.3046875,\"y\":1142,\"w\":407.390625,\"h\":52}"
+    },
+    {
+      "name": "desktop 1440×900: nessun overflow e CTA primaria dentro il viewport",
+      "ok": true,
+      "detail": "{\"x\":316.921875,\"y\":342.578125,\"w\":230.15625,\"h\":52}"
+    },
+    {
+      "name": "prefers-reduced-motion: il foglio salta senza animazione",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nessun errore JavaScript non gestito durante i controlli",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "payloadNo3D": {
+    "requests": 5,
+    "kB": 210,
+    "files": [
+      {
+        "file": "(document)",
+        "kB": 20.7
+      },
+      {
+        "file": "index-qS2BjyiR.css",
+        "kB": 25.6
+      },
+      {
+        "file": "index-DYCH2KIp.js",
+        "kB": 43.7
+      },
+      {
+        "file": "barlow-condensed-latin-800-normal-BKzMuPgK.woff2",
+        "kB": 22.1
+      },
+      {
+        "file": "InterVariable-subset-BEj7YJOv.woff2",
+        "kB": 97.6
+      }
+    ]
+  },
+  "payload3DFirstLoad": {
+    "requests": 44,
+    "kB": 10292,
+    "files": [
+      {
+        "file": "index-qS2BjyiR.css",
+        "kB": 25.6
+      },
+      {
+        "file": "(document)",
+        "kB": 20.7
+      },
+      {
+        "file": "index-DYCH2KIp.js",
+        "kB": 43.7
+      },
+      {
+        "file": "InterVariable-subset-BEj7YJOv.woff2",
+        "kB": 97.6
+      },
+      {
+        "file": "barlow-condensed-latin-800-normal-BKzMuPgK.woff2",
+        "kB": 22.1
+      },
+      {
+        "file": "favicon.ico",
+        "kB": 0.5
+      },
+      {
+        "file": "scene-3d-BxlpnXpg.js",
+        "kB": 864.8
+      },
+      {
+        "file": "sky_day_1k.hdr",
+        "kB": 1156.2
+      },
+      {
+        "file": "iacovone-v4-professional-web.glb",
+        "kB": 7897.4
+      },
+      {
+        "file": "00e4dc71-909a-4b9c-a951-8b06a4f1312b",
+        "kB": 0
+      },
+      {
+        "file": "bd2d0f20-276c-487b-8c83-9e17c8aa9577",
+        "kB": 0
+      },
+      {
+        "file": "c92e57b6-c275-4dc4-a86f-721dddfd5ed2",
+        "kB": 0
+      },
+      {
+        "file": "247a7cf1-5be2-4436-9cc4-d767e46ec48d",
+        "kB": 0
+      },
+      {
+        "file": "7cfd2b31-29da-44c6-8643-b501c18b21cd",
+        "kB": 0
+      },
+      {
+        "file": "ac838e1d-4ddc-4168-adfa-be7d44a29c95",
+        "kB": 0
+      },
+      {
+        "file": "c496fe55-6b31-493d-b910-8c52771b8fb5",
+        "kB": 0
+      },
+      {
+        "file": "86738ed7-a86c-45ab-801c-780510952990",
+        "kB": 0
+      },
+      {
+        "file": "14991d83-c96e-46b8-91db-f0a965a7834d",
+        "kB": 0
+      },
+      {
+        "file": "221d9559-61ad-47c7-9124-8674276f24b3",
+        "kB": 0
+      },
+      {
+        "file": "1ddf74cb-4206-4381-adcb-8f9f9d6417fd",
+        "kB": 0
+      },
+      {
+        "file": "9ab6dd06-db25-471f-84f9-892954a82c95",
+        "kB": 0
+      },
+      {
+        "file": "80cbd92c-4868-4a35-91f0-09c9934f21c2",
+        "kB": 0
+      },
+      {
+        "file": "0c73eafa-1500-4b0e-999c-ecf9616611ee",
+        "kB": 0
+      },
+      {
+        "file": "0cb80c99-b88b-4054-9f08-e0a9c9d51c51",
+        "kB": 0
+      },
+      {
+        "file": "e4bd60ea-c604-41d1-bff8-ce73dc721790",
+        "kB": 0
+      },
+      {
+        "file": "c95e1759-0016-4a0a-8fd2-5ba9b3aa4e0c",
+        "kB": 0
+      },
+      {
+        "file": "7385803a-03d5-44cc-ba3e-31032356a036",
+        "kB": 0
+      },
+      {
+        "file": "25b50d2d-636a-4c82-9e7f-0064bc387b1a",
+        "kB": 0
+      },
+      {
+        "file": "d5a0190b-8751-48e4-b17a-fd8709463f94",
+        "kB": 0
+      },
+      {
+        "file": "775d592d-d260-4582-81c1-613185f5f679",
+        "kB": 0
+      },
+      {
+        "file": "c83f0aca-0e9e-4efa-b6ae-ade6fab0eaaa",
+        "kB": 0
+      },
+      {
+        "file": "bc29c441-22c6-465f-898f-2fa50adae61f",
+        "kB": 0
+      },
+      {
+        "file": "1e2644e9-a8be-4fcc-97b4-232de8e84cb8",
+        "kB": 0
+      },
+      {
+        "file": "bfe2bc9b-1f76-479d-9261-0ee11a103f57",
+        "kB": 0
+      },
+      {
+        "file": "b626e997-c43d-4095-a312-636827504725",
+        "kB": 0
+      },
+      {
+        "file": "167cbee2-031e-4c64-9d17-5d920b556cee",
+        "kB": 0
+      },
+      {
+        "file": "08d59cb7-54af-47ed-aa3d-6bd4436fbd89",
+        "kB": 0
+      },
+      {
+        "file": "6f988193-96b7-40ac-8533-ad3baa6ed39b",
+        "kB": 0
+      },
+      {
+        "file": "5b55c02d-eb5a-4cff-b536-be99b28e5ff3",
+        "kB": 0
+      },
+      {
+        "file": "b0b58a84-bddb-45cf-bc46-8ea17431b948",
+        "kB": 0
+      },
+      {
+        "file": "8ae62f8d-630d-487a-bb9c-161989ff7a76",
+        "kB": 0
+      },
+      {
+        "file": "grass_detail_color.jpg",
+        "kB": 83.1
+      },
+      {
+        "file": "grass_detail_normal.jpg",
+        "kB": 63.1
+      },
+      {
+        "file": "seat_plastic_normal.jpg",
+        "kB": 16.8
+      }
+    ]
+  },
+  "emulatedFrameTime": {
+    "note": "headless Chrome, SwiftShader software WebGL, CPU throttled 4×, idle explore view; NOT a real device",
+    "frames": 236,
+    "medianMs": 16.7,
+    "p95Ms": 16.7,
+    "fpsMedian": 59.9
+  }
+}

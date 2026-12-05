@@ -1,5 +1,10 @@
 # Iacovone — riferimento architettonico 3D
 
+## Esperienza premium mobile + brand SS Taranto Calcio (branch `milestone/premium-mobile-brand-experience`)
+- Interfaccia mobile-first per la scelta del settore e dei posti (foglio inferiore, mappa posti SVG, anteprima immersiva facoltativa, adattamento desktop), tema white-label (Taranto sostituibile) e caratteri OFL self-hosted. La scena 3D si carica a richiesta: la selezione dei posti funziona anche senza.
+- Avvio locale (nessuna pubblicazione, nessun pagamento): **`Avvia-Iacovone-Premium-Brand.command`** (doppio clic, Terminale aperto) → `http://127.0.0.1:8768/`. Per rigenerare la build: `cd iacovone-viewer && npm run build`.
+- Documentazione: [docs/PREMIUM_MOBILE_BRAND_EXPERIENCE.md](../docs/PREMIUM_MOBILE_BRAND_EXPERIENCE.md), [audit UX](../docs/COMPETITOR_UX_AUDIT.md), [audit brand](../docs/CLUB_BRAND_AUDIT.md), [font e licenze](../docs/FONT_MANIFEST.md). Test: `cd iacovone-viewer && npm test`.
+
 ## Milestone V5 — correzione spaziale e fedeltà visiva (branch `milestone/spatial-correction-visual-fidelity`)
 - **Contesto urbano specchiato corretto**: Campo B, strade e isolati ora coincidono con l'OSM rispetto allo stadio (`v4-blender-source/stage1b_geo_mirror.py`). Audit e mappatura dei settori: [docs/SECTOR_ORIENTATION_AUDIT.md](../docs/SECTOR_ORIENTATION_AUDIT.md); report completo: [docs/SPATIAL_CORRECTION_VISUAL_FIDELITY_V5.md](../docs/SPATIAL_CORRECTION_VISUAL_FIDELITY_V5.md).
 - Piazzale ritagliato attorno a edifici e Campo B; posti LOD0 con spessore; mosaico TARANTO più leggibile; lamiera stirata coerente con la distanza; scritta retroilluminata di notte.

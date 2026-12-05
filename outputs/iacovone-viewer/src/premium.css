@@ -161,8 +161,8 @@ svg { flex: none; }
 
 /* ───────── Seat map ───────── */
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.seg { display: inline-flex; padding: 3px; border-radius: var(--radius-control); background: var(--tint-strong); }
-.seg button { height: 38px; min-width: 96px; padding: 0 var(--space-4); border-radius: calc(var(--radius-control) - 1px); font-size: var(--text-label); font-weight: 600; color: var(--on-surface); }
+.seg { display: inline-flex; padding: 0; border-radius: var(--radius-control); background: var(--tint-strong); overflow: hidden; }
+.seg button { height: var(--tap); min-width: 96px; padding: 0 var(--space-4); border-radius: var(--radius-control); font-size: var(--text-label); font-weight: 600; color: var(--on-surface); }
 .seg button[aria-pressed='true'] { background: var(--color-secondary); color: #fff; }
 .switch { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); font-size: var(--text-label); font-weight: 500; cursor: pointer; }
 .switch input { appearance: none; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: color-mix(in srgb, var(--on-surface) 28%, var(--surface)); position: relative; transition: background var(--dur-base); cursor: pointer; }
@@ -268,6 +268,10 @@ svg { flex: none; }
   .seg button { min-width: 84px; }
   .suggest-label { display: none; }
 }
+@media (max-width: 379px) {                      /* 360 px phones: the longest step title ("Dove vuoi sederti?") must not be cut by the Demo pill */
+  .sheet-titles h2 { font-size: 1.4rem; }
+  .sheet-head { gap: 6px; }
+}
 @media (max-width: 380px) {
   .sector-card > svg:first-child { display: none; }
   .brand-text .stadium { font-size: 1.3rem; }
@@ -285,8 +289,11 @@ svg { flex: none; }
   .appbar { gap: var(--space-5); padding-inline: var(--space-5); }
   .appbar-actions { margin-left: auto; }
   .stepper { position: absolute; left: 50%; transform: translateX(-50%); }
-  .sheet { left: var(--space-4); right: auto; top: calc(var(--appbar-h) + var(--safe-top) + var(--space-4)); bottom: var(--space-4); width: clamp(380px, 30vw, 460px); max-height: none; height: auto !important; margin: 0;
+  .sheet { left: var(--space-4); right: auto; top: calc(var(--appbar-h) + var(--safe-top) + var(--space-4)); bottom: auto; width: clamp(380px, 30vw, 460px); max-height: calc(100% - var(--appbar-h) - var(--safe-top) - 2 * var(--space-4)); height: auto !important; margin: 0;
     border-radius: var(--radius-sheet); box-shadow: 0 8px 28px rgb(2 12 24 / 0.34); transition: none; }
+  /* the panel fits its content (a card, not a full-height column) except while the seat map needs the whole height */
+  #app[data-view='seats'] .sheet:not([data-booking-view='summary']):not([data-booking-view='done']) { bottom: var(--space-4); max-height: none; }
+  .demo-pill .full { display: none; } .demo-pill .short { display: inline; }
   .sheet-grab { display: none; }
   .sheet-head { padding-top: var(--space-4); cursor: default; touch-action: auto; }
   .sheet-foot { padding-bottom: var(--space-4); }
