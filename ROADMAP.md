@@ -1,6 +1,6 @@
-# ROADMAP.md — V10 e oltre (non avviata)
+# ROADMAP.md — V10 e oltre
 
-La V10 **non è iniziata** e nessun ramo V10 è stato creato. Questo file raccoglie, in ordine di priorità, il lavoro che la V9 ha lasciato aperto, con il motivo e il criterio di chiusura. Regola: ogni voce parte con una misura prima/dopo (script in `outputs/iacovone-viewer/scripts/v9/`), con numeri VERIFICATI o dichiarati STIMATI.
+**Aggiornamento 2026-12-05:** la V10 è **avviata** (ramo `milestone/v10-photographic-commercial-showcase`) e ferma ai campioni (rivestimento + edificio) in attesa di approvazione; vedi `HANDOVER.md` e `docs/v10/`. Il testo che segue è la lista V9 originale. Questo file raccoglie, in ordine di priorità, il lavoro che la V9 ha lasciato aperto, con il motivo e il criterio di chiusura. Regola: ogni voce parte con una misura prima/dopo (script in `outputs/iacovone-viewer/scripts/v9/`), con numeri VERIFICATI o dichiarati STIMATI.
 
 ## P0 — da decidere con il proprietario
 1. **Stemma ufficiale online.** È pubblicato per scelta esplicita del proprietario (2026-12-05) **senza autorizzazione scritta del club**. Da fare: ottenere l'autorizzazione scritta (o tornare allo scudo neutro con `build-pages.mjs` senza `--with-crest`; vedi `docs/V9_INTEGRATION_AND_DEPLOY.md` §2 e `docs/CLUB_BRAND_AUDIT.md`).

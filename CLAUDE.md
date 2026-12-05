@@ -20,6 +20,8 @@ Un viewer web Three.js dello stadio «Erasmo Iacovone» (Taranto) per scegliere 
 | `…/lab/` | Laboratorio isolato (WebGPU/Babylon/KTX2) — **mai** nel bundle di produzione. |
 | `…/dist-premium/` | Build tracciata (`npm run build`). `dist-pages/` = build pubblica locale (esclusa da git). |
 | `outputs/v4-blender-source/` | Pipeline Blender 4.5 headless: `run_all.sh`, `rebuild_tail.sh`, `stage*.py`. |
+| `.claude/agents/iacovone-*.md` | 9 agenti specializzati V10 (definizioni; protocollo in `docs/v10/V10_AGENT_ORCHESTRATION.md`). Le definizioni sono lette all'avvio della sessione. |
+| `private/` | **Ignorata da git**: reference reali (foto/video), derivati e confronti con fotografie. Mai committare, mai pubblicare, mai inviare a servizi esterni. |
 | `docs/` | Report per milestone (`V9_*.md` ultimi), prove in `docs/v9/**` (screenshot, MP4, JSON). |
 | `work/` | Scratch locale, ignorato da git. |
 
@@ -63,4 +65,4 @@ La pubblicazione richiede una richiesta esplicita del proprietario. Mai cambiare
 - Il tema/UI e i test di fonte controllano pattern nel codice (es. `heroDirection = …` in `v7-live-review.test.js`): se si rifattorizza, aggiornare il test con motivazione.
 
 ## Concetti utili in `scene-3d.js`
-`fitHero`/`heroShot({az, el, scale})` calcolano la posa hero proiettando gli 8 angoli del volume dello stadio (margine 0,94, UI inclusa). `INTRO_ARCS`/`introPlan()`/`maybeFinishIntro` guidano l'intro di 3,8 s (desktop) / 3,0 s (telefono); `skipIntro`, `introReport`, `interruptIntro` sono nell'API. `applyTod(tod)` gestisce giorno/notte (con `ENV_SWAP`: la luce ambientale scende prima dello scambio IBL). `?debug=1` mostra il pannello diagnostico; `?renderer=auto|webgl|webgpu` (WebGPU solo in laboratorio); `?intro=0` salta l'intro.
+`fitHero`/`heroShot({az, el, scale})` calcolano la posa hero proiettando gli 8 angoli del volume dello stadio (margine 0,94, UI inclusa). `INTRO_ARCS`/`introPlan()`/`maybeFinishIntro` guidano l'intro di 3,8 s (desktop) / 3,0 s (telefono); `skipIntro`, `introReport`, `interruptIntro` sono nell'API. `applyTod(tod)` gestisce giorno/notte (con `ENV_SWAP`: la luce ambientale scende prima dello scambio IBL). `?clad=A|B|C` (V10) sceglie una variante del rivestimento (senza parametro: pelle V9); `?glb=<nome>` carica `public/v10/<nome>-web.glb` solo nel dev server e nella build LAN (`VITE_PILOT_PREVIEW=1`, `scripts/v10/build-lan-preview.mjs`); `?debug=1` mostra il pannello diagnostico; `?renderer=auto|webgl|webgpu` (WebGPU solo in laboratorio); `?intro=0` salta l'intro.

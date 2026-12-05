@@ -1,0 +1,13 @@
+{
+ "url": "http://127.0.0.1:8780/?glb=pilot",
+ "mobile": true,
+ "gpu": "real Apple M1 via ANGLE/Metal (headless Chrome); mobile = emulated viewport/DPR",
+ "stillMedianMs": 8.8,
+ "stillP90Ms": 9.5,
+ "drawCalls": 107,
+ "triangles": 272266,
+ "programs": 36,
+ "geometries": 95,
+ "textures": 60,
+ "heapMB": 38.4
+}

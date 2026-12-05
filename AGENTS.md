@@ -13,6 +13,7 @@ python3 start_viewer_v9.py                                    # http://127.0.0.1
 Leggere `docs/V9_ADVANCED_GRAPHICS_REPORT.md` e `docs/V9_INTEGRATION_AND_DEPLOY.md`.
 
 ## Vincoli
+- V10 (in corso, non pubblicata): `docs/v10/`; reference reali solo in `private/` (mai in git, mai a servizi esterni, filigrane non rimosse, colori del video da drone NON affidabili); campioni in attesa di approvazione visiva: non estenderli al resto del modello.
 - Non modificare GLB/Blender senza richiesta esplicita; un solo GLB in produzione (`iacovone-v4-professional-web.glb`, budget 9.437.184 B).
 - Produzione solo WebGL2/Three: niente WebGPU, Babylon, KTX2 nel bundle; il laboratorio (`lab/`) è isolato.
 - Stemma ufficiale: file in `private/` (gitignored) e nel solo ramo `gh-pages`. Online è pubblicato per decisione esplicita del proprietario (2026-12-05, nessuna autorizzazione scritta del club); build predefinita = scudo neutro, `--with-crest` = stemma. Non cambiare senza richiesta esplicita.

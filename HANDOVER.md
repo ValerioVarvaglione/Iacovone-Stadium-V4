@@ -5,6 +5,9 @@ Scritto alla chiusura della V9 (2026-12-05). Autosufficiente: non serve la conve
 ## Stato in una frase
 La V9 è completa, testata (153/153) e **pubblicata** su https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/ **con lo stemma ufficiale** (scelta esplicita del proprietario, senza autorizzazione scritta del club). La V10 non è iniziata e non esistono rami V10.
 
+## V10 IN CORSO (2026-12-05) — fermata al checkpoint di approvazione dei campioni
+Ramo `milestone/v10-photographic-commercial-showcase` (da `4bf33a1`, HEAD V9). **Nulla di V10 è pubblicato né deve esserlo senza richiesta.** Consegnati due campioni, **in attesa dell'approvazione visiva del proprietario**: rivestimento metallico (`?clad=A|B|C`, default = V9) e un edificio urbano fotografico (GLB separato, visibile con `?glb=pilot` solo nel dev server o nella build LAN). Documenti: `docs/v10/` (`V10_REFERENCE_INVENTORY`, `V10_PHOTOGRAPHIC_AUDIT`, `V10_ARCHITECTURAL_DISCREPANCIES`, `V10_MATERIAL_PILOT`, `V10_ENVIRONMENT_PILOT`, `V10_PERFORMANCE_REPORT`, `V10_ASSET_PIPELINE`, `V10_VISUAL_QA`, `V10_AGENT_ORCHESTRATION`). Le reference reali (12 foto + 2 video) sono in `~/Desktop/reference-reali-iacovone` (originali, intoccati) e in `private/references/iacovone/` (ignorata da git). Non estendere i campioni al resto del modello prima dell'approvazione. Nove agenti in `.claude/agents/iacovone-*.md`. Anteprima per il telefono: `docs/v10/V10_PERFORMANCE_REPORT.md` (sezione LAN). Stemma: le build V10 usano lo scudo neutro; online resta lo stemma ufficiale pubblicato dal proprietario in V9 (vedi nota sotto).
+
 ## Dove sta cosa (verificare sempre con git, i riferimenti qui sotto sono quelli di chiusura)
 ```bash
 cd ~/Desktop/Iacovone-Stadium-V4
