@@ -1,0 +1,12 @@
+{
+  "name": "iacovone-v9-lab",
+  "private": true,
+  "type": "module",
+  "description": "V9 laboratory: renderer comparison, KTX2 encoding, glTF validation. Isolated from the production bundle: nothing in ../src imports from here (enforced by test/v9-isolation.test.js).",
+  "devDependencies": {
+    "@babylonjs/core": "^9.38.1",
+    "@babylonjs/loaders": "^9.38.1",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "ktx2-encoder": "^0.6.0"
+  }
+}

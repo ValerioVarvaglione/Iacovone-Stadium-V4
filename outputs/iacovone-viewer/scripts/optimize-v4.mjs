@@ -1,7 +1,7 @@
 // V4 professional web export: dedup, prune, weld, MikkTSpace tangents, then Meshopt compression WITHOUT position quantization
 // (the viewer reads local vertex positions for façade UV projection and urban batching, which must stay float32 in world units).
 import {NodeIO} from '@gltf-transform/core';
-import {EXTMeshoptCompression, KHRONOS_EXTENSIONS} from '@gltf-transform/extensions';
+import {EXTMeshoptCompression, KHRMeshQuantization, KHRONOS_EXTENSIONS} from '@gltf-transform/extensions';
 import {dedup, prune, weld, unweld, tangents, getBounds} from '@gltf-transform/functions';
 import {MeshoptDecoder, MeshoptEncoder} from 'meshoptimizer';
 import {generateTangents} from 'mikktspace';
@@ -54,6 +54,8 @@ for (const node of doc.getRoot().listNodes()) {
 }
 await doc.transform(prune({keepSolidTextures: true}));
 stats.pilotTangentsDropped = tangentsDropped;
+// the meshopt FILTER mode stores normals/tangents/UVs as normalised integers: glTF requires KHR_mesh_quantization to be declared for that (glTF-Validator flagged it, V9)
+doc.createExtension(KHRMeshQuantization).setRequired(true);
 doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method: EXTMeshoptCompression.EncoderMethod.FILTER});
 await io.write(output, doc);
 const after = getBounds((await io.read(output)).getRoot().listScenes()[0]);

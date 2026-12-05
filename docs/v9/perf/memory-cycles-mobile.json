@@ -1,0 +1,209 @@
+{
+  "schema": "iacovone-memory-cycles/1",
+  "date": "2026-12-05T11:01:24.744Z",
+  "base": "http://127.0.0.1:5199/",
+  "cycles": 20,
+  "flights": false,
+  "mobile": true,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "start": {
+    "geometries": 102,
+    "textures": 60,
+    "programs": 36,
+    "heapMB": 39.18,
+    "step": "explore"
+  },
+  "rows": [
+    {
+      "cycle": 1,
+      "sector": "west",
+      "geometries": 105,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.48,
+      "step": "explore"
+    },
+    {
+      "cycle": 2,
+      "sector": "east",
+      "geometries": 106,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.65,
+      "step": "explore"
+    },
+    {
+      "cycle": 3,
+      "sector": "north",
+      "geometries": 106,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.66,
+      "step": "explore"
+    },
+    {
+      "cycle": 4,
+      "sector": "south",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.68,
+      "step": "explore"
+    },
+    {
+      "cycle": 5,
+      "sector": "west",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.86,
+      "step": "explore"
+    },
+    {
+      "cycle": 6,
+      "sector": "east",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.86,
+      "step": "explore"
+    },
+    {
+      "cycle": 7,
+      "sector": "north",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.78,
+      "step": "explore"
+    },
+    {
+      "cycle": 8,
+      "sector": "south",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.78,
+      "step": "explore"
+    },
+    {
+      "cycle": 9,
+      "sector": "west",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.9,
+      "step": "explore"
+    },
+    {
+      "cycle": 10,
+      "sector": "east",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.81,
+      "step": "explore"
+    },
+    {
+      "cycle": 11,
+      "sector": "north",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.81,
+      "step": "explore"
+    },
+    {
+      "cycle": 12,
+      "sector": "south",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.9,
+      "step": "explore"
+    },
+    {
+      "cycle": 13,
+      "sector": "west",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.89,
+      "step": "explore"
+    },
+    {
+      "cycle": 14,
+      "sector": "east",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.8,
+      "step": "explore"
+    },
+    {
+      "cycle": 15,
+      "sector": "north",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.9,
+      "step": "explore"
+    },
+    {
+      "cycle": 16,
+      "sector": "south",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.9,
+      "step": "explore"
+    },
+    {
+      "cycle": 17,
+      "sector": "west",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.81,
+      "step": "explore"
+    },
+    {
+      "cycle": 18,
+      "sector": "east",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.81,
+      "step": "explore"
+    },
+    {
+      "cycle": 19,
+      "sector": "north",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.81,
+      "step": "explore"
+    },
+    {
+      "cycle": 20,
+      "sector": "south",
+      "geometries": 119,
+      "textures": 61,
+      "programs": 38,
+      "heapMB": 39.9,
+      "step": "explore"
+    }
+  ],
+  "summary": {
+    "geometriesDelta": 0,
+    "texturesDelta": 0,
+    "programsDelta": 0,
+    "heapDeltaMB": 0.22,
+    "heapStartMB": 39.18,
+    "heapEndMB": 39.9,
+    "heapMaxMB": 39.9
+  },
+  "referenceCycle": 4,
+  "note": "Lazy resources (per-sector seat buffers) are created on the first visit of each sector; the reference is therefore cycle 4 when 8+ cycles run, and the deltas compare the last cycle with it. GC forced before each reading."
+}

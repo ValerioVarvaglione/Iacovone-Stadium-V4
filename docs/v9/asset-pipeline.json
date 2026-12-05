@@ -1,0 +1,34 @@
+{
+  "source": "public/iacovone-v4-professional-web.glb",
+  "encoder": "ktx2-encoder (basis_universal wasm)",
+  "variants": {
+    "etc1s-all": {
+      "file": "lab/out/etc1s-all.glb",
+      "fileBytes": 8775544,
+      "deltaFileBytes": -588820,
+      "textureBytes": 3072298,
+      "estimatedGpuBytes": 32890880,
+      "mimeTypes": {
+        "image/ktx2": 38
+      },
+      "encodeSeconds": 45.1
+    },
+    "uastc-normals": {
+      "file": "lab/out/uastc-normals.glb",
+      "fileBytes": 13964588,
+      "deltaFileBytes": 4600224,
+      "textureBytes": 8260811,
+      "estimatedGpuBytes": 32890880,
+      "mimeTypes": {
+        "image/ktx2": 38
+      },
+      "encodeSeconds": 42.6
+    }
+  },
+  "baseline": {
+    "fileBytes": 9364364,
+    "textureCount": 38,
+    "textureBytes": 3661067,
+    "estimatedGpuBytes": 131563520
+  }
+}

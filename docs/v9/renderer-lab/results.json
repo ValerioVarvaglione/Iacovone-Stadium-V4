@@ -1,0 +1,560 @@
+{
+  "date": "2026-12-05T10:54:09.520Z",
+  "note": "headless Chrome, 1440x900@1, fenced frames; GPU = machine GPU listed in env | Babylon re-run after fixing the WebGPU frame cycle (engine.beginFrame/endFrame); the first Babylon numbers (4 ms) were invalid: nothing was being drawn.",
+  "runs": [
+    {
+      "label": "three-webgl",
+      "cfg": {
+        "lib": "three-webgl"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "three-webgl",
+      "glb": "plain.glb",
+      "frames": 60,
+      "tsl": false,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 7.3,
+            "p95": 12.3,
+            "p99": 14.2,
+            "mean": 7.93
+          },
+          "submit": {
+            "p50": 1.1,
+            "p95": 1.6,
+            "p99": 2.1,
+            "mean": 1.19
+          },
+          "draw": 487,
+          "tri": 229547
+        },
+        "street": {
+          "total": {
+            "p50": 5.4,
+            "p95": 8.5,
+            "p99": 11.7,
+            "mean": 6.06
+          },
+          "submit": {
+            "p50": 0.8,
+            "p95": 1.1,
+            "p99": 1.2,
+            "mean": 0.84
+          },
+          "draw": 280,
+          "tri": 209504
+        },
+        "bowl": {
+          "total": {
+            "p50": 6.7,
+            "p95": 10.6,
+            "p99": 11,
+            "mean": 7.21
+          },
+          "submit": {
+            "p50": 1.1,
+            "p95": 1.7,
+            "p99": 1.9,
+            "mean": 1.2
+          },
+          "draw": 322,
+          "tri": 193942
+        }
+      },
+      "backend": "WebGL2",
+      "initMs": 99,
+      "loadMs": 160,
+      "compileMs": 51,
+      "geometries": 479,
+      "textures": 40,
+      "totalMs": 3698
+    },
+    {
+      "label": "three-webgpu",
+      "cfg": {
+        "lib": "three-webgpu"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "three-webgpu",
+      "glb": "plain.glb",
+      "frames": 60,
+      "tsl": false,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 7.5,
+            "p95": 11.6,
+            "p99": 11.9,
+            "mean": 7.77
+          },
+          "submit": {
+            "p50": 1.7,
+            "p95": 2.2,
+            "p99": 2.3,
+            "mean": 1.75
+          },
+          "draw": 488,
+          "tri": 229548
+        },
+        "street": {
+          "total": {
+            "p50": 5.6,
+            "p95": 10.6,
+            "p99": 10.9,
+            "mean": 5.98
+          },
+          "submit": {
+            "p50": 1.2,
+            "p95": 1.4,
+            "p99": 1.4,
+            "mean": 1.17
+          },
+          "draw": 281,
+          "tri": 209505
+        },
+        "bowl": {
+          "total": {
+            "p50": 6.5,
+            "p95": 10.3,
+            "p99": 11.3,
+            "mean": 6.96
+          },
+          "submit": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.8,
+            "mean": 1.65
+          },
+          "draw": 323,
+          "tri": 193943
+        }
+      },
+      "backend": "WebGPU",
+      "initMs": 71,
+      "loadMs": 108,
+      "compileMs": 197,
+      "geometries": 480,
+      "textures": 50,
+      "totalMs": 3929
+    },
+    {
+      "label": "three-webgpu-webgl2",
+      "cfg": {
+        "lib": "three-webgpu-webgl2"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "three-webgpu-webgl2",
+      "glb": "plain.glb",
+      "frames": 60,
+      "tsl": false,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 8.9,
+            "p95": 12.5,
+            "p99": 12.8,
+            "mean": 9.19
+          },
+          "submit": {
+            "p50": 1.9,
+            "p95": 2.3,
+            "p99": 2.5,
+            "mean": 1.91
+          },
+          "draw": 488,
+          "tri": 229548
+        },
+        "street": {
+          "total": {
+            "p50": 8.5,
+            "p95": 14,
+            "p99": 14.1,
+            "mean": 8.67
+          },
+          "submit": {
+            "p50": 1.5,
+            "p95": 1.9,
+            "p99": 2.1,
+            "mean": 1.49
+          },
+          "draw": 281,
+          "tri": 209505
+        },
+        "bowl": {
+          "total": {
+            "p50": 8,
+            "p95": 11.9,
+            "p99": 14.6,
+            "mean": 8.43
+          },
+          "submit": {
+            "p50": 1.9,
+            "p95": 2.4,
+            "p99": 2.4,
+            "mean": 1.86
+          },
+          "draw": 323,
+          "tri": 193943
+        }
+      },
+      "backend": "WebGL2 (via WebGPURenderer fallback)",
+      "initMs": 88,
+      "loadMs": 128,
+      "compileMs": 202,
+      "geometries": 480,
+      "textures": 50,
+      "totalMs": 4002
+    },
+    {
+      "label": "three-webgl-etc1s-all",
+      "cfg": {
+        "lib": "three-webgl",
+        "glb": "etc1s-all.glb"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "three-webgl",
+      "glb": "etc1s-all.glb",
+      "frames": 60,
+      "tsl": false,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 6.6,
+            "p95": 9.6,
+            "p99": 14.2,
+            "mean": 7.41
+          },
+          "submit": {
+            "p50": 1.2,
+            "p95": 1.4,
+            "p99": 1.4,
+            "mean": 1.18
+          },
+          "draw": 487,
+          "tri": 229547
+        },
+        "street": {
+          "total": {
+            "p50": 6.1,
+            "p95": 10.4,
+            "p99": 12.2,
+            "mean": 6.58
+          },
+          "submit": {
+            "p50": 1.1,
+            "p95": 1.4,
+            "p99": 1.6,
+            "mean": 1.1
+          },
+          "draw": 280,
+          "tri": 209504
+        },
+        "bowl": {
+          "total": {
+            "p50": 6.5,
+            "p95": 10,
+            "p99": 10.3,
+            "mean": 6.7
+          },
+          "submit": {
+            "p50": 1.2,
+            "p95": 1.6,
+            "p99": 1.6,
+            "mean": 1.15
+          },
+          "draw": 322,
+          "tri": 193942
+        }
+      },
+      "backend": "WebGL2",
+      "initMs": 81,
+      "loadMs": 187,
+      "compileMs": 42,
+      "geometries": 479,
+      "textures": 40,
+      "totalMs": 3556
+    },
+    {
+      "label": "three-webgpu-etc1s-all",
+      "cfg": {
+        "lib": "three-webgpu",
+        "glb": "etc1s-all.glb"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "three-webgpu",
+      "glb": "etc1s-all.glb",
+      "frames": 60,
+      "tsl": false,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 7.9,
+            "p95": 13.8,
+            "p99": 13.9,
+            "mean": 8.44
+          },
+          "submit": {
+            "p50": 1.8,
+            "p95": 2.1,
+            "p99": 2.2,
+            "mean": 1.82
+          },
+          "draw": 488,
+          "tri": 229548
+        },
+        "street": {
+          "total": {
+            "p50": 5.5,
+            "p95": 8.9,
+            "p99": 10.7,
+            "mean": 5.72
+          },
+          "submit": {
+            "p50": 1.1,
+            "p95": 1.2,
+            "p99": 1.4,
+            "mean": 1.11
+          },
+          "draw": 281,
+          "tri": 209505
+        },
+        "bowl": {
+          "total": {
+            "p50": 6.7,
+            "p95": 11.1,
+            "p99": 12,
+            "mean": 7.15
+          },
+          "submit": {
+            "p50": 1.6,
+            "p95": 2.1,
+            "p99": 2.3,
+            "mean": 1.65
+          },
+          "draw": 323,
+          "tri": 193943
+        }
+      },
+      "backend": "WebGPU",
+      "initMs": 62,
+      "loadMs": 172,
+      "compileMs": 134,
+      "geometries": 480,
+      "textures": 50,
+      "totalMs": 3744
+    },
+    {
+      "label": "three-webgpu-tsl",
+      "cfg": {
+        "lib": "three-webgpu",
+        "tsl": "1"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "three-webgpu",
+      "glb": "plain.glb",
+      "frames": 60,
+      "tsl": true,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 7.7,
+            "p95": 11.9,
+            "p99": 13.8,
+            "mean": 8.17
+          },
+          "submit": {
+            "p50": 1.8,
+            "p95": 2.2,
+            "p99": 2.4,
+            "mean": 1.87
+          },
+          "draw": 488,
+          "tri": 229548
+        },
+        "street": {
+          "total": {
+            "p50": 5.5,
+            "p95": 9,
+            "p99": 10.8,
+            "mean": 5.8
+          },
+          "submit": {
+            "p50": 1.2,
+            "p95": 1.5,
+            "p99": 1.6,
+            "mean": 1.22
+          },
+          "draw": 281,
+          "tri": 209505
+        },
+        "bowl": {
+          "total": {
+            "p50": 5.8,
+            "p95": 9.7,
+            "p99": 10.3,
+            "mean": 6.1
+          },
+          "submit": {
+            "p50": 1.3,
+            "p95": 1.5,
+            "p99": 1.6,
+            "mean": 1.34
+          },
+          "draw": 323,
+          "tri": 193943
+        }
+      },
+      "backend": "WebGPU",
+      "initMs": 75,
+      "loadMs": 131,
+      "tslApplied": [
+        "URB_asphalt",
+        "URB_walk",
+        "URB_ground"
+      ],
+      "compileMs": 681,
+      "geometries": 480,
+      "textures": 44,
+      "totalMs": 4474
+    },
+    {
+      "label": "babylon-webgpu",
+      "cfg": {
+        "lib": "babylon-webgpu"
+      },
+      "env": {
+        "webglRenderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "webgpuAdapter": {
+          "vendor": "apple",
+          "architecture": "metal-3"
+        }
+      },
+      "lib": "babylon-webgpu",
+      "glb": "plain.glb",
+      "frames": 60,
+      "tsl": false,
+      "canvas": [
+        1440,
+        900
+      ],
+      "views": {
+        "hero": {
+          "total": {
+            "p50": 10.3,
+            "p95": 12.9,
+            "p99": 13.6,
+            "mean": 10.24
+          },
+          "submit": {
+            "p50": 3.5,
+            "p95": 4.6,
+            "p99": 4.9,
+            "mean": 3.43
+          },
+          "draw": 462,
+          "tri": 229547
+        },
+        "street": {
+          "total": {
+            "p50": 7.2,
+            "p95": 11.7,
+            "p99": 12.1,
+            "mean": 7.69
+          },
+          "submit": {
+            "p50": 2.1,
+            "p95": 2.6,
+            "p99": 2.9,
+            "mean": 2.14
+          },
+          "draw": 270,
+          "tri": 209504
+        },
+        "bowl": {
+          "total": {
+            "p50": 7,
+            "p95": 11.5,
+            "p99": 11.7,
+            "mean": 7.44
+          },
+          "submit": {
+            "p50": 2.2,
+            "p95": 2.4,
+            "p99": 2.5,
+            "mean": 2.18
+          },
+          "draw": 321,
+          "tri": 193942
+        }
+      },
+      "backend": "WebGPU (Babylon.js)",
+      "initMs": 486,
+      "loadMs": 268,
+      "compileMs": 404,
+      "textures": 74,
+      "geometries": 511,
+      "totalMs": 5022
+    }
+  ]
+}

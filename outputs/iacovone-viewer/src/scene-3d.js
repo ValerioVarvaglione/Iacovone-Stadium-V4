@@ -5,6 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { batchStatic, instanceColumns } from './batch-static.js';
 import { batchUrban } from './batch-urban.js';
+import { QualityGovernor, initialProfile } from './adaptive-quality.js';
+import { createRenderer, watchContext } from './renderer-adapter.js';
 import { createPilotLod } from './lod-pilot.js';
 import { createUrbanPolicy } from './urban-filter.js';
 import { createSeatRenderer } from './seats.js';
@@ -35,7 +37,7 @@ reducedQuery.addEventListener('change', event => { reduced = event.matches; });
 
 /* V9: the haze is lighter (live-build review: too milky). Geometry defects are fixed in the model, never hidden by fog. */
 const FOG_DAY = 0.00036, FOG_NIGHT = 0.00058;
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+const { renderer, report: rendererReport } = createRenderer(THREE, { params });      // V9 adapter: truthful backend report, WebGL2 in production
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;      // keeps club colours saturated; ACES washed them out
 renderer.toneMappingExposure = 1;
@@ -43,6 +45,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;                // the sun never moves: re-render shadows only when needed
 viewport.append(renderer.domElement);
+watchContext(renderer.domElement, rendererReport, { onRestored: () => { shadowDirty = true; requestRender(); }, onFailed: () => host.onError(new Error('WebGL context lost')) });
 
 const scene = new THREE.Scene();
 const sky = createSky(); scene.add(sky.mesh);
@@ -68,10 +71,14 @@ for (const z of [-45, 45]) { const light = new THREE.PointLight(0xe8f0ff, 0, 105
 /* ───────────────────────── quality / performance ───────────────────────── */
 const frameIntervals = [], cpuTimes = [];
 let qualityChoice = (params.get('quality') || 'auto').toUpperCase();
-let profile = 'MEDIUM', dprMax = 1.5, dpr = 1.5, renderedFrames = 0, lastFrame = null, lastAdapt = 0;
+let profile = 'MEDIUM', dprMax = 1.5, dpr = 1.5, renderedFrames = 0, lastFrame = null;
+/* V9: AUTO is a hysteresis governor (src/adaptive-quality.js): pixel ratio first, then profile, never during a flight, never ping-pong. A manual ?quality= choice bypasses it. */
+const governor = qualityChoice === 'AUTO' ? new QualityGovernor({
+  profile: initialProfile({ deviceMemory: navigator.deviceMemory, hardwareConcurrency: navigator.hardwareConcurrency, coarsePointer: matchMedia('(pointer: coarse)').matches, shortSide: Math.min(innerWidth, innerHeight) }),
+  devicePixelRatio }) : null;
 function profileFromChoice() {
   if (['LOW', 'MEDIUM', 'HIGH', 'ULTRA'].includes(qualityChoice)) return qualityChoice;
-  return (navigator.deviceMemory ?? 8) <= 4 ? 'LOW' : 'MEDIUM';
+  return governor.profile;
 }
 function applyProfile() {
   profile = profileFromChoice();
@@ -511,7 +518,7 @@ function requestRender() { if (!frameQueued) { frameQueued = true; requestAnimat
 function renderFrame(now) {
   frameQueued = false;
   const t0 = performance.now(), dt = Math.min(0.1, (now - lastTime) / 1000); lastTime = now;
-  if (lastFrame !== null && t0 - lastFrame < 200 && !document.hidden) pushLimited(frameIntervals, t0 - lastFrame);
+  if (lastFrame !== null && t0 - lastFrame < 200 && !document.hidden) { pushLimited(frameIntervals, t0 - lastFrame); governor?.observe(t0 - lastFrame); }
   lastFrame = t0;
   let active = director.update(now);
   const flying = director.active;
@@ -541,12 +548,12 @@ function renderFrame(now) {
   if (active) requestRender();
 }
 function adaptResolution() {
-  if (qualityChoice !== 'AUTO' || renderedFrames - lastAdapt < 90 || director.active === false && frameIntervals.length < 60) return;
-  lastAdapt = renderedFrames;
-  const p95 = percentile(frameIntervals, 0.95);
-  if (p95 === null) return;
-  if (p95 > 30 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); }
-  else if (p95 < 15 && dpr < dprMax) { dpr = Math.min(dprMax, dpr + 0.25); renderer.setPixelRatio(dpr); }
+  if (!governor) return;
+  const change = governor.evaluate({ now: performance.now(), busy: director.active || document.hidden });
+  if (!change) return;
+  if (change.profile !== profile) applyProfile();                          // shadows, seat detail, DPR ceiling follow the new profile
+  dpr = change.dpr; renderer.setPixelRatio(dpr);
+  shadowDirty = true; requestRender();
 }
 
 /* ───────────────────────── intro ───────────────────────── */
@@ -789,7 +796,32 @@ function diagnostics() {
   return { frames: renderedFrames, step, profile, dpr, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
     geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, fps: intervals.length ? 1000 / mean(intervals) : null,
     p95: percentile(intervals, 0.95), cpuMs: percentile(cpuTimes, 0.5), glbLoadMs: loadedAt === null ? null : loadedAt - started,
-    seatInstances: seats?.seats.length ?? 0, seatDetail: seats?.detail, tod, hidden: document.hidden };
+    seatInstances: seats?.seats.length ?? 0, seatDetail: seats?.detail, seatLevels: seats?.levelCounts ?? null, tod, hidden: document.hidden, renderer: rendererReport, quality: { choice: qualityChoice, auto: governor ? governor.log.slice(-8) : null } };
+}
+/* V9: one JSON report of what this device really did (copied to the clipboard on request, never sent anywhere). */
+const longTasks = [];
+try { new PerformanceObserver(list => { for (const e of list.getEntries()) { longTasks.push({ at: Math.round(e.startTime), ms: Math.round(e.duration) }); if (longTasks.length > 60) longTasks.shift(); } }).observe({ entryTypes: ['longtask'] }); } catch { /* not supported */ }
+function perfReport() {
+  const d = diagnostics(), iv = frameIntervals.filter(v => v < 200), mem = performance.memory;
+  const fixed = v => (v == null ? null : +Number(v).toFixed(2));
+  return { schema: 'iacovone-debug-report/1', generatedAt: new Date().toISOString(), page: location.origin + location.pathname,
+    device: { userAgent: navigator.userAgent, viewport: [innerWidth, innerHeight], devicePixelRatio, deviceMemory: navigator.deviceMemory ?? null, hardwareConcurrency: navigator.hardwareConcurrency ?? null, coarsePointer: matchMedia('(pointer: coarse)').matches, reducedMotion: reduced },
+    renderer: rendererReport, quality: { choice: qualityChoice, profile: d.profile, dpr: d.dpr, governorLog: governor ? governor.log.slice(-12) : null },
+    frame: { samples: iv.length, p50: fixed(percentile(iv, 0.5)), p95: fixed(percentile(iv, 0.95)), p99: fixed(percentile(iv, 0.99)), fps: fixed(d.fps), cpuP50: fixed(d.cpuMs) },
+    scene: { step, camera: camKey(), drawCalls: d.drawCalls, triangles: d.triangles, geometries: d.geometries, textures: d.textures, programs: renderer.info.programs?.length ?? null, seatInstances: d.seatInstances, seatDetail: d.seatDetail, seatLevels: d.seatLevels, pilotLod: pilotLod?.currentLevels() ?? {} },
+    memory: mem ? { usedJSHeapMB: fixed(mem.usedJSHeapSize / 1048576), totalJSHeapMB: fixed(mem.totalJSHeapSize / 1048576) } : null,
+    loading: { glbLoadMs: d.glbLoadMs }, longTasks: longTasks.slice(-20), note: 'Measured on the device that produced it. Not sent anywhere: copied to the clipboard only.' };
+}
+if (!debugPanel.hidden) {
+  const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copia report JSON'; copy.id = 'debug-copy';
+  copy.style.cssText = 'margin-top:8px;pointer-events:auto;font:600 11px ui-monospace,monospace;padding:6px 9px;border-radius:5px;border:1px solid #6d8a99;background:#12303d;color:#e6f2f6;cursor:pointer';
+  copy.addEventListener('click', async () => {
+    const text = JSON.stringify(perfReport(), null, 2);
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copiato ✓'; }
+    catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); copy.textContent = 'Copiato ✓'; }
+    setTimeout(() => { copy.textContent = 'Copia report JSON'; }, 2200);
+  });
+  debugPanel.append(copy); debugPanel.setAttribute('aria-hidden', 'false');
 }
 function publishDebug() {
   const d = diagnostics(), f = x => (x == null ? '—' : Number(x).toFixed(1));
@@ -800,7 +832,7 @@ function publishDebug() {
    does not depend on requestAnimationFrame (throttled in hidden/occluded panes). */
 const api = {
   scene, THREE, camera, controls, renderer, director, seats: () => seats, go, state: () => ({ step, sectorFocus, view: seatsView, seat: previewSeat?.id ?? null, loaded, tod, introDone, travelling: director.active, roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov }),
-  diagnostics, snap: snapFades, finishIntro: () => { introSkip(); finishIntro(true); },
+  diagnostics, report: perfReport, snap: snapFades, finishIntro: () => { introSkip(); finishIntro(true); },
   setTod(t) { todTarget = tod = t; applyTod(); requestRender(); },
   setTodTarget(t) { todTarget = t; requestRender(); },
   skipIntro,

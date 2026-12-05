@@ -1,0 +1,83 @@
+{
+  "schema": "iacovone-memory-cycles/1",
+  "date": "2026-12-05T11:00:28.804Z",
+  "base": "http://127.0.0.1:5199/",
+  "cycles": 6,
+  "flights": true,
+  "mobile": false,
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "start": {
+    "geometries": 103,
+    "textures": 60,
+    "programs": 36,
+    "heapMB": 39.26,
+    "step": "explore"
+  },
+  "rows": [
+    {
+      "cycle": 1,
+      "sector": "west",
+      "geometries": 108,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.84,
+      "step": "explore"
+    },
+    {
+      "cycle": 2,
+      "sector": "east",
+      "geometries": 112,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 40.03,
+      "step": "explore"
+    },
+    {
+      "cycle": 3,
+      "sector": "north",
+      "geometries": 112,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 40.09,
+      "step": "explore"
+    },
+    {
+      "cycle": 4,
+      "sector": "south",
+      "geometries": 117,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 40.1,
+      "step": "explore"
+    },
+    {
+      "cycle": 5,
+      "sector": "west",
+      "geometries": 117,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 40.02,
+      "step": "explore"
+    },
+    {
+      "cycle": 6,
+      "sector": "east",
+      "geometries": 117,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 40.15,
+      "step": "explore"
+    }
+  ],
+  "summary": {
+    "geometriesDelta": 9,
+    "texturesDelta": 0,
+    "programsDelta": 0,
+    "heapDeltaMB": 0.31,
+    "heapStartMB": 39.26,
+    "heapEndMB": 40.15,
+    "heapMaxMB": 40.15
+  },
+  "referenceCycle": 1,
+  "note": "Lazy resources (per-sector seat buffers) are created on the first visit of each sector; the reference is therefore cycle 4 when 8+ cycles run, and the deltas compare the last cycle with it. GC forced before each reading."
+}
