@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e263e" />
-    <title>Iacovone Stadium — Anteprima interattiva</title>
+    <meta name="theme-color" content="#122f4e" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Stadio Iacovone — Anteprima biglietti</title>
     <script>
       if (location.protocol === 'file:') {
         addEventListener('DOMContentLoaded', () => {
@@ -13,52 +14,47 @@
         });
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-BnJPMqXS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bd_p67cE.css">
+    <script type="module" crossorigin src="./assets/index-BZpWR_ux.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BTI7MlyW.css">
   </head>
   <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- SVG sprite: icons, sector pictograms and the seat-state patterns (the glyph inside each seat is part of its state: never colour alone) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-        <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
-        <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
         <symbol id="i-explore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
         <symbol id="i-sector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
         <symbol id="i-seat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-        <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
-        <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-        <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5v3M17 18h3"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
-        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
-        <!-- Sector pictograms: pitch outline with the selected stand highlighted -->
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+        <symbol id="i-fit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 18.5v-1.2a3.3 3.3 0 0 1 3.3-3.3h2.4a3.3 3.3 0 0 1 3.3 3.3v1.2M11.5 17.6a3.3 3.3 0 0 1 3.3-3.6h2.4a3.3 3.3 0 0 1 3.3 3.3v1.2"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+        <!-- Sector pictograms: pitch outline with the stand highlighted -->
         <symbol id="s-west" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="4" y="5" width="24" height="4" rx="2" fill="currentColor"/></symbol>
         <symbol id="s-east" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="4" y="23" width="24" height="4" rx="2" fill="currentColor"/></symbol>
         <symbol id="s-north" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="27" y="7" width="4" height="18" rx="2" fill="currentColor"/></symbol>
         <symbol id="s-south" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="14" rx="3" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"/><rect x="1" y="7" width="4" height="18" rx="2" fill="currentColor"/></symbol>
+
+        <!-- Seat states. Each pattern is painted per seat (objectBoundingBox) and carries a glyph, so state never depends on colour alone. -->
+        <pattern id="p-sel" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" style="fill:var(--seat-selected)"/><path d="M.24 .54 .43 .72 .78 .3" style="fill:none;stroke:#fff;stroke-width:.13;stroke-linecap:round;stroke-linejoin:round"/></pattern>
+        <pattern id="p-sold" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" style="fill:var(--seat-sold)"/><path d="M.26 .3.74 .7M.74 .3.26 .7" style="fill:none;stroke:var(--seat-sold-mark);stroke-width:.12;stroke-linecap:round"/></pattern>
+        <pattern id="p-sub" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" style="fill:var(--seat-subscriber)"/><path d="M-.1 .6.6 -.1M-.1 1.1 1.1 -.1M.4 1.1 1.1 .4" style="fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:.11"/></pattern>
+        <pattern id="p-held" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" style="fill:color-mix(in srgb,var(--seat-held) 16%,var(--surface))"/><circle cx=".5" cy=".5" r=".15" style="fill:var(--seat-held)"/></pattern>
+        <pattern id="p-blk" width="1" height="1" patternContentUnits="objectBoundingBox"><rect width="1" height="1" style="fill:none"/><path d="M.3 .5H.7" style="fill:none;stroke:var(--seat-blocked);stroke-width:.1;stroke-linecap:round"/></pattern>
       </defs>
     </svg>
 
-    <main id="app" data-step="explore" data-tod="day">
+    <main id="app" data-step="explore" data-view="explore" data-tod="day" data-scene="loading">
       <div id="viewport" aria-label="Modello tridimensionale dello stadio Iacovone"></div>
-      <div class="atmosphere" aria-hidden="true"></div>
-
-      <header class="topbar">
-        <p class="wordmark">Iacovone<span>Stadium</span></p>
-        <nav class="journey" aria-label="Percorso">
-          <button type="button" data-step-btn="explore" aria-current="step"><svg aria-hidden="true"><use href="#i-explore"/></svg><span>Esplora lo stadio</span></button>
-          <button type="button" data-step-btn="sector"><svg aria-hidden="true"><use href="#i-sector"/></svg><span>Scegli il settore</span></button>
-          <button type="button" data-step-btn="seats"><svg aria-hidden="true"><use href="#i-seat"/></svg><span>Scegli i posti</span></button>
-        </nav>
-        <div class="top-actions">
-          <button type="button" id="tod" class="icon-btn" aria-label="Passa alla vista notturna" aria-pressed="false">
-            <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
-          </button>
-        </div>
-      </header>
-
+      <svg id="sector-overlay" aria-hidden="true" focusable="false"></svg>
       <div id="markers" aria-label="Settori">
         <button type="button" class="marker" data-sector="west">Tribuna Ovest</button>
         <button type="button" class="marker" data-sector="east">Tribuna Est</button>
@@ -66,113 +62,161 @@
         <button type="button" class="marker" data-sector="south">Curva Sud</button>
       </div>
 
-      <section class="panel" id="panel" aria-live="polite">
-        <div class="panel-body" id="panel-body">
-          <p class="eyebrow" id="p-eyebrow">Passo 1</p>
-          <h2 id="p-title">Stadio Iacovone</h2>
-          <p class="copy" id="p-copy"></p>
-
-          <div id="a-explore" class="btn-row">
-            <button type="button" class="btn primary" id="go-sector">Scegli il settore <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </div>
-
-          <div id="a-sector" hidden>
-            <div class="sector-grid">
-              <button type="button" class="chip" data-sector="west" aria-pressed="false"><svg aria-hidden="true"><use href="#s-west"/></svg>Tribuna Ovest</button>
-              <button type="button" class="chip" data-sector="east" aria-pressed="false"><svg aria-hidden="true"><use href="#s-east"/></svg>Tribuna Est</button>
-              <button type="button" class="chip" data-sector="north" aria-pressed="false"><svg aria-hidden="true"><use href="#s-north"/></svg>Curva Nord</button>
-              <button type="button" class="chip" data-sector="south" aria-pressed="false"><svg aria-hidden="true"><use href="#s-south"/></svg>Curva Sud</button>
-            </div>
-            <p class="note">I nomi dei settori seguono il Comune e la biglietteria (la Gradinata è la Tribuna Est); blocchi, perimetro del settore ospiti (in Curva Sud) e accessi sono indicativi.</p>
-          </div>
-
-          <div id="a-focus" hidden class="btn-row">
-            <button type="button" class="btn primary" id="go-seat">Scegli i posti <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <button type="button" class="btn secondary" id="back-sectors">Cambia settore</button>
-          </div>
-
+      <header class="appbar">
+        <div class="brand">
+          <span class="crest" data-crest="header"></span>
+          <p class="brand-text"><span class="club" data-theme-text="club.name">SS Taranto Calcio</span><strong class="stadium" data-theme-text="stadium.name">Stadio Iacovone</strong></p>
         </div>
-      </section>
+        <nav class="stepper" aria-label="Percorso">
+          <button type="button" data-step-btn="explore" aria-current="step"><b>1</b><span>Esplora lo stadio</span></button>
+          <button type="button" data-step-btn="sector"><b>2</b><span>Scegli il settore</span></button>
+          <button type="button" data-step-btn="seats"><b>3</b><span>Scegli i posti</span></button>
+        </nav>
+        <div class="appbar-actions">
+          <button type="button" id="tod" class="icon-btn" aria-label="Passa alla vista notturna" aria-pressed="false">
+            <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          </button>
+          <button type="button" id="info-btn" class="icon-btn" aria-label="Informazioni e crediti" aria-expanded="false" aria-controls="info"><svg aria-hidden="true"><use href="#i-info"/></svg></button>
+        </div>
+      </header>
 
+      <!-- Map tools: compass (north = +x of the model, drawn from the live camera) and reset. They ride on top of the bottom sheet. -->
+      <div class="map-tools" id="map-tools" hidden>
+        <div class="compass" id="compass" role="img" aria-label="Bussola: la N indica il nord"><svg viewBox="0 0 40 40" aria-hidden="true"><g id="compass-needle"><path d="M20 4l5.5 15h-11z" class="n"/><path d="M20 36l-5.5-15h11z" class="s"/></g><text x="20" y="9" text-anchor="middle" class="t">N</text></svg></div>
+        <button type="button" class="icon-btn tool" id="reset-view" aria-label="Reimposta la vista"><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+      </div>
 
-      <!-- Step 3: seat map, summary, confirmation -->
-      <section class="drawer" id="drawer" aria-label="Scelta dei posti" hidden>
-        <header class="drawer-head">
-          <button type="button" class="icon-btn" id="drawer-back" aria-label="Torna alla scelta del settore"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-          <div class="drawer-title"><p class="eyebrow" id="drawer-eyebrow">Passo 3 · Scegli i posti</p><h2 id="drawer-title">Tribuna Ovest</h2></div>
-          <span class="demo-pill" title="I dati di disponibilità sono generati per la demo: nessun posto è realmente in vendita.">Inventario dimostrativo</span>
+      <!-- Bottom sheet (phones, tablets in portrait) · side panel (desktop). One element, three snap heights on phones. -->
+      <section class="sheet" id="sheet" data-snap="compact" aria-labelledby="sheet-title">
+        <div class="sheet-grab" id="sheet-grab" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Altezza del pannello: freccia su per aprire, freccia giù per chiudere" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Compatto"><i></i></div>
+        <header class="sheet-head" id="sheet-head">
+          <button type="button" class="icon-btn quiet" id="sheet-back" aria-label="Indietro" hidden><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <div class="sheet-titles"><p class="eyebrow" id="sheet-eyebrow">Passo 1 di 4</p><h2 id="sheet-title" data-theme-text="stadium.name">Stadio Iacovone</h2></div>
+          <span class="demo-pill" id="demo-pill" title="I dati di disponibilità sono generati per la demo: nessun posto è realmente in vendita." hidden><span class="full">Inventario dimostrativo</span><span class="short">Demo</span></span>
         </header>
+        <div class="sheet-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-        <div class="drawer-view" data-view="map">
-          <div class="toolbar">
-            <div class="seg" role="group" aria-label="Anello">
-              <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
-              <button type="button" data-tier="U" aria-pressed="false">Superiore</button>
+        <div class="sheet-body" id="sheet-body">
+          <div class="pane" data-pane="explore">
+            <p class="copy">Gira attorno allo stadio e avvicinati per scoprirne la forma, poi scegli dove vuoi sederti.</p>
+            <p class="fine" id="notice-line">Concept visivo non ufficiale.</p>
+          </div>
+
+          <div class="pane" data-pane="sector" hidden>
+            <p class="copy">Tocca una tribuna sul modello o scegli dall’elenco.</p>
+            <div class="sector-list" role="group" aria-label="Settori">
+              <button type="button" class="sector-card" data-sector="west" aria-pressed="false"><svg aria-hidden="true"><use href="#s-west"/></svg><span><strong>Tribuna Ovest</strong><small data-free="west">—</small></span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+              <button type="button" class="sector-card" data-sector="east" aria-pressed="false"><svg aria-hidden="true"><use href="#s-east"/></svg><span><strong>Tribuna Est</strong><small data-free="east">—</small></span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+              <button type="button" class="sector-card" data-sector="north" aria-pressed="false"><svg aria-hidden="true"><use href="#s-north"/></svg><span><strong>Curva Nord</strong><small data-free="north">—</small></span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+              <button type="button" class="sector-card" data-sector="south" aria-pressed="false"><svg aria-hidden="true"><use href="#s-south"/></svg><span><strong>Curva Sud</strong><small data-free="south">—</small></span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
             </div>
-            <label class="switch"><input type="checkbox" id="only-free" /><span>Solo liberi</span></label>
-            <div class="suggest">
-              <div class="stepper" role="group" aria-label="Numero di posti da suggerire">
+            <p class="fine">I nomi dei settori seguono il Comune e la biglietteria (la Gradinata è la Tribuna Est); blocchi, perimetro del settore ospiti (in Curva Sud) e accessi sono indicativi.</p>
+          </div>
+
+          <div class="pane" data-pane="focus" hidden>
+            <p class="copy" id="focus-copy">Scegli l’anello, poi apri la mappa per vedere i posti liberi.</p>
+            <div class="ring-list" role="group" aria-label="Anello">
+              <button type="button" class="ring-card" data-ring="L" aria-pressed="true"><strong>Anello inferiore</strong><small data-free-ring="L">—</small><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+              <button type="button" class="ring-card" data-ring="U" aria-pressed="false"><strong>Anello superiore</strong><small data-free-ring="U">—</small><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>
+            </div>
+          </div>
+
+          <div class="pane" data-pane="area" hidden>
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Anello">
+                <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
+                <button type="button" data-tier="U" aria-pressed="false">Superiore</button>
+              </div>
+            </div>
+            <div class="area-strip" id="area-strip" aria-hidden="true"></div>
+            <div class="area-list" id="area-list" role="group" aria-label="Aree del settore"></div>
+            <p class="fine" id="area-note"></p>
+          </div>
+
+          <div class="pane" data-pane="map" hidden>
+            <div class="area-bar">
+              <p id="area-name" aria-live="polite"></p>
+              <button type="button" class="btn tonal" id="change-area">Cambia area</button>
+            </div>
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Anello">
+                <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
+                <button type="button" data-tier="U" aria-pressed="false">Superiore</button>
+              </div>
+              <label class="switch"><input type="checkbox" id="only-free" /><span>Solo liberi</span></label>
+            </div>
+            <div class="suggest" role="group" aria-label="Cerca posti vicini">
+              <span class="suggest-label" id="suggest-label">Posti vicini</span>
+              <div class="stepper-count" role="group" aria-labelledby="suggest-label">
                 <button type="button" id="count-minus" aria-label="Meno posti"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
                 <output id="count-value" aria-live="polite">2</output>
                 <button type="button" id="count-plus" aria-label="Più posti"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
               </div>
-              <button type="button" class="btn ghost" id="suggest"><svg aria-hidden="true"><use href="#i-spark"/></svg>Suggerisci</button>
+              <button type="button" class="btn compact" id="suggest"><svg aria-hidden="true"><use href="#i-spark"/></svg>Trova</button>
+            </div>
+            <div id="seatmap" class="seatmap-host"></div>
+            <p class="seat-info" id="seat-info" aria-live="polite">Tocca per ingrandire, poi tocca un posto libero per sceglierlo.</p>
+            <ul class="legend" aria-label="Legenda">
+              <li><svg class="sw" viewBox="0 0 7.6 10.4" aria-hidden="true"><rect class="c a" width="7.6" height="10.4" rx="1.8"/></svg>Libero</li>
+              <li><svg class="sw" viewBox="0 0 7.6 10.4" aria-hidden="true"><rect class="c sel" width="7.6" height="10.4" rx="1.8"/></svg>Scelto</li>
+              <li><svg class="sw" viewBox="0 0 7.6 10.4" aria-hidden="true"><rect class="c u" width="7.6" height="10.4" rx="1.8"/></svg>Abbonati</li>
+              <li><svg class="sw" viewBox="0 0 7.6 10.4" aria-hidden="true"><rect class="c s" width="7.6" height="10.4" rx="1.8"/></svg>Venduto</li>
+              <li><svg class="sw" viewBox="0 0 7.6 10.4" aria-hidden="true"><rect class="c h" width="7.6" height="10.4" rx="1.8"/></svg>Trattenuto</li>
+              <li><svg class="sw" viewBox="0 0 7.6 10.4" aria-hidden="true"><rect class="c b" width="7.6" height="10.4" rx="1.8"/></svg>Non vendibile</li>
+            </ul>
+          </div>
+
+          <div class="pane" data-pane="summary" hidden>
+            <div class="summary-brand"><span class="crest" data-crest="summary"></span><p><span data-theme-text="club.name">SS Taranto Calcio</span><strong data-theme-text="stadium.name">Stadio Iacovone</strong></p></div>
+            <ul class="summary-list" id="summary-list"></ul>
+            <p class="fine">Concept visivo non ufficiale. Inventario dimostrativo: nessun pagamento, nessuna prenotazione reale. Gli identificativi dei posti sono quelli del modello 3D, non numeri ufficiali.</p>
+          </div>
+
+          <div class="pane" data-pane="done" hidden>
+            <div class="done-card">
+              <svg aria-hidden="true"><use href="#i-check"/></svg>
+              <h3>Selezione pronta</h3>
+              <p id="done-text"></p>
+              <p class="fine">Nella versione reale, da qui inizierebbe il pagamento. In questa demo non viene salvato né riservato nulla.</p>
             </div>
           </div>
-          <div id="seatmap" class="seatmap-host"></div>
-          <p class="seat-info" id="seat-info" aria-live="polite">Tocca un posto libero per sceglierlo. Pizzica o usa + e − per ingrandire.</p>
-          <ul class="legend" aria-label="Legenda">
-            <li><i class="k a"></i>Libero</li><li><i class="k sel"></i>Scelto</li><li><i class="k u"></i>Abbonati</li><li><i class="k s"></i>Venduto</li><li><i class="k h"></i>Trattenuto</li><li><i class="k b"></i>Non vendibile</li>
-          </ul>
         </div>
 
-        <div class="drawer-view" data-view="summary" hidden>
-          <ul class="summary-list" id="summary-list"></ul>
-          <p class="fine">Inventario dimostrativo: nessun pagamento, nessuna prenotazione reale. Gli identificativi dei posti sono quelli del modello 3D, non numeri ufficiali.</p>
-        </div>
-
-        <div class="drawer-view" data-view="done" hidden>
-          <div class="done-card">
-            <svg aria-hidden="true"><use href="#i-check"/></svg>
-            <h3>Selezione pronta</h3>
-            <p id="done-text"></p>
-            <p class="fine">Nella versione reale, da qui inizierebbe il pagamento. In questa demo non viene salvato né riservato nulla.</p>
-          </div>
-        </div>
-
-        <footer class="drawer-foot">
-          <div class="chips" id="sel-chips" aria-label="Posti scelti"></div>
+        <footer class="sheet-foot" id="sheet-foot">
+          <div class="chips" id="sel-chips" aria-label="Posti scelti" hidden></div>
           <div class="foot-actions">
-            <button type="button" class="btn secondary" id="foot-secondary">Anteprima visuale</button>
-            <button type="button" class="btn primary" id="foot-primary" disabled>Rivedi la selezione</button>
+            <button type="button" class="btn secondary" id="cta-secondary" hidden>Indietro</button>
+            <button type="button" class="btn primary" id="cta-primary">Scegli il settore <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
         </footer>
       </section>
 
-      <!-- Optional seat preview -->
+      <!-- Optional immersive seat preview: no beams, rings or markers; the commercial selection is untouched -->
       <section class="preview-bar" id="preview-bar" aria-label="Anteprima della visuale" hidden>
-        <p class="eyebrow">Anteprima della visuale</p>
-        <p class="preview-id"><strong id="preview-id">—</strong><span id="preview-meta"></span></p>
-        <p class="fine">Visuale rappresentativa dal modello 3D, non una ripresa esatta del posto.</p>
+        <div class="preview-line"><p class="preview-id"><strong id="preview-id">—</strong><span id="preview-meta"></span></p></div>
         <div class="chips" id="preview-chips" aria-label="Cambia posto"></div>
-        <button type="button" class="btn primary" id="preview-back">Torna ai posti</button>
+        <p class="fine">Visuale rappresentativa dal modello 3D, non una ripresa esatta del posto.</p>
+        <button type="button" class="btn primary" id="preview-back"><svg aria-hidden="true"><use href="#i-left"/></svg>Torna alla mappa</button>
       </section>
       <p class="toast" id="toast" role="status" aria-live="polite"></p>
-
       <p class="hint" id="hint">Trascina per ruotare · scorri per avvicinarti</p>
+      <p class="credit" id="credit"><span data-theme-text="notice">Concept visivo non ufficiale</span> · Dati © OpenStreetMap contributors</p>
 
-      <p class="credit">Concept visivo non ufficiale · Dati © OpenStreetMap contributors · <button type="button" id="credits-btn" aria-expanded="false" aria-controls="credits-pop">Info e crediti</button></p>
-      <div id="credits-pop" hidden role="dialog" aria-label="Info e crediti">
-        <p>Anteprima concept, non un rilievo as-built. Altezze degli edifici, facciate, materiali e posti sono ricostruzioni indicative; gli identificativi dei posti non sono numeri ufficiali.</p>
-        <p>Impronte edilizie e viabilità: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors (ODbL)</a>. Texture di asfalto e intonaco: <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer">Poly Haven, CC0</a>. Texture di calcestruzzo, acciaio zincato, asfalto, pavimentazione, terreno, erba e plastica dei seggiolini: <a href="https://docs.ambientcg.com/license/" target="_blank" rel="noreferrer">ambientCG, CC0</a>. Cielo HDRI (kloofendal 43d clear puresky): <a href="https://polyhaven.com/a/kloofendal_43d_clear_puresky" target="_blank" rel="noreferrer">Poly Haven, CC0</a>. Carattere: Inter (SIL OFL 1.1). Colori ispirati all’identità visiva di SS Taranto Calcio.</p>
+      <div id="info" role="dialog" aria-label="Informazioni e crediti" hidden>
+        <p><strong data-theme-text="notice">Concept visivo non ufficiale</strong>. Anteprima concept, non un rilievo as-built. Altezze degli edifici, facciate, materiali e posti sono ricostruzioni indicative; gli identificativi dei posti non sono numeri ufficiali. Lo stemma del club non è incluso: al suo posto c’è un segnaposto neutro.</p>
+        <p>Impronte edilizie e viabilità: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors (ODbL)</a>. Texture di asfalto e intonaco: <a href="https://polyhaven.com/license" target="_blank" rel="noreferrer">Poly Haven, CC0</a>. Texture di calcestruzzo, acciaio zincato, asfalto, pavimentazione, terreno, erba e plastica dei seggiolini: <a href="https://docs.ambientcg.com/license/" target="_blank" rel="noreferrer">ambientCG, CC0</a>. Cielo HDRI (kloofendal 43d clear puresky): <a href="https://polyhaven.com/a/kloofendal_43d_clear_puresky" target="_blank" rel="noreferrer">Poly Haven, CC0</a>. Caratteri: Inter e Barlow Condensed (SIL OFL 1.1). Colori ispirati all’identità visiva di SS Taranto Calcio.</p>
+        <button type="button" class="btn secondary compact" id="info-close">Chiudi</button>
       </div>
 
       <div class="intro" id="intro" role="status">
         <div class="intro-inner">
-          <p class="eyebrow">Taranto · Anteprima interattiva</p>
-          <h1>Stadio<br />Iacovone</h1>
+          <span class="crest big" data-crest="loading"></span>
+          <p class="eyebrow" data-theme-text="club.name">SS Taranto Calcio</p>
+          <h1 data-theme-title>Stadio<br />Iacovone</h1>
           <p class="sub">Esplora lo stadio, scegli il settore, scopri il tuo posto.</p>
+          <p class="intro-notice" data-theme-text="notice">Concept visivo non ufficiale</p>
           <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+          <button type="button" class="btn secondary" id="skip-3d" hidden>Continua senza 3D</button>
         </div>
       </div>
 
