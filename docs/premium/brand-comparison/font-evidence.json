@@ -1,0 +1,617 @@
+{
+ "note": "Misure DevTools (Chrome headless, CDP). Solo valori misurati, nessun asset di terzi. Generato da scripts/inspect-fonts.mjs.",
+ "runs": [
+  {
+   "label": "official-desktop-1440x900",
+   "date": "2026-12-05T09:20:27.134Z",
+   "url": "https://www.sstarantocalcio.it/",
+   "viewport": {
+    "width": 1440,
+    "height": 900,
+    "mobile": false
+   },
+   "fontRequests": [
+    {
+     "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/webfonts/fa-solid-900.woff2",
+     "mime": "application/octet-stream",
+     "bytes": 113903
+    },
+    {
+     "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/webfonts/fa-brands-400.woff2",
+     "mime": "application/octet-stream",
+     "bytes": 101858
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwYZ8UA3.woff2",
+     "mime": "font/woff2",
+     "bytes": 73053
+    },
+    {
+     "url": "https://slyvi-cdn.ams3.cdn.digitaloceanspaces.com/assets/fonts/bibbison/bibbison_Regular.otf",
+     "mime": "application/octet-stream",
+     "bytes": 27062
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+     "mime": "font/woff2",
+     "bytes": 48464
+    }
+   ],
+   "nodes": [
+    {
+     "selector": "h1",
+     "text": "SS Taranto: saluta Bonavolontà, in prestito Labian",
+     "fontFamily": "Bison",
+     "fontWeight": "500",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "uppercase",
+     "fontSize": "82px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Xhers",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".nav-link",
+     "text": "News",
+     "fontFamily": "Inter",
+     "fontWeight": "300",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "18px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".nav-link",
+     "text": "Campionato",
+     "fontFamily": "Inter",
+     "fontWeight": "300",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "18px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".s-btn-primary",
+     "text": "Cerca",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgb(152, 7, 25)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".btn",
+     "text": "Scopri di più",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": "button",
+     "text": "Cerca",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgb(152, 7, 25)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": "p",
+     "text": "Noi e terze parti selezionate utilizziamo cookie o",
+     "fontFamily": "-apple-system, sans-serif",
+     "fontWeight": "300",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "14px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Helvetica",
+       "system"
+      ],
+      [
+       "Helvetica",
+       "system"
+      ]
+     ]
+    },
+    {
+     "selector": "p",
+     "text": "Puoi liberamente prestare, rifiutare o revocare il",
+     "fontFamily": "-apple-system, sans-serif",
+     "fontWeight": "300",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "14px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Helvetica",
+       "system"
+      ]
+     ]
+    },
+    {
+     "selector": "p",
+     "text": "",
+     "fontFamily": "-apple-system, sans-serif",
+     "fontWeight": "300",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "14px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": []
+    },
+    {
+     "selector": "body",
+     "text": "vs CAMPI 05.10 15:00 --> --> News Campionato Calen",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgb(18, 47, 78)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": "a",
+     "text": "",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": []
+    },
+    {
+     "selector": "a",
+     "text": "",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": []
+    },
+    {
+     "selector": "a",
+     "text": "",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "20px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": []
+    }
+   ],
+   "declaredFontFaces": [
+    [
+     "Bison",
+     "700",
+     "loaded"
+    ],
+    [
+     "Font Awesome 7 Brands",
+     "400",
+     "loaded"
+    ],
+    [
+     "Font Awesome 7 Free",
+     "900",
+     "loaded"
+    ],
+    [
+     "Inter",
+     "100 900",
+     "loaded"
+    ],
+    [
+     "Inter",
+     "400",
+     "loaded"
+    ],
+    [
+     "Inter",
+     "700",
+     "loaded"
+    ]
+   ]
+  },
+  {
+   "label": "official-mobile-390x844",
+   "date": "2026-12-05T09:22:10.305Z",
+   "url": "https://www.sstarantocalcio.it/",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "mobile": true
+   },
+   "fontRequests": [
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwYZ8UA3.woff2",
+     "mime": "font/woff2",
+     "bytes": 73584
+    },
+    {
+     "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/webfonts/fa-solid-900.woff2",
+     "mime": "application/octet-stream",
+     "bytes": 113937
+    },
+    {
+     "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/webfonts/fa-brands-400.woff2",
+     "mime": "application/octet-stream",
+     "bytes": 101857
+    },
+    {
+     "url": "https://slyvi-cdn.ams3.cdn.digitaloceanspaces.com/assets/fonts/bibbison/bibbison_Regular.otf",
+     "mime": "application/octet-stream",
+     "bytes": 27062
+    },
+    {
+     "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+     "mime": "font/woff2",
+     "bytes": 48568
+    }
+   ],
+   "nodes": [
+    {
+     "selector": "h1",
+     "text": "SS Taranto: saluta Bonavolontà, in prestito Labian",
+     "fontFamily": "Bison",
+     "fontWeight": "500",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "uppercase",
+     "fontSize": "50.7px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Xhers",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".s-btn-primary",
+     "text": "Cerca",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgb(152, 7, 25)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": "button",
+     "text": "Cerca",
+     "fontFamily": "Inter",
+     "fontWeight": "400",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgb(152, 7, 25)",
+     "renderedFonts": [
+      [
+       "Inter",
+       "custom"
+      ]
+     ]
+    }
+   ],
+   "declaredFontFaces": [
+    [
+     "Bison",
+     "700",
+     "loaded"
+    ],
+    [
+     "Font Awesome 7 Brands",
+     "400",
+     "loaded"
+    ],
+    [
+     "Font Awesome 7 Free",
+     "900",
+     "loaded"
+    ],
+    [
+     "Inter",
+     "100 900",
+     "loaded"
+    ],
+    [
+     "Inter",
+     "400",
+     "loaded"
+    ],
+    [
+     "Inter",
+     "700",
+     "loaded"
+    ]
+   ]
+  },
+  {
+   "label": "ours-390x844-dev",
+   "date": "2026-12-05T09:32:15.819Z",
+   "url": "http://127.0.0.1:5173/?scene=0&intro=0",
+   "viewport": {
+    "width": 390,
+    "height": 844,
+    "mobile": true
+   },
+   "fontRequests": [
+    {
+     "url": "http://127.0.0.1:5173/node_modules/inter-ui/variable-latin/InterVariable-subset.woff2",
+     "mime": "font/woff2",
+     "bytes": 100052
+    },
+    {
+     "url": "http://127.0.0.1:5173/src/assets/fonts/barlow-condensed-latin-800-normal.woff2",
+     "mime": "font/woff2",
+     "bytes": 22784
+    }
+   ],
+   "nodes": [
+    {
+     "selector": ".sheet-titles h2",
+     "text": "Area 3 · centro",
+     "fontFamily": "\"Barlow Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
+     "fontWeight": "800",
+     "fontVariant": "normal",
+     "letterSpacing": "0.26px",
+     "textTransform": "uppercase",
+     "fontSize": "26px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Barlow Condensed ExtraBold",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".brand-text .stadium",
+     "text": "Stadio Iacovone",
+     "fontFamily": "\"Barlow Condensed\", \"Arial Narrow\", \"Roboto Condensed\", sans-serif",
+     "fontWeight": "800",
+     "fontVariant": "normal",
+     "letterSpacing": "0.22px",
+     "textTransform": "uppercase",
+     "fontSize": "22px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Barlow Condensed ExtraBold",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".eyebrow",
+     "text": "Passo 4 di 4 · Tribuna Ovest",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "600",
+     "fontVariant": "normal",
+     "letterSpacing": "0.65px",
+     "textTransform": "uppercase",
+     "fontSize": "13px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".eyebrow",
+     "text": "SS Taranto Calcio",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "600",
+     "fontVariant": "normal",
+     "letterSpacing": "0.65px",
+     "textTransform": "uppercase",
+     "fontSize": "13px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".btn.primary",
+     "text": "Scegli un posto",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "600",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "16px",
+     "borderRadius": "4px",
+     "backgroundColor": "color(srgb 0.886588 0.897882 0.909176)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".row-rail span",
+     "text": "1",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "700",
+     "fontVariant": "tabular-nums",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "13px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".row-rail span",
+     "text": "2",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "700",
+     "fontVariant": "tabular-nums",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "13px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".row-rail span",
+     "text": "3",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "700",
+     "fontVariant": "tabular-nums",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "13px",
+     "borderRadius": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    },
+    {
+     "selector": ".seg button",
+     "text": "Inferiore",
+     "fontFamily": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+     "fontWeight": "600",
+     "fontVariant": "normal",
+     "letterSpacing": "normal",
+     "textTransform": "none",
+     "fontSize": "15px",
+     "borderRadius": "4px",
+     "backgroundColor": "rgb(18, 47, 78)",
+     "renderedFonts": [
+      [
+       "Inter Variable",
+       "custom"
+      ]
+     ]
+    }
+   ],
+   "declaredFontFaces": [
+    [
+     "Barlow Condensed",
+     "800",
+     "loaded"
+    ],
+    [
+     "Inter Variable",
+     "100 900",
+     "loaded"
+    ]
+   ]
+  }
+ ]
+}

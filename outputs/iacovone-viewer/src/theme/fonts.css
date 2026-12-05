@@ -1,7 +1,7 @@
 /*
   Fonts: Inter (functional text, numbers, controls) and Barlow Condensed (short titles only), both SIL OFL 1.1, self-hosted as WOFF2.
   Licences are shipped next to the files (src/assets/fonts/OFL-*.txt) and listed in docs/FONT_MANIFEST.md.
-  The club's display face "Bison" is NOT bundled: no web licence is published (docs/CLUB_BRAND_AUDIT.md).
+  The official site declares "Bison" but DevTools shows Chrome renders Xhers (7NTypes, personal use only): NOT bundled, no web licence (docs/CLUB_BRAND_AUDIT.md).
   font-display: swap everywhere, so text is readable immediately with the system fallback.
 */
 @font-face {

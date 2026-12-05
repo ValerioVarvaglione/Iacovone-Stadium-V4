@@ -76,10 +76,11 @@ test('l’avviso “concept non ufficiale” resta visibile', () => {
 });
 
 /* ── font manifest ── */
-test('font: solo OFL self-hosted in WOFF2, nessun Bison nel repository', () => {
+test('font: solo OFL self-hosted in WOFF2, né Bison né Xhers (il file reale dei titoli del sito) nel repository', () => {
   const fonts = read('../src/theme/fonts.css');
   assert.ok(!/font-family:[^;]*bison|url\([^)]*bison|bison[^\n]*\.(otf|woff2?)/i.test(strip(fonts) + strip(css) + html), 'Bison non incluso: nessuna licenza web');
   assert.ok(!existsSync(new URL('../src/assets/fonts/bibbison_Regular.otf', import.meta.url)));
+  assert.ok(!/font-family:[^;]*xhers|url\([^)]*xhers/i.test(strip(fonts) + strip(css) + html), 'Xhers (7NTypes) non incluso: nessuna licenza web');
   assert.ok(/font-display:\s*swap/.test(fonts));
   for (const file of ['barlow-condensed-latin-700-normal.woff2', 'barlow-condensed-latin-800-normal.woff2', 'OFL-BarlowCondensed.txt', 'OFL-Inter.txt']) {
     assert.ok(existsSync(new URL(`../src/assets/fonts/${file}`, import.meta.url)), file);

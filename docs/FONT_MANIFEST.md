@@ -11,11 +11,12 @@ Nessun carattere proprietario è incluso nel repository o nella build.
 
 `font-display: swap` ovunque: il testo è leggibile subito con il carattere di sistema e si aggiorna a caricamento finito. Nessun font viene caricato da CDN.
 
-## Perché non Bison
+## Perché non il carattere del sito (Xhers, alias "Bison")
 
-Il sito del club usa **Bison** (`bibbison_Regular.otf`, caricato da un CDN di terze parti, dichiarato a peso 700). Verifica (vedi `docs/CLUB_BRAND_AUDIT.md`): **non risulta una licenza web pubblicata** per ridistribuirlo.
-Quindi **Bison non è incluso**: né il file, né un `@font-face` che lo punti. Un test (`test/premium-brand.test.js`) fallisce se compare un riferimento a Bison nel CSS, nell'HTML o in `fonts.css`.
+Prova DevTools reale (2026-12-05, `scripts/inspect-fonts.mjs`, dettagli in `docs/CLUB_BRAND_AUDIT.md` § "Prova DevTools"): i titoli di sstarantocalcio.it dichiarano `font-family: Bison` ma Chrome **renderizza `Xhers`** (file `bibbison_Regular.otf`, 27 kB, servito dalla CDN del fornitore del sito). Xhers è © 7NTypes (2018, "All Rights Reserved"; gratis solo per uso personale, commerciale a pagamento): **nessuna licenza web ridistribuibile** → **non incluso**. Né il file, né un `@font-face` che lo punti. Un test (`test/premium-brand.test.js`) fallisce se compare un riferimento a Bison/Xhers nel CSS, nell'HTML o in `fonts.css`.
 Se il club fornirà una licenza web (file WOFF2 + permesso scritto), basta aggiungere il file, un `@font-face` in `src/theme/fonts.css` e impostare `fonts.heading.family` nel tema: nessun altro codice cambia.
+
+Confronto (ufficiale vs nostro) e prova di rendering della nostra UI (`Barlow Condensed ExtraBold (custom)`, non un fallback): tabella in `docs/CLUB_BRAND_AUDIT.md`.
 
 ## Perché Barlow Condensed 800
 
