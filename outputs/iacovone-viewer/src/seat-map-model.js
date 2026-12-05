@@ -38,12 +38,12 @@ export function createSeatIndex(seats) {
 }
 
 /** Unfolds one tier of one sector into flat map cells (pitch at the top, row 1 first). */
-export function buildSectorMap(seats, sector, tier) {
+export function buildSectorMap(seats, sector, tier, only = null) {
   const [rx, rz] = RIGHT[sector];
   const cells = [], rowsSeen = new Map();
   let minX = Infinity, maxX = -Infinity;
   for (const seat of seats) {
-    if (seat.sector !== sector || seat.tier !== tier) continue;
+    if (seat.sector !== sector || seat.tier !== tier || (only && !only.has(seat.id))) continue;
     const x = (seat.x * rx + seat.z * rz) * CELL.pitch, y = seat.row * CELL.rowGap;
     cells.push({ id: seat.id, x, y, seat });
     rowsSeen.set(seat.row, y);

@@ -89,10 +89,10 @@
         <div class="sheet-grab" id="sheet-grab" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Altezza del pannello: freccia su per aprire, freccia giù per chiudere" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Compatto"><i></i></div>
         <header class="sheet-head" id="sheet-head">
           <button type="button" class="icon-btn quiet" id="sheet-back" aria-label="Indietro" hidden><svg aria-hidden="true"><use href="#i-left"/></svg></button>
-          <div class="sheet-titles"><p class="eyebrow" id="sheet-eyebrow">Passo 1 di 3</p><h2 id="sheet-title" data-theme-text="stadium.name">Stadio Iacovone</h2></div>
+          <div class="sheet-titles"><p class="eyebrow" id="sheet-eyebrow">Passo 1 di 4</p><h2 id="sheet-title" data-theme-text="stadium.name">Stadio Iacovone</h2></div>
           <span class="demo-pill" id="demo-pill" title="I dati di disponibilità sono generati per la demo: nessun posto è realmente in vendita." hidden><span class="full">Inventario dimostrativo</span><span class="short">Demo</span></span>
         </header>
-        <div class="sheet-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sheet-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
         <div class="sheet-body" id="sheet-body">
           <div class="pane" data-pane="explore">
@@ -119,7 +119,24 @@
             </div>
           </div>
 
+          <div class="pane" data-pane="area" hidden>
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Anello">
+                <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>
+                <button type="button" data-tier="U" aria-pressed="false">Superiore</button>
+              </div>
+            </div>
+            <p class="copy tight" id="area-copy"></p>
+            <div class="area-strip" id="area-strip" aria-hidden="true"></div>
+            <div class="area-list" id="area-list" role="group" aria-label="Aree del settore"></div>
+            <p class="fine" id="area-note"></p>
+          </div>
+
           <div class="pane" data-pane="map" hidden>
+            <div class="area-bar">
+              <p id="area-name" aria-live="polite"></p>
+              <button type="button" class="btn tonal" id="change-area">Cambia area</button>
+            </div>
             <div class="toolbar">
               <div class="seg" role="group" aria-label="Anello">
                 <button type="button" data-tier="L" aria-pressed="true">Inferiore</button>

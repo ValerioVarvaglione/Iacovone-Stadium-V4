@@ -10,6 +10,7 @@ import { createBookingUI } from './booking-ui.js';
 import { createSheet } from './ui/sheet.js';
 import { createSectorPlan } from './ui/sector-plan.js';
 import { sectorFootprints } from './sector-geometry.js';
+import { areaFootprint } from './areas.js';
 
 const params = new URLSearchParams(location.search);
 const $ = selector => document.querySelector(selector);
@@ -40,6 +41,8 @@ const sheet = createSheet({
   onSettle: () => scene?.updateViewOffset(),
 });
 const SNAP_FOR = { explore: 'compact', sector: 'intermediate', focus: 'intermediate', preview: 'compact' };
+/* The map needs the tall sheet; the area choice only does when there is no 3D model behind it to look at. */
+const seatSnap = () => (booking.view === 'map' || (booking.view === 'area' && flat) ? 'expanded' : 'intermediate');
 
 const booking = createBookingUI({
   root: sheetEl, toast: $('#toast'), index: seatIndex, provider, selection,
@@ -47,8 +50,9 @@ const booking = createBookingUI({
     preview: seat => go('seats', { sector: seat.sector, view: 'preview', seat }),
     canPreview: () => sceneReady,
     footerChanged: () => renderFooter(),
-    viewChanged: () => { render(); sheet.snapTo(booking.view === 'map' ? 'expanded' : 'intermediate'); scene?.updateViewOffset(); },
+    viewChanged: () => { render(); sheet.snapTo(seatSnap()); scene?.updateViewOffset(); },
     tierChanged: tier => { state.ring = tier; updateRingCards(); },
+    areaChanged: () => renderFooter(),
   },
 });
 window.__booking = { provider, selection, booking };
@@ -64,15 +68,15 @@ const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 const PANE_OF = { explore: 'explore', sector: 'sector', focus: 'focus' };
 
 function headerFor(key) {
-  if (key === 'explore') return { eyebrow: 'Passo 1 di 3', title: theme.stadium.name, back: false, demo: false };
-  if (key === 'sector') return { eyebrow: 'Passo 2 di 3', title: 'Dove vuoi sederti?', back: !flat, demo: true };
-  if (key === 'focus') return { eyebrow: 'Passo 2 di 3 · Settore', title: SECTOR_LABEL[state.sector], back: true, demo: true };
+  if (key === 'explore') return { eyebrow: 'Passo 1 di 4', title: theme.stadium.name, back: false, demo: false };
+  if (key === 'sector') return { eyebrow: 'Passo 2 di 4', title: 'Dove vuoi sederti?', back: !flat, demo: true };
+  if (key === 'focus') return { eyebrow: 'Passo 2 di 4 · Anello', title: SECTOR_LABEL[state.sector], back: true, demo: true };
   return { ...booking.header(), back: true, demo: true };
 }
 function footerFor(key) {
   if (key === 'explore') return { primary: { label: 'Scegli il settore', arrow: true }, secondary: null, chips: [] };
   if (key === 'sector') return { primary: { label: 'Seleziona un settore', disabled: true }, secondary: null, chips: [] };
-  if (key === 'focus') return { primary: { label: 'Scegli i posti', arrow: true }, secondary: { label: 'Cambia settore' }, chips: [] };
+  if (key === 'focus') return { primary: { label: 'Scegli l’area', arrow: true }, secondary: { label: 'Altro settore' }, chips: [] };
   return booking.footer();
 }
 function renderChips(container, ids, { removable, current = null, attr }) {
@@ -111,7 +115,7 @@ function render() {
   app.dataset.step = state.step; app.dataset.view = key;
   const h = headerFor(key);
   els.eyebrow.textContent = h.eyebrow; els.title.textContent = h.title; els.back.hidden = !h.back; els.demo.hidden = !h.demo;
-  els.progress.dataset.step = state.step === 'explore' ? '1' : state.step === 'sector' ? '2' : '3';
+  els.progress.dataset.step = state.step === 'explore' ? '1' : state.step === 'sector' ? '2' : booking.view === 'area' && key !== 'preview' ? '3' : '4';
   const paneName = key === 'seats' ? booking.view : PANE_OF[key];
   $$('#sheet [data-pane]').forEach(pane => { pane.hidden = pane.dataset.pane !== paneName; });
   $$('[data-step-btn]').forEach(button => { if (button.dataset.stepBtn === state.step) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current'); });
@@ -123,9 +127,9 @@ function render() {
   sheet.setHidden(key === 'preview');
   els.previewBar.hidden = key !== 'preview';
   if (key === 'preview') renderPreviewBar();
-  overlayActive = sceneReady && (key === 'sector' || key === 'focus');
+  overlayActive = sceneReady && (key === 'sector' || key === 'focus' || (key === 'seats' && booking.view === 'area'));
   if (!overlayActive) hideOverlay();
-  if (key === 'focus') { $('#focus-copy').textContent = `${SECTOR_LABEL[state.sector]}: scegli l’anello, poi apri la mappa per vedere i posti liberi.`; }
+  if (key === 'focus') { $('#focus-copy').textContent = `${SECTOR_LABEL[state.sector]}: scegli l’anello. Nel passo dopo sceglierai una zona (area) del settore e solo allora vedrai i posti.`; }
   renderFooter();
 }
 function refreshCounts() {
@@ -136,15 +140,16 @@ function refreshCounts() {
 
 /* A step changed (called by the 3D scene after it planned the camera, or by flatGo when there is no scene). */
 function onStep({ step, view, sector, seat, opts = {}, previous }) {
+  const wasSeatStep = state.step === 'seats';                  // the area step is entered from the ring choice, not when coming back from a seat preview
   state.step = step; state.view = view; state.sector = step === 'explore' ? null : sector; if (seat) state.seat = seat;
   const key = viewKey();
   if (key === 'seats') {
-    const same = booking.sector === sector;
-    booking.open(sector, { view: opts.bookingView ?? (same && booking.view !== 'done' ? booking.view : 'map'), tier: same ? null : state.ring });
+    const keep = wasSeatStep && booking.sector === sector && booking.view !== 'done';
+    booking.open(sector, { view: opts.bookingView ?? (keep ? booking.view : 'area'), tier: state.ring });
   }
   refreshCounts();
   render();
-  if (key !== 'preview') sheet.snapTo(key === 'seats' ? (booking.view === 'map' ? 'expanded' : 'intermediate') : SNAP_FOR[key], { instant: opts.instant });
+  if (key !== 'preview') sheet.snapTo(key === 'seats' ? seatSnap() : SNAP_FOR[key], { instant: opts.instant });
   scene?.updateViewOffset();
   void previous;
 }
@@ -170,7 +175,8 @@ const markerEls = $$('.marker'), NS = 'http://www.w3.org/2000/svg';
 const polys = {}; let ringPoly = null, overlayActive = false, tmp = null, tmp2 = null;
 for (const sector of Object.keys(ANCHORS)) { const p = document.createElementNS(NS, 'polygon'); p.dataset.sector = sector; els.overlay.append(p); polys[sector] = p; }
 ringPoly = document.createElementNS(NS, 'polygon'); ringPoly.setAttribute('class', 'ring'); els.overlay.append(ringPoly);
-function hideOverlay() { for (const p of Object.values(polys)) p.removeAttribute('points'); ringPoly.removeAttribute('points'); }
+const areaPoly = document.createElementNS(NS, 'polygon'); areaPoly.setAttribute('class', 'area'); els.overlay.append(areaPoly);
+function hideOverlay() { for (const p of Object.values(polys)) p.removeAttribute('points'); ringPoly.removeAttribute('points'); areaPoly.removeAttribute('points'); }
 function projectPoints(points, y, camera, w, h) {
   const out = [];
   for (const [x, z] of points) { tmp.set(x, y, z).project(camera); out.push(`${((tmp.x + 1) / 2 * w).toFixed(1)},${((1 - tmp.y) / 2 * h).toFixed(1)}`); }
@@ -198,8 +204,11 @@ function onFrame({ camera, width, height }) {
       if (show) { p.setAttribute('points', projectPoints(footprints[sector].all.points, footprints[sector].all.y, camera, width, height)); p.classList.toggle('on', sector === state.sector); }
       else p.removeAttribute('points');
     }
-    if (key === 'focus') { const fp = footprints[state.sector][state.ring]; ringPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height)); }
+    if (key === 'focus' || key === 'seats') { const fp = footprints[state.sector][state.ring]; ringPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height)); ringPoly.classList.toggle('dim', key === 'seats'); }
     else ringPoly.removeAttribute('points');
+    const area = key === 'seats' && booking.view === 'area' ? booking.area : null;
+    if (area) { const fp = areaFootprint(area, seatIndex); areaPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height)); }
+    else areaPoly.removeAttribute('points');
   }
   if (!els.tools.hidden) {                       // north = +x: the needle follows the live camera (screen angle of the +x axis)
     tmp.set(0, 0, 0).project(camera); tmp2.set(30, 0, 0).project(camera);

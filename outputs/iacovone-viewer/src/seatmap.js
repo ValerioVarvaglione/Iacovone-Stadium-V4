@@ -98,8 +98,10 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
   }
   function paint() { if (map) for (const cell of map.cells) paintOne(rects.get(cell.id), cell.seat); }
 
-  function show(sector, tier) {
-    map = buildSectorMap(index.seats, sector, tier);
+  /** `only`: Set of seat ids (one area); without it the whole tier is drawn. `label` names the map for assistive technology. */
+  function show(sector, tier, { only = null, label = null } = {}) {
+    map = buildSectorMap(index.seats, sector, tier, only);
+    svg.setAttribute('aria-label', label ?? 'Mappa dei posti del settore');
     bounds = map.bounds; rects = new Map(); rowsByY = [];
     cellLayer.replaceChildren(); rowLayer.replaceChildren();
     const frag = document.createDocumentFragment();

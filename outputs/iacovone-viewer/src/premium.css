@@ -97,10 +97,11 @@ svg { flex: none; }
 .demo-pill .short { display: none; }
 .sheet-progress { flex: none; display: flex; gap: 4px; padding: 0 var(--space-4) var(--space-2); }
 .sheet-progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--tint-strong); }
-.sheet-progress[data-step='1'] i:nth-child(1), .sheet-progress[data-step='2'] i:nth-child(-n+2), .sheet-progress[data-step='3'] i { background: var(--color-identity); }
+.sheet-progress[data-step='1'] i:nth-child(1), .sheet-progress[data-step='2'] i:nth-child(-n+2), .sheet-progress[data-step='3'] i:nth-child(-n+3), .sheet-progress[data-step='4'] i { background: var(--color-identity); }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--space-4) var(--space-3); -webkit-overflow-scrolling: touch; }
 .pane { animation: pane-in var(--dur-base) var(--ease-out) both; }
 .pane[data-pane='map']:not([hidden]) { display: flex; flex-direction: column; gap: 10px; min-height: 100%; }
+.pane[data-pane='area']:not([hidden]) { display: flex; flex-direction: column; gap: var(--space-3); }
 .sheet-foot { flex: none; padding: var(--space-2) var(--space-4) calc(var(--space-3) + var(--safe-bottom)); border-top: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: var(--space-2); }
 .foot-actions { display: flex; gap: var(--space-2); }
 .foot-actions .btn { flex: 1; min-width: 0; }
@@ -134,6 +135,8 @@ svg { flex: none; }
 #sector-overlay polygon { fill: rgb(255 255 255 / 0.16); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
 #sector-overlay polygon.on { fill: color-mix(in srgb, var(--color-identity) 46%, transparent); stroke-width: 2.5; }
 #sector-overlay polygon.ring { fill: color-mix(in srgb, var(--color-identity) 48%, transparent); stroke: #fff; stroke-width: 3; }
+#sector-overlay polygon.ring.dim { fill: rgb(255 255 255 / 0.14); stroke-width: 1.5; }
+#sector-overlay polygon.area { fill: color-mix(in srgb, var(--color-identity) 62%, transparent); stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
 
 /* Compass + reset ride on top of the sheet */
 .map-tools { position: absolute; z-index: var(--z-tools); right: calc(var(--space-3) + var(--safe-right)); bottom: calc(var(--sheet-h, 0px) + var(--space-3)); display: flex; flex-direction: column; align-items: center; gap: var(--space-2); transition: bottom var(--dur-sheet) var(--ease-out); }
@@ -158,6 +161,31 @@ svg { flex: none; }
 .plan-count { font: 600 4.6px var(--font-body); fill: rgb(255 255 255 / 0.9); pointer-events: none; }
 .plan-arrow { fill: #fff; } .plan-n { font: 800 7px var(--font-body); fill: #fff; }
 #app[data-view='seats'] #plan, #app[data-view='summary'] #plan { visibility: hidden; }
+
+/* ───────── Area step (sector → ring → AREA → seats): indicative lateral slices of one ring ───────── */
+.copy.tight { margin: 0; font-size: var(--text-label); line-height: 1.35; }
+.area-strip { display: flex; gap: 3px; height: 10px; }
+.area-strip i { flex: 1 1 0; border-radius: 2px; background: var(--tint-strong); transition: background var(--dur-fast); }
+.area-strip i.on { background: var(--color-identity); }
+.area-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); }
+.area-list[data-count='4'] { grid-template-columns: repeat(2, 1fr); }
+.area-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 84px; padding: 10px 10px 12px; text-align: left; border: 2px solid var(--line); border-radius: var(--radius-control); background: var(--surface);
+  transition: background var(--dur-fast), border-color var(--dur-fast); }
+.area-card:active { background: var(--tint-strong); }
+.area-card strong { font-size: var(--text-ui); font-weight: 700; line-height: 1.2; }
+.area-card .where { font-size: var(--text-small); line-height: 1.25; color: var(--on-surface-muted); }
+.area-card small { margin-top: 4px; font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.area-card .meter { align-self: stretch; height: 4px; margin-top: auto; border-radius: 2px; background: var(--tint-strong); overflow: hidden; }
+.area-card .meter b { display: block; height: 100%; background: var(--color-accent); }
+.area-card .badge { position: absolute; top: 6px; right: 6px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--color-identity); color: #fff; font: 700 var(--text-small)/20px var(--font-body); font-style: normal; text-align: center; }
+.area-card[aria-pressed='true'] { border-color: var(--color-identity); background: color-mix(in srgb, var(--color-identity) 8%, var(--surface)); }
+.area-card[aria-pressed='true'] .tick { display: block; }
+.area-card .badge ~ .tick { display: none !important; }
+.area-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.area-bar p { margin: 0; min-width: 0; font-size: var(--text-label); line-height: 1.25; }
+.area-bar small { display: block; font-size: var(--text-small); color: var(--on-surface-muted); }
+.btn.tonal { min-height: var(--tap); padding: 0 var(--space-4); background: var(--tint-strong); color: var(--on-surface); white-space: nowrap; }
+.btn.tonal:hover { background: color-mix(in srgb, var(--on-surface) 20%, var(--surface)); }
 
 /* ───────── Seat map ───────── */
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }

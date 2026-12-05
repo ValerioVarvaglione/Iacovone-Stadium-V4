@@ -43,7 +43,7 @@ export function createSelection({ provider, index, maxSeats = MAX_SEATS }) {
  * Suggests blocks of `count` adjacent public seats in one row. Scores favour seats near the
  * centre line and the middle rows of the tier, or the neighbourhood of `near` when given.
  */
-export function suggestSeats({ provider, index, sector, tier = null, count = 2, near = null, limit = 3, exclude = new Set() }) {
+export function suggestSeats({ provider, index, sector, tier = null, count = 2, near = null, limit = 3, exclude = new Set(), within = null }) {
   const results = [];
   const centreScore = seat => Math.hypot(sector === 'west' || sector === 'east' ? seat.x : seat.z, 0);
   for (const lane of index.lanes.values()) {
@@ -52,7 +52,7 @@ export function suggestSeats({ provider, index, sector, tier = null, count = 2, 
     const maxRow = first.tier === 'L' ? 16 : 11;
     for (let i = 0; i + count <= lane.length; i++) {
       const block = lane.slice(i, i + count);
-      if (!block.every((seat, k) => !exclude.has(seat.id) && provider.statusOf(seat.id) === SeatStatus.AVAILABLE && (k === 0 || index.adjacent(block[k - 1], seat)))) continue;
+      if (!block.every((seat, k) => !exclude.has(seat.id) && (!within || within.has(seat.id)) && provider.statusOf(seat.id) === SeatStatus.AVAILABLE && (k === 0 || index.adjacent(block[k - 1], seat)))) continue;
       const mid = block[Math.floor(count / 2)];
       const score = near
         ? Math.hypot(mid.x - near.x, mid.z - near.z) + Math.abs(mid.row - near.row) * 1.5
