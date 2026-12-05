@@ -1,0 +1,64 @@
+/*
+  Design tokens — one stylesheet contract between a theme (src/theme/themes/*.js → theme.js) and the UI.
+  Layer 1: theme variables (--color-*, --font-*, --seat-*, --cta-*, --radius-*): set at runtime by applyTheme(); the values here are only the Taranto defaults
+           so the page is correct before JavaScript runs.
+  Layer 2: semantic tokens derived from layer 1 (surface, text, lines, hover/pressed states) — the only ones components use.
+  Layer 3: fixed scale (space, type, motion, z-index) shared by every theme.
+  Brand values come from the measured club site (docs/CLUB_BRAND_AUDIT.md). Buttons are solid colours: no gradients anywhere in the controls.
+*/
+@import './fonts.css';
+
+:root {
+  /* Layer 1 — theme defaults (Taranto) */
+  --color-primary: #980719;
+  --color-secondary: #122f4e;
+  --color-accent: #2569b2;
+  --color-bg: #0e263e;
+  --color-surface: #ffffff;
+  --color-on-surface: #0e263e;
+  --color-muted: #44556a;
+  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --heading-weight: 800; --heading-transform: uppercase; --heading-tracking: 0.01em;
+  --radius-control: 4px; --radius-sheet: 16px;
+  --cta-bg: var(--color-primary); --cta-fg: #ffffff;
+  --seat-available: #2569b2; --seat-selected: #980719; --seat-sold: #b4bec9; --seat-sold-mark: #4b5a6b;
+  --seat-held: #a15c00; --seat-blocked: #6a7787; --seat-subscriber: #122f4e;
+
+  /* Layer 2 — semantic */
+  --surface: var(--color-surface);
+  --on-surface: var(--color-on-surface);
+  --on-surface-muted: var(--color-muted);
+  --line: color-mix(in srgb, var(--on-surface) 16%, transparent);
+  --tint: color-mix(in srgb, var(--on-surface) 7%, var(--surface));
+  --tint-strong: color-mix(in srgb, var(--on-surface) 13%, var(--surface));
+  --cta-hover: color-mix(in srgb, var(--cta-bg) 86%, white);
+  --cta-press: color-mix(in srgb, var(--cta-bg) 80%, black);
+  --appbar-bg: var(--color-secondary);
+  --appbar-fg: #ffffff;
+  --focus: var(--color-accent);
+  --disabled-bg: color-mix(in srgb, var(--on-surface) 12%, var(--surface));
+  --disabled-fg: color-mix(in srgb, var(--on-surface) 62%, var(--surface));
+
+  /* Layer 3 — scale */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --text-body: 1.125rem;        /* 18px: running text */
+  --text-ui: 1rem;              /* 16px: controls, list rows */
+  --text-label: 0.9375rem;      /* 15px */
+  --text-small: 0.8125rem;      /* 13px: floor for any readable text */
+  --title-sheet: 1.75rem;       /* 28px heading font */
+  --title-display: clamp(3rem, 12vw, 5.5rem);
+  --tap: 44px; --tap-cta: 52px;
+  --appbar-h: 56px;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms; --dur-base: 240ms; --dur-sheet: 280ms;
+  --z-scene: 0; --z-overlay: 1; --z-tools: 2; --z-sheet: 4; --z-appbar: 5; --z-dialog: 8; --z-intro: 10;
+}
+
+:root[data-scheme='dark'] {
+  --line: color-mix(in srgb, var(--on-surface) 22%, transparent);
+  --tint: color-mix(in srgb, var(--on-surface) 9%, var(--surface));
+  --tint-strong: color-mix(in srgb, var(--on-surface) 16%, var(--surface));
+}

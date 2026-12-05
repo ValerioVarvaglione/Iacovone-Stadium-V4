@@ -13,11 +13,11 @@ const box = node => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (
 const src = file => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8');
 
 test('P0: i fasci/cerchi di selezione sono spenti nella visuale dal posto e riaccesi fuori (fonte)', () => {
-  const seats = src('seats.js'), main = src('main-premium.js');
+  const seats = src('seats.js'), main = src('scene-3d.js');
   assert.match(seats, /function setSelectionVisible/);
   assert.match(seats, /selMesh\.visible = selShown && selAllowed/);
   assert.match(main, /seats\.setSelectionVisible\(toKey !== 'eye'\)/, 'go(): la selezione 3D deve spegnersi quando la camera entra in "eye"');
-  assert.match(main, /selectionChanged:[^\n]*setSelectionVisible\(camKey\(\) !== 'eye'\)/, 'cambiare la selezione dentro la preview non deve riaccendere i fasci');
+  assert.match(main, /setSelection\(list\)[^\n]*setSelectionVisible\(camKey\(\) !== 'eye'\)/, 'cambiare la selezione dentro la preview non deve riaccendere i fasci');
 });
 
 test('P1: tunnel giocatori contenuto (apertura ~4 m × 2,7 m, portale < 3,5 m, nessun corpo sopra la linea di vista)', () => {
@@ -37,7 +37,7 @@ test('P1: cordoli e marciapiedi lungo le strade attive (derivati dalle strisce O
 });
 
 test('P1: hero cinematica e orbita limitata (fonte)', () => {
-  const main = src('main-premium.js');
+  const main = src('scene-3d.js');
   assert.match(main, /maxDistance: 470/); assert.match(main, /maxPolarAngle: Math\.PI \* 0\.42/);
   assert.match(main, /dir = \(portrait\(\) \? V\(-95, 105, -210\) : V\(-120, 105, -215\)\)/);
 });

@@ -7,12 +7,16 @@ const NS = 'http://www.w3.org/2000/svg';
 const CLASS = { AVAILABLE: 'a', SUBSCRIBER_RESERVED: 'u', SOLD: 's', BLOCKED: 'b', HELD: 'h' };
 const el = (name, attrs = {}) => { const node = document.createElementNS(NS, name); for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v); return node; };
 
-export function createSeatMap({ host, index, provider, selection, onFocusSeat, onReject }) {
+/* Touch target rule: a seat is selected directly only when its pitch is at least COMFORT_PITCH CSS px (one seat ≈ 0.9 m wide, row spacing 1.5× the pitch, so the
+   effective target is ≥ 44 × 66 px). Below that, a tap does not guess: it zooms to the comfortable scale around the tap and the next tap selects. */
+export const COMFORT_PITCH = 44, DIRECT_PITCH = 40, MOUSE_PITCH = 14;   // a mouse pointer is precise: it may select from 14 px per seat
+
+export function createSeatMap({ host, index, provider, selection, onFocusSeat, onReject, onZoomAssist }) {
   host.classList.add('seatmap');
   host.innerHTML = `
     <svg class="map-svg" role="group" aria-label="Mappa dei posti del settore"></svg>
     <div class="row-rail" aria-hidden="true"></div>
-    <div class="pitch-tag" aria-hidden="true">Campo</div>
+    <div class="pitch-tag" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg>Verso il campo</div>
     <div class="map-zoom" role="group" aria-label="Zoom della mappa">
       <button type="button" class="icon-btn" data-zoom="in" aria-label="Ingrandisci"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
       <button type="button" class="icon-btn" data-zoom="out" aria-label="Riduci"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
@@ -20,7 +24,6 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
     </div>`;
   const svg = host.querySelector('.map-svg'), rail = host.querySelector('.row-rail');
   const defs = el('defs');
-  defs.innerHTML = '<pattern id="map-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#2a3f5c"/><rect width="2" height="5" fill="#5d7aa0"/></pattern>';
   const rowLayer = el('g', { class: 'map-rows' }), cellLayer = el('g', { class: 'map-cells' });
   svg.append(defs, rowLayer, cellLayer);
 
@@ -29,9 +32,11 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
   const pointers = new Map();
   let drag = null, pinch = null;
 
+  const pitchPx = () => (svg.clientWidth || 360) / vb.w * CELL.pitch;
+  const widthForPitch = px => (svg.clientWidth || 360) * CELL.pitch / px;
   const aspect = () => (svg.clientHeight || 300) / (svg.clientWidth || 400);
   const clampView = () => {
-    const maxW = bounds.w * 1.08, minW = 70;
+    const maxW = bounds.w * 1.08, minW = 50;
     vb.w = Math.min(maxW, Math.max(minW, vb.w)); vb.h = vb.w * aspect();
     const slackX = bounds.w * 0.08, slackY = bounds.h * 0.12;
     vb.x = Math.min(bounds.x + bounds.w + slackX - vb.w * 0.25, Math.max(bounds.x - slackX - vb.w * 0.75, vb.x));
@@ -39,7 +44,7 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
   };
   let railEls = [];
   const apply = () => {
-    clampView(); svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`); host.dataset.zoom = (bounds.w / vb.w).toFixed(2);
+    clampView(); svg.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`); host.dataset.zoom = (bounds.w / vb.w).toFixed(2); host.dataset.comfort = pitchPx() >= DIRECT_PITCH ? 'yes' : 'no';
     const H = svg.clientHeight || 1;                       // row numbers stay at the left edge while the map pans
     railEls.forEach(({ node, y }) => { const top = (y - vb.y) / vb.h * H; node.style.transform = `translateY(${top.toFixed(1)}px) translateY(-50%)`; node.style.visibility = top > 4 && top < H - 4 ? 'visible' : 'hidden'; });
   };
@@ -50,6 +55,35 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
     vb.x = p.x - (p.x - vb.x) * k; vb.y = p.y - (p.y - vb.y) * k; vb.w = nextW; apply();
   }
   function focusRegion(cx, cy, widthUnits) { vb.w = widthUnits; vb.h = vb.w * aspect(); vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; apply(); }
+
+  /* Nearest seat to a point in map units: rows are CELL.rowGap apart, the target is the whole cell pitch×gap, not just the painted rectangle. */
+  function cellAt(p) {
+    if (!rowsByY.length) return null;
+    const row = rowsByY.reduce((best, list) => (Math.abs(list[0].y - p.y) < Math.abs(best[0].y - p.y) ? list : best), rowsByY[0]);
+    if (Math.abs(row[0].y - p.y) > CELL.rowGap * 0.62) return null;
+    let lo = 0, hi = row.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (row[mid].x < p.x) lo = mid + 1; else hi = mid; }
+    const best = [row[lo - 1], row[lo]].filter(Boolean).reduce((a, b) => (Math.abs(a.x - p.x) < Math.abs(b.x - p.x) ? a : b));
+    return Math.abs(best.x - p.x) <= CELL.pitch * 0.62 ? best : null;
+  }
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let tween = 0;
+  function tweenTo(next, ms = 180) {
+    cancelAnimationFrame(tween);
+    if (reducedMotion.matches) { vb = { ...vb, ...next }; apply(); return; }
+    const from = { ...vb }, start = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - start) / ms), k = 1 - Math.pow(1 - t, 3);
+      vb.x = from.x + (next.x - from.x) * k; vb.y = from.y + (next.y - from.y) * k; vb.w = from.w + (next.w - from.w) * k; apply();
+      if (t < 1) tween = requestAnimationFrame(tick);
+    };
+    tween = requestAnimationFrame(tick);
+  }
+  function zoomAssist(cell) {
+    const w = widthForPitch(COMFORT_PITCH), h = w * aspect();
+    tweenTo({ x: cell.x - w / 2, y: cell.y - h / 2, w, h });
+    onZoomAssist?.(cell.seat);
+  }
 
   function labelFor(seat) {
     const status = provider.statusOf(seat.id);
@@ -123,14 +157,20 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
       if (!drag.moved && Math.hypot(dx, dy) > 5) drag.moved = true;
       if (drag.moved) { const r = svg.getBoundingClientRect(); vb.x = drag.vx - dx / r.width * vb.w; vb.y = drag.vy - dy / r.height * vb.h; apply(); host.classList.add('panning'); }
     }
-    const rect = event.target.closest?.('rect.c');
-    if (rect && event.pointerType === 'mouse' && !drag?.moved) onFocusSeat?.(index.byId.get(rect.dataset.id));
+    if (event.pointerType === 'mouse' && !drag?.moved) { const cell = cellAt(toMap(event.clientX, event.clientY)); if (cell && pitchPx() >= DIRECT_PITCH) onFocusSeat?.(cell.seat); }
   });
   const end = event => {
     pointers.delete(event.pointerId);
     if (pointers.size < 2) pinch = null;
     if (drag && drag.id === event.pointerId) {
-      if (!drag.moved) { const rect = drag.target.closest?.('rect.c'); if (rect) { const seat = index.byId.get(rect.dataset.id); onFocusSeat?.(seat); toggleId(rect.dataset.id); setRoving(rect.dataset.id); } }
+      if (!drag.moved && event.type === 'pointerup') {
+        const cell = cellAt(toMap(event.clientX, event.clientY));
+        if (cell) {
+          onFocusSeat?.(cell.seat);
+          if (pitchPx() < (event.pointerType === 'mouse' ? MOUSE_PITCH : DIRECT_PITCH)) zoomAssist(cell);   // too small to hit reliably: zoom first, then select
+          else { toggleId(cell.id); setRoving(cell.id); }
+        }
+      }
       drag = null; host.classList.remove('panning');
     }
   };
@@ -165,15 +205,17 @@ export function createSeatMap({ host, index, provider, selection, onFocusSeat, o
   return {
     show, paint,
     setOnlyAvailable(value) { onlyAvailable = value; paint(); },
-    zoomToSeats(ids, minWidth = 190) {
+    zoomToSeats(ids, minWidth = null) {
       const cells = ids.map(cellById).filter(Boolean); if (!cells.length) return;
       const xs = cells.map(c => c.x), ys = cells.map(c => c.y);
       const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-      focusRegion(cx, cy, Math.max(minWidth, Math.max(...xs) - Math.min(...xs) + 120));
+      focusRegion(cx, cy, Math.max(minWidth ?? widthForPitch(COMFORT_PITCH), Math.max(...xs) - Math.min(...xs) + 90));
     },
     zoomAround(seat, width) { const cell = cellById(seat.id); if (cell) focusRegion(cell.x, cell.y, width); },
     fit() { vb = { x: bounds.x, y: bounds.y, w: bounds.w, h: bounds.h }; apply(); },
     focusSeat(id) { setRoving(id); },
     get tier() { return map?.tier; },
+    pitchPx, comfortWidth: () => widthForPitch(COMFORT_PITCH),
+    clearFocus() { /* seat focus lives in the booking UI */ },
   };
 }

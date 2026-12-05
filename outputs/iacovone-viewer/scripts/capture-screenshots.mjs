@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:8765/';
-const out = resolve(new URL('..', import.meta.url).pathname, '../../docs/premium-screenshots');
+const out = process.argv[3] ? resolve(process.argv[3]) : resolve(new URL('..', import.meta.url).pathname, '../../docs/premium-screenshots');
 const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const port = 9333;
 await mkdir(out, { recursive: true });

@@ -1,0 +1,28 @@
+/*
+  Fonts: Inter (functional text, numbers, controls) and Barlow Condensed (short titles only), both SIL OFL 1.1, self-hosted as WOFF2.
+  Licences are shipped next to the files (src/assets/fonts/OFL-*.txt) and listed in docs/FONT_MANIFEST.md.
+  The club's display face "Bison" is NOT bundled: no web licence is published (docs/CLUB_BRAND_AUDIT.md).
+  font-display: swap everywhere, so text is readable immediately with the system fallback.
+*/
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  /* Official Inter 4.1 latin subset (rsms/inter, SIL OFL 1.1) — keeps the cv08 serifed capital I */
+  src: url('../../node_modules/inter-ui/variable-latin/InterVariable-subset.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../assets/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
