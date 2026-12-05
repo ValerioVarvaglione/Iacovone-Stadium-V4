@@ -20,6 +20,9 @@ export default {
       src: null,
       authorised: false,
       privatePreview: 'private/taranto-crest.png',
+      // Used ONLY by a build made with VITE_PUBLISH_CREST=1: on 2026-12-05 the owner asked to show the official crest on the public GitHub Pages preview
+      // (their decision and responsibility; no written club authorisation is on file). The source branches never contain the file: it is copied into the gh-pages branch only.
+      publishedPreview: 'crest/taranto-crest.png',
       natural: [300, 399],
       monogram: 'T',
       alt: 'Stemma SS Taranto Calcio',

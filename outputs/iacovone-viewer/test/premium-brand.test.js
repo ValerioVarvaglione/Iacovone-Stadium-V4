@@ -231,3 +231,14 @@ test('lo stemma privato non viene mai richiesto da un host pubblico (solo localh
   assert.equal(crestSource(taranto, '?crest=0').mode, 'placeholder');
   delete globalThis.location;
 });
+
+test('il file dello stemma ufficiale non è nei sorgenti: solo il build di Pages scelto dal proprietario lo pubblica', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const tracked = execFileSync('git', ['ls-files'], { cwd: new URL('..', import.meta.url).pathname, encoding: 'utf8' });
+  assert.ok(!/taranto-crest\.png/.test(tracked), 'lo stemma ufficiale non va versionato nei branch sorgente');
+  const { crestSource } = await import('../src/theme/theme.js');
+  const taranto = (await import('../src/theme/themes/taranto.js')).default;
+  globalThis.location = { hostname: 'valeriovarvaglione.github.io' };
+  assert.equal(crestSource(taranto, '').mode, 'placeholder', 'senza VITE_PUBLISH_CREST un host pubblico non lo richiede');
+  delete globalThis.location;
+});

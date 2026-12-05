@@ -48,6 +48,9 @@ export function crestSource(theme, search = typeof location === 'undefined' ? ''
   if (crestAuthorised(theme)) return { url: crest.src, mode: 'authorised' };
   // The private preview file is only ever requested from this computer: a public host never asks for it and just shows the placeholder.
   const local = typeof location === 'undefined' || /^(localhost|127\.0\.0\.1|\[::1\]|[^.]+\.localhost)$/.test(location.hostname);
+  // Owner-published preview: only a build made with VITE_PUBLISH_CREST=1 (the GitHub Pages build the owner asked for) may ask for it from a public host.
+  const published = typeof import.meta.env !== 'undefined' && import.meta.env.VITE_PUBLISH_CREST === '1';
+  if (published && crest.publishedPreview && new URLSearchParams(search).get('crest') !== '0') return { url: crest.publishedPreview, mode: 'owner-published' };
   if (local && crest.privatePreview && new URLSearchParams(search).get('crest') !== '0') return { url: crest.privatePreview, mode: 'private-preview' };
   return { url: null, mode: 'placeholder' };
 }
