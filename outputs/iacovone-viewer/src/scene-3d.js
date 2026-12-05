@@ -15,6 +15,7 @@ import { BRANDING } from './branding.js';
 import { buildTunnel, buildCornerFlags } from './stadium-details.js';
 import { crownFor, isCrown } from './vegetation.js';
 import { createExpandedMetalMaps, applyExpandedMetal, projectFacadeUVs } from './expanded-metal.js';
+import { createCladdingMaps, applyCladding, applyRoofSeams, projectCladdingUVs, CLAD } from './cladding-v10.js';
 import { createSign, adoptSign, fitSignPlane } from './signage.js';
 import { categoryOf, channelOfCategory } from './visibility-matrix.js';
 import { applyVertexAO } from './vertex-ao.js';
@@ -639,7 +640,9 @@ function finishIntro(skipped) {
 /* ───────────────────────── model ───────────────────────── */
 const maxAniso = () => Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
-let expandedMaps = null;
+let expandedMaps = null, cladMaps = null;
+/* V10 material pilot: ?clad=A|B|C swaps the facade skin (and the roof panels) for the solid-silver variants of cladding-v10.js; absent = V9 look unchanged. */
+const CLAD_VARIANT = (() => { const v = new URLSearchParams(location.search).get('clad')?.toUpperCase(); return CLAD.variants.includes(v) ? v : null; })();
 function onModel(gltf) {
   loadedAt = performance.now(); stadium = gltf.scene; scene.add(stadium);
   const seen = new Set(), textures = new Set();
@@ -663,13 +666,17 @@ function onModel(gltf) {
         Object.assign(object.material, { map: null, normalMap: null, roughnessMap: null, metalnessMap: null, roughness: 0.55, envMapIntensity: 0.5 });
         object.material.color.set(0xc4ced8); object.userData.dayMetalness = 0.25;
       }
+      if (object.name === 'ROOF_V51_panels' && CLAD_VARIANT) { applyRoofSeams(object.material, CLAD_VARIANT); object.userData.dayMetalness = 0.4; }
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       if (object.material.metalnessMap) object.userData.dayMetalness = 0.95;   // PBR steel (V6): metalness comes from the ORM map, the factor only attenuates it
       object.userData.dayColor = object.material.color.clone(); roof.push(object); object.castShadow = true;
     }
     if (object.name.startsWith('FACADE_')) {          // only the cladding skin fades; plinth, glazing and reveal are structure of the ground floor and stay (V6 visibility matrix)
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide; (channel === 'skin' ? facade : envelopeBase).push(object); object.castShadow = object.name.includes('V51');
-      if (object.name === 'FACADE_V51_panels') { projectFacadeUVs(object.geometry); applyExpandedMetal(object.material, expandedMaps ??= createExpandedMetalMaps(renderer)); }
+      if (object.name === 'FACADE_V51_panels') {
+        if (CLAD_VARIANT) { projectCladdingUVs(object.geometry); applyCladding(object.material, CLAD_VARIANT, cladMaps ??= createCladdingMaps(CLAD_VARIANT, renderer)); }
+        else { projectFacadeUVs(object.geometry); applyExpandedMetal(object.material, expandedMaps ??= createExpandedMetalMaps(renderer)); }
+      }
     }
     if (['STRUCTURE', 'GRANDSTANDS', 'FOUNDATION'].includes(category) && !object.name.startsWith(('LIGHT_')) && !object.name.startsWith('FACADE_')) applyVertexAO(object);   // V7 baked AO (stage11)
     if (object.name.startsWith('ARCH_') || object.name.startsWith('BASE_V51') || object.name.startsWith('STRUCT_') || object.name.startsWith('FOUND_')) { object.castShadow = true; object.receiveShadow = true; }
