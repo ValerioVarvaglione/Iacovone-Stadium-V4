@@ -220,3 +220,14 @@ test('prestazioni: nessun backdrop-filter sopra il canvas, nessun gradiente sui 
   const size = statSync(new URL('../src/assets/fonts/barlow-condensed-latin-800-normal.woff2', import.meta.url)).size;
   assert.ok(size < 30 * 1024, `WOFF2 leggero (${size} B)`);
 });
+
+test('lo stemma privato non viene mai richiesto da un host pubblico (solo localhost)', async () => {
+  const { crestSource } = await import('../src/theme/theme.js');
+  const { default: taranto } = await import('../src/theme/themes/taranto.js').then(m => ({ default: m.taranto ?? m.default }));
+  globalThis.location = { hostname: 'valeriovarvaglione.github.io' };
+  assert.equal(crestSource(taranto, '').mode, 'placeholder');
+  globalThis.location = { hostname: '127.0.0.1' };
+  assert.equal(crestSource(taranto, '').mode, 'private-preview');
+  assert.equal(crestSource(taranto, '?crest=0').mode, 'placeholder');
+  delete globalThis.location;
+});

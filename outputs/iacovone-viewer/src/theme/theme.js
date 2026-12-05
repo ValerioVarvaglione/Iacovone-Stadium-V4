@@ -46,7 +46,9 @@ export const crestAuthorised = theme => Boolean(theme.club.crest.src && theme.cl
 export function crestSource(theme, search = typeof location === 'undefined' ? '' : location.search) {
   const crest = theme.club.crest;
   if (crestAuthorised(theme)) return { url: crest.src, mode: 'authorised' };
-  if (crest.privatePreview && new URLSearchParams(search).get('crest') !== '0') return { url: crest.privatePreview, mode: 'private-preview' };
+  // The private preview file is only ever requested from this computer: a public host never asks for it and just shows the placeholder.
+  const local = typeof location === 'undefined' || /^(localhost|127\.0\.0\.1|\[::1\]|[^.]+\.localhost)$/.test(location.hostname);
+  if (local && crest.privatePreview && new URLSearchParams(search).get('crest') !== '0') return { url: crest.privatePreview, mode: 'private-preview' };
   return { url: null, mode: 'placeholder' };
 }
 
