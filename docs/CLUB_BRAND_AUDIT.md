@@ -88,3 +88,4 @@ Dettagli e licenze: `docs/FONT_MANIFEST.md`.
 - Raggio: il club usa **0 px**, noi **4 px** per i controlli e **16 px** per il bottom sheet (deviazione dichiarata: 0 px è poco adatto ai bersagli touch e al sistema iOS).
 - Caricamento: un solo gradiente lineare sobrio blu `#122F4E → #0E263E`, senza alone, blur o ombra pesante.
 - Nessun valore è stato indovinato: dove si è deviato, il token lo indica nel commento.
+- **V9 (2026-12-05):** pubblicata prima con scudo neutro (gh-pages 37938cd) poi, alla richiesta esplicita «Ripristina stemma», con lo stemma ufficiale (gh-pages 4ebfea9, `build-pages.mjs --with-crest`). Stessa condizione: nessuna autorizzazione scritta del club; responsabilità del proprietario.

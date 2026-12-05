@@ -52,7 +52,7 @@ Esistono quattro livelli (già presenti prima di V9, qui verificati ed esposti i
 - Edifici oltre gli 8 e contesto urbano: **non ampliati** (richiesta esplicita).
 - **Stemma ufficiale**: la build online (f7433d8) mostra lo stemma ufficiale nell'intestazione, aggiunto da un ramo sorgente che **non fa parte di questo ramo V9** (V9 parte da 7b49ba5 e conserva lo scudo generico). Confronto finale in `docs/v9/final/v9final-desktop-1440x900-hero.jpg` contro `docs/v9/before/live-desktop-1440x900-hero.jpg`. **Aggiornamento:** il sorgente online (46a8873) è già antenato di V9, quindi lo stemma è nel codice; la build *pubblica* lo sostituisce con lo scudo neutro perché manca l'autorizzazione scritta del club (`crestSource` in `src/theme/theme.js`). Lo stemma ufficiale resta nella preview privata locale.
 - Confronto hero finale (stessa camera): il suolo è più ordinato (carreggiate continue, marciapiedi non frammentati, terreno graduato, stadio intero e meno velato) ma il salto dall'alto è **moderato**; è molto più netto a quota strada (`docs/v9/final/*street-level*`, `*junction*`, `docs/v9/pilot/cmp-*`).
-- Nessun asset acquistato; nessun carattere o stemma privo di autorizzazione nel build pubblico (la build pubblicata usa lo scudo neutro).
+- Nessun asset acquistato; nessun carattere o stemma privo di autorizzazione nel build pubblico (la build pubblicata mostra lo stemma ufficiale per scelta esplicita del proprietario, senza autorizzazione scritta del club: vedi V9_INTEGRATION_AND_DEPLOY.md §2).
 
 ## 7. Come riprodurre
 ```bash

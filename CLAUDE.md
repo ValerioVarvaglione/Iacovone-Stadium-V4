@@ -32,6 +32,7 @@ npm run build                  # dist-premium (tracciata, con base assoluta)
 python3 start_viewer_v9.py     # http://127.0.0.1:8767/  (serve anche /private/* = stemma ufficiale locale)
 npm run dev                    # Vite dev server
 node scripts/v9/build-pages.mjs dist-pages   # build pubblica: base ./, stemma neutro, solo i file usati, .nojekyll
+node scripts/v9/build-pages.mjs dist-pages-crest --with-crest   # variante con stemma ufficiale (solo su richiesta esplicita del proprietario)
 node scripts/v9/audit-dist.mjs dist-pages ../../docs/v9/dist-audit.json
 node --experimental-websocket scripts/v9/pages-smoke.mjs <url> <out.json> [--mobile]
 # Laboratorio (porta 5301): doppio clic su outputs/Avvia-Iacovone-V9-Laboratorio.command
@@ -42,7 +43,7 @@ Altri script di misura (tutti con `--experimental-websocket`, Chrome headless): 
 ## Regole da non violare
 1. **Non modificare il modello 3D** (GLB/Blender) se il compito non lo richiede esplicitamente; il budget del GLB ha ~30 KB di margine. Le modifiche del modello passano da `v4-blender-source`, non da editing del GLB.
 2. **Produzione = WebGL2 con Three.** Niente WebGPU, Babylon, KTX2, TSL, validatore Khronos o codice del laboratorio nel bundle (`audit-dist.mjs` lo controlla).
-3. **Stemma ufficiale**: solo in locale (`outputs/iacovone-viewer/private/`, ignorato da git). La build pubblica usa lo scudo neutro; mostrare lo stemma online richiede autorizzazione scritta del club o una decisione esplicita del proprietario (`VITE_PUBLISH_CREST=1` + `crest/` in `gh-pages`). Mai committare file di `private/` né catture di siti di terzi.
+3. **Stemma ufficiale**: il file sta in locale (`outputs/iacovone-viewer/private/`, ignorato da git) e nel solo ramo `gh-pages` (`crest/`). La build predefinita usa lo scudo neutro; la variante `--with-crest` (stemma online) è **decisione del proprietario**, presa il 2026-12-05 senza autorizzazione scritta del club, ed è lo stato attualmente pubblicato. Non cambiarla senza richiesta esplicita; mai committare file di `private/` né catture di siti di terzi.
 4. **Orientamento invariato**: nord = +x, est = +z (Gradinata Est, Curve Nord/Sud, Tribuna Ovest, mosaico TARANTO). L'audit sull'ingresso resta aperto: **non invertire lo stadio**.
 5. Id dei posti, istanze, picking, multi-selezione, esclusione abbonati: non toccarli senza test equivalenti.
 6. Mantenere la dicitura «Concept visivo non ufficiale» e le stringhe UI in italiano; solo caratteri OFL self-hosted.

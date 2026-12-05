@@ -15,7 +15,7 @@ Leggere `docs/V9_ADVANCED_GRAPHICS_REPORT.md` e `docs/V9_INTEGRATION_AND_DEPLOY.
 ## Vincoli
 - Non modificare GLB/Blender senza richiesta esplicita; un solo GLB in produzione (`iacovone-v4-professional-web.glb`, budget 9.437.184 B).
 - Produzione solo WebGL2/Three: niente WebGPU, Babylon, KTX2 nel bundle; il laboratorio (`lab/`) è isolato.
-- Stemma ufficiale solo in locale (`private/`, gitignored). Build pubblica: scudo neutro.
+- Stemma ufficiale: file in `private/` (gitignored) e nel solo ramo `gh-pages`. Online è pubblicato per decisione esplicita del proprietario (2026-12-05, nessuna autorizzazione scritta del club); build predefinita = scudo neutro, `--with-crest` = stemma. Non cambiare senza richiesta esplicita.
 - Orientamento nord = +x, est = +z; non invertire lo stadio. Id dei posti e picking intatti.
 - Render a richiesta (0 frame a camera ferma), nessuna rotazione automatica dopo l'intro.
 - Numeri sempre VERIFICATI (script + JSON in `docs/`) o dichiarati STIMATI. «Mobile» = emulazione su GPU M1; nessuna misura su telefono reale.

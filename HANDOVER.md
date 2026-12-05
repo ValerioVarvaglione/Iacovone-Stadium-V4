@@ -3,15 +3,15 @@
 Scritto alla chiusura della V9 (2026-12-05). Autosufficiente: non serve la conversazione che l'ha prodotto. Regole: `CLAUDE.md`. Cronologia: `PROGRESS.md`. Lavoro aperto: `ROADMAP.md`.
 
 ## Stato in una frase
-La V9 è completa, testata (153/153) e **pubblicata** su https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/ con stemma neutro. La V10 non è iniziata e non esistono rami V10.
+La V9 è completa, testata (153/153) e **pubblicata** su https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/ **con lo stemma ufficiale** (scelta esplicita del proprietario, senza autorizzazione scritta del club). La V10 non è iniziata e non esistono rami V10.
 
 ## Dove sta cosa (verificare sempre con git, i riferimenti qui sotto sono quelli di chiusura)
 ```bash
 cd ~/Desktop/Iacovone-Stadium-V4
 git status --short                 # atteso: pulito, salvo outputs/iacovone-viewer/.DS_Store (non tracciato, non committare)
-git rev-parse v9-stable^{commit}   # 242b587 = commit sorgente della build pubblicata (seguito da un commit di sole prove/documenti live)
+git rev-parse v9-stable^{commit}   # 242b587 = V9 stabile; la build pubblicata è 40e9a88 (= 242b587 + prove/documenti + opzione --with-crest)
 git log --oneline -5
-git log origin/gh-pages -1         # 37938cd = build pubblicata; il messaggio cita il sorgente 242b587
+git log origin/gh-pages -3         # 4ebfea9 = build pubblicata con stemma; 37938cd = stessa V9 con scudo neutro; f7433d8 = build pre-V9
 ```
 - Ramo di lavoro: `milestone/v9-advanced-graphics-performance` (da 7b49ba5 = tag `v9-baseline-premium-mobile`). Altri tag: `v5.1-stable`, `v9-stable` (annotato, su 242b587).
 - Build online precedente (con stemma ufficiale): `gh-pages` f7433d8, sorgente 46a8873. La V9 la sostituisce; per tornare indietro serve un push forzato esplicito (`git push origin f7433d8:gh-pages --force-with-lease`), **solo su richiesta del proprietario**.
@@ -39,7 +39,7 @@ Aprire `http://127.0.0.1:8767/?debug=1` per il pannello diagnostico (renderer, b
 ## Decisioni e perché
 | Decisione | Motivo |
 |---|---|
-| Build pubblica con **scudo neutro** | Nessuna autorizzazione scritta del club; il brief V9 chiedeva di verificare e in mancanza usare il placeholder. Il proprietario in precedenza (2026-12-05) aveva scelto di pubblicare lo stemma sotto la propria responsabilità: se lo conferma, vedi ROADMAP P0.1. |
+| Build pubblica **con stemma ufficiale** | Prima pubblicata neutra (nessuna autorizzazione scritta del club, come chiedeva il brief V9); poi, alla domanda esplicita, il proprietario ha risposto «Ripristina stemma» (2026-12-05) assumendosi la responsabilità. Variante `build-pages.mjs --with-crest`. Resta aperta l'autorizzazione scritta del club (ROADMAP P0.1). |
 | WebGL2 in produzione | WebGPU alla pari su questa scena (hero 7,3 vs 7,5 ms), Babylon più lento; copertura browser e rischio. |
 | Nessun KTX2 | ETC1S −0,6 MB ma +0,6 MB di decoder e perdita qualità; UASTC +4,6 MB. |
 | Intro unica e breve, senza rotazione | Brief V9: stadio grande dal primo frame, 3–4 s, niente 360°, interrompibile. |
@@ -48,7 +48,8 @@ Aprire `http://127.0.0.1:8767/?debug=1` per il pannello diagnostico (renderer, b
 
 ## Limiti noti (onesti)
 - **Nessun telefono reale misurato.** «Mobile» = viewport 390×844, DPR 2, touch emulati su GPU Apple M1 reale (ANGLE/Metal), non SwiftShader.
-- Online sparisce lo stemma ufficiale (regressione voluta, vedi sopra).
+- Lo stemma ufficiale è online senza autorizzazione scritta del club (responsabilità del proprietario). `crest/` esiste solo nel ramo `gh-pages`; la sorgente è `outputs/iacovone-viewer/private/taranto-crest.png` (non tracciata: va conservata a parte).
+- Smoke mobile: 2 prove su 7 consecutive-al-desktop non hanno caricato la scena (causa non accertata, vedi `docs/V9_INTEGRATION_AND_DEPLOY.md` §8).
 - Cielo notturno senza stelle; nessuna finestra illuminata di notte; hero piccola in orizzontale su telefono (844×390); un frame da 33–41 ms nel mobile emulato sotto il loader; un frame da 45 ms mai riprodotto in immersiva notte; favicon 404 (preesistente).
 - Payload gzip +17 % rispetto alla build pre-V9. GLB a ~30 KB dal budget.
 - Altezze e facciate degli 8 edifici pilota: stime. Orientamento: ingresso reale da verificare (audit aperto, non invertire).

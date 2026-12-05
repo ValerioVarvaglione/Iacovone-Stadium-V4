@@ -3,7 +3,7 @@
 La V10 **non è iniziata** e nessun ramo V10 è stato creato. Questo file raccoglie, in ordine di priorità, il lavoro che la V9 ha lasciato aperto, con il motivo e il criterio di chiusura. Regola: ogni voce parte con una misura prima/dopo (script in `outputs/iacovone-viewer/scripts/v9/`), con numeri VERIFICATI o dichiarati STIMATI.
 
 ## P0 — da decidere con il proprietario
-1. **Stemma ufficiale online.** La build V9 pubblica lo scudo neutro (nessuna autorizzazione scritta del club). Il proprietario aveva deciso il 2026-12-05 di mostrare lo stemma sotto la propria responsabilità. Decisione da prendere: (a) ottenere l'autorizzazione scritta del club, (b) confermare l'assunzione di responsabilità, (c) restare neutri. Per ripristinarlo: build con `VITE_PUBLISH_CREST=1` + `crest/taranto-crest.png` nel ramo `gh-pages` (vedi `docs/V9_INTEGRATION_AND_DEPLOY.md` §2 e `docs/CLUB_BRAND_AUDIT.md`).
+1. **Stemma ufficiale online.** È pubblicato per scelta esplicita del proprietario (2026-12-05) **senza autorizzazione scritta del club**. Da fare: ottenere l'autorizzazione scritta (o tornare allo scudo neutro con `build-pages.mjs` senza `--with-crest`; vedi `docs/V9_INTEGRATION_AND_DEPLOY.md` §2 e `docs/CLUB_BRAND_AUDIT.md`).
 2. **Orientamento / ingresso reale** (audit aperto da V6): confermare con una fonte primaria dove sono gli ingressi e le tribune; finché non è fatto lo stadio non va invertito.
 3. **Misure su telefono reale** (iOS Safari e Android Chrome): FPS, termica, memoria, tempo di avvio su rete mobile. Strumento già pronto: aprire la build pubblica con `?debug=1` e usare «Copia report JSON». Senza questi dati nessuna affermazione «veloce su telefono».
 
