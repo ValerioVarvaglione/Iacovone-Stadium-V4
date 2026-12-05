@@ -41,7 +41,7 @@ test('nessuna mesh aggregata di finestre/balconi/ringhiere/porte: ogni component
   assert.equal(names.filter(n => /^URB_BATCH_/.test(n)).length, 0, 'nessun batch urbano nel GLB');
   assert.equal(names.filter(n => /(_window|_balcony|_rail|_door)\b/.test(n)).length, 0);
   assert.equal(names.filter(n => /^URB_roof_/.test(n)).length, 0, 'tetto incluso nell\'entità edificio');
-  const unknown = names.filter(n => n.startsWith('URB_') && !/^URB_(building_\d+|road|sidewalk|walk|parking|terrain|ground|campoB_|asphalt|backdrop_impostors$)/.test(n));
+  const unknown = names.filter(n => n.startsWith('URB_') && !/^URB_(building_\d+|road|sidewalk|walk|parking|terrain|ground|campoB_|asphalt|backdrop_impostors$|sidewalks$|curbs$)/.test(n));
   assert.deepEqual(unknown, [], 'ogni oggetto urbano è un edificio completo o superficie/viabilità');
   assert.ok(buildings.length >= 40 && buildings.length <= 80, `ambiente compatto: ${buildings.length} edifici`);
 });

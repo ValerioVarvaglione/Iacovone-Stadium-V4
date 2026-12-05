@@ -79,14 +79,18 @@ M={'concrete':mat('TUN_concrete','C7C8C3',0.85),'floor':mat('TUN_floor','3B3F43'
    'lamp':mat('TUN_lamp','FFF6E0',0.5,0,'FFF6E0',6.0),'glow':mat('TUN_far_end','E9C07D',0.9,0,'E9C07D',2.2)}
 order=['concrete','floor','wall','ceiling','blue','white','red','lamp','glow']; ix={k:i for i,k in enumerate(order)}
 bm=bmesh.new(); zM=38.0; depth=4.4
+# V7 live review: the portal read as an oversized prefab (9.1 x 4.5 m with a 0.8 m blue lintel). Real player tunnels are 3-4.5 m wide and ~2.6 m clear
+# (FIFA/UEFA stadium guidance: a clear opening about 2.5-3 m high; telescopic tunnels 3-4 m wide); they sit flush with the stand base. No photograph shows this
+# tunnel, so size is a reasoned PLACEHOLDER: opening 4.2 x 2.7 m, slim portal frame, one thin club-colour band, nothing above the first-row sight line.
 def tb(w,h,d,x,y,z,m): box_bm(bm,x,-z,y,w,d,h,ix[m])   # three (w,h,d at x,y,z) -> blender (x,-z,y), size (w, d, h)
-tb(7,0.12,depth,0,0.1,zM+depth/2,'floor')
-for s in (-1,1): tb(0.3,3.4,depth,s*3.65,1.75,zM+depth/2,'wall')
-tb(7.6,0.3,depth,0,3.6,zM+depth/2,'ceiling')
-for z in (zM+1.0,zM+2.2,zM+3.4): tb(4.6,0.04,0.22,0,3.4,z,'lamp')
-tb(7,3.4,0.05,0,1.8,zM+depth-0.02,'glow')
-for s in (-1,1): tb(0.9,4.1,0.7,s*4.1,2.05,zM-0.1,'concrete')
-tb(9.1,0.8,0.7,0,4.1,zM-0.1,'blue'); tb(9.12,0.12,0.72,0,3.78,zM-0.1,'white'); tb(9.14,0.1,0.74,0,4.4,zM-0.1,'red')
+W=4.2; H=2.7
+tb(W,0.1,depth,0,0.08,zM+depth/2,'floor')
+for s_ in (-1,1): tb(0.22,H,depth,s_*(W/2+0.11),H/2+0.08,zM+depth/2,'wall')
+tb(W+0.66,0.2,depth,0,H+0.18,zM+depth/2,'ceiling')
+for z in (zM+1.0,zM+2.2,zM+3.4): tb(2.6,0.04,0.2,0,H,z,'lamp')
+tb(W,H,0.05,0,H/2+0.08,zM+depth-0.02,'glow')
+for s_ in (-1,1): tb(0.34,H+0.5,0.45,s_*(W/2+0.4),(H+0.5)/2,zM-0.05,'concrete')
+tb(W+1.14,0.26,0.47,0,H+0.44,zM-0.05,'blue'); tb(W+1.16,0.05,0.49,0,H+0.3,zM-0.05,'white')
 make('DETAIL_player_tunnel',bm,[M[k] for k in order],DET,{'evidence':'PLACEHOLDER (position from the exported model, form invented)','replaces':'runtime stadium-details.js buildTunnel'})
 # ---- corner flags -----------------------------------------------------------------------------------------------------------
 bm=bmesh.new(); fm=[mat('FLAG_pole','F2F2EE',0.5),mat('FLAG_cloth','D6A414',0.8)]

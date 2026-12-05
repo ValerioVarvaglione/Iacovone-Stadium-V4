@@ -112,8 +112,11 @@ export function createSeatRenderer(scene) {
   function setSelection(list) {
     list = list.slice(0, selMax);
     list.forEach((seat, i) => { dummy.position.set(seat.x, seat.floorY ?? seat.y - 0.12, seat.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); selMesh.setMatrixAt(i, dummy.matrix); });
-    selMesh.count = list.length; selMesh.instanceMatrix.needsUpdate = true; selMesh.visible = list.length > 0;
+    selMesh.count = list.length; selMesh.instanceMatrix.needsUpdate = true; selShown = list.length > 0; selMesh.visible = selShown && selAllowed;
   }
+  /* The red beam/ring is a map-level aid (sector views, flights). Inside the immersive seat view it is an obstruction: the caller switches it off. */
+  let selShown = false, selAllowed = true;
+  function setSelectionVisible(allowed) { selAllowed = !!allowed; selMesh.visible = selShown && selAllowed; marker.visible = marker.visible && selAllowed; }
   function setLOD(lod, profile, focus = null) {
     const visible = lod !== 'OVERVIEW' || profile !== 'LOW';
     if (visible) populate(lod, profile, focus);
@@ -137,7 +140,7 @@ export function createSeatRenderer(scene) {
     // Step to the next seat that is actually rendered in the current profile.
     return lane[(at + delta + lane.length) % lane.length];
   }
-  return { seats, bodies, byId, marker, setLOD, setSelected, setSelection, seatFromHit, neighbour,
+  return { seats, bodies, byId, marker, setLOD, setSelected, setSelection, setSelectionVisible, seatFromHit, neighbour,
     get detail() { return detail; },
     get levelCounts() { return [...levelCounts]; },
     representative: sector => representativeSeat(seats, sector) };

@@ -13,11 +13,11 @@ from pbrlib import make_pbr, box_uv
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); P = ROOT + '/outputs/iacovone-v4-professional.blend'
 bpy.ops.wm.open_mainfile(filepath=P)
 PLAN = {  # material -> (pbr set, tint, tile m, normal strength)
-    'URB_ground': ('ground', (1.0, 0.97, 0.92), 3.2, 0.8),
+    'URB_ground': ('ground', (0.90, 0.92, 0.78), 3.2, 0.8),
     'URB_asphalt': ('asphalt', (0.60, 0.60, 0.62), 2.4, 1.0),
     'URB_parking': ('asphalt', (0.82, 0.82, 0.84), 2.4, 1.0),
     'M_Asphalt.001': ('asphalt', (0.50, 0.50, 0.52), 3.0, 1.0),
-    'URB_walk': ('paving', (0.92, 0.91, 0.88), 2.0, 1.0),
+    'URB_walk': ('paving', (0.80, 0.82, 0.87), 2.0, 1.0),
     'URB_field': ('grass_field', (0.70, 0.82, 0.50), 2.0, 0.8),
     'M_Concrete.004': ('concrete', (0.92, 0.92, 0.93), 2.0, 1.0),
 }

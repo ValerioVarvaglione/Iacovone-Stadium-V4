@@ -204,10 +204,10 @@ function compose(shot, amount = 0.09) {
 }
 const portrait = () => camera.aspect < 0.8;
 function heroShot() {
-  // The sign (west façade, -z, Tribuna Ovest side) must read from the very first frame: the camera sits closer to the façade axis than before,
-  // and on phones it comes in tighter so the lettering is about half the screen width.
-  const fov = portrait() ? 50 : 36, target = V(0, 9, 0), dir = (portrait() ? V(-78, 50, -190) : V(-118, 55, -190)).normalize();
-  const distance = Math.min(Math.max(fitDistance(portrait() ? 86 : 122, fov), portrait() ? 150 : 205), 560);
+  // V7 live review: cinematic three-quarter aerial. The camera sits on the west/north-west diagonal (sign readable, orientation unchanged) at ~23° elevation, close enough that the stadium
+  // covers ~75 % of the width on desktop (~88 % on phones) with the first ring of neighbouring buildings visible and little empty sky or ground.
+  const fov = portrait() ? 50 : 36, target = V(0, 6, 0), dir = (portrait() ? V(-95, 105, -210) : V(-120, 105, -215)).normalize();
+  const distance = portrait() ? Math.min(Math.max(fitDistance(86, fov) * 1.24, 200), 470) : Math.min(Math.max(290 * (1.6 / camera.aspect), 235), 430);
   return compose({ position: target.clone().addScaledVector(dir, distance), target, fov });
 }
 function overviewShot() {
@@ -306,6 +306,7 @@ function go(next, opts = {}) {
   const flight = plan(fromKey, toKey, { sector: sectorFocus, seat: toKey === 'eye' ? previewSeat : (fromSeat ?? previewSeat) });
   const previous = step;
   step = next; seatsView = view; app.dataset.step = next;
+  seats.setSelectionVisible(toKey !== 'eye');                          // no beams, rings or markers inside the immersive seat view
   introSkip();
   travel = { from: fromKey, to: toKey };
   controls.enabled = false; controls.autoRotate = false; autoRotateUntil = 0;
@@ -356,7 +357,7 @@ function applyConstraints(key) {
   } else if (key === 'overview' || key === 'focus' || key === 'drawer') {
     Object.assign(controls, { enableZoom: true, minDistance: 30, maxDistance: 430, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.47, rotateSpeed: 0.6 });
   } else {
-    Object.assign(controls, { enableZoom: true, minDistance: 50, maxDistance: 560, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.48, rotateSpeed: 0.7 });
+    Object.assign(controls, { enableZoom: true, minDistance: 70, maxDistance: 470, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.42, rotateSpeed: 0.7 });   // V7: no near-horizontal views or far orbits onto the unmodelled edge of the scene
   }
   camera.near = key === 'eye' ? 0.08 : 0.5; camera.updateProjectionMatrix();
 }
@@ -640,8 +641,10 @@ function onModel(gltf) {
     const category = categoryOf(object), channel = channelOfCategory(category);
     if (channel === 'roof') {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
-      if (object.name === 'ROOF_V51_panels') {          // reference footage: dark slate-grey standing-seam metal, not a sky-blue mirror
-        Object.assign(object.material, { map: null, normalMap: null, roughnessMap: null, metalnessMap: null, roughness: 0.55, envMapIntensity: 0.5 });   // normalMap off: its tangent frame made the whole roof shade as if facing away from the sun (read as navy since V5.1) object.material.color.set(0xa3adb6); object.userData.dayMetalness = 0.3;   // as-built drone photo (TSPORT, Aug 2026): pale blue-silver standing-seam roof, not the dark grey of the executive renders
+      if (object.name === 'ROOF_V51_panels') {          // as-built drone photo (TSPORT, Aug 2026): pale blue-silver standing-seam roof, not the dark grey of the executive renders
+        // normalMap off: its tangent frame made the whole roof shade as if facing away from the sun (read as navy since V5.1)
+        Object.assign(object.material, { map: null, normalMap: null, roughnessMap: null, metalnessMap: null, roughness: 0.55, envMapIntensity: 0.5 });
+        object.material.color.set(0xc4ced8); object.userData.dayMetalness = 0.25;
       }
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       if (object.material.metalnessMap) object.userData.dayMetalness = 0.95;   // PBR steel (V6): metalness comes from the ORM map, the factor only attenuates it
@@ -696,7 +699,7 @@ function onModel(gltf) {
     callbacks: {
       backToSectors: () => go('sector', { sector: sectorFocus }),
       preview: seat => go('seats', { sector: seat.sector, view: 'preview', seat }),
-      selectionChanged: () => { seats.setSelection(selection.seats()); requestRender(); },
+      selectionChanged: () => { seats.setSelection(selection.seats()); seats.setSelectionVisible(camKey() !== 'eye'); requestRender(); },
       viewChanged: () => updateViewOffset(),
     },
   });
