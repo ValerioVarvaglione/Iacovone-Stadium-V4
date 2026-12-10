@@ -20,7 +20,7 @@ TAGS = {0: (0.97, 0.95, 0.90), 1: (0.80, 0.24, 0.17), 2: (0.97, 0.97, 0.96)}    
 
 # ---- parameters (metres, ESTIMATED from the photos) ------------------------------------------------------------------------------------------
 FLOORS = 4; H_GROUND = 3.1; H_FLOOR = 2.95; Z_TOP = H_GROUND + H_FLOOR * (FLOORS - 1); PARAPET_H = 0.55; H_TOP = Z_TOP + PARAPET_H
-BAY = 3.6; BAND_H = 1.35; MODULE = 1.2; BAL_D = 1.3; SLAB_T = 0.16; PARA_H = 1.0; EAVE_OUT = 0.75; EAVE_T = 0.34
+BAY = 3.6; BAND_H = 1.35; MODULE = 1.2; BAL_D = 1.65; SLAB_T = 0.26; PARA_H = 1.08; EAVE_OUT = 1.05; EAVE_T = 0.52     # V10 refinement: deeper balcony slabs, thicker solid parapets, deeper eave (the first pilot read as thin lines at mid distance)
 WIN_W, WIN_H, WIN_SILL = 1.15, 1.45, 0.95; DOOR_W, DOOR_H = 0.95, 2.15
 
 def face_tag(B, f, tag):
@@ -99,21 +99,27 @@ def build_photo(lod, seed):
                 if s0 > s_prev + 1e-3: pq(B, P(s_prev, z0), P(s0, z0), P(s0, z1), P(s_prev, z1), s_prev, s0, z0, z1)
                 if zs > z0 + 1e-3: pq(B, P(s0, z0), P(s1, z0), P(s1, zs), P(s0, zs), s0, s1, z0, zs)
                 if z1 > zh + 1e-3: pq(B, P(s0, zh), P(s1, zh), P(s1, z1), P(s0, z1), s0, s1, zh, z1)
-                dep = 0.20 if lod == 0 else 0.0
+                dep = 0.26 if lod == 0 else 0.0
                 if lod == 0:
                     pq(B, P(s0, zs, -dep), P(s0, zs, 0), P(s0, zh, 0), P(s0, zh, -dep), 0, dep, zs, zh)
                     pq(B, P(s1, zs, 0), P(s1, zs, -dep), P(s1, zh, -dep), P(s1, zh, 0), 0, dep, zs, zh)
                     if kind in ('window', 'strip', 'garage'): pq(B, P(s0, zs, 0), P(s1, zs, 0), P(s1, zs, -dep), P(s0, zs, -dep), s0, s1, 0, dep)
                     pq(B, P(s0, zh, -dep), P(s1, zh, -dep), P(s1, zh, 0), P(s0, zh, 0), s0, s1, 0, dep)
                     if kind in ('window', 'strip'):
-                        gd = -0.14
+                        gd = -0.17
                         atlas_quad(B, P(s0 + 0.05, zs + 0.05, gd), P(s1 - 0.05, zs + 0.05, gd), P(s1 - 0.05, zh - 0.05, gd), P(s0 + 0.05, zh - 0.05, gd), 'glass')
-                        fw = 0.06; fd = -0.09
+                        fw = 0.08; fd = -0.11
                         for (x0, z0f, x1, z1f) in ((s0, zs, s1, zs + fw), (s0, zh - fw, s1, zh), (s0, zs, s0 + fw, zh), (s1 - fw, zs, s1, zh), ((s0 + s1) / 2 - 0.025, zs, (s0 + s1) / 2 + 0.025, zh)):
                             atlas_quad(B, P(x0, z0f, fd), P(x1, z0f, fd), P(x1, z1f, fd), P(x0, z1f, fd), 'frame')
+                        if kind == 'window':                                                               # projecting concrete sill (davanzale) with a drip shadow below
+                            atlas_quad(B, P(s0 - 0.08, zs, 0.14), P(s1 + 0.08, zs, 0.14), P(s1 + 0.08, zs - 0.06, 0.14), P(s0 - 0.08, zs - 0.06, 0.14), 'concrete')
+                            atlas_quad(B, P(s0 - 0.08, zs, 0.0), P(s1 + 0.08, zs, 0.0), P(s1 + 0.08, zs, 0.14), P(s0 - 0.08, zs, 0.14), 'concrete')
                         if kind == 'window' and fi >= 1:                                                   # roller-shutter box + partly lowered brown slats (like the photos)
-                            atlas_quad(B, P(s0 - 0.03, zh + 0.03, 0.09), P(s1 + 0.03, zh + 0.03, 0.09), P(s1 + 0.03, zh + 0.25, 0.09), P(s0 - 0.03, zh + 0.25, 0.09), 'box')
-                            t = rnd.choice([0, 0, 0.35, 0.6, 1.0, 0, 0.2])
+                            atlas_quad(B, P(s0 - 0.04, zh + 0.03, 0.13), P(s1 + 0.04, zh + 0.03, 0.13), P(s1 + 0.04, zh + 0.30, 0.13), P(s0 - 0.04, zh + 0.30, 0.13), 'box')
+                            atlas_quad(B, P(s0 - 0.04, zh + 0.03, 0.0), P(s1 + 0.04, zh + 0.03, 0.0), P(s1 + 0.04, zh + 0.03, 0.13), P(s0 - 0.04, zh + 0.03, 0.13), 'box')
+                            atlas_quad(B, P(s0 - 0.04, zh + 0.30, 0.13), P(s1 + 0.04, zh + 0.30, 0.13), P(s1 + 0.04, zh + 0.30, 0.0), P(s0 - 0.04, zh + 0.30, 0.0), 'box')
+                            for gs in (s0 - 0.02, s1 + 0.02): atlas_quad(B, P(gs, zs, -0.04), P(gs + 0.035, zs, -0.04), P(gs + 0.035, zh, -0.04), P(gs, zh, -0.04), 'frame')   # shutter guide rails
+                            t = rnd.choice([0, 0, 0.3, 0.45, 0.7, 1.0, 0, 0.2, 0.55])
                             if t > 0: atlas_quad(B, P(s0 + 0.03, zh - t * (zh - zs), -0.07), P(s1 - 0.03, zh - t * (zh - zs), -0.07), P(s1 - 0.03, zh, -0.07), P(s0 + 0.03, zh - t * 0 , -0.07), 'slats', repeat=(1, max(0.2, t)))
                             if fi >= 1 and rnd.random() < 0.28:                                            # split AC unit beside the window
                                 ac = s1 + 0.12 if s1 + 0.7 < L else s0 - 0.62
@@ -125,6 +131,7 @@ def build_photo(lod, seed):
                     atlas_quad(B, P(s0, zs, 0.015), P(s1, zs, 0.015), P(s1, zh, 0.015), P(s0, zh, 0.015), face, repeat=(1, 1))
                 s_prev = max(s_prev, s1)
             if s_prev < L - 1e-3: pq(B, P(s_prev, z0), P(L, z0), P(L, z1), P(s_prev, z1), s_prev, L, z0, z1)
+        atlas_quad(B, P(0, 0, 0.07), P(L, 0, 0.07), P(L, 0.16, 0.07), P(0, 0.16, 0.07), 'concrete')                                   # concrete footing: reads as a contact line at the foot of the wall
         # ---- chequered base band (front facades): red / white painted panels 1.2 m wide ---------------------------------------------------
         if deck and lod <= 1:
             for k in range(int(L // MODULE)):
@@ -143,13 +150,14 @@ def build_photo(lod, seed):
                     atlas_quad(B, P(sa, zb, 0), P(sb, zb, 0), P(sb, zb, BAL_D), P(sa, zb, BAL_D), 'concrete')                              # soffit
                     atlas_quad(B, P(sa, zb, 0), P(sa, zb, BAL_D), P(sa, zt, BAL_D), P(sa, zt, 0), 'concrete')
                     atlas_quad(B, P(sb, zb, BAL_D), P(sb, zb, 0), P(sb, zt, 0), P(sb, zt, BAL_D), 'concrete')
-                    zp = zt + PARA_H; dp = BAL_D - 0.06                                                                                      # solid white parapet + concrete cap
-                    pq(B, P(sa, zt, dp + 0.06), P(sb, zt, dp + 0.06), P(sb, zp, dp + 0.06), P(sa, zp, dp + 0.06), sa, sb, zt, zp)
+                    zp = zt + PARA_H; dp = BAL_D - 0.09                                                                                      # solid white parapet + concrete cap
+                    pq(B, P(sa, zt, dp + 0.075), P(sb, zt, dp + 0.075), P(sb, zp, dp + 0.075), P(sa, zp, dp + 0.075), sa, sb, zt, zp)
                     if lod == 0:
-                        pq(B, P(sb, zt, dp - 0.06), P(sa, zt, dp - 0.06), P(sa, zp, dp - 0.06), P(sb, zp, dp - 0.06), sa, sb, zt, zp)
-                        pq(B, P(sa, zt, dp - 0.06), P(sa, zt, dp + 0.06), P(sa, zp, dp + 0.06), P(sa, zp, dp - 0.06), 0, 0.12, zt, zp)
-                        pq(B, P(sb, zt, dp + 0.06), P(sb, zt, dp - 0.06), P(sb, zp, dp - 0.06), P(sb, zp, dp + 0.06), 0, 0.12, zt, zp)
-                        atlas_quad(B, P(sa - 0.03, zp, dp + 0.09), P(sb + 0.03, zp, dp + 0.09), P(sb + 0.03, zp, dp - 0.09), P(sa - 0.03, zp, dp - 0.09), 'concrete')
+                        pq(B, P(sb, zt, dp - 0.075), P(sa, zt, dp - 0.075), P(sa, zp, dp - 0.075), P(sb, zp, dp - 0.075), sa, sb, zt, zp)
+                        pq(B, P(sa, zt, dp - 0.075), P(sa, zt, dp + 0.075), P(sa, zp, dp + 0.075), P(sa, zp, dp - 0.075), 0, 0.15, zt, zp)
+                        pq(B, P(sb, zt, dp + 0.075), P(sb, zt, dp - 0.075), P(sb, zp, dp - 0.075), P(sb, zp, dp + 0.075), 0, 0.15, zt, zp)
+                        atlas_quad(B, P(sa - 0.04, zp, dp + 0.12), P(sb + 0.04, zp, dp + 0.12), P(sb + 0.04, zp, dp - 0.12), P(sa - 0.04, zp, dp - 0.12), 'concrete')           # cap with a drip edge
+                        atlas_quad(B, P(sa - 0.04, zp - 0.05, dp + 0.12), P(sb + 0.04, zp - 0.05, dp + 0.12), P(sb + 0.04, zp, dp + 0.12), P(sa - 0.04, zp, dp + 0.12), 'concrete')
                     else:
                         atlas_quad(B, P(sa, zp, dp + 0.08), P(sb, zp, dp + 0.08), P(sb, zp, dp - 0.08), P(sa, zp, dp - 0.08), 'concrete')
                     if lod == 0 and rnd.random() < 0.30 and sb - sa > 6:                                                                      # striped awning on one balcony in ten
@@ -183,6 +191,13 @@ def build_photo(lod, seed):
         box_world(B, F, Lr * 0.12, Lr * 0.12 + 3.1, 3.2, 6.0, zr, 2.65, door=(Lr * 0.12 + 1.55, 0.95, 2.05))                 # stair box (front block)
         box_world(B, F, Lr * 0.12 + 4.2, Lr * 0.12 + 5.6, 3.6, 4.9, zr, 1.2)                                                 # tank housing
         for k in range(3): box_world(B, F, Lr * (0.50 + 0.14 * k), Lr * (0.50 + 0.14 * k) + 4.2 - k * 0.9, 3.0, 5.4 - k * 0.4, zr, 1.9 - k * 0.45)   # stepped boxes on the wing
+        sb0 = Lr * 0.12; atlas_quad(B, F.P(sb0 - 0.25, zr + 2.65, -2.95), F.P(sb0 + 3.35, zr + 2.65, -2.95), F.P(sb0 + 3.35, zr + 2.65, -6.25), F.P(sb0 - 0.25, zr + 2.65, -6.25), 'concrete')          # stair-box roof slab overhangs the walls
+        for k in range(2):                                                                                                      # round water tanks
+            cs, cd = Lr * 0.62 + k * 2.4, 8.2; r = 0.7
+            for j in range(8):
+                a0, a1 = math.tau * j / 8, math.tau * (j + 1) / 8
+                atlas_quad(B, F.P(cs + r * math.cos(a1), zr, -(cd + r * math.sin(a1))), F.P(cs + r * math.cos(a0), zr, -(cd + r * math.sin(a0))), F.P(cs + r * math.cos(a0), zr + 1.5, -(cd + r * math.sin(a0))), F.P(cs + r * math.cos(a1), zr + 1.5, -(cd + r * math.sin(a1))), 'unit')
+        for k in range(3): box_world(B, F, Lr * 0.36 + k * 3.1, Lr * 0.36 + k * 3.1 + 0.9, 2.4, 3.1, zr, 0.95, name='unit')   # ventilation hoods
         for k in range(5): box_world(B, F, Lr * 0.30 + k * 2.6, Lr * 0.30 + k * 2.6 + 0.8, 7.4, 7.9, zr, 0.55, name='unit')
         for k in range(3):                                                                                                    # thin TV masts (observed in the photos)
             m = F.P(Lr * (0.22 + 0.2 * k), zr, -9.0); atlas_quad(B, m + Vector((-0.03, 0, 0)), m + Vector((0.03, 0, 0)), m + Vector((0.03, 0, 3.4)), m + Vector((-0.03, 0, 3.4)), 'rail')
@@ -207,10 +222,12 @@ def bake_color_v10(B, ring, rng_seed):
         for l in f.loops:
             p = l.vert.co + nrm * 0.03; occ = 0.0
             for d in dirs:
-                w = t * d.x + bb * d.y + nrm * d.z; hit = bvh.ray_cast(p, w, 5.0)
-                if hit[0] is not None: occ += 1.0 - (hit[3] / 5.0) * 0.75
-            ao = max(0.35, 1.0 - 1.1 * occ / len(dirs)); z = l.vert.co.z
-            dirt = 1.0 - 0.20 * max(0.0, 1.0 - z / 1.2) - 0.06 * (math.sin(l.vert.co.x * 2.7 + l.vert.co.y * 2.1) * 0.5 + 0.5)
+                w = t * d.x + bb * d.y + nrm * d.z; hit = bvh.ray_cast(p, w, 3.5)
+                if hit[0] is not None: occ += 1.0 - (hit[3] / 3.5) * 0.8
+            ao = max(0.26, 1.0 - 1.25 * occ / len(dirs)); z = l.vert.co.z
+            streak = max(0.0, math.sin(l.vert.co.x * 6.3 + l.vert.co.y * 5.1 + math.sin(z * 0.9) * 0.6)) ** 6 * 0.07 * min(1.0, z / 3.0)          # rain streaks that run down from sills and slabs
+            tone = 0.965 + 0.05 * ((hash((round(f.calc_center_median().x, 1), round(f.calc_center_median().y, 1), round(f.calc_center_median().z, 1))) % 97) / 97.0)    # plaster tone varies from panel to panel
+            dirt = (1.0 - 0.24 * max(0.0, 1.0 - z / 1.2) - 0.05 * (math.sin(l.vert.co.x * 2.7 + l.vert.co.y * 2.1) * 0.5 + 0.5) - 0.07 * max(0.0, 1.0 - (H_TOP - z) / 1.2) - streak) * tone
             l[B.col] = (tc[0] * ao * dirt, tc[1] * ao * dirt, tc[2] * ao * dirt, 1.0)
 
 m_pl = bpy.data.materials['URB_pilot_plaster']; m_at = bpy.data.materials['URB_pilot_atlas']

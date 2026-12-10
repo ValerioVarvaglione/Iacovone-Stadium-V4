@@ -16,7 +16,7 @@ await waitLoaded(page); await sleep(2500);
 await page.evaluate('window.__iacovone.skipIntro()');
 if (night) { await page.evaluate('window.__iacovone.setTod(1)'); await sleep(800); }
 for (const v of VIEWS) {
-  if (v.hero) await page.evaluate('window.__iacovone.go("explore", { instant: true })'); else await setCamera(page, v);
+  if (v.hero) await page.evaluate('window.__iacovone.go("explore", { instant: true })'); else if (v.cmd) await page.evaluate(v.cmd); else await setCamera(page, v);
   await sleep(900);
   if (v.eye) await page.evaluate(v.eye);
   await sleep(600);

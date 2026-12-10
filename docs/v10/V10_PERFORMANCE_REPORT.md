@@ -39,3 +39,6 @@ La build LAN usa lo scudo neutro e nessun file privato; non va pubblicata. Il se
 
 ## Da fare
 Ciclo di 20 giri (Esterno→Settore→Anello→Area→Posti→Anteprima→Esterno) con la variante approvata; misura notte; prova su iPhone 11 reale; governor qualità con la nuova pelle.
+
+## Ciclo 2 (2026-12-10) — costo del campione rivisto
+Misure VERIFICATE (headless Chrome, GPU Apple M1 reale, posa hero, due serie, rumore ±0,5 ms; **non** un telefono): V9 9,8 / 10,4 ms; campione + `?clad=U` 9,7 / 9,0 ms; draw call 108 → 110; triangoli 289.460 → 308.819 (+6,7 %); programmi shader 36 → 41. Varianti di materiale su geometria V9: tutte entro il rumore (vedi `V10_MATERIAL_PILOT.md`, Revisione 2). Peso GLB campione 9.874.484 B contro 9.406.488 di V9 (+4,98 %). Non misurati: costo da vicino, notte, telefono (la prova su iPhone 11 reale resta da fare), memoria su sessioni lunghe. Il default pubblico non cambia.

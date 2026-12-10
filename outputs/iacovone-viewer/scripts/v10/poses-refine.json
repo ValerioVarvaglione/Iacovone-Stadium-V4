@@ -1,0 +1,136 @@
+[
+ {
+  "name": "hero-front",
+  "hero": true
+ },
+ {
+  "name": "hero-34-sw",
+  "position": [
+   -175,
+   48,
+   -150
+  ],
+  "target": [
+   -85,
+   20,
+   -60
+  ],
+  "fov": 38
+ },
+ {
+  "name": "facade-close",
+  "position": [
+   -125,
+   16,
+   -120
+  ],
+  "target": [
+   -86,
+   18,
+   -60
+  ],
+  "fov": 40
+ },
+ {
+  "name": "roof-detail",
+  "position": [
+   -118,
+   44,
+   -100
+  ],
+  "target": [
+   -86,
+   26,
+   -62
+  ],
+  "fov": 30
+ },
+ {
+  "name": "understructure",
+  "position": [
+   -112,
+   5,
+   -92
+  ],
+  "target": [
+   -84,
+   7,
+   -62
+  ],
+  "fov": 45
+ },
+ {
+  "name": "bldg-close",
+  "position": [
+   128,
+   5.5,
+   78
+  ],
+  "target": [
+   100,
+   8,
+   91
+  ],
+  "fov": 50
+ },
+ {
+  "name": "bldg-mid",
+  "position": [
+   150,
+   16,
+   140
+  ],
+  "target": [
+   100,
+   8,
+   91
+  ],
+  "fov": 40
+ },
+ {
+  "name": "stadium-and-bldg",
+  "position": [
+   178,
+   30,
+   168
+  ],
+  "target": [
+   62,
+   13,
+   52
+  ],
+  "fov": 42
+ },
+ {
+  "name": "stadium-and-bldg-low",
+  "position": [
+   150,
+   9,
+   142
+  ],
+  "target": [
+   40,
+   12,
+   30
+  ],
+  "fov": 38
+ },
+ {
+  "name": "seat-view",
+  "cmd": "window.__iacovone.seek('seats',{sector:'west',view:'preview'})"
+ },
+ {
+  "name": "photo1-pose",
+  "position": [
+   155,
+   45,
+   232
+  ],
+  "target": [
+   0,
+   8,
+   0
+  ],
+  "fov": 36
+ }
+]

@@ -53,3 +53,15 @@ Revisione dell'agente «visual QA» (opus, sola lettura) in `V10_VISUAL_QA.md`. 
 3. Nessuna vegetazione (pini) né muretto perimetrale.
 4. La verifica di «ID di posti invariati» e dei test di selezione non è rilevante qui: il campione non tocca stadio, posti né selezione. `npm test`: 153/153 con il ramo V10.
 5. Controllo dei winding: lo script riporta 1.321 facce di parete «verso l'interno» su 3.306, ma il conteggio include spalle, parapetti interni e facce laterali che sono legittimamente rivolti verso il centro; il controllo reale è visivo (nessuna faccia mancante nelle viste a ogni distanza). Non è una verifica formale.
+
+---
+
+# Ciclo di rifinitura 2 (2026-12-10) — edificio pilota
+
+**Associazione con l'impronta OSM 397712292: POSSIBILE (tendente a PROBABILE), NON CONFERMATA** (analisi dell'architectural researcher, `V10_BUILDING_MATCH.md`). L'impronta è coerente per tipologia (L da 63 + 32,6 m), chiralità e distanza dalla pelle (≈ 15–20 m); ma l'adattamento 2D funziona anche per altri L vicini e due dei tre blocchi a sinistra della foto 1 non hanno controparte nelle impronte. L'altezza del modello (15,55 m) è del generatore, non un dato OSM; la foto mostra 4 livelli e il pilota ne usa 4. Il testo pubblico continua a dire «ispirato alle foto», non «replica».
+
+Rifinitura (stage 17, VERIFICATA nel GLB): balconi più profondi (1,65 m, soletta 0,26 m), parapetti 1,08 m con gocciolatoio, gronda sporgente 1,05 m, riseghe e telai delle finestre (8×11 cm), davanzali in cemento, cassonetti delle tapparelle con guide e stecche abbassate variabili, intonaci con variazione di tono per pannello e colature, ombre di contatto (AO) più marcate sotto gronda e parapetto, basamento in cemento, sul tetto: soletta del vano scale sporgente, 2 serbatoi cilindrici e 3 cappe di ventilazione. LOD0 10.180 triangoli (prima del ciclo: vedi `V10_ENVIRONMENT_PILOT.md` sopra), LOD1 3.182, LOD2 186.
+
+**Inquadratura**: l'edificio **non è stato spostato** e non compare nell'hero predefinito. Per vederlo insieme allo stadio la posa suggerita dalla ricerca è camera (155, 45, 232), target (0, 8, 0), fov 36° (rilevamento ≈ 56° dal centro, tolleranza ±10°): tavola `refine/boards/compare-photo1-pose.jpg` (V9 | iniziale | revisionato). Altre pose: `bldg-close`, `bldg-mid`, `stadium-and-bldg` nelle stesse tavole.
+
+Giudizio del QA indipendente: PARTIAL (`V10_VISUAL_QA_CYCLE2.md`): il ciclo 2 aggiunge soprattutto tapparelle e davanzali; la tinta è grigio-azzurra più che bianca.

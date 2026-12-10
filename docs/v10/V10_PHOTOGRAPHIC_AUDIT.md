@@ -49,3 +49,11 @@ Le lettere «IACOVONE STADIUM» sul fianco (assenti nei fotogrammi: il progetto 
 
 ## Cosa resta da verificare
 Pianta in scala (sovrapposizione OSM vs fotogrammi zenitali), asimmetria della copertura, sezione trasversale (altezze), orientamento, colori con campioni non classificati dal grading (solo foto 1, 3, 7).
+
+
+---
+
+# Aggiornamento ciclo 2 (2026-12-10)
+- **Interno e reticolari**: analisi dei fotogrammi interni del drone in `V10_INTERIOR_ANALYSIS.md` (tutte STIME ±30 %; rapporto dell'architectural researcher). Punti che cambiano il quadro: l'intradosso del tetto nel filmato 13 (colori naturali) è **antracite scuro**, non ocra (l'ocra del 14 è grading e luce: la riga 13 della matrice delle discrepanze va corretta); lo spazio vuoto tra i seggiolini è la causa dell'aspetto a punti (V9 posa seggiolini da 0,5 m ogni 0,9 m, i posti reali sono contigui); corridoi ogni ≈ 11–14 m (V9 20 m); muro frontale bianco ≈ 1,5–2,3 m; l'indice `G_t037` dell'inventario non è zenitale (lo è `v14_1fps/t038`). Nessuna di queste modifiche è stata applicata al modello in questo ciclo.
+- **Benchmark 3D Digital Venue**: `V10_BENCHMARK_3DDV.md`.
+- **Edificio pilota ↔ OSM 397712292**: `V10_BUILDING_MATCH.md` (POSSIBILE, non confermato).

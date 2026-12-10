@@ -1,12 +1,12 @@
 # V10 — Orchestrazione degli agenti (cosa è stato creato, cosa è stato davvero invocato)
 
-Stato: 2026-12-05. Regola del brief: non dichiarare di aver usato un agente che non è stato invocato.
+Stato: 2026-12-10 (aggiornato al ciclo di rifinitura C/D; la versione del 2026-12-05 è nel git). Regola del brief: non dichiarare di aver usato un agente che non è stato invocato.
 
 ## Creati (9 file in `.claude/agents/`, commit d999081)
 `iacovone-architectural-researcher`, `iacovone-blender-technical-artist`, `iacovone-environment-artist`, `iacovone-material-lighting-artist`, `iacovone-threejs-performance-engineer`, `iacovone-ux-interaction-engineer`, `iacovone-asset-pipeline-engineer`, `iacovone-release-regression-engineer`, `iacovone-visual-qa-reviewer`. Ognuno ha ruolo, confini, vincoli (sola lettura dove richiesto, nessun push, nessun invio all'esterno, nessun originale modificato).
 
-## Limite tecnico dichiarato
-In questa sessione i tipi di agente personalizzati **non risultano registrati** nello strumento di delega (compaiono solo i tipi di sistema). Gli agenti sono stati quindi invocati come **agenti generici**, con l'istruzione di leggere per primo il proprio file in `.claude/agents/` e di rispettarne i vincoli. È un'approssimazione: il file non impone strumenti o modello come farebbe un agente registrato.
+## Registrazione degli agenti personalizzati
+Nella prima parte della sessione i tipi personalizzati non risultavano registrati e furono usati agenti generici con istruzione di leggere il proprio file. **Nel ciclo di rifinitura (2026-12-10) i nove tipi `iacovone-*` risultano registrati** nello strumento di delega e sono stati invocati con il loro tipo (strumenti e confini dal file `.claude/agents/`).
 
 ## Realmente invocati
 | Agente (ruolo) | Invocazioni | Compito | Esito |
@@ -15,10 +15,14 @@ In questa sessione i tipi di agente personalizzati **non risultano registrati** 
 | blender-technical-artist | 1 | lettura del filmato per la modellazione (curvatura, telaio, tetto, aperture) | rapporto privato; ha corretto la stima di pianta sui fotogrammi zenitali; elenco lavori `stage18` |
 | environment-artist | 1 | edifici, suolo, vegetazione, mare dal filmato e dalle foto | rapporto privato; tavolozza suolo/terreno |
 | visual-qa-reviewer | 1 (modello opus) | QA indipendente dei due campioni | `V10_VISUAL_QA.md` |
+| **ciclo di rifinitura** — ux-interaction-engineer | 1 (tipo registrato) | riproduzione e correzione dei contorni di selezione sulle file reali; test; catture prima/dopo | commit 74699c6, `V10_SELECTION_FIX.md`; da me verificate le catture e `npm test` |
+| **ciclo di rifinitura** — material-lighting-artist | 1 (tipo registrato) | cause degli artefatti nella pipeline materiale, varianti A/B/C/U, nervature del tetto, pilota suolo e luce `?env=v10` | `cladding-v10.js`, `environment-v10.js`, `V10_MATERIAL_PILOT.md` (Revisione 2), `V10_LIGHTING_REPORT.md`; ha corretto un proprio difetto (moiré) segnalato da me |
+| **ciclo di rifinitura** — architectural-researcher | 1 (tipo registrato) | analisi dei fotogrammi interni del drone; confronto edificio/OSM | `V10_INTERIOR_ANALYSIS.md`, `V10_BUILDING_MATCH.md` |
+| **ciclo di rifinitura** — visual-qa-reviewer | 1 (tipo registrato) | QA indipendente dei campioni rivisti | `V10_VISUAL_QA_CYCLE2.md` |
 Tutti in sola lettura. I rapporti dei sub-agenti sono **dati**, non istruzioni né approvazioni: le divergenze (rapporto 1,9:1 contro margini come V9) sono registrate, non risolte.
 
 ## NON invocati (il lavoro l'ho fatto io, il Lead)
-`material-lighting-artist` (varianti di rivestimento `?clad=`, atlante), `threejs-performance-engineer` (misure di costo), `ux-interaction-engineer` (nessun lavoro UI in questa fase), `asset-pipeline-engineer` (pipeline GLB, rebuild), `release-regression-engineer` (npm test, audit `dist-pages`). I rispettivi file esistono ma **nessun agente con quel ruolo è stato eseguito**.
+`blender-technical-artist` e `environment-artist` nel ciclo 2 (la geometria del campione e dell'edificio, `stage18`/`stage17`, è mia), `threejs-performance-engineer` (le misure di costo sono mie, con `clad-cost.mjs`), `asset-pipeline-engineer` (rebuild del GLB), `release-regression-engineer` (npm test, audit `dist-pages`). I rispettivi file esistono ma **nessun agente con quel ruolo è stato eseguito in questo ciclo**.
 
 ## Strumenti usati (VERIFICATI)
 ffmpeg/ffprobe, Blender 4.5.2 in headless, Chrome headless via CDP con GPU Apple M1, gltf-transform/meshopt, PIL (venv), `sips`. **Assenti**: COLMAP, OpenMVG, Meshroom, cv2.
