@@ -143,6 +143,8 @@ const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment
 }
 const roof = [], facade = [], envelopeBase = [], signs = [];   // facade = cladding skin only (fades); envelopeBase = ground-floor plinth/glazing (always drawn)
 const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new THREE.Color();
+let envV10 = null;      // V10 environment pilot (?env=v10, dev server / LAN build only): see src/environment-v10.js
+const V10_SKIN = /V51|V10_(skin|membrane)/;      // V10: the V9 module skin/roof and the continuous V10 skin/membrane of the architectural sample share the skin treatment
 const ENV_SWAP = { day: 0.04, night: 1.0 };      // calibrated with scripts/v9/tod-continuity.mjs
 function applyTod() {
   sky.apply(tod);
@@ -164,11 +166,11 @@ function applyTod() {
   for (const object of roof) {
     const material = object.material;
     material.color.copy(object.userData.dayColor).multiplyScalar(lerp(1, object.name.includes('perimeter_skin') ? 0.16 : 0.5, tod));
-    material.metalness = lerp(object.userData.dayMetalness ?? (object.name.includes('V51') ? 0.38 : 0.55), 0.2, tod);
+    material.metalness = lerp(object.userData.dayMetalness ?? (V10_SKIN.test(object.name) ? 0.38 : 0.55), 0.2, tod);
   }
   for (const object of [...facade, ...envelopeBase]) {
     const material = object.material;
-    if (object.name.includes('V51')) {
+    if (V10_SKIN.test(object.name)) {
       material.metalness = lerp(0.9, 0.55, tod);
       material.emissive.set(0x000000).lerp(tmpColor.set(0x8da4b8), tod); material.emissiveIntensity = lerp(0, 0.3, tod);
     } else {
@@ -181,6 +183,7 @@ function applyTod() {
   for (const material of grassMaterials) { material.emissive.set(0xcfe0d0); material.emissiveIntensity = lerp(0, 0.06, tod); material.color.setScalar(lerp(1, 0.27, tod)); }   // V7: the pitch atlas is the emissive map, kept low so the floodlights (not a flat glow) shape the night grass
   for (const sign of signs) sign.setNight(tod);
   updateContextTint();
+  envV10?.update(tod);
   // V9: no shadowDirty here. The shadow map depends only on casters and focus (the sun never moves), not on the time of day: re-rendering it on every frame of the
   // transition (80 of 80 frames measured) was the avoidable cost behind the stutter on slow GPUs.
 }
@@ -661,18 +664,22 @@ function onModel(gltf) {
     const category = categoryOf(object), channel = channelOfCategory(category);
     if (channel === 'roof') {
       object.material = object.material.clone(); object.material.side = THREE.DoubleSide;
-      if (object.name === 'ROOF_V51_panels') {          // as-built drone photo (TSPORT, Aug 2026): pale blue-silver standing-seam roof, not the dark grey of the executive renders
+      if (object.name === 'ROOF_V51_panels' || object.name === 'ROOF_V10_membrane') {          // as-built drone photo (TSPORT, Aug 2026): pale blue-silver standing-seam roof, not the dark grey of the executive renders
         // normalMap off: its tangent frame made the whole roof shade as if facing away from the sun (read as navy since V5.1)
         Object.assign(object.material, { map: null, normalMap: null, roughnessMap: null, metalnessMap: null, roughness: 0.55, envMapIntensity: 0.5 });
         object.material.color.set(0xc4ced8); object.userData.dayMetalness = 0.25;
       }
-      if (object.name === 'ROOF_V51_panels' && CLAD_VARIANT) { applyRoofSeams(object.material, CLAD_VARIANT); object.userData.dayMetalness = 0.4; }
+      if ((object.name === 'ROOF_V51_panels' || object.name === 'ROOF_V10_membrane') && CLAD_VARIANT) { applyRoofSeams(object.material, CLAD_VARIANT); object.userData.dayMetalness = 0.4; }
       if (object.name === 'ROOF_V51_ribs') object.material.color.set(0x5a6167);   // seam lines were lighter than the panels and read as a CAD wireframe
       if (object.material.metalnessMap) object.userData.dayMetalness = 0.95;   // PBR steel (V6): metalness comes from the ORM map, the factor only attenuates it
       object.userData.dayColor = object.material.color.clone(); roof.push(object); object.castShadow = true;
     }
     if (object.name.startsWith('FACADE_')) {          // only the cladding skin fades; plinth, glazing and reveal are structure of the ground floor and stay (V6 visibility matrix)
-      object.material = object.material.clone(); object.material.side = THREE.DoubleSide; (channel === 'skin' ? facade : envelopeBase).push(object); object.castShadow = object.name.includes('V51');
+      object.material = object.material.clone(); object.material.side = THREE.DoubleSide; (channel === 'skin' ? facade : envelopeBase).push(object); object.castShadow = V10_SKIN.test(object.name);
+      if (object.name === 'FACADE_V10_skin') {          // continuous skin of the architectural sample: keeps its own tile UVs (no re-projection), material treatment only
+        if (CLAD_VARIANT) applyCladding(object.material, CLAD_VARIANT, cladMaps ??= createCladdingMaps(CLAD_VARIANT, renderer), { ownUV: true });
+        else object.material.color.set(0xdfe3e6);
+      }
       if (object.name === 'FACADE_V51_panels') {
         if (CLAD_VARIANT) { projectCladdingUVs(object.geometry); applyCladding(object.material, CLAD_VARIANT, cladMaps ??= createCladdingMaps(CLAD_VARIANT, renderer)); }
         else { projectFacadeUVs(object.geometry); applyExpandedMetal(object.material, expandedMaps ??= createExpandedMetalMaps(renderer)); }
@@ -717,6 +724,7 @@ function onModel(gltf) {
   collision.push(...terraces.group.children.filter(child => child.name.startsWith('TERRACE_') && !child.name.includes('rails')));
   setSeatLOD(lod, profile);
   updateContextVisibility(); applyTod(); snapFades(); applyConstraints('explore');
+  if (ENV_V10_MODULE) { envV10 = ENV_V10_MODULE.createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow: () => setShadowFocus() }); applyTod(); }
   prewarmInteriors();
   const hero = heroShot(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix();
   loaded = true; host.onLoaded({ seats: seats.seats }); updateViewOffset(); requestRender();
@@ -958,6 +966,7 @@ applyProfile(); applyTod();
 await MeshoptDecoder.ready;
 // V10: pilot models live in public/v10/ and are selectable with ?glb=<name> in the Vite dev server and in the LAN preview build (VITE_PILOT_PREVIEW=1) ONLY; stripped from the public build (one GLB ships).
 const PILOT_GLB = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') ? new URLSearchParams(location.search).get('glb') : null;
+const ENV_V10_MODULE = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('env') === 'v10' ? await import('./environment-v10.js') : null;
 const MODEL_URL = PILOT_GLB && /^[\w-]+$/.test(PILOT_GLB) ? `${BASE}v10/${PILOT_GLB}-web.glb` : `${BASE}iacovone-v4-professional-web.glb`;
 new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(MODEL_URL, onModel,
   event => { if (event.total) host.onProgress(event.loaded / event.total * 0.9); },

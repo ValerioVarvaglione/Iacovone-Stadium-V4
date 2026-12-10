@@ -1,0 +1,115 @@
+{
+ "rows": [
+  {
+   "name": "ROOF_V51_panels",
+   "material": "V51_Roof_metal",
+   "cladding": "B",
+   "side": 2,
+   "metalness": 0.4,
+   "roughness": 0.5,
+   "color": "d5dade",
+   "map": null,
+   "normalMap": null,
+   "roughnessMap": null,
+   "reliefUniform": null,
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "tangent"
+   ],
+   "verts": 16320,
+   "tris": 8160,
+   "vertexColors": false,
+   "programKey": "iacovone-roofseams-v10r2-B"
+  },
+  {
+   "name": "ROOF_V10_membrane",
+   "material": "V51_Roof_metal",
+   "cladding": "B",
+   "side": 2,
+   "metalness": 0.4,
+   "roughness": 0.5,
+   "color": "d5dade",
+   "map": null,
+   "normalMap": null,
+   "roughnessMap": null,
+   "reliefUniform": null,
+   "attributes": [
+    "position",
+    "normal"
+   ],
+   "verts": 3380,
+   "tris": 6752,
+   "vertexColors": false,
+   "programKey": "iacovone-roofseams-v10r2-B"
+  },
+  {
+   "name": "FACADE_V51_panels",
+   "material": "V51_Roof_metal",
+   "cladding": "B",
+   "side": 2,
+   "metalness": 0.9,
+   "roughness": 0.42,
+   "color": "dfe3e6",
+   "map": null,
+   "normalMap": null,
+   "roughnessMap": null,
+   "reliefUniform": {
+    "size": [
+     512,
+     512
+    ],
+    "colorSpace": "",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": true
+   },
+   "attributes": [
+    "position",
+    "normal",
+    "uv"
+   ],
+   "verts": 9792,
+   "tris": 4896,
+   "vertexColors": false,
+   "programKey": "iacovone-cladding-v10r2-B"
+  },
+  {
+   "name": "FACADE_V10_skin",
+   "material": "V51_Roof_metal",
+   "cladding": "B",
+   "side": 2,
+   "metalness": 0.9,
+   "roughness": 0.42,
+   "color": "dfe3e6",
+   "map": null,
+   "normalMap": null,
+   "roughnessMap": null,
+   "reliefUniform": {
+    "size": [
+     512,
+     512
+    ],
+    "colorSpace": "",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": true
+   },
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "tangent"
+   ],
+   "verts": 11700,
+   "tris": 22400,
+   "vertexColors": false,
+   "programKey": "iacovone-cladding-v10r2-B-uv"
+  }
+ ],
+ "programs": 41,
+ "textures": 57
+}

@@ -1,0 +1,187 @@
+{
+ "hero": {
+  "hero": true
+ },
+ "hero-34": {
+  "position": [
+   -300,
+   150,
+   -290
+  ],
+  "target": [
+   0,
+   14,
+   0
+  ],
+  "fov": 36
+ },
+ "hill-low": {
+  "position": [
+   -430,
+   95,
+   -260
+  ],
+  "target": [
+   0,
+   15,
+   0
+  ],
+  "fov": 24
+ },
+ "facade-mid": {
+  "position": [
+   -120,
+   40,
+   -150
+  ],
+  "target": [
+   -30,
+   22,
+   -40
+  ],
+  "fov": 40
+ },
+ "facade-near": {
+  "position": [
+   -45,
+   22,
+   -112
+  ],
+  "target": [
+   -30,
+   19,
+   -74
+  ],
+  "fov": 40
+ },
+ "facade-close": {
+  "position": [
+   -34,
+   17,
+   -86
+  ],
+  "target": [
+   -28,
+   18,
+   -74
+  ],
+  "fov": 40
+ },
+ "roof-hero": {
+  "position": [
+   -20,
+   135,
+   -190
+  ],
+  "target": [
+   -20,
+   28,
+   -40
+  ],
+  "fov": 32
+ },
+ "roof-mid": {
+  "position": [
+   -30,
+   75,
+   -125
+  ],
+  "target": [
+   -30,
+   28,
+   -55
+  ],
+  "fov": 32
+ },
+ "roof-close": {
+  "position": [
+   -40,
+   50,
+   -95
+  ],
+  "target": [
+   -40,
+   28,
+   -62
+  ],
+  "fov": 40
+ },
+ "sw-corner": {
+  "position": [
+   -190,
+   60,
+   -190
+  ],
+  "target": [
+   -80,
+   18,
+   -80
+  ],
+  "fov": 35
+ },
+ "ne-corner": {
+  "position": [
+   190,
+   60,
+   190
+  ],
+  "target": [
+   80,
+   18,
+   80
+  ],
+  "fov": 35
+ },
+ "sw-roll": {
+  "position": [
+   -120,
+   30,
+   -122
+  ],
+  "target": [
+   -78,
+   20,
+   -75
+  ],
+  "fov": 40
+ },
+ "sw-roll-close": {
+  "position": [
+   -112,
+   27,
+   -92
+  ],
+  "target": [
+   -90,
+   21,
+   -68
+  ],
+  "fov": 40
+ },
+ "sw-wall-close": {
+  "position": [
+   -100,
+   18,
+   -98
+  ],
+  "target": [
+   -86,
+   20,
+   -72
+  ],
+  "fov": 40
+ },
+ "sw-relief-5m": {
+  "position": [
+   -118,
+   44,
+   -100
+  ],
+  "target": [
+   -86,
+   26,
+   -62
+  ],
+  "fov": 30
+ }
+}

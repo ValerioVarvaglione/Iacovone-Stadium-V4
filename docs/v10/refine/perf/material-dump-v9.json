@@ -1,0 +1,156 @@
+{
+ "rows": [
+  {
+   "name": "ROOF_V51_panels",
+   "material": "V51_Roof_metal",
+   "cladding": null,
+   "side": 2,
+   "metalness": 0.25,
+   "roughness": 0.55,
+   "color": "c4ced8",
+   "map": null,
+   "normalMap": null,
+   "roughnessMap": null,
+   "reliefUniform": null,
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "tangent"
+   ],
+   "verts": 16320,
+   "tris": 8160,
+   "vertexColors": false,
+   "programKey": "onBeforeCompile() {\n  }"
+  },
+  {
+   "name": "ROOF_V10_membrane",
+   "material": "V51_Roof_metal",
+   "cladding": null,
+   "side": 2,
+   "metalness": 0.25,
+   "roughness": 0.55,
+   "color": "c4ced8",
+   "map": null,
+   "normalMap": null,
+   "roughnessMap": null,
+   "reliefUniform": null,
+   "attributes": [
+    "position",
+    "normal"
+   ],
+   "verts": 3380,
+   "tris": 6752,
+   "vertexColors": false,
+   "programKey": "onBeforeCompile() {\n  }"
+  },
+  {
+   "name": "FACADE_V51_panels",
+   "material": "V51_Roof_metal",
+   "cladding": null,
+   "side": 2,
+   "metalness": 0.9,
+   "roughness": 1,
+   "color": "aab3b9",
+   "map": {
+    "size": [
+     256,
+     256
+    ],
+    "colorSpace": "srgb",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": true
+   },
+   "normalMap": {
+    "size": [
+     256,
+     256
+    ],
+    "colorSpace": "",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": true
+   },
+   "roughnessMap": {
+    "size": [
+     256,
+     256
+    ],
+    "colorSpace": "",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": true
+   },
+   "reliefUniform": null,
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "tangent"
+   ],
+   "verts": 9792,
+   "tris": 4896,
+   "vertexColors": false,
+   "programKey": "iacovone-expanded-metal-v3"
+  },
+  {
+   "name": "FACADE_V10_skin",
+   "material": "V51_Roof_metal",
+   "cladding": null,
+   "side": 2,
+   "metalness": 0.9,
+   "roughness": 1,
+   "color": "dfe3e6",
+   "map": {
+    "size": [
+     256,
+     256
+    ],
+    "colorSpace": "srgb",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": false
+   },
+   "normalMap": {
+    "size": [
+     256,
+     256
+    ],
+    "colorSpace": "",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": false
+   },
+   "roughnessMap": {
+    "size": [
+     256,
+     256
+    ],
+    "colorSpace": "",
+    "anisotropy": 8,
+    "minFilter": 1008,
+    "generateMipmaps": true,
+    "flipY": false
+   },
+   "reliefUniform": null,
+   "attributes": [
+    "position",
+    "normal",
+    "uv",
+    "tangent"
+   ],
+   "verts": 11700,
+   "tris": 22400,
+   "vertexColors": false,
+   "programKey": "onBeforeCompile() {\n  }"
+  }
+ ],
+ "programs": 39,
+ "textures": 61
+}

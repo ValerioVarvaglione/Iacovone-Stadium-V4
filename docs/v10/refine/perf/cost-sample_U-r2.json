@@ -1,0 +1,13 @@
+{
+ "url": "http://127.0.0.1:5199/?glb=sample&clad=U",
+ "mobile": false,
+ "gpu": "real Apple M1 via ANGLE/Metal (headless Chrome); mobile = emulated viewport/DPR",
+ "stillMedianMs": 9,
+ "stillP90Ms": 9.3,
+ "drawCalls": 110,
+ "triangles": 308819,
+ "programs": 41,
+ "geometries": 98,
+ "textures": 57,
+ "heapMB": 64.9
+}
