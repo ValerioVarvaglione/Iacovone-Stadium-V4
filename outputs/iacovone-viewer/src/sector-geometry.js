@@ -14,22 +14,74 @@ export function convexHull(points) {
   return lower.slice(0, -1).concat(upper.slice(0, -1));
 }
 
-/** → { west: { all, L, U }, … } each { points: [[x, z]…], y, centre: [x, z] }. Hulls are thinned to ≤ 24 points. */
+/** Perpendicular distance from point p to the segment a-b. */
+function distToSegment(p, a, b) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], len2 = dx * dx + dz * dz;
+  const t = len2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
+  return Math.hypot(p[0] - (a[0] + dx * t), p[1] - (a[1] + dz * t));
+}
+/** Ramer–Douglas–Peucker on an open polyline: keeps the vertices needed to stay within `tol` metres of the original. */
+function simplifyOpen(pts, tol) {
+  if (pts.length < 3) return pts;
+  let worst = 0, at = -1;
+  for (let i = 1; i < pts.length - 1; i++) { const d = distToSegment(pts[i], pts[0], pts.at(-1)); if (d > worst) { worst = d; at = i; } }
+  if (worst <= tol) return [pts[0], pts.at(-1)];
+  return [...simplifyOpen(pts.slice(0, at + 1), tol).slice(0, -1), ...simplifyOpen(pts.slice(at), tol)];
+}
+/** Metres. The outline may drift from the polyline through the real seat centres by at most this much (a seat is 0.9 m wide). */
+export const CONTOUR_TOLERANCE = 0.25;
+/** The row ends of a stand never line up exactly (seats are discrete, 0.9 m apart): a chain of end seats is straightened within one seat width. */
+export const CONTOUR_END_TOLERANCE = 0.9;
+export const CONTOUR_MAX_POINTS = 64;
+
+/**
+ * Seats of ONE row in the order they stand along the row. Indices run around the whole row contour and a stand that straddles the
+ * start of that run (the north end does) is split in two: the single gap in the indices marks where the stand really begins.
+ */
+export function orderRow(rowSeats) {
+  const sorted = [...rowSeats].sort((a, b) => a.index - b.index);
+  const cut = sorted.findIndex((seat, i) => i > 0 && seat.index - sorted[i - 1].index > 1);
+  return cut > 0 ? [...sorted.slice(cut), ...sorted.slice(0, cut)] : sorted;
+}
+
+/**
+ * Outline of a group of seats (a sector, a ring of a sector, or an area) that FOLLOWS THE REAL ROWS instead of wrapping them in a convex hull:
+ * inner row first→last seat, then the last seat of every row, the outer row back last→first, then the first seat of every row.
+ * Every vertex is a seat of the group and every edge lies on a row or joins the end seats of the rows, so no edge can cut a row diagonally.
+ * Rows are taken in the order tier L (row 0…) then tier U (row 0…), i.e. from the pitch outwards. → [[x, z]…]
+ */
+export function rowContour(seats, { tolerance = CONTOUR_TOLERANCE, endTolerance = CONTOUR_END_TOLERANCE } = {}) {
+  const rows = new Map();
+  for (const seat of seats) { const key = `${seat.tier === 'L' ? 0 : 1}|${String(seat.row).padStart(3, '0')}`; if (!rows.has(key)) rows.set(key, []); rows.get(key).push(seat); }
+  const ordered = [...rows.keys()].sort().map(key => orderRow(rows.get(key)));
+  const at = seat => [seat.x, seat.z];
+  const n = ordered.length;
+  if (!n) return [];
+  const inner = ordered[0].map(at);
+  if (n === 1) return simplifyOpen(inner, tolerance);
+  const outer = ordered[n - 1].map(at).reverse();                                   // last → first seat of the outer row
+  const lastEnds = [ordered[0].at(-1), ...ordered.slice(1, -1).map(row => row.at(-1)), ordered[n - 1].at(-1)].map(at);
+  const firstEnds = [ordered[n - 1][0], ...ordered.slice(1, -1).map(row => row[0]).reverse(), ordered[0][0]].map(at);
+  // Four pieces, each simplified on its own so the four corners (end seats of the inner and outer row) are always kept.
+  const pieces = [simplifyOpen(inner, tolerance), simplifyOpen(lastEnds, endTolerance), simplifyOpen(outer, tolerance), simplifyOpen(firstEnds, endTolerance)];
+  const ring = pieces.flatMap(piece => piece.slice(0, -1));                         // each piece ends where the next begins
+  return ring.filter((p, i) => i === 0 || p[0] !== ring[i - 1][0] || p[1] !== ring[i - 1][1]);
+}
+
+/** → { west: { all, L, U }, … } each { points: [[x, z]…], y, centre: [x, z] }. Outlines follow the seat rows (see rowContour), ≤ CONTOUR_MAX_POINTS points. */
 export function sectorFootprints(seats) {
   const groups = new Map();
   for (const seat of seats) {
     for (const key of [`${seat.sector}|all`, `${seat.sector}|${seat.tier}`]) {
-      if (!groups.has(key)) groups.set(key, { pts: [], y: 0 });
-      const g = groups.get(key); g.pts.push([seat.x, seat.z]); g.y += seat.y;
+      if (!groups.has(key)) groups.set(key, { seats: [], y: 0 });
+      const g = groups.get(key); g.seats.push(seat); g.y += seat.y;
     }
   }
   const out = {};
   for (const [key, g] of groups) {
     const [sector, tier] = key.split('|');
-    let hull = convexHull(g.pts);
-    if (hull.length > 24) { const step = hull.length / 24; hull = Array.from({ length: 24 }, (_, i) => hull[Math.floor(i * step)]); }
-    const cx = g.pts.reduce((s, p) => s + p[0], 0) / g.pts.length, cz = g.pts.reduce((s, p) => s + p[1], 0) / g.pts.length;
-    (out[sector] ??= {})[tier] = { points: hull, y: g.y / g.pts.length, centre: [cx, cz] };
+    const n = g.seats.length, cx = g.seats.reduce((s, p) => s + p.x, 0) / n, cz = g.seats.reduce((s, p) => s + p.z, 0) / n;
+    (out[sector] ??= {})[tier] = { points: rowContour(g.seats), y: g.y / n, centre: [cx, cz] };
   }
   return out;
 }
