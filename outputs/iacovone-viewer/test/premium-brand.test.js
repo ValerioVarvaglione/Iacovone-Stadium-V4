@@ -167,7 +167,7 @@ test('il trascinamento del pannello non muove mai la camera (offset di vista app
 test('l’anteprima immersiva nasconde il pannello e non mostra fasci, anelli o marcatori', () => {
   assert.match(sheetSrc, /setHidden/);
   assert.match(read('../src/main-premium.js'), /sheet\.setHidden\(key === 'preview'\)/);
-  assert.match(read('../src/scene-3d.js'), /setSelectionVisible\(toKey !== 'eye'\)/);
+  assert.match(read('../src/scene-3d.js'), /setSelectionVisible\(toKey !== 'eye'/);
   assert.ok(html.includes('Torna alla mappa'));
 });
 

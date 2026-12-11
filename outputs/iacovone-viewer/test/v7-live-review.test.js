@@ -16,8 +16,8 @@ test('P0: i fasci/cerchi di selezione sono spenti nella visuale dal posto e riac
   const seats = src('seats.js'), main = src('scene-3d.js');
   assert.match(seats, /function setSelectionVisible/);
   assert.match(seats, /selMesh\.visible = selShown && selAllowed/);
-  assert.match(main, /seats\.setSelectionVisible\(toKey !== 'eye'\)/, 'go(): la selezione 3D deve spegnersi quando la camera entra in "eye"');
-  assert.match(main, /setSelection\(list\)[^\n]*setSelectionVisible\(camKey\(\) !== 'eye'\)/, 'cambiare la selezione dentro la preview non deve riaccendere i fasci');
+  assert.match(main, /seats\.setSelectionVisible\(toKey !== 'eye'/, 'go(): la selezione 3D deve spegnersi quando la camera entra in "eye"');
+  assert.match(main, /setSelection\(list\)[^\n]*setSelectionVisible\(camKey\(\) !== 'eye'/, 'cambiare la selezione dentro la preview non deve riaccendere i fasci');
 });
 
 test('P1: tunnel giocatori contenuto (apertura ~4 m × 2,7 m, portale < 3,5 m, nessun corpo sopra la linea di vista)', () => {
@@ -43,4 +43,12 @@ test('P1: hero cinematica e orbita limitata (fonte)', () => {
   assert.match(main, /maxDistance: 470/); assert.match(main, /maxPolarAngle: Math\.PI \* 0\.42/);
   // V9 intro: the same hero direction vectors now live in heroDirection() (shared by the hero and the intro arc); the values are unchanged
   assert.match(main, /heroDirection = \(\) => \(portrait\(\) \? V\(-95, 105, -210\) : V\(-120, 105, -215\)\)/);
+});
+
+test('anteprima dal posto: su LOW i posti vicini sono seggiolini veri e i posti scelti vicini hanno un anello basso (mai il fascio)', () => {
+  const seats = src('seats.js');
+  assert.match(seats, /NEAR_LOW/, 'su LOW entro NEAR_LOW m dal posto si usa il modello LOD1, non i quadrati piatti');
+  assert.match(seats, /nearLow = profile === 'LOW' && lod === 'SEAT'/);
+  assert.match(seats, /SEAT_selection_eye/, 'anello basso per i posti scelti nella visuale dal posto');
+  assert.match(seats, /seat\.id !== eyeId/, 'il posto da cui si guarda non viene marcato');
 });

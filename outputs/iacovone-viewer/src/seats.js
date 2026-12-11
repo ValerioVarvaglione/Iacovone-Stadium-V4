@@ -14,6 +14,7 @@ import { seatColorHex, inMosaicField } from './seat-paint.js';
 // One shared geometry per level, one InstancedMesh per (sector, tier, level); seat ids are preserved per mesh.
 const RADII = { SEAT: [14, 70], SECTOR: [0, 70] };
 const LEVELS = 3;
+const NEAR_LOW = 30;                                         // metres around the eye seat that keep real (LOD1) seats on the LOW profile
 
 export function createSeatRenderer(scene) {
   const seats = createSeatLayout();
@@ -65,13 +66,18 @@ export function createSeatRenderer(scene) {
     const [r0, r1] = RADII[lod] ?? RADII.SECTOR;
     const skip = profile === 'LOW' ? 2 : 1;                   // LOW thins the bowl, but never the mosaic: the artwork stays complete
     const useFocus = focus ? { x: focus.x, z: focus.z } : null;
+    // Seat preview on LOW (phones, slow machines): the seats around the viewer must still be real seats. The cheap 36-triangle model
+    // is used within NEAR_LOW m and the thinning/quad fallback only applies further away (before, every seat was a flat quad and half were missing).
+    const nearLow = profile === 'LOW' && lod === 'SEAT' && useFocus;
     levelCounts = [0, 0, 0]; let blobCount = 0;
     meshesByGroup.forEach(levels => {
       const counts = [0, 0, 0], ids = [[], [], []];
       levels[0].userData.allSeats.forEach((seat, index) => {
-        if (index % skip !== 0 && !inMosaicField(seat)) return;
+        const dFocus = nearLow ? Math.hypot(seat.x - useFocus.x, seat.z - useFocus.z) : Infinity;
+        if (index % skip !== 0 && !inMosaicField(seat) && dFocus > NEAR_LOW) return;
         let level = 2;
-        if (profile !== 'LOW' && useFocus) {
+        if (nearLow) level = dFocus < NEAR_LOW ? 1 : 2;
+        else if (profile !== 'LOW' && useFocus) {
           const d = Math.hypot(seat.x - useFocus.x, seat.z - useFocus.z);
           level = d < r0 ? 0 : d < r1 ? 1 : 2;
         } else if (profile !== 'LOW' && lod === 'SECTOR') level = 1;
@@ -109,14 +115,25 @@ export function createSeatRenderer(scene) {
     new THREE.CylinderGeometry(0.04, 0.04, 6, 8, 1, true).translate(0, 3.1, 0)]);
   const selMesh = new THREE.InstancedMesh(selGeometry, new THREE.MeshBasicMaterial({ color: 0xff3b52, toneMapped: false, transparent: true, opacity: 0.9, depthWrite: false }), selMax);
   selMesh.name = 'SEAT_selection'; selMesh.count = 0; selMesh.frustumCulled = false; selMesh.visible = false; scene.add(selMesh);
+  // Inside the immersive seat view the tall beam is an obstruction, so the chosen seats around the viewer get only a low ring (never the eye seat itself).
+  const ringMesh = new THREE.InstancedMesh(new THREE.TorusGeometry(0.42, 0.04, 8, 24).rotateX(Math.PI / 2).translate(0, 0.62, 0),
+    new THREE.MeshBasicMaterial({ color: 0xff3b52, toneMapped: false, transparent: true, opacity: 0.95, depthWrite: false, depthTest: false }), selMax);
+  ringMesh.name = 'SEAT_selection_eye'; ringMesh.count = 0; ringMesh.frustumCulled = false; ringMesh.visible = false; ringMesh.renderOrder = 5; scene.add(ringMesh);
+  let selList = [], eyeId = null;
+  function refreshEyeRings() {
+    const list = eyeId ? selList.filter(seat => seat.id !== eyeId) : [];
+    list.forEach((seat, i) => { dummy.position.set(seat.x, seat.floorY ?? seat.y - 0.12, seat.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); ringMesh.setMatrixAt(i, dummy.matrix); });
+    ringMesh.count = list.length; ringMesh.instanceMatrix.needsUpdate = true; ringMesh.visible = list.length > 0;
+  }
   function setSelection(list) {
+    selList = list; refreshEyeRings();
     list = list.slice(0, selMax);
     list.forEach((seat, i) => { dummy.position.set(seat.x, seat.floorY ?? seat.y - 0.12, seat.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); selMesh.setMatrixAt(i, dummy.matrix); });
     selMesh.count = list.length; selMesh.instanceMatrix.needsUpdate = true; selShown = list.length > 0; selMesh.visible = selShown && selAllowed;
   }
   /* The red beam/ring is a map-level aid (sector views, flights). Inside the immersive seat view it is an obstruction: the caller switches it off. */
   let selShown = false, selAllowed = true;
-  function setSelectionVisible(allowed) { selAllowed = !!allowed; selMesh.visible = selShown && selAllowed; marker.visible = marker.visible && selAllowed; }
+  function setSelectionVisible(allowed, eyeSeatId = null) { selAllowed = !!allowed; selMesh.visible = selShown && selAllowed; marker.visible = marker.visible && selAllowed; eyeId = allowed ? null : eyeSeatId; refreshEyeRings(); }
   function setLOD(lod, profile, focus = null) {
     const visible = lod !== 'OVERVIEW' || profile !== 'LOW';
     if (visible) populate(lod, profile, focus);

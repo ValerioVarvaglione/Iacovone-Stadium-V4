@@ -393,7 +393,7 @@ function go(next, opts = {}) {
   const flight = plan(fromKey, toKey, { sector: sectorFocus, seat: toKey === 'eye' ? previewSeat : (fromSeat ?? previewSeat) });
   const previous = step;
   step = next; seatsView = view; app.dataset.step = next;
-  seats.setSelectionVisible(toKey !== 'eye');                          // no beams, rings or markers inside the immersive seat view
+  seats.setSelectionVisible(toKey !== 'eye', toKey === 'eye' ? previewSeat?.id : null);                          // no beams, rings or markers inside the immersive seat view
   introSkip();
   travel = { from: fromKey, to: toKey };
   controls.enabled = false; controls.autoRotate = false; autoRotateUntil = 0;
@@ -422,7 +422,7 @@ function go(next, opts = {}) {
 /* Preview → another selected seat: a quick dip to black instead of a flight between neighbouring seats. */
 function switchPreviewSeat(seat) {
   if (!seat || seat === previewSeat || director.active) return;
-  previewSeat = seat;
+  previewSeat = seat; seats.setSelectionVisible(false, seat.id);
   if (reduced) { applyEye(); return; }
   fadeCut.classList.add('on');
   setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); }, 190);
@@ -441,6 +441,52 @@ function releaseConstraints() {
 function applyConstraints(key) {
   if (key === 'eye') {
     Object.assign(controls, { enableZoom: false, minDistance: 0.05, maxDistance: 1, minPolarAngle: 0.15, maxPolarAngle: Math.PI * 0.86, rotateSpeed: 0.45 });
+/* ?cam=fast: neighbouring seats (≤ 45 m): ~300 ms glide that can be redirected or stopped; distant ones: a ~100 ms dip to black (no straight line through the stand). */
+function glideToSeat(seat) {
+  const shot = eyeShot(seat), here = camera.position, far = here.distanceTo(shot.position) > 45;
+  previewSeat = seat; seats.setSelectionVisible(false, seat.id);
+  if (far) {
+    director.cancel(); glide = false; travel = null;
+    fadeCut.style.transitionDuration = '90ms'; fadeCut.classList.add('on');
+    setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); setTimeout(() => { fadeCut.style.transitionDuration = ''; }, 120); }, 100);
+    return;
+  }
+  introSkip(); travel = null; glide = true; braking = null; flightEnd = shot.position; controls.enabled = false; releaseConstraints();
+  setSeatLOD('SEAT', profile, previewSeat);
+  director.fly({ position: shot.position, target: shot.target, aim: shot.aim, fov: shot.fov, duration: 0.3, easing: ease.inOutCubic, minDuration: 0.15, carry: 0.35,
+    onDone() { glide = false; applyConstraints('eye'); setShadowFocus(V(seat.x, seat.floorY ?? seat.y, seat.z)); controls.enabled = true; shadowDirty = true; requestRender(); } });
+  requestRender();
+}
+/* ?cam=fast: a tap / click / wheel on the 3D view stops the flight where it is (the orbit pivot is put straight ahead, the limits are widened around the current pose
+   so nothing is clamped or snapped); the UI buttons and Escape redirect it through go(). The input that stopped the flight is not also a pick. */
+let flightEnd = null, braking = null, brakeAt = 0;      // ?cam=fast: camera key of a stop that is still decelerating
+function stopFlight() {
+  if (braking) { if (performance.now() - brakeAt > 80) { director.cancel(); finishStop(braking); } return true; }      // a second tap while braking stops right now (pointerdown + touchstart of ONE touch are ignored)
+  const key = travel?.to ?? (glide ? 'eye' : null);
+  if (!key || !director.active || introRunning) return false;
+  const speed = director.speed, forward = camera.getWorldDirection(V()), distance = key === 'eye' ? 0.3 : THREE.MathUtils.clamp(camera.position.distanceTo(controls.target), 30, 430);
+  travel = null; glide = false;
+  if (speed < 0.5) { director.cancel(); controls.target.copy(camera.position).addScaledVector(forward, distance); finishStop(key); return true; }
+  // brake: a short flight along the current direction of travel, entered at the current speed (the director keeps the velocity continuous) and ending at rest,
+  // with the view levelled (no roll) and the orbit pivot straight ahead; it never runs past the destination
+  const end = camera.position.clone().addScaledVector(director.velocity.clone().normalize(), Math.min(speed * 0.12, 0.4 * camera.position.distanceTo(flightEnd)));
+  const aim = end.clone().addScaledVector(forward, distance);
+  braking = key; brakeAt = performance.now();
+  director.fly({ position: end, target: aim, aim, duration: 0.22, easing: ease.outCubic, minDuration: 0.1, carry: 0, onDone() { finishStop(key); } });
+  return true;
+}
+function finishStop(key) {
+  braking = null; travel = null; glide = false;
+  const forward = camera.getWorldDirection(V()), distance = key === 'eye' ? 0.3 : THREE.MathUtils.clamp(camera.position.distanceTo(controls.target), 30, 430);
+  controls.target.copy(camera.position).addScaledVector(forward, distance);
+  if (key === 'explore') { lod = 'OVERVIEW'; setSeatLOD(lod, profile); updateContextVisibility(); }
+  applyConstraints(key);
+  const offset = camera.position.clone().sub(controls.target), r = offset.length(), polar = Math.acos(THREE.MathUtils.clamp(offset.y / r, -1, 1));
+  controls.minDistance = Math.min(controls.minDistance, r); controls.maxDistance = Math.max(controls.maxDistance, r);
+  controls.minPolarAngle = Math.min(controls.minPolarAngle, polar); controls.maxPolarAngle = Math.max(controls.maxPolarAngle, polar);
+  if (key === 'eye') setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
+  controls.enabled = true; shadowDirty = true; requestRender();
+}
   } else if (key === 'overview' || key === 'focus' || key === 'drawer') {
     Object.assign(controls, { enableZoom: true, minDistance: 30, maxDistance: 430, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.47, rotateSpeed: 0.6 });
   } else {
@@ -916,7 +962,7 @@ const api = {
   switchPreviewSeat,
   updateViewOffset,
   /* the UI owns the commercial selection; this only mirrors it in the model (beams, rings and markers stay off inside the seat view) */
-  setSelection(list) { if (!seats) return; seats.setSelection(list); seats.setSelectionVisible(camKey() !== 'eye'); requestRender(); },
+  setSelection(list) { if (!seats) return; seats.setSelection(list); seats.setSelectionVisible(camKey() !== 'eye', camKey() === 'eye' ? previewSeat?.id : null); requestRender(); },
   camKey: () => camKey(),
   seek(next, opts = {}) { go(next, { ...opts, instant: true }); renderFrame(performance.now()); },
   bench({ k = 10, dprs = [1, 1.5, 2], steps = ['explore', 'sector', 'seat'], shadowEveryFrame = false } = {}) {

@@ -9,7 +9,9 @@ import { join } from 'node:path';
 export const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-export async function launch({ port = 9500, width = 1440, height = 900, dpr = 1, mobile = false, extraFlags = [] } = {}) {
+export async function launch({ port: portArg = 9500, width = 1440, height = 900, dpr = 1, mobile = false, extraFlags = [] } = {}) {
+  // V10 experiment: several agents capture at the same time and a fixed port made a second Chrome attach to the FIRST one's page. Random port per launch (CDP_PORT overrides).
+  const port = Number(process.env.CDP_PORT) || (20000 + Math.floor(Math.random() * 30000));
   const profile = await mkdtemp(join(tmpdir(), 'iacovone-v9-'));
   const flags = ['--headless=new', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-precise-memory-info', '--hide-scrollbars',
     `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, ...extraFlags, 'about:blank'];
