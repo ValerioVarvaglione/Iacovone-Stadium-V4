@@ -1,0 +1,135 @@
+{
+ "note": "static estimate from the GLB only (no renderer-created textures: PMREM, shadow maps, procedural canvases)",
+ "results": [
+  {
+   "file": "iacovone-v4-professional-web.glb",
+   "fileBytes": 9406488,
+   "nodes": 305,
+   "meshes": 280,
+   "primitives": 493,
+   "materials": 57,
+   "textures": 38,
+   "trianglesInFile": 235301,
+   "textureCompressedMB": 3.49,
+   "textureDecodedMipMB_ESTIMATED": 125.47,
+   "texturesWithoutSize": 0,
+   "geometryRawMB_ESTIMATED": 10.56,
+   "gpuTexPlusGeoMB_ESTIMATED": 136.03,
+   "top6Textures": [
+    [
+     "pitch_color",
+     "image/jpeg",
+     2560,
+     1700,
+     178177,
+     23210667
+    ],
+    [
+     "concrete_normal",
+     "image/jpeg",
+     1024,
+     1024,
+     109287,
+     5592405
+    ],
+    [
+     "concrete_color",
+     "image/jpeg",
+     1024,
+     1024,
+     59526,
+     5592405
+    ],
+    [
+     "asphalt_normal",
+     "image/jpeg",
+     1024,
+     1024,
+     163667,
+     5592405
+    ],
+    [
+     "asphalt_color",
+     "image/jpeg",
+     1024,
+     1024,
+     220254,
+     5592405
+    ],
+    [
+     "galvanized_steel_normal",
+     "image/jpeg",
+     1024,
+     1024,
+     3413,
+     5592405
+    ]
+   ]
+  },
+  {
+   "file": "exp-all-web.glb",
+   "fileBytes": 9861040,
+   "nodes": 288,
+   "meshes": 287,
+   "primitives": 499,
+   "materials": 67,
+   "textures": 39,
+   "trianglesInFile": 331294,
+   "textureCompressedMB": 3.55,
+   "textureDecodedMipMB_ESTIMATED": 125.8,
+   "texturesWithoutSize": 0,
+   "geometryRawMB_ESTIMATED": 11.18,
+   "gpuTexPlusGeoMB_ESTIMATED": 136.98,
+   "top6Textures": [
+    [
+     "pitch_color",
+     "image/jpeg",
+     2560,
+     1700,
+     203218,
+     23210667
+    ],
+    [
+     "concrete_normal",
+     "image/jpeg",
+     1024,
+     1024,
+     109287,
+     5592405
+    ],
+    [
+     "concrete_color",
+     "image/jpeg",
+     1024,
+     1024,
+     59526,
+     5592405
+    ],
+    [
+     "asphalt_normal",
+     "image/jpeg",
+     1024,
+     1024,
+     163667,
+     5592405
+    ],
+    [
+     "asphalt_color",
+     "image/jpeg",
+     1024,
+     1024,
+     220254,
+     5592405
+    ],
+    [
+     "galvanized_steel_normal",
+     "image/jpeg",
+     1024,
+     1024,
+     3413,
+     5592405
+    ]
+   ]
+  }
+ ]
+}

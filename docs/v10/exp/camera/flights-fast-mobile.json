@@ -1,0 +1,577 @@
+{
+  "date": "2026-12-11T15:55:00.586Z",
+  "loadAvg1min": 21.67,
+  "concurrentChromeProcesses": "other agents may run headless Chrome at the same time (see CAMERA.md)",
+  "mode": "fast",
+  "url": "http://127.0.0.1:5199/?intro=0&cam=fast",
+  "viewport": "390x844 emulated (DPR2, touch) - NOT a phone measurement",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "reps": [
+    [
+      "west",
+      "north"
+    ],
+    [
+      "east",
+      "south"
+    ],
+    [
+      "north",
+      "west"
+    ]
+  ],
+  "summary": [
+    {
+      "label": "Esterno → Settore (panoramica)",
+      "n": 3,
+      "plannedMs": [
+        900,
+        900,
+        900
+      ],
+      "measuredMs": [
+        994,
+        964,
+        968
+      ],
+      "frames": [
+        30,
+        27,
+        30
+      ],
+      "frameMeanMs": 34.5,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 133.4,
+      "pathM": [
+        968,
+        967.8,
+        967.8
+      ],
+      "chordM": [
+        667.7,
+        667.7,
+        667.7
+      ],
+      "rotTotalDeg": [
+        158.9,
+        158.8,
+        158.8
+      ],
+      "rotNetDeg": [
+        156.7,
+        156.7,
+        156.7
+      ],
+      "endStates": [
+        "sector/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Settore → Anello",
+      "n": 3,
+      "plannedMs": [
+        500,
+        500,
+        500
+      ],
+      "measuredMs": [
+        593,
+        566,
+        565
+      ],
+      "frames": [
+        18,
+        18,
+        18
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.5,
+      "pathM": [
+        98.4,
+        521.1,
+        378.6
+      ],
+      "chordM": [
+        91.4,
+        506.3,
+        366.1
+      ],
+      "rotTotalDeg": [
+        17.6,
+        178.6,
+        95.3
+      ],
+      "rotNetDeg": [
+        17.5,
+        176.3,
+        95
+      ],
+      "endStates": [
+        "sector/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Anello → Area",
+      "n": 3,
+      "plannedMs": [
+        400,
+        400,
+        400
+      ],
+      "measuredMs": [
+        497,
+        464,
+        456
+      ],
+      "frames": [
+        16,
+        15,
+        14
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.4,
+      "pathM": [
+        18.1,
+        18,
+        18.1
+      ],
+      "chordM": [
+        0,
+        0,
+        0
+      ],
+      "rotTotalDeg": [
+        0,
+        0,
+        0
+      ],
+      "rotNetDeg": [
+        0,
+        0,
+        0
+      ],
+      "endStates": [
+        "seats/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Area → Anteprima dal posto",
+      "n": 3,
+      "plannedMs": [
+        800,
+        800,
+        800
+      ],
+      "measuredMs": [
+        898,
+        888,
+        839
+      ],
+      "frames": [
+        27,
+        28,
+        26
+      ],
+      "frameMeanMs": 33.1,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 50,
+      "pathM": [
+        423.3,
+        351.1,
+        369.2
+      ],
+      "chordM": [
+        423.3,
+        351.1,
+        369.2
+      ],
+      "rotTotalDeg": [
+        170.1,
+        36,
+        85.6
+      ],
+      "rotNetDeg": [
+        168.6,
+        36,
+        85.4
+      ],
+      "endStates": [
+        "seats/preview"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Posto → posto adiacente",
+      "n": 3,
+      "plannedMs": [
+        300,
+        300,
+        300
+      ],
+      "measuredMs": [
+        324,
+        337,
+        312
+      ],
+      "frames": [
+        10,
+        11,
+        10
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.4,
+      "pathM": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "chordM": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "rotTotalDeg": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "rotNetDeg": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "endStates": [
+        "seats/preview"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Anteprima → Area (ritorno)",
+      "n": 3,
+      "plannedMs": [
+        800,
+        800,
+        800
+      ],
+      "measuredMs": [
+        895,
+        867,
+        868
+      ],
+      "frames": [
+        27,
+        27,
+        27
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.5,
+      "pathM": [
+        441.4,
+        368.8,
+        387.6
+      ],
+      "chordM": [
+        423.3,
+        351,
+        369.8
+      ],
+      "rotTotalDeg": [
+        170.8,
+        35.8,
+        86.2
+      ],
+      "rotNetDeg": [
+        169.2,
+        35.8,
+        86
+      ],
+      "endStates": [
+        "seats/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Area → Anello (indietro)",
+      "n": 3,
+      "plannedMs": [
+        400,
+        400,
+        400
+      ],
+      "measuredMs": [
+        465,
+        455,
+        437
+      ],
+      "frames": [
+        15,
+        14,
+        14
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.4,
+      "pathM": [
+        18,
+        18,
+        18.1
+      ],
+      "chordM": [
+        0,
+        0,
+        0
+      ],
+      "rotTotalDeg": [
+        0,
+        0,
+        0
+      ],
+      "rotNetDeg": [
+        0,
+        0,
+        0
+      ],
+      "endStates": [
+        "sector/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Anello → Settore (indietro)",
+      "n": 3,
+      "plannedMs": [
+        500,
+        500,
+        500
+      ],
+      "measuredMs": [
+        566,
+        566,
+        549
+      ],
+      "frames": [
+        18,
+        18,
+        17
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.4,
+      "pathM": [
+        402.1,
+        801.8,
+        652.3
+      ],
+      "chordM": [
+        91.4,
+        506.3,
+        366.1
+      ],
+      "rotTotalDeg": [
+        17.5,
+        178.2,
+        95.3
+      ],
+      "rotNetDeg": [
+        17.5,
+        176.3,
+        95
+      ],
+      "endStates": [
+        "sector/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Settore → Esterno",
+      "n": 3,
+      "plannedMs": [
+        900,
+        900,
+        900
+      ],
+      "measuredMs": [
+        966,
+        965,
+        955
+      ],
+      "frames": [
+        29,
+        30,
+        29
+      ],
+      "frameMeanMs": 33.7,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 66.7,
+      "pathM": [
+        667.7,
+        667.7,
+        667.7
+      ],
+      "chordM": [
+        667.7,
+        667.7,
+        667.7
+      ],
+      "rotTotalDeg": [
+        158.8,
+        158.8,
+        158.8
+      ],
+      "rotNetDeg": [
+        156.7,
+        156.7,
+        156.7
+      ],
+      "endStates": [
+        "explore/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Esterno → Anello (diretto)",
+      "n": 3,
+      "plannedMs": [
+        950,
+        950,
+        950
+      ],
+      "measuredMs": [
+        998,
+        1001,
+        987
+      ],
+      "frames": [
+        31,
+        31,
+        30
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.5,
+      "pathM": [
+        400.3,
+        611.6,
+        697.7
+      ],
+      "chordM": [
+        388.9,
+        596.5,
+        681.3
+      ],
+      "rotTotalDeg": [
+        63.9,
+        119.5,
+        154.1
+      ],
+      "rotNetDeg": [
+        63.7,
+        118.8,
+        152.2
+      ],
+      "endStates": [
+        "sector/map"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Anello → Anteprima (diretto)",
+      "n": 3,
+      "plannedMs": [
+        850,
+        850,
+        850
+      ],
+      "measuredMs": [
+        904,
+        894,
+        933
+      ],
+      "frames": [
+        28,
+        27,
+        29
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.4,
+      "pathM": [
+        368.6,
+        386.7,
+        423.4
+      ],
+      "chordM": [
+        368.6,
+        386.7,
+        423.4
+      ],
+      "rotTotalDeg": [
+        85,
+        105.1,
+        172.3
+      ],
+      "rotNetDeg": [
+        84.7,
+        104.7,
+        170.6
+      ],
+      "endStates": [
+        "seats/preview"
+      ],
+      "stillTravelling": false
+    },
+    {
+      "label": "Anteprima → Esterno",
+      "n": 3,
+      "plannedMs": [
+        1000,
+        1000,
+        1000
+      ],
+      "measuredMs": [
+        1040,
+        1041,
+        1035
+      ],
+      "frames": [
+        32,
+        32,
+        32
+      ],
+      "frameMeanMs": 33.3,
+      "frameP95Ms": 33.4,
+      "frameMaxMs": 33.4,
+      "pathM": [
+        541.6,
+        541.6,
+        541.6
+      ],
+      "chordM": [
+        420.6,
+        421,
+        421.3
+      ],
+      "rotTotalDeg": [
+        31.5,
+        32.1,
+        32.8
+      ],
+      "rotNetDeg": [
+        24.9,
+        25.4,
+        25.9
+      ],
+      "endStates": [
+        "explore/map"
+      ],
+      "stillTravelling": false
+    }
+  ]
+}

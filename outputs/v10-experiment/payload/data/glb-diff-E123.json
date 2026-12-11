@@ -1,0 +1,22 @@
+{
+ "nodeNamesEqual": true,
+ "nodeExtrasEqual": true,
+ "materialNamesEqual": true,
+ "materialParamsEqual": true,
+ "counts": {
+  "meshes": [
+   280,
+   280
+  ],
+  "textures": [
+   38,
+   38
+  ]
+ },
+ "trianglesEqual": true,
+ "attributeSetsEqual": true,
+ "maxPositionDeviation_m": 0.00781,
+ "maxUvDeviation": 0.000977,
+ "textureDimsEqual": true,
+ "textureSlotsEqual": true
+}

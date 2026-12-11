@@ -1,0 +1,201 @@
+{
+ "hero": {
+  "hero": true
+ },
+ "d30": {
+  "position": [
+   -20,
+   13,
+   -104
+  ],
+  "target": [
+   -10,
+   17,
+   -74
+  ],
+  "fov": 40
+ },
+ "d5": {
+  "position": [
+   -20,
+   17,
+   -79.5
+  ],
+  "target": [
+   -14,
+   18.5,
+   -74.3
+  ],
+  "fov": 40
+ },
+ "roof30": {
+  "position": [
+   -30,
+   62,
+   -118
+  ],
+  "target": [
+   -25,
+   28,
+   -60
+  ],
+  "fov": 36
+ },
+ "roof5": {
+  "position": [
+   -118,
+   44,
+   -100
+  ],
+  "target": [
+   -86,
+   26,
+   -62
+  ],
+  "fov": 30
+ },
+ "three-quarter": {
+  "position": [
+   -300,
+   150,
+   -290
+  ],
+  "target": [
+   0,
+   14,
+   0
+  ],
+  "fov": 36
+ },
+ "corner": {
+  "position": [
+   -120,
+   30,
+   -122
+  ],
+  "target": [
+   -78,
+   20,
+   -75
+  ],
+  "fov": 40
+ },
+ "shadow-ne": {
+  "position": [
+   210,
+   70,
+   170
+  ],
+  "target": [
+   40,
+   8,
+   10
+  ],
+  "fov": 38
+ },
+ "seat-west": {
+  "cmd": "window.__iacovone.seek('seats', {sector:'west', view:'preview'})"
+ },
+ "seat-east": {
+  "cmd": "window.__iacovone.seek('seats', {sector:'east', view:'preview'})"
+ },
+ "night-hero": {
+  "hero": true,
+  "tod": 1
+ },
+ "night-corner": {
+  "position": [
+   -120,
+   30,
+   -122
+  ],
+  "target": [
+   -78,
+   20,
+   -75
+  ],
+  "fov": 40,
+  "tod": 1
+ },
+ "night-d30": {
+  "position": [
+   -20,
+   13,
+   -104
+  ],
+  "target": [
+   -10,
+   17,
+   -74
+  ],
+  "fov": 40,
+  "tod": 1
+ },
+ "ground-mid": {
+  "position": [
+   -230,
+   40,
+   -300
+  ],
+  "target": [
+   -110,
+   0,
+   -170
+  ],
+  "fov": 40
+ },
+ "ground-near": {
+  "position": [
+   -150,
+   5,
+   -190
+  ],
+  "target": [
+   -110,
+   0,
+   -150
+  ],
+  "fov": 45
+ },
+ "facade-near": {
+  "position": [
+   -45,
+   22,
+   -112
+  ],
+  "target": [
+   -30,
+   19,
+   -74
+  ],
+  "fov": 40
+ },
+ "night-d5": {
+  "position": [
+   -20,
+   17,
+   -79.5
+  ],
+  "target": [
+   -14,
+   18.5,
+   -74.3
+  ],
+  "fov": 40,
+  "tod": 1
+ },
+ "night-roof30": {
+  "position": [
+   -30,
+   62,
+   -118
+  ],
+  "target": [
+   -25,
+   28,
+   -60
+  ],
+  "fov": 36,
+  "tod": 1
+ }
+}

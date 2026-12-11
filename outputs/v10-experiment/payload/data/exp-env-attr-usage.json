@@ -1,0 +1,5378 @@
+{
+ "agg": {
+  "uv_total": 1321193,
+  "uv_unused": 0,
+  "tan_total": 176851,
+  "tan_unused": 0,
+  "tan_roof": 11005,
+  "col_total": 235805,
+  "col_flat": 462,
+  "col_lowvar": 0
+ },
+ "rows": [
+  {
+   "mesh": "ARCH_lower_rake",
+   "prim": 0,
+   "material": "M_Concrete.004",
+   "verts": 1732,
+   "uvBytes": 9035,
+   "tanBytes": 1207,
+   "colBytes": 3895,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 193.5,
+     "sd": 76.35
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 193.5,
+     "sd": 76.35
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 193.5,
+     "sd": 76.35
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "ARCH_upper_rake",
+   "prim": 0,
+   "material": "M_DarkSteel.004",
+   "verts": 1012,
+   "colBytes": 970,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 216.3,
+     "sd": 78.56
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 216.3,
+     "sd": 78.56
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 216.3,
+     "sd": 78.56
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "ARCH_mid_concourse",
+   "prim": 0,
+   "material": "M_AisleIvory.004",
+   "verts": 432,
+   "colBytes": 1015,
+   "color": [
+    {
+     "min": 56,
+     "max": 253,
+     "mean": 137.8,
+     "sd": 81.93
+    },
+    {
+     "min": 56,
+     "max": 253,
+     "mean": 137.8,
+     "sd": 81.93
+    },
+    {
+     "min": 56,
+     "max": 253,
+     "mean": 137.8,
+     "sd": 81.93
+    }
+   ],
+   "colSpread": 197
+  },
+  {
+   "mesh": "ARCH_pitch_parapet",
+   "prim": 0,
+   "material": "V7_pitch_band",
+   "verts": 208
+  },
+  {
+   "mesh": "ENV_asphalt_forecourt",
+   "prim": 0,
+   "material": "M_Asphalt.001",
+   "verts": 490,
+   "uvBytes": 2860,
+   "tanBytes": 531
+  },
+  {
+   "mesh": "ARCH_concourse_guard",
+   "prim": 0,
+   "material": "M_SatinSilver.004",
+   "verts": 392,
+   "uvBytes": 1480,
+   "colBytes": 61,
+   "color": [
+    {
+     "min": 56,
+     "max": 56,
+     "mean": 56,
+     "sd": 0
+    },
+    {
+     "min": 56,
+     "max": 56,
+     "mean": 56,
+     "sd": 0
+    },
+    {
+     "min": 56,
+     "max": 56,
+     "mean": 56,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "ROOF_inner_edge",
+   "prim": 0,
+   "material": "M_SatinSilver.004",
+   "verts": 208,
+   "uvBytes": 979
+  },
+  {
+   "mesh": "ROOF_V10_membrane",
+   "prim": 0,
+   "material": "V51_Roof_metal",
+   "verts": 6144
+  },
+  {
+   "mesh": "FACADE_dark_glazing",
+   "prim": 0,
+   "material": "M_DarkSteel.004",
+   "verts": 456,
+   "colBytes": 65,
+   "color": [
+    {
+     "min": 56,
+     "max": 56,
+     "mean": 56,
+     "sd": 0
+    },
+    {
+     "min": 56,
+     "max": 56,
+     "mean": 56,
+     "sd": 0
+    },
+    {
+     "min": 56,
+     "max": 56,
+     "mean": 56,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "FACADE_glass_reveal",
+   "prim": 0,
+   "material": "M_SmokedGlazing.001",
+   "verts": 456,
+   "colBytes": 1199,
+   "color": [
+    {
+     "min": 56,
+     "max": 227,
+     "mean": 139.3,
+     "sd": 83.39
+    },
+    {
+     "min": 56,
+     "max": 227,
+     "mean": 139.3,
+     "sd": 83.39
+    },
+    {
+     "min": 56,
+     "max": 227,
+     "mean": 139.3,
+     "sd": 83.39
+    }
+   ],
+   "colSpread": 171
+  },
+  {
+   "mesh": "FACADE_V10_skin",
+   "prim": 0,
+   "material": "V51_Roof_metal",
+   "verts": 22301,
+   "uvBytes": 99830,
+   "tanBytes": 11005,
+   "tanUnused": "viewer-overrides"
+  },
+  {
+   "mesh": "SIGN_screen_body",
+   "prim": 0,
+   "material": "M_GenericSignage.001",
+   "verts": 24
+  },
+  {
+   "mesh": "SIGN_screen_face",
+   "prim": 0,
+   "material": "M_DarkSteel.004",
+   "verts": 24
+  },
+  {
+   "mesh": "TRUSS_V51_spatial",
+   "prim": 0,
+   "material": "V51_Truss_steel",
+   "verts": 8352,
+   "uvBytes": 48125,
+   "tanBytes": 10408
+  },
+  {
+   "mesh": "Lower_ROW_00",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_00",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_00",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_00",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_01",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_01",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_01",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_01",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_02",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_02",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_02",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_02",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_03",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_03",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_03",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_03",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_04",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_04",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_04",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_04",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_05",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_05",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_05",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_05",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_06",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_06",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_06",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_06",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_07",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_07",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_07",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_07",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_08",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_08",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_08",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_08",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_09",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_09",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_09",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_09",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_10",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_10",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_10",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_10",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_11",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_11",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_11",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_11",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_12",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_12",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_12",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_12",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_13",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_13",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_13",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_13",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_14",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_14",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_14",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_14",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_15",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Lower_ROW_15",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Lower_ROW_15",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_15",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Lower_ROW_16",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Lower_ROW_16",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Lower_ROW_16",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Lower_ROW_16",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_00",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_00",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_00",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_00",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_01",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_01",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_01",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_01",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_02",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_02",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_02",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_02",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_03",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_03",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_03",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_03",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_04",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Upper_ROW_04",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Upper_ROW_04",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_04",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_05",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Upper_ROW_05",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Upper_ROW_05",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_05",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_06",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Upper_ROW_06",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Upper_ROW_06",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_06",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_07",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 76
+  },
+  {
+   "mesh": "Upper_ROW_07",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 28
+  },
+  {
+   "mesh": "Upper_ROW_07",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_07",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_08",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_08",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_08",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_08",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_09",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_09",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_09",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_09",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_10",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_10",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_10",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_10",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "Upper_ROW_11",
+   "prim": 0,
+   "material": "M_SeatRosso.004",
+   "verts": 80
+  },
+  {
+   "mesh": "Upper_ROW_11",
+   "prim": 1,
+   "material": "M_SeatBordeaux.004",
+   "verts": 24
+  },
+  {
+   "mesh": "Upper_ROW_11",
+   "prim": 2,
+   "material": "M_SeatBlu.004",
+   "verts": 88
+  },
+  {
+   "mesh": "Upper_ROW_11",
+   "prim": 3,
+   "material": "M_AisleIvory.004",
+   "verts": 16
+  },
+  {
+   "mesh": "PITCH_base",
+   "prim": 0,
+   "material": "V7_pitch",
+   "verts": 24,
+   "uvBytes": 99
+  },
+  {
+   "mesh": "GOAL_crossbar_1",
+   "prim": 0,
+   "material": "M_FieldLine.004",
+   "verts": 36
+  },
+  {
+   "mesh": "GOAL_post_1_3.66",
+   "prim": 0,
+   "material": "M_FieldLine.004",
+   "verts": 36
+  },
+  {
+   "mesh": "PITCH_bench_base_0",
+   "prim": 0,
+   "material": "M_Concrete.004",
+   "verts": 24,
+   "uvBytes": 144,
+   "tanBytes": 55
+  },
+  {
+   "mesh": "PITCH_bench_glazing_1",
+   "prim": 0,
+   "material": "M_SmokedGlazing.001",
+   "verts": 24
+  },
+  {
+   "mesh": "PITCH_bench_base_1",
+   "prim": 0,
+   "material": "M_Concrete.004",
+   "verts": 24,
+   "uvBytes": 151,
+   "tanBytes": 55
+  },
+  {
+   "mesh": "GOAL_net_vertical_1_06",
+   "prim": 0,
+   "material": "M_GoalNet.001",
+   "verts": 24
+  },
+  {
+   "mesh": "GOAL_net_horizontal_1_03",
+   "prim": 0,
+   "material": "M_GoalNet.001",
+   "verts": 24
+  },
+  {
+   "mesh": "LIGHT_facade_strip_00",
+   "prim": 0,
+   "material": "M_FacadeAccentRed.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 188.1,
+     "sd": 39.94
+    },
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 188.1,
+     "sd": 39.94
+    },
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 188.1,
+     "sd": 39.94
+    }
+   ],
+   "colSpread": 119
+  },
+  {
+   "mesh": "LIGHT_facade_strip_01",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 147,
+     "max": 254,
+     "mean": 189.9,
+     "sd": 33.39
+    },
+    {
+     "min": 147,
+     "max": 254,
+     "mean": 189.9,
+     "sd": 33.39
+    },
+    {
+     "min": 147,
+     "max": 254,
+     "mean": 189.9,
+     "sd": 33.39
+    }
+   ],
+   "colSpread": 107
+  },
+  {
+   "mesh": "LIGHT_facade_strip_02",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 187.3,
+     "sd": 40.79
+    },
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 187.3,
+     "sd": 40.79
+    },
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 187.3,
+     "sd": 40.79
+    }
+   ],
+   "colSpread": 119
+  },
+  {
+   "mesh": "LIGHT_facade_strip_03",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 146,
+     "max": 254,
+     "mean": 192.8,
+     "sd": 33.09
+    },
+    {
+     "min": 146,
+     "max": 254,
+     "mean": 192.8,
+     "sd": 33.09
+    },
+    {
+     "min": 146,
+     "max": 254,
+     "mean": 192.8,
+     "sd": 33.09
+    }
+   ],
+   "colSpread": 108
+  },
+  {
+   "mesh": "LIGHT_facade_strip_04",
+   "prim": 0,
+   "material": "M_FacadeAccentRed.004",
+   "verts": 24,
+   "colBytes": 118,
+   "color": [
+    {
+     "min": 139,
+     "max": 251,
+     "mean": 191.5,
+     "sd": 37.59
+    },
+    {
+     "min": 139,
+     "max": 251,
+     "mean": 191.5,
+     "sd": 37.59
+    },
+    {
+     "min": 139,
+     "max": 251,
+     "mean": 191.5,
+     "sd": 37.59
+    }
+   ],
+   "colSpread": 112
+  },
+  {
+   "mesh": "LIGHT_facade_strip_05",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 118,
+   "color": [
+    {
+     "min": 139,
+     "max": 250,
+     "mean": 190.4,
+     "sd": 36.87
+    },
+    {
+     "min": 139,
+     "max": 250,
+     "mean": 190.4,
+     "sd": 36.87
+    },
+    {
+     "min": 139,
+     "max": 250,
+     "mean": 190.4,
+     "sd": 36.87
+    }
+   ],
+   "colSpread": 111
+  },
+  {
+   "mesh": "LIGHT_facade_strip_06",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 144,
+     "max": 254,
+     "mean": 193.8,
+     "sd": 33.34
+    },
+    {
+     "min": 144,
+     "max": 254,
+     "mean": 193.8,
+     "sd": 33.34
+    },
+    {
+     "min": 144,
+     "max": 254,
+     "mean": 193.8,
+     "sd": 33.34
+    }
+   ],
+   "colSpread": 110
+  },
+  {
+   "mesh": "LIGHT_facade_strip_07",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 124,
+     "max": 247,
+     "mean": 186.8,
+     "sd": 40.83
+    },
+    {
+     "min": 124,
+     "max": 247,
+     "mean": 186.8,
+     "sd": 40.83
+    },
+    {
+     "min": 124,
+     "max": 247,
+     "mean": 186.8,
+     "sd": 40.83
+    }
+   ],
+   "colSpread": 123
+  },
+  {
+   "mesh": "LIGHT_facade_strip_08",
+   "prim": 0,
+   "material": "M_FacadeAccentRed.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 146,
+     "max": 255,
+     "mean": 191.5,
+     "sd": 33.46
+    },
+    {
+     "min": 146,
+     "max": 255,
+     "mean": 191.5,
+     "sd": 33.46
+    },
+    {
+     "min": 146,
+     "max": 255,
+     "mean": 191.5,
+     "sd": 33.46
+    }
+   ],
+   "colSpread": 109
+  },
+  {
+   "mesh": "LIGHT_facade_strip_09",
+   "prim": 0,
+   "material": "M_FacadeAccentBlue.004",
+   "verts": 24,
+   "colBytes": 121,
+   "color": [
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 188.6,
+     "sd": 40.47
+    },
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 188.6,
+     "sd": 40.47
+    },
+    {
+     "min": 128,
+     "max": 247,
+     "mean": 188.6,
+     "sd": 40.47
+    }
+   ],
+   "colSpread": 119
+  },
+  {
+   "mesh": "URB_campoB_turf",
+   "prim": 0,
+   "material": "URB_field",
+   "verts": 4,
+   "uvBytes": 88,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_campoB_mark_0",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_mark_1",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_mark_2",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_mark_3",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_mark_4",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_area_-1_0",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_area_-1_1",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_area_-1_2",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_area_1_0",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_area_1_1",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_area_1_2",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_0",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_1",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_2",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_3",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_4",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_5",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_6",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_7",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_8",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_9",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_10",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_11",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_12",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_13",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_14",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_15",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_16",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_17",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_18",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_19",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_20",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_21",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_22",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_23",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_24",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_25",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_26",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_27",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_28",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_29",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_30",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_circle_31",
+   "prim": 0,
+   "material": "URB_fieldline",
+   "verts": 4
+  },
+  {
+   "mesh": "URB_campoB_fence_0_0",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_1",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_2",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_3",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_4",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_5",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_6",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_7",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_8",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_9",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_10",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_11",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_12",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_13",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_14",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_0_15",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_0",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_1",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_2",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_3",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_4",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_5",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_6",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_7",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_8",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_1_9",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_0",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_1",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_2",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_3",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_4",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_5",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_6",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_7",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_8",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_9",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_10",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_11",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_12",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_13",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_14",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_2_15",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_0",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_1",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_2",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_3",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_4",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_5",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_6",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_7",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_8",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_campoB_fence_3_9",
+   "prim": 0,
+   "material": "URB_rail",
+   "verts": 24
+  },
+  {
+   "mesh": "URB_ground_asphalt",
+   "prim": 0,
+   "material": "URB_asphalt",
+   "verts": 9555,
+   "uvBytes": 52975,
+   "tanBytes": 7807
+  },
+  {
+   "mesh": "URB_ground_markings",
+   "prim": 0,
+   "material": "URB_marking",
+   "verts": 596
+  },
+  {
+   "mesh": "URB_ground_walk",
+   "prim": 0,
+   "material": "URB_walk",
+   "verts": 15855,
+   "uvBytes": 86609,
+   "tanBytes": 14077
+  },
+  {
+   "mesh": "URB_ground_kerb",
+   "prim": 0,
+   "material": "URB_curb",
+   "verts": 9951
+  },
+  {
+   "mesh": "URB_ground_footways",
+   "prim": 0,
+   "material": "URB_walk",
+   "verts": 2964,
+   "uvBytes": 15390,
+   "tanBytes": 2345
+  },
+  {
+   "mesh": "URB_parking_212459977",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 11,
+   "uvBytes": 125,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_529080673",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_618979573",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_618979574",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 88,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_618991757",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 9,
+   "uvBytes": 114,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_618991933",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_618991934",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_618991936",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619504135",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 19,
+   "uvBytes": 179,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619507025",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 6,
+   "uvBytes": 96,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619555514",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 5,
+   "uvBytes": 89,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619556462",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619556463",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 83,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619557927",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 12,
+   "uvBytes": 134,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619557929",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 87,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619557933",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 88,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_619561042",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 4,
+   "uvBytes": 87,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_1336507222",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 9,
+   "uvBytes": 116,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_1349535718",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 5,
+   "uvBytes": 93,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_parking_1349535723",
+   "prim": 0,
+   "material": "URB_parking",
+   "verts": 5,
+   "uvBytes": 94,
+   "tanBytes": 37
+  },
+  {
+   "mesh": "URB_terrain",
+   "prim": 0,
+   "material": "URB_ground",
+   "verts": 9025,
+   "uvBytes": 15752,
+   "tanBytes": 601,
+   "colBytes": 20344,
+   "color": [
+    {
+     "min": 114,
+     "max": 255,
+     "mean": 231.4,
+     "sd": 21.28
+    },
+    {
+     "min": 120,
+     "max": 255,
+     "mean": 228.1,
+     "sd": 19.17
+    },
+    {
+     "min": 96,
+     "max": 214,
+     "mean": 194.5,
+     "sd": 19.9
+    }
+   ],
+   "colSpread": 141
+  },
+  {
+   "mesh": "BASE_V51_recesses",
+   "prim": 0,
+   "material": "V51_Recess",
+   "verts": 1024,
+   "colBytes": 2593,
+   "color": [
+    {
+     "min": 56,
+     "max": 112,
+     "mean": 66,
+     "sd": 15.58
+    },
+    {
+     "min": 56,
+     "max": 112,
+     "mean": 66,
+     "sd": 15.58
+    },
+    {
+     "min": 56,
+     "max": 112,
+     "mean": 66,
+     "sd": 15.58
+    }
+   ],
+   "colSpread": 56
+  },
+  {
+   "mesh": "URB_building_397709985",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 60,
+   "uvBytes": 328,
+   "tanBytes": 91
+  },
+  {
+   "mesh": "URB_building_397709985",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 12,
+   "uvBytes": 133
+  },
+  {
+   "mesh": "URB_building_397709985",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 480
+  },
+  {
+   "mesh": "URB_building_397710130",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 80,
+   "uvBytes": 432,
+   "tanBytes": 107
+  },
+  {
+   "mesh": "URB_building_397710130",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 16,
+   "uvBytes": 137
+  },
+  {
+   "mesh": "URB_building_397710130",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 864
+  },
+  {
+   "mesh": "URB_building_397710161",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 80,
+   "uvBytes": 402,
+   "tanBytes": 100
+  },
+  {
+   "mesh": "URB_building_397710161",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 16,
+   "uvBytes": 133
+  },
+  {
+   "mesh": "URB_building_397710161",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1296
+  },
+  {
+   "mesh": "URB_building_397710289",
+   "prim": 0,
+   "material": "URB_peach",
+   "verts": 110,
+   "uvBytes": 594,
+   "tanBytes": 126
+  },
+  {
+   "mesh": "URB_building_397710289",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 22,
+   "uvBytes": 193
+  },
+  {
+   "mesh": "URB_building_397710289",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 480
+  },
+  {
+   "mesh": "URB_building_397710401",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 140,
+   "uvBytes": 706,
+   "tanBytes": 167
+  },
+  {
+   "mesh": "URB_building_397710401",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 28,
+   "uvBytes": 234
+  },
+  {
+   "mesh": "URB_building_397710401",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 384
+  },
+  {
+   "mesh": "URB_building_397710452",
+   "prim": 0,
+   "material": "URB_pearl",
+   "verts": 175,
+   "uvBytes": 908,
+   "tanBytes": 176
+  },
+  {
+   "mesh": "URB_building_397710452",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 35,
+   "uvBytes": 274
+  },
+  {
+   "mesh": "URB_building_397710452",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 864
+  },
+  {
+   "mesh": "URB_building_397710600",
+   "prim": 0,
+   "material": "URB_cream",
+   "verts": 20,
+   "uvBytes": 160,
+   "tanBytes": 64
+  },
+  {
+   "mesh": "URB_building_397710600",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 87
+  },
+  {
+   "mesh": "URB_building_397710600",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1080
+  },
+  {
+   "mesh": "URB_building_397710724",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 20,
+   "uvBytes": 172,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397710724",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 4,
+   "uvBytes": 87
+  },
+  {
+   "mesh": "URB_building_397710724",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 888
+  },
+  {
+   "mesh": "URB_building_397710995",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 20,
+   "uvBytes": 164,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397710995",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397710995",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 384
+  },
+  {
+   "mesh": "URB_building_397711600",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 20,
+   "uvBytes": 171,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711600",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397711600",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 360
+  },
+  {
+   "mesh": "URB_building_397711637",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 20,
+   "uvBytes": 164,
+   "tanBytes": 64
+  },
+  {
+   "mesh": "URB_building_397711637",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 92
+  },
+  {
+   "mesh": "URB_building_397711637",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 480
+  },
+  {
+   "mesh": "URB_building_397711721",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 220,
+   "uvBytes": 1064,
+   "tanBytes": 188
+  },
+  {
+   "mesh": "URB_building_397711721",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 44,
+   "uvBytes": 289
+  },
+  {
+   "mesh": "URB_building_397711721",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 144
+  },
+  {
+   "mesh": "URB_building_397712292",
+   "prim": 0,
+   "material": "URB_cream",
+   "verts": 40,
+   "uvBytes": 242,
+   "tanBytes": 75
+  },
+  {
+   "mesh": "URB_building_397712292",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 8,
+   "uvBytes": 111
+  },
+  {
+   "mesh": "URB_building_397712292",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 4464
+  },
+  {
+   "mesh": "URB_building_397712292",
+   "prim": 3,
+   "material": "URB_white",
+   "verts": 3552,
+   "uvBytes": 15861,
+   "tanBytes": 1441
+  },
+  {
+   "mesh": "URB_building_397712292",
+   "prim": 4,
+   "material": "URB_rail",
+   "verts": 3552
+  },
+  {
+   "mesh": "URB_pilot_397710526_LOD0",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 3669,
+   "uvBytes": 20356,
+   "colBytes": 8246,
+   "color": [
+    {
+     "min": 125,
+     "max": 237,
+     "mean": 215.5,
+     "sd": 27.99
+    },
+    {
+     "min": 119,
+     "max": 227,
+     "mean": 206.3,
+     "sd": 26.81
+    },
+    {
+     "min": 107,
+     "max": 204,
+     "mean": 185.4,
+     "sd": 24.07
+    }
+   ],
+   "colSpread": 112
+  },
+  {
+   "mesh": "URB_pilot_397710526_LOD0",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 11993,
+   "uvBytes": 64894,
+   "colBytes": 23567,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 240.9,
+     "sd": 16.14
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 240.9,
+     "sd": 16.14
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 240.9,
+     "sd": 16.14
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_pilot_397710526_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 1497,
+   "uvBytes": 7482,
+   "colBytes": 3702,
+   "color": [
+    {
+     "min": 158,
+     "max": 237,
+     "mean": 216.1,
+     "sd": 24.2
+    },
+    {
+     "min": 151,
+     "max": 227,
+     "mean": 206.9,
+     "sd": 23.19
+    },
+    {
+     "min": 136,
+     "max": 204,
+     "mean": 185.9,
+     "sd": 20.82
+    }
+   ],
+   "colSpread": 79
+  },
+  {
+   "mesh": "URB_pilot_397710526_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 1468,
+   "uvBytes": 7963,
+   "colBytes": 3902,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 232.5,
+     "sd": 26.4
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 232.5,
+     "sd": 26.4
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 232.5,
+     "sd": 26.4
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_pilot_397710526_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 56,
+   "uvBytes": 389,
+   "colBytes": 37,
+   "color": [
+    {
+     "min": 194,
+     "max": 194,
+     "mean": 194,
+     "sd": 0
+    },
+    {
+     "min": 186,
+     "max": 186,
+     "mean": 186,
+     "sd": 0
+    },
+    {
+     "min": 167,
+     "max": 167,
+     "mean": 167,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397710526_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 406,
+   "colBytes": 110,
+   "color": [
+    {
+     "min": 194,
+     "max": 237,
+     "mean": 228.4,
+     "sd": 17.2
+    },
+    {
+     "min": 186,
+     "max": 227,
+     "mean": 218.8,
+     "sd": 16.4
+    },
+    {
+     "min": 167,
+     "max": 204,
+     "mean": 196.6,
+     "sd": 14.8
+    }
+   ],
+   "colSpread": 43
+  },
+  {
+   "mesh": "URB_pilot_397711233_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 1563,
+   "uvBytes": 7659,
+   "colBytes": 3360,
+   "color": [
+    {
+     "min": 156,
+     "max": 235,
+     "mean": 220.7,
+     "sd": 19.27
+    },
+    {
+     "min": 139,
+     "max": 209,
+     "mean": 196.7,
+     "sd": 17.17
+    },
+    {
+     "min": 109,
+     "max": 163,
+     "mean": 153.5,
+     "sd": 13.39
+    }
+   ],
+   "colSpread": 79
+  },
+  {
+   "mesh": "URB_pilot_397711233_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 1716,
+   "uvBytes": 9469,
+   "colBytes": 4419,
+   "color": [
+    {
+     "min": 98,
+     "max": 255,
+     "mean": 240.1,
+     "sd": 21.9
+    },
+    {
+     "min": 98,
+     "max": 255,
+     "mean": 240.1,
+     "sd": 21.9
+    },
+    {
+     "min": 98,
+     "max": 255,
+     "mean": 240.1,
+     "sd": 21.9
+    }
+   ],
+   "colSpread": 157
+  },
+  {
+   "mesh": "URB_pilot_397711233_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 72,
+   "uvBytes": 504,
+   "colBytes": 41,
+   "color": [
+    {
+     "min": 192,
+     "max": 192,
+     "mean": 192,
+     "sd": 0
+    },
+    {
+     "min": 171,
+     "max": 171,
+     "mean": 171,
+     "sd": 0
+    },
+    {
+     "min": 134,
+     "max": 134,
+     "mean": 134,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397711233_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 406,
+   "colBytes": 110,
+   "color": [
+    {
+     "min": 192,
+     "max": 235,
+     "mean": 226.4,
+     "sd": 17.2
+    },
+    {
+     "min": 171,
+     "max": 209,
+     "mean": 201.4,
+     "sd": 15.2
+    },
+    {
+     "min": 134,
+     "max": 163,
+     "mean": 157.2,
+     "sd": 11.6
+    }
+   ],
+   "colSpread": 43
+  },
+  {
+   "mesh": "URB_pilot_397709786_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 3239,
+   "uvBytes": 16020,
+   "colBytes": 7211,
+   "color": [
+    {
+     "min": 158,
+     "max": 237,
+     "mean": 222.1,
+     "sd": 20.09
+    },
+    {
+     "min": 151,
+     "max": 227,
+     "mean": 212.6,
+     "sd": 19.23
+    },
+    {
+     "min": 136,
+     "max": 204,
+     "mean": 191.1,
+     "sd": 17.28
+    }
+   ],
+   "colSpread": 79
+  },
+  {
+   "mesh": "URB_pilot_397709786_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 3082,
+   "uvBytes": 16695,
+   "colBytes": 6505,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 239.9,
+     "sd": 21.74
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 239.9,
+     "sd": 21.74
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 239.9,
+     "sd": 21.74
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_pilot_397709786_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 200,
+   "uvBytes": 1311,
+   "colBytes": 49,
+   "color": [
+    {
+     "min": 194,
+     "max": 194,
+     "mean": 194,
+     "sd": 0
+    },
+    {
+     "min": 186,
+     "max": 186,
+     "mean": 186,
+     "sd": 0
+    },
+    {
+     "min": 167,
+     "max": 167,
+     "mean": 167,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397709786_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 200,
+   "uvBytes": 974,
+   "colBytes": 226,
+   "color": [
+    {
+     "min": 194,
+     "max": 237,
+     "mean": 228.4,
+     "sd": 17.2
+    },
+    {
+     "min": 186,
+     "max": 227,
+     "mean": 218.8,
+     "sd": 16.4
+    },
+    {
+     "min": 167,
+     "max": 204,
+     "mean": 196.6,
+     "sd": 14.8
+    }
+   ],
+   "colSpread": 43
+  },
+  {
+   "mesh": "URB_pilot_397712252_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 3345,
+   "uvBytes": 16376,
+   "colBytes": 7368,
+   "color": [
+    {
+     "min": 158,
+     "max": 237,
+     "mean": 224.1,
+     "sd": 18.69
+    },
+    {
+     "min": 151,
+     "max": 227,
+     "mean": 214.5,
+     "sd": 17.89
+    },
+    {
+     "min": 136,
+     "max": 204,
+     "mean": 192.7,
+     "sd": 16.08
+    }
+   ],
+   "colSpread": 79
+  },
+  {
+   "mesh": "URB_pilot_397712252_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 3488,
+   "uvBytes": 19239,
+   "colBytes": 8671,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 241.2,
+     "sd": 20.99
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 241.2,
+     "sd": 20.99
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 241.2,
+     "sd": 20.99
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_pilot_397712252_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 160,
+   "uvBytes": 1029,
+   "colBytes": 45,
+   "color": [
+    {
+     "min": 194,
+     "max": 194,
+     "mean": 194,
+     "sd": 0
+    },
+    {
+     "min": 186,
+     "max": 186,
+     "mean": 186,
+     "sd": 0
+    },
+    {
+     "min": 167,
+     "max": 167,
+     "mean": 167,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397712252_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 160,
+   "uvBytes": 774,
+   "colBytes": 186,
+   "color": [
+    {
+     "min": 194,
+     "max": 237,
+     "mean": 228.4,
+     "sd": 17.2
+    },
+    {
+     "min": 186,
+     "max": 227,
+     "mean": 218.8,
+     "sd": 16.4
+    },
+    {
+     "min": 167,
+     "max": 204,
+     "mean": 196.6,
+     "sd": 14.8
+    }
+   ],
+   "colSpread": 43
+  },
+  {
+   "mesh": "URB_pilot_397711532_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 1895,
+   "uvBytes": 9581,
+   "colBytes": 4303,
+   "color": [
+    {
+     "min": 158,
+     "max": 237,
+     "mean": 224.4,
+     "sd": 18.33
+    },
+    {
+     "min": 151,
+     "max": 227,
+     "mean": 214.7,
+     "sd": 17.54
+    },
+    {
+     "min": 136,
+     "max": 204,
+     "mean": 193,
+     "sd": 15.79
+    }
+   ],
+   "colSpread": 79
+  },
+  {
+   "mesh": "URB_pilot_397711532_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 2068,
+   "uvBytes": 11421,
+   "colBytes": 4992,
+   "color": [
+    {
+     "min": 98,
+     "max": 255,
+     "mean": 241.5,
+     "sd": 20.36
+    },
+    {
+     "min": 98,
+     "max": 255,
+     "mean": 241.5,
+     "sd": 20.36
+    },
+    {
+     "min": 98,
+     "max": 255,
+     "mean": 241.5,
+     "sd": 20.36
+    }
+   ],
+   "colSpread": 157
+  },
+  {
+   "mesh": "URB_pilot_397711532_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 80,
+   "uvBytes": 543,
+   "colBytes": 41,
+   "color": [
+    {
+     "min": 194,
+     "max": 194,
+     "mean": 194,
+     "sd": 0
+    },
+    {
+     "min": 186,
+     "max": 186,
+     "mean": 186,
+     "sd": 0
+    },
+    {
+     "min": 167,
+     "max": 167,
+     "mean": 167,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397711532_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 406,
+   "colBytes": 110,
+   "color": [
+    {
+     "min": 194,
+     "max": 237,
+     "mean": 228.4,
+     "sd": 17.2
+    },
+    {
+     "min": 186,
+     "max": 227,
+     "mean": 218.8,
+     "sd": 16.4
+    },
+    {
+     "min": 167,
+     "max": 204,
+     "mean": 196.6,
+     "sd": 14.8
+    }
+   ],
+   "colSpread": 43
+  },
+  {
+   "mesh": "URB_pilot_397710706_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 1710,
+   "uvBytes": 8683,
+   "colBytes": 4047,
+   "color": [
+    {
+     "min": 149,
+     "max": 224,
+     "mean": 205.4,
+     "sd": 22.17
+    },
+    {
+     "min": 119,
+     "max": 178,
+     "mean": 163.4,
+     "sd": 17.61
+    },
+    {
+     "min": 95,
+     "max": 143,
+     "mean": 130.7,
+     "sd": 14.13
+    }
+   ],
+   "colSpread": 75
+  },
+  {
+   "mesh": "URB_pilot_397710706_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 1828,
+   "uvBytes": 10133,
+   "colBytes": 4970,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 233,
+     "sd": 26.28
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 233,
+     "sd": 26.28
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 233,
+     "sd": 26.28
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_pilot_397710706_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 56,
+   "uvBytes": 406,
+   "colBytes": 37,
+   "color": [
+    {
+     "min": 184,
+     "max": 184,
+     "mean": 184,
+     "sd": 0
+    },
+    {
+     "min": 146,
+     "max": 146,
+     "mean": 146,
+     "sd": 0
+    },
+    {
+     "min": 117,
+     "max": 117,
+     "mean": 117,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397710706_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 406,
+   "colBytes": 110,
+   "color": [
+    {
+     "min": 184,
+     "max": 224,
+     "mean": 216,
+     "sd": 16
+    },
+    {
+     "min": 146,
+     "max": 179,
+     "mean": 172.4,
+     "sd": 13.2
+    },
+    {
+     "min": 117,
+     "max": 143,
+     "mean": 137.8,
+     "sd": 10.4
+    }
+   ],
+   "colSpread": 40
+  },
+  {
+   "mesh": "URB_pilot_397711550_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 4225,
+   "uvBytes": 20247,
+   "colBytes": 9697,
+   "color": [
+    {
+     "min": 158,
+     "max": 237,
+     "mean": 224.5,
+     "sd": 17.58
+    },
+    {
+     "min": 151,
+     "max": 227,
+     "mean": 214.9,
+     "sd": 16.83
+    },
+    {
+     "min": 136,
+     "max": 204,
+     "mean": 193.1,
+     "sd": 15.12
+    }
+   ],
+   "colSpread": 79
+  },
+  {
+   "mesh": "URB_pilot_397711550_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 5092,
+   "uvBytes": 28221,
+   "colBytes": 13043,
+   "color": [
+    {
+     "min": 97,
+     "max": 255,
+     "mean": 241.6,
+     "sd": 19.34
+    },
+    {
+     "min": 97,
+     "max": 255,
+     "mean": 241.6,
+     "sd": 19.34
+    },
+    {
+     "min": 97,
+     "max": 255,
+     "mean": 241.6,
+     "sd": 19.34
+    }
+   ],
+   "colSpread": 158
+  },
+  {
+   "mesh": "URB_pilot_397711550_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 80,
+   "uvBytes": 535,
+   "colBytes": 41,
+   "color": [
+    {
+     "min": 194,
+     "max": 194,
+     "mean": 194,
+     "sd": 0
+    },
+    {
+     "min": 186,
+     "max": 186,
+     "mean": 186,
+     "sd": 0
+    },
+    {
+     "min": 167,
+     "max": 167,
+     "mean": 167,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397711550_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 406,
+   "colBytes": 110,
+   "color": [
+    {
+     "min": 194,
+     "max": 237,
+     "mean": 228.4,
+     "sd": 17.2
+    },
+    {
+     "min": 186,
+     "max": 227,
+     "mean": 218.8,
+     "sd": 16.4
+    },
+    {
+     "min": 167,
+     "max": 204,
+     "mean": 196.6,
+     "sd": 14.8
+    }
+   ],
+   "colSpread": 43
+  },
+  {
+   "mesh": "URB_pilot_397712202_LOD1",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 2475,
+   "uvBytes": 12349,
+   "colBytes": 5734,
+   "color": [
+    {
+     "min": 153,
+     "max": 229,
+     "mean": 215.5,
+     "sd": 18.56
+    },
+    {
+     "min": 146,
+     "max": 219,
+     "mean": 205.9,
+     "sd": 17.72
+    },
+    {
+     "min": 122,
+     "max": 184,
+     "mean": 172.4,
+     "sd": 14.84
+    }
+   ],
+   "colSpread": 76
+  },
+  {
+   "mesh": "URB_pilot_397712202_LOD1",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 2904,
+   "uvBytes": 15812,
+   "colBytes": 7444,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 239.5,
+     "sd": 22.48
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 239.5,
+     "sd": 22.48
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 239.5,
+     "sd": 22.48
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_pilot_397712202_LOD2",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 144,
+   "uvBytes": 926,
+   "colBytes": 45,
+   "color": [
+    {
+     "min": 188,
+     "max": 188,
+     "mean": 188,
+     "sd": 0
+    },
+    {
+     "min": 180,
+     "max": 180,
+     "mean": 180,
+     "sd": 0
+    },
+    {
+     "min": 151,
+     "max": 151,
+     "mean": 151,
+     "sd": 0
+    }
+   ],
+   "colSpread": 0,
+   "colorFlat": true
+  },
+  {
+   "mesh": "URB_pilot_397712202_LOD2",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 160,
+   "uvBytes": 774,
+   "colBytes": 186,
+   "color": [
+    {
+     "min": 188,
+     "max": 230,
+     "mean": 221.6,
+     "sd": 16.8
+    },
+    {
+     "min": 180,
+     "max": 219,
+     "mean": 211.2,
+     "sd": 15.6
+    },
+    {
+     "min": 151,
+     "max": 184,
+     "mean": 177.4,
+     "sd": 13.2
+    }
+   ],
+   "colSpread": 42
+  },
+  {
+   "mesh": "URB_building_397709778",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 44,
+   "uvBytes": 307,
+   "tanBytes": 60,
+   "colBytes": 165,
+   "color": [
+    {
+     "min": 107,
+     "max": 206,
+     "mean": 160.8,
+     "sd": 43.38
+    },
+    {
+     "min": 102,
+     "max": 197,
+     "mean": 153.6,
+     "sd": 41.47
+    },
+    {
+     "min": 85,
+     "max": 165,
+     "mean": 128.6,
+     "sd": 34.83
+    }
+   ],
+   "colSpread": 99
+  },
+  {
+   "mesh": "URB_building_397709778",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 100,
+   "uvBytes": 543,
+   "tanBytes": 105,
+   "colBytes": 335,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 195.6,
+     "sd": 53.24
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 195.6,
+     "sd": 53.24
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 195.6,
+     "sd": 53.24
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_building_397710598",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 34,
+   "uvBytes": 265,
+   "tanBytes": 59,
+   "colBytes": 149,
+   "color": [
+    {
+     "min": 105,
+     "max": 200,
+     "mean": 156.3,
+     "sd": 41.71
+    },
+    {
+     "min": 83,
+     "max": 159,
+     "mean": 124.3,
+     "sd": 33.19
+    },
+    {
+     "min": 67,
+     "max": 127,
+     "mean": 99.4,
+     "sd": 26.57
+    }
+   ],
+   "colSpread": 95
+  },
+  {
+   "mesh": "URB_building_397710598",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 95,
+   "colBytes": 242,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 197.4,
+     "sd": 50.5
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 197.4,
+     "sd": 50.5
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 197.4,
+     "sd": 50.5
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_building_397710619",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 36,
+   "uvBytes": 266,
+   "tanBytes": 58,
+   "colBytes": 139,
+   "color": [
+    {
+     "min": 113,
+     "max": 214,
+     "mean": 170.6,
+     "sd": 44.6
+    },
+    {
+     "min": 111,
+     "max": 209,
+     "mean": 166.8,
+     "sd": 43.52
+    },
+    {
+     "min": 105,
+     "max": 198,
+     "mean": 157.8,
+     "sd": 41.2
+    }
+   ],
+   "colSpread": 101
+  },
+  {
+   "mesh": "URB_building_397710619",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 94,
+   "colBytes": 230,
+   "color": [
+    {
+     "min": 97,
+     "max": 254,
+     "mean": 197.4,
+     "sd": 50.47
+    },
+    {
+     "min": 97,
+     "max": 254,
+     "mean": 197.4,
+     "sd": 50.47
+    },
+    {
+     "min": 97,
+     "max": 254,
+     "mean": 197.4,
+     "sd": 50.47
+    }
+   ],
+   "colSpread": 157
+  },
+  {
+   "mesh": "URB_building_397710658",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 35,
+   "uvBytes": 281,
+   "tanBytes": 58,
+   "colBytes": 152,
+   "color": [
+    {
+     "min": 107,
+     "max": 206,
+     "mean": 161.1,
+     "sd": 42.82
+    },
+    {
+     "min": 102,
+     "max": 197,
+     "mean": 153.9,
+     "sd": 40.93
+    },
+    {
+     "min": 85,
+     "max": 165,
+     "mean": 128.8,
+     "sd": 34.38
+    }
+   ],
+   "colSpread": 99
+  },
+  {
+   "mesh": "URB_building_397710658",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 440,
+   "tanBytes": 94,
+   "colBytes": 257,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 199.8,
+     "sd": 50.92
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 199.8,
+     "sd": 50.92
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 199.8,
+     "sd": 50.92
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_building_397710746",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 36,
+   "uvBytes": 282,
+   "tanBytes": 59,
+   "colBytes": 149,
+   "color": [
+    {
+     "min": 113,
+     "max": 217,
+     "mean": 172.7,
+     "sd": 45.77
+    },
+    {
+     "min": 111,
+     "max": 213,
+     "mean": 169.3,
+     "sd": 44.77
+    },
+    {
+     "min": 105,
+     "max": 201,
+     "mean": 160.1,
+     "sd": 42.33
+    }
+   ],
+   "colSpread": 104
+  },
+  {
+   "mesh": "URB_building_397710746",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 440,
+   "tanBytes": 95,
+   "colBytes": 254,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 200.1,
+     "sd": 51
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 200.1,
+     "sd": 51
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 200.1,
+     "sd": 51
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_building_397710783",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 36,
+   "uvBytes": 270,
+   "tanBytes": 58,
+   "colBytes": 157,
+   "color": [
+    {
+     "min": 107,
+     "max": 206,
+     "mean": 164.9,
+     "sd": 43.62
+    },
+    {
+     "min": 102,
+     "max": 197,
+     "mean": 157.6,
+     "sd": 41.76
+    },
+    {
+     "min": 86,
+     "max": 165,
+     "mean": 132.1,
+     "sd": 34.88
+    }
+   ],
+   "colSpread": 99
+  },
+  {
+   "mesh": "URB_building_397710783",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 94,
+   "colBytes": 257,
+   "color": [
+    {
+     "min": 95,
+     "max": 254,
+     "mean": 200.8,
+     "sd": 51
+    },
+    {
+     "min": 95,
+     "max": 254,
+     "mean": 200.8,
+     "sd": 51
+    },
+    {
+     "min": 95,
+     "max": 254,
+     "mean": 200.8,
+     "sd": 51
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_building_397710801",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 34,
+   "uvBytes": 281,
+   "tanBytes": 58,
+   "colBytes": 146,
+   "color": [
+    {
+     "min": 109,
+     "max": 213,
+     "mean": 166.4,
+     "sd": 44.5
+    },
+    {
+     "min": 97,
+     "max": 190,
+     "mean": 148.4,
+     "sd": 39.77
+    },
+    {
+     "min": 76,
+     "max": 148,
+     "mean": 115.8,
+     "sd": 31
+    }
+   ],
+   "colSpread": 104
+  },
+  {
+   "mesh": "URB_building_397710801",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 76,
+   "uvBytes": 425,
+   "tanBytes": 90,
+   "colBytes": 230,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 201.1,
+     "sd": 53.39
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 201.1,
+     "sd": 53.39
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 201.1,
+     "sd": 53.39
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_building_397710809",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 32,
+   "uvBytes": 237,
+   "tanBytes": 53,
+   "colBytes": 128,
+   "color": [
+    {
+     "min": 104,
+     "max": 202,
+     "mean": 160.2,
+     "sd": 41.35
+    },
+    {
+     "min": 83,
+     "max": 161,
+     "mean": 127.4,
+     "sd": 33.02
+    },
+    {
+     "min": 66,
+     "max": 128,
+     "mean": 101.9,
+     "sd": 26.27
+    }
+   ],
+   "colSpread": 98
+  },
+  {
+   "mesh": "URB_building_397710809",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 440,
+   "tanBytes": 91,
+   "colBytes": 269,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 200.1,
+     "sd": 50.9
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 200.1,
+     "sd": 50.9
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 200.1,
+     "sd": 50.9
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_building_397710827",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 35,
+   "uvBytes": 274,
+   "tanBytes": 59,
+   "colBytes": 145,
+   "color": [
+    {
+     "min": 107,
+     "max": 206,
+     "mean": 164.2,
+     "sd": 42.76
+    },
+    {
+     "min": 102,
+     "max": 197,
+     "mean": 156.9,
+     "sd": 40.83
+    },
+    {
+     "min": 86,
+     "max": 165,
+     "mean": 131.3,
+     "sd": 34.24
+    }
+   ],
+   "colSpread": 99
+  },
+  {
+   "mesh": "URB_building_397710827",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 95,
+   "colBytes": 233,
+   "color": [
+    {
+     "min": 95,
+     "max": 253,
+     "mean": 199.1,
+     "sd": 50.76
+    },
+    {
+     "min": 95,
+     "max": 253,
+     "mean": 199.1,
+     "sd": 50.76
+    },
+    {
+     "min": 95,
+     "max": 253,
+     "mean": 199.1,
+     "sd": 50.76
+    }
+   ],
+   "colSpread": 158
+  },
+  {
+   "mesh": "URB_building_397710836",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 33,
+   "uvBytes": 248,
+   "tanBytes": 54,
+   "colBytes": 146,
+   "color": [
+    {
+     "min": 111,
+     "max": 213,
+     "mean": 166.3,
+     "sd": 45.15
+    },
+    {
+     "min": 106,
+     "max": 204,
+     "mean": 159.2,
+     "sd": 43.19
+    },
+    {
+     "min": 95,
+     "max": 183,
+     "mean": 142.9,
+     "sd": 38.84
+    }
+   ],
+   "colSpread": 102
+  },
+  {
+   "mesh": "URB_building_397710836",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 94,
+   "colBytes": 236,
+   "color": [
+    {
+     "min": 99,
+     "max": 254,
+     "mean": 201.8,
+     "sd": 51.19
+    },
+    {
+     "min": 99,
+     "max": 254,
+     "mean": 201.8,
+     "sd": 51.19
+    },
+    {
+     "min": 99,
+     "max": 254,
+     "mean": 201.8,
+     "sd": 51.19
+    }
+   ],
+   "colSpread": 155
+  },
+  {
+   "mesh": "URB_building_397710948",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 33,
+   "uvBytes": 255,
+   "tanBytes": 59,
+   "colBytes": 148,
+   "color": [
+    {
+     "min": 107,
+     "max": 206,
+     "mean": 162.7,
+     "sd": 43.04
+    },
+    {
+     "min": 103,
+     "max": 197,
+     "mean": 155.6,
+     "sd": 41.1
+    },
+    {
+     "min": 86,
+     "max": 165,
+     "mean": 130.2,
+     "sd": 34.47
+    }
+   ],
+   "colSpread": 99
+  },
+  {
+   "mesh": "URB_building_397710948",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 440,
+   "tanBytes": 95,
+   "colBytes": 245,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 200.7,
+     "sd": 50.9
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 200.7,
+     "sd": 50.9
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 200.7,
+     "sd": 50.9
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_building_397711043",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 35,
+   "uvBytes": 276,
+   "tanBytes": 59,
+   "colBytes": 154,
+   "color": [
+    {
+     "min": 113,
+     "max": 220,
+     "mean": 171.6,
+     "sd": 46.32
+    },
+    {
+     "min": 111,
+     "max": 216,
+     "mean": 168.1,
+     "sd": 45.45
+    },
+    {
+     "min": 105,
+     "max": 204,
+     "mean": 159.1,
+     "sd": 42.94
+    }
+   ],
+   "colSpread": 107
+  },
+  {
+   "mesh": "URB_building_397711043",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 76,
+   "uvBytes": 418,
+   "tanBytes": 91,
+   "colBytes": 248,
+   "color": [
+    {
+     "min": 97,
+     "max": 255,
+     "mean": 203.1,
+     "sd": 53.14
+    },
+    {
+     "min": 97,
+     "max": 255,
+     "mean": 203.1,
+     "sd": 53.14
+    },
+    {
+     "min": 97,
+     "max": 255,
+     "mean": 203.1,
+     "sd": 53.14
+    }
+   ],
+   "colSpread": 158
+  },
+  {
+   "mesh": "URB_building_397711249",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 36,
+   "uvBytes": 281,
+   "tanBytes": 59,
+   "colBytes": 154,
+   "color": [
+    {
+     "min": 113,
+     "max": 228,
+     "mean": 176.2,
+     "sd": 49.33
+    },
+    {
+     "min": 110,
+     "max": 224,
+     "mean": 172.5,
+     "sd": 48.54
+    },
+    {
+     "min": 104,
+     "max": 212,
+     "mean": 163.2,
+     "sd": 45.95
+    }
+   ],
+   "colSpread": 115
+  },
+  {
+   "mesh": "URB_building_397711249",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 76,
+   "uvBytes": 425,
+   "tanBytes": 91,
+   "colBytes": 239,
+   "color": [
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 207.2,
+     "sd": 54.35
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 207.2,
+     "sd": 54.35
+    },
+    {
+     "min": 95,
+     "max": 255,
+     "mean": 207.2,
+     "sd": 54.35
+    }
+   ],
+   "colSpread": 160
+  },
+  {
+   "mesh": "URB_building_397711299",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 35,
+   "uvBytes": 276,
+   "tanBytes": 58,
+   "colBytes": 148,
+   "color": [
+    {
+     "min": 112,
+     "max": 213,
+     "mean": 170.9,
+     "sd": 44.18
+    },
+    {
+     "min": 107,
+     "max": 204,
+     "mean": 163.5,
+     "sd": 42.31
+    },
+    {
+     "min": 97,
+     "max": 183,
+     "mean": 146.9,
+     "sd": 37.89
+    }
+   ],
+   "colSpread": 101
+  },
+  {
+   "mesh": "URB_building_397711299",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 94,
+   "colBytes": 254,
+   "color": [
+    {
+     "min": 98,
+     "max": 253,
+     "mean": 200.2,
+     "sd": 50.52
+    },
+    {
+     "min": 98,
+     "max": 253,
+     "mean": 200.2,
+     "sd": 50.52
+    },
+    {
+     "min": 98,
+     "max": 253,
+     "mean": 200.2,
+     "sd": 50.52
+    }
+   ],
+   "colSpread": 155
+  },
+  {
+   "mesh": "URB_building_397711332",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 34,
+   "uvBytes": 275,
+   "tanBytes": 59,
+   "colBytes": 148,
+   "color": [
+    {
+     "min": 107,
+     "max": 206,
+     "mean": 165,
+     "sd": 43.32
+    },
+    {
+     "min": 103,
+     "max": 197,
+     "mean": 157.7,
+     "sd": 41.34
+    },
+    {
+     "min": 86,
+     "max": 165,
+     "mean": 132.1,
+     "sd": 34.54
+    }
+   ],
+   "colSpread": 99
+  },
+  {
+   "mesh": "URB_building_397711332",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 440,
+   "tanBytes": 95,
+   "colBytes": 248,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 200.7,
+     "sd": 51.1
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 200.7,
+     "sd": 51.1
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 200.7,
+     "sd": 51.1
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_building_397711433",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 36,
+   "uvBytes": 280,
+   "tanBytes": 54,
+   "colBytes": 149,
+   "color": [
+    {
+     "min": 109,
+     "max": 209,
+     "mean": 164.8,
+     "sd": 43.09
+    },
+    {
+     "min": 97,
+     "max": 186,
+     "mean": 146.8,
+     "sd": 38.41
+    },
+    {
+     "min": 76,
+     "max": 145,
+     "mean": 114.7,
+     "sd": 29.99
+    }
+   ],
+   "colSpread": 100
+  },
+  {
+   "mesh": "URB_building_397711433",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 440,
+   "tanBytes": 94,
+   "colBytes": 239,
+   "color": [
+    {
+     "min": 97,
+     "max": 252,
+     "mean": 197.5,
+     "sd": 50.62
+    },
+    {
+     "min": 97,
+     "max": 252,
+     "mean": 197.5,
+     "sd": 50.62
+    },
+    {
+     "min": 97,
+     "max": 252,
+     "mean": 197.5,
+     "sd": 50.62
+    }
+   ],
+   "colSpread": 155
+  },
+  {
+   "mesh": "URB_building_397711571",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 34,
+   "uvBytes": 268,
+   "tanBytes": 58,
+   "colBytes": 136,
+   "color": [
+    {
+     "min": 100,
+     "max": 192,
+     "mean": 149.7,
+     "sd": 40.25
+    },
+    {
+     "min": 100,
+     "max": 192,
+     "mean": 149.7,
+     "sd": 40.25
+    },
+    {
+     "min": 98,
+     "max": 188,
+     "mean": 146.3,
+     "sd": 39.43
+    }
+   ],
+   "colSpread": 92
+  },
+  {
+   "mesh": "URB_building_397711571",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 80,
+   "uvBytes": 429,
+   "tanBytes": 94,
+   "colBytes": 239,
+   "color": [
+    {
+     "min": 97,
+     "max": 253,
+     "mean": 199.1,
+     "sd": 50.51
+    },
+    {
+     "min": 97,
+     "max": 253,
+     "mean": 199.1,
+     "sd": 50.51
+    },
+    {
+     "min": 97,
+     "max": 253,
+     "mean": 199.1,
+     "sd": 50.51
+    }
+   ],
+   "colSpread": 156
+  },
+  {
+   "mesh": "URB_building_397711733",
+   "prim": 0,
+   "material": "URB_pilot_plaster",
+   "verts": 40,
+   "uvBytes": 300,
+   "tanBytes": 55,
+   "colBytes": 150,
+   "color": [
+    {
+     "min": 105,
+     "max": 202,
+     "mean": 157.6,
+     "sd": 41.98
+    },
+    {
+     "min": 83,
+     "max": 161,
+     "mean": 125.5,
+     "sd": 33.57
+    },
+    {
+     "min": 67,
+     "max": 128,
+     "mean": 100.3,
+     "sd": 26.76
+    }
+   ],
+   "colSpread": 97
+  },
+  {
+   "mesh": "URB_building_397711733",
+   "prim": 1,
+   "material": "URB_pilot_atlas",
+   "verts": 90,
+   "uvBytes": 495,
+   "tanBytes": 104,
+   "colBytes": 278,
+   "color": [
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 197.7,
+     "sd": 52.28
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 197.7,
+     "sd": 52.28
+    },
+    {
+     "min": 96,
+     "max": 255,
+     "mean": 197.7,
+     "sd": 52.28
+    }
+   ],
+   "colSpread": 159
+  },
+  {
+   "mesh": "URB_building_397709848",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 55,
+   "uvBytes": 348,
+   "tanBytes": 82
+  },
+  {
+   "mesh": "URB_building_397709848",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 11,
+   "uvBytes": 114
+  },
+  {
+   "mesh": "URB_building_397709848",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 144
+  },
+  {
+   "mesh": "URB_building_397709887",
+   "prim": 0,
+   "material": "URB_peach",
+   "verts": 60,
+   "uvBytes": 362,
+   "tanBytes": 83
+  },
+  {
+   "mesh": "URB_building_397709887",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 12,
+   "uvBytes": 129
+  },
+  {
+   "mesh": "URB_building_397709887",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 384
+  },
+  {
+   "mesh": "URB_building_397709930",
+   "prim": 0,
+   "material": "URB_pearl",
+   "verts": 60,
+   "uvBytes": 362,
+   "tanBytes": 91
+  },
+  {
+   "mesh": "URB_building_397709930",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 12,
+   "uvBytes": 124
+  },
+  {
+   "mesh": "URB_building_397709930",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 576
+  },
+  {
+   "mesh": "URB_building_397709995",
+   "prim": 0,
+   "material": "URB_peach",
+   "verts": 60,
+   "uvBytes": 362,
+   "tanBytes": 90
+  },
+  {
+   "mesh": "URB_building_397709995",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 12,
+   "uvBytes": 130
+  },
+  {
+   "mesh": "URB_building_397709995",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1080
+  },
+  {
+   "mesh": "URB_building_397710101",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 70,
+   "uvBytes": 408,
+   "tanBytes": 107
+  },
+  {
+   "mesh": "URB_building_397710101",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 14,
+   "uvBytes": 131
+  },
+  {
+   "mesh": "URB_building_397710101",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 312
+  },
+  {
+   "mesh": "URB_building_397710104",
+   "prim": 0,
+   "material": "URB_pearl",
+   "verts": 70,
+   "uvBytes": 436,
+   "tanBytes": 91
+  },
+  {
+   "mesh": "URB_building_397710104",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 14,
+   "uvBytes": 132
+  },
+  {
+   "mesh": "URB_building_397710104",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1728
+  },
+  {
+   "mesh": "URB_building_397710143",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 80,
+   "uvBytes": 400,
+   "tanBytes": 103
+  },
+  {
+   "mesh": "URB_building_397710143",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 16,
+   "uvBytes": 138
+  },
+  {
+   "mesh": "URB_building_397710143",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 384
+  },
+  {
+   "mesh": "URB_building_397710147",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 80,
+   "uvBytes": 383,
+   "tanBytes": 107
+  },
+  {
+   "mesh": "URB_building_397710147",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 16,
+   "uvBytes": 137
+  },
+  {
+   "mesh": "URB_building_397710147",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 984
+  },
+  {
+   "mesh": "URB_building_397710180",
+   "prim": 0,
+   "material": "URB_cream",
+   "verts": 80,
+   "uvBytes": 392,
+   "tanBytes": 104
+  },
+  {
+   "mesh": "URB_building_397710180",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 16,
+   "uvBytes": 147
+  },
+  {
+   "mesh": "URB_building_397710180",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 960
+  },
+  {
+   "mesh": "URB_building_397710239",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 90,
+   "uvBytes": 462,
+   "tanBytes": 115
+  },
+  {
+   "mesh": "URB_building_397710239",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 18,
+   "uvBytes": 173
+  },
+  {
+   "mesh": "URB_building_397710239",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 576
+  },
+  {
+   "mesh": "URB_building_397710279",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 105,
+   "uvBytes": 518,
+   "tanBytes": 122
+  },
+  {
+   "mesh": "URB_building_397710279",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 21,
+   "uvBytes": 184
+  },
+  {
+   "mesh": "URB_building_397710279",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1320
+  },
+  {
+   "mesh": "URB_building_397710565",
+   "prim": 0,
+   "material": "URB_peach",
+   "verts": 20,
+   "uvBytes": 172,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397710565",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 86
+  },
+  {
+   "mesh": "URB_building_397710565",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1176
+  },
+  {
+   "mesh": "URB_building_397710722",
+   "prim": 0,
+   "material": "URB_pearl",
+   "verts": 20,
+   "uvBytes": 172,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397710722",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 89
+  },
+  {
+   "mesh": "URB_building_397710722",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1152
+  },
+  {
+   "mesh": "URB_building_397710784",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 20,
+   "uvBytes": 171,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397710784",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 4,
+   "uvBytes": 82
+  },
+  {
+   "mesh": "URB_building_397710784",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 576
+  },
+  {
+   "mesh": "URB_building_397710879",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 20,
+   "uvBytes": 160,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397710879",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 87
+  },
+  {
+   "mesh": "URB_building_397710879",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1464
+  },
+  {
+   "mesh": "URB_building_397711060",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 20,
+   "uvBytes": 172,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711060",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397711060",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 864
+  },
+  {
+   "mesh": "URB_building_397711103",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 20,
+   "uvBytes": 164,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711103",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397711103",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 240
+  },
+  {
+   "mesh": "URB_building_397711377",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 20,
+   "uvBytes": 160,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711377",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 87
+  },
+  {
+   "mesh": "URB_building_397711377",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1080
+  },
+  {
+   "mesh": "URB_building_397711430",
+   "prim": 0,
+   "material": "URB_pearl",
+   "verts": 20,
+   "uvBytes": 172,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711430",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397711430",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 1440
+  },
+  {
+   "mesh": "URB_building_397711617",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 20,
+   "uvBytes": 160,
+   "tanBytes": 64
+  },
+  {
+   "mesh": "URB_building_397711617",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397711617",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 960
+  },
+  {
+   "mesh": "URB_building_397711643",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 20,
+   "uvBytes": 164,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711643",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 4,
+   "uvBytes": 83
+  },
+  {
+   "mesh": "URB_building_397711643",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 240
+  },
+  {
+   "mesh": "URB_building_397711828",
+   "prim": 0,
+   "material": "URB_white",
+   "verts": 255,
+   "uvBytes": 1296,
+   "tanBytes": 218
+  },
+  {
+   "mesh": "URB_building_397711828",
+   "prim": 1,
+   "material": "URB_white_roof",
+   "verts": 51,
+   "uvBytes": 354
+  },
+  {
+   "mesh": "URB_building_397711828",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 288
+  },
+  {
+   "mesh": "URB_building_397711949",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 30,
+   "uvBytes": 192,
+   "tanBytes": 61
+  },
+  {
+   "mesh": "URB_building_397711949",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 6,
+   "uvBytes": 95
+  },
+  {
+   "mesh": "URB_building_397711949",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 216
+  },
+  {
+   "mesh": "URB_building_397712030",
+   "prim": 0,
+   "material": "URB_pearl",
+   "verts": 30,
+   "uvBytes": 204,
+   "tanBytes": 69
+  },
+  {
+   "mesh": "URB_building_397712030",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 6,
+   "uvBytes": 92
+  },
+  {
+   "mesh": "URB_building_397712030",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 720
+  },
+  {
+   "mesh": "URB_building_397712105",
+   "prim": 0,
+   "material": "URB_gray",
+   "verts": 35,
+   "uvBytes": 238,
+   "tanBytes": 69
+  },
+  {
+   "mesh": "URB_building_397712105",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 7,
+   "uvBytes": 105
+  },
+  {
+   "mesh": "URB_building_397712105",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 240
+  },
+  {
+   "mesh": "URB_building_397712175",
+   "prim": 0,
+   "material": "URB_sand",
+   "verts": 40,
+   "uvBytes": 244,
+   "tanBytes": 75
+  },
+  {
+   "mesh": "URB_building_397712175",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 8,
+   "uvBytes": 112
+  },
+  {
+   "mesh": "URB_building_397712175",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 600
+  },
+  {
+   "mesh": "URB_building_397712334",
+   "prim": 0,
+   "material": "URB_cream",
+   "verts": 45,
+   "uvBytes": 254,
+   "tanBytes": 81
+  },
+  {
+   "mesh": "URB_building_397712334",
+   "prim": 1,
+   "material": "URB_gray_roof",
+   "verts": 9,
+   "uvBytes": 111
+  },
+  {
+   "mesh": "URB_building_397712334",
+   "prim": 2,
+   "material": "URB_glass",
+   "verts": 984
+  },
+  {
+   "mesh": "SIGN_IACOVONE_STADIUM",
+   "prim": 0,
+   "material": "M_SignBlue",
+   "verts": 31101
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 0,
+   "material": "TUN_concrete",
+   "verts": 48
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 1,
+   "material": "TUN_floor",
+   "verts": 24
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 2,
+   "material": "TUN_wall",
+   "verts": 48
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 3,
+   "material": "TUN_ceiling",
+   "verts": 24
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 4,
+   "material": "TUN_blue",
+   "verts": 24
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 5,
+   "material": "TUN_white",
+   "verts": 24
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 6,
+   "material": "TUN_lamp",
+   "verts": 72
+  },
+  {
+   "mesh": "DETAIL_player_tunnel",
+   "prim": 7,
+   "material": "TUN_far_end",
+   "verts": 24
+  },
+  {
+   "mesh": "DETAIL_corner_flags",
+   "prim": 0,
+   "material": "FLAG_pole",
+   "verts": 96
+  },
+  {
+   "mesh": "DETAIL_corner_flags",
+   "prim": 1,
+   "material": "FLAG_cloth",
+   "verts": 24
+  },
+  {
+   "mesh": "LIGHT_V4_floodlight_gantries",
+   "prim": 0,
+   "material": "V4_floodlight_lamp",
+   "verts": 384
+  },
+  {
+   "mesh": "LIGHT_V4_floodlight_gantries",
+   "prim": 1,
+   "material": "V4_floodlight_frame",
+   "verts": 384,
+   "uvBytes": 2256,
+   "tanBytes": 552
+  },
+  {
+   "mesh": "TRUSS_V6_main",
+   "prim": 0,
+   "material": "V4_floodlight_frame",
+   "verts": 71740,
+   "uvBytes": 411458,
+   "tanBytes": 81065
+  },
+  {
+   "mesh": "TRUSS_V6_nodes",
+   "prim": 0,
+   "material": "V4_floodlight_frame",
+   "verts": 29184,
+   "uvBytes": 122205,
+   "tanBytes": 26175
+  },
+  {
+   "mesh": "TRUSS_V6_masts",
+   "prim": 0,
+   "material": "V4_floodlight_frame",
+   "verts": 1024,
+   "uvBytes": 4521,
+   "tanBytes": 991
+  },
+  {
+   "mesh": "FOUND_podium_slab",
+   "prim": 0,
+   "material": "V6_concrete",
+   "verts": 4106,
+   "uvBytes": 18760,
+   "tanBytes": 2685,
+   "colBytes": 7529,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 183.8,
+     "sd": 80.56
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 183.8,
+     "sd": 80.56
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 183.8,
+     "sd": 80.56
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "STRUCT_lower_stand_body",
+   "prim": 0,
+   "material": "V6_concrete_dark",
+   "verts": 4435,
+   "uvBytes": 24478,
+   "tanBytes": 2995,
+   "colBytes": 9526,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 124.8,
+     "sd": 79.63
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 124.8,
+     "sd": 79.63
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 124.8,
+     "sd": 79.63
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "STRUCT_mezzanine_slab",
+   "prim": 0,
+   "material": "V6_concrete",
+   "verts": 1364,
+   "uvBytes": 8000,
+   "tanBytes": 1066,
+   "colBytes": 3535,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 144.8,
+     "sd": 72.13
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 144.8,
+     "sd": 72.13
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 144.8,
+     "sd": 72.13
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "STRUCT_upper_stand_wedge",
+   "prim": 0,
+   "material": "V6_concrete_dark",
+   "verts": 2872,
+   "uvBytes": 15202,
+   "tanBytes": 1757,
+   "colBytes": 6438,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 144.8,
+     "sd": 83.57
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 144.8,
+     "sd": 83.57
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 144.8,
+     "sd": 83.57
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "STRUCT_upper_back_wall",
+   "prim": 0,
+   "material": "V6_concrete",
+   "verts": 1620,
+   "uvBytes": 9322,
+   "tanBytes": 1343,
+   "colBytes": 3863,
+   "color": [
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 190.4,
+     "sd": 80.74
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 190.4,
+     "sd": 80.74
+    },
+    {
+     "min": 56,
+     "max": 255,
+     "mean": 190.4,
+     "sd": 80.74
+    }
+   ],
+   "colSpread": 199
+  },
+  {
+   "mesh": "STRUCT_rear_wall",
+   "prim": 0,
+   "material": "V10_dark_recess",
+   "verts": 1912,
+   "colBytes": 1347,
+   "color": [
+    {
+     "min": 56,
+     "max": 131,
+     "mean": 61.7,
+     "sd": 17.17
+    },
+    {
+     "min": 56,
+     "max": 131,
+     "mean": 61.7,
+     "sd": 17.17
+    },
+    {
+     "min": 56,
+     "max": 131,
+     "mean": 61.7,
+     "sd": 17.17
+    }
+   ],
+   "colSpread": 75
+  },
+  {
+   "mesh": "FOUND_pier_footings",
+   "prim": 0,
+   "material": "V6_concrete",
+   "verts": 1536,
+   "uvBytes": 8751,
+   "tanBytes": 1549,
+   "colBytes": 2982,
+   "color": [
+    {
+     "min": 56,
+     "max": 204,
+     "mean": 87.7,
+     "sd": 54.92
+    },
+    {
+     "min": 56,
+     "max": 204,
+     "mean": 87.7,
+     "sd": 54.92
+    },
+    {
+     "min": 56,
+     "max": 204,
+     "mean": 87.7,
+     "sd": 54.92
+    }
+   ],
+   "colSpread": 148
+  },
+  {
+   "mesh": "STRUCT_V10_columns",
+   "prim": 0,
+   "material": "V10_dark_steel",
+   "verts": 21968
+  },
+  {
+   "mesh": "URB_backdrop_impostors",
+   "prim": 0,
+   "material": "URB_backdrop",
+   "verts": 14486,
+   "colBytes": 29378,
+   "color": [
+    {
+     "min": 21,
+     "max": 198,
+     "mean": 71.2,
+     "sd": 43.11
+    },
+    {
+     "min": 8,
+     "max": 192,
+     "mean": 60,
+     "sd": 41.46
+    },
+    {
+     "min": 5,
+     "max": 177,
+     "mean": 48.3,
+     "sd": 37.78
+    }
+   ],
+   "colSpread": 184
+  }
+ ]
+}

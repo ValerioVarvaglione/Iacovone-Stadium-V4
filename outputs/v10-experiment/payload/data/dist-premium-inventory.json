@@ -1,0 +1,224 @@
+{
+ "dist": "/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/dist-premium",
+ "totals": {
+  "raw": 15350829,
+  "gzip": 10503577,
+  "brotli": 9935147,
+  "rawReferenced": 11901065,
+  "gzipReferenced": 7053813
+ },
+ "byRole": {
+  "font": {
+   "files": 3,
+   "raw": 144640,
+   "gzip": 144640,
+   "brotli": 144640
+  },
+  "css": {
+   "files": 1,
+   "raw": 29011,
+   "gzip": 6433,
+   "brotli": 6102
+  },
+  "js:entry(UI)": {
+   "files": 1,
+   "raw": 51633,
+   "gzip": 19585,
+   "brotli": 18875
+  },
+  "js:scene-3d(three.js+scene)": {
+   "files": 1,
+   "raw": 897236,
+   "gzip": 246748,
+   "brotli": 220146
+  },
+  "hdri": {
+   "files": 1,
+   "raw": 1183701,
+   "gzip": 667789,
+   "brotli": 594538
+  },
+  "glb": {
+   "files": 1,
+   "raw": 9406488,
+   "gzip": 5796672,
+   "brotli": 5329498
+  },
+  "html": {
+   "files": 1,
+   "raw": 21984,
+   "gzip": 5574,
+   "brotli": 5212
+  },
+  "texture": {
+   "files": 9,
+   "raw": 3616136,
+   "gzip": 3616136,
+   "brotli": 3616136
+  }
+ },
+ "rows": [
+  {
+   "path": "assets/InterVariable-subset-BEj7YJOv.woff2",
+   "role": "font",
+   "raw": 99732,
+   "gzip": 99732,
+   "brotli": 99732,
+   "referencedInCode": true,
+   "phase": "P0 render blocking del testo UI"
+  },
+  {
+   "path": "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+   "role": "font",
+   "raw": 22444,
+   "gzip": 22444,
+   "brotli": 22444,
+   "referencedInCode": true,
+   "phase": "P0 render blocking del testo UI"
+  },
+  {
+   "path": "assets/barlow-condensed-latin-800-normal-BKzMuPgK.woff2",
+   "role": "font",
+   "raw": 22464,
+   "gzip": 22464,
+   "brotli": 22464,
+   "referencedInCode": true,
+   "phase": "P0 render blocking del testo UI"
+  },
+  {
+   "path": "assets/index-BZnw6ygN.css",
+   "role": "css",
+   "raw": 29011,
+   "gzip": 6433,
+   "brotli": 6102,
+   "referencedInCode": true,
+   "phase": "P0 blocca il primo paint"
+  },
+  {
+   "path": "assets/index-DdZJgJb3.js",
+   "role": "js:entry(UI)",
+   "raw": 51633,
+   "gzip": 19585,
+   "brotli": 18875,
+   "referencedInCode": true,
+   "phase": "P0"
+  },
+  {
+   "path": "assets/scene-3d-CjK9jefj.js",
+   "role": "js:scene-3d(three.js+scene)",
+   "raw": 897236,
+   "gzip": 246748,
+   "brotli": 220146,
+   "referencedInCode": true,
+   "phase": "P0b import dinamico dopo l'entry: precondizione del GLB"
+  },
+  {
+   "path": "hdri/sky_day_1k.hdr",
+   "role": "hdri",
+   "raw": 1183701,
+   "gzip": 667789,
+   "brotli": 594538,
+   "referencedInCode": true,
+   "phase": "P2 asincrono, differibile (cielo procedurale già visibile)"
+  },
+  {
+   "path": "iacovone-v4-professional-web.glb",
+   "role": "glb",
+   "raw": 9406488,
+   "gzip": 5796672,
+   "brotli": 5329498,
+   "referencedInCode": true,
+   "phase": "P1 blocca il primo frame del modello (barra di avanzamento)"
+  },
+  {
+   "path": "index.html",
+   "role": "html",
+   "raw": 21984,
+   "gzip": 5574,
+   "brotli": 5212,
+   "referencedInCode": true,
+   "phase": "P0"
+  },
+  {
+   "path": "textures/asphalt_diffuse.jpg",
+   "role": "texture",
+   "raw": 635143,
+   "gzip": 635143,
+   "brotli": 635143,
+   "referencedInCode": false,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/asphalt_normal.jpg",
+   "role": "texture",
+   "raw": 560227,
+   "gzip": 560227,
+   "brotli": 560227,
+   "referencedInCode": false,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/asphalt_roughness.jpg",
+   "role": "texture",
+   "raw": 312445,
+   "gzip": 312445,
+   "brotli": 312445,
+   "referencedInCode": false,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/grass_detail_color.jpg",
+   "role": "texture",
+   "raw": 84873,
+   "gzip": 84873,
+   "brotli": 84873,
+   "referencedInCode": true,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/grass_detail_normal.jpg",
+   "role": "texture",
+   "raw": 64460,
+   "gzip": 64460,
+   "brotli": 64460,
+   "referencedInCode": true,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/plaster_diffuse.jpg",
+   "role": "texture",
+   "raw": 686726,
+   "gzip": 686726,
+   "brotli": 686726,
+   "referencedInCode": false,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/plaster_normal.jpg",
+   "role": "texture",
+   "raw": 900461,
+   "gzip": 900461,
+   "brotli": 900461,
+   "referencedInCode": false,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/plaster_roughness.jpg",
+   "role": "texture",
+   "raw": 354762,
+   "gzip": 354762,
+   "brotli": 354762,
+   "referencedInCode": false,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  },
+  {
+   "path": "textures/seat_plastic_normal.jpg",
+   "role": "texture",
+   "raw": 17039,
+   "gzip": 17039,
+   "brotli": 17039,
+   "referencedInCode": true,
+   "phase": "P2 lazy (grass_detail: solo vicino al campo; seat_plastic: all'attivazione dei sedili)"
+  }
+ ]
+}

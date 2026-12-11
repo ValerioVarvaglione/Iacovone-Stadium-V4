@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-10T20:57:08.762Z",
+  "loadAvg1min": 13.04,
+  "concurrentChromeProcesses": "other agents may run headless Chrome at the same time (see CAMERA.md)",
+  "mode": "fast",
+  "url": "http://127.0.0.1:5199/?intro=0&cam=fast",
+  "viewport": "1440x900",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "index": [
+    {
+      "name": "01-esterno-settore",
+      "measuredMs": 947,
+      "plannedMs": 900,
+      "screencastFramesInFlight": 52,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__01-esterno-settore__f1.jpg",
+          "atMs": 114
+        },
+        {
+          "file": "threejs__camera-fast__01-esterno-settore__f2.jpg",
+          "atMs": 331
+        },
+        {
+          "file": "threejs__camera-fast__01-esterno-settore__f3.jpg",
+          "atMs": 514
+        },
+        {
+          "file": "threejs__camera-fast__01-esterno-settore__f4.jpg",
+          "atMs": 731
+        },
+        {
+          "file": "threejs__camera-fast__01-esterno-settore__f5.jpg",
+          "atMs": 914
+        }
+      ]
+    },
+    {
+      "name": "02-settore-anello",
+      "measuredMs": 548,
+      "plannedMs": 500,
+      "screencastFramesInFlight": 34,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__02-settore-anello__f1.jpg",
+          "atMs": 65
+        },
+        {
+          "file": "threejs__camera-fast__02-settore-anello__f2.jpg",
+          "atMs": 198
+        },
+        {
+          "file": "threejs__camera-fast__02-settore-anello__f3.jpg",
+          "atMs": 298
+        },
+        {
+          "file": "threejs__camera-fast__02-settore-anello__f4.jpg",
+          "atMs": 432
+        },
+        {
+          "file": "threejs__camera-fast__02-settore-anello__f5.jpg",
+          "atMs": 515
+        }
+      ]
+    },
+    {
+      "name": "03-anello-area",
+      "measuredMs": 455,
+      "plannedMs": 400,
+      "screencastFramesInFlight": 28,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__03-anello-area__f1.jpg",
+          "atMs": 55
+        },
+        {
+          "file": "threejs__camera-fast__03-anello-area__f2.jpg",
+          "atMs": 155
+        },
+        {
+          "file": "threejs__camera-fast__03-anello-area__f3.jpg",
+          "atMs": 255
+        },
+        {
+          "file": "threejs__camera-fast__03-anello-area__f4.jpg",
+          "atMs": 355
+        },
+        {
+          "file": "threejs__camera-fast__03-anello-area__f5.jpg",
+          "atMs": 438
+        }
+      ]
+    },
+    {
+      "name": "04-area-anteprima",
+      "measuredMs": 847,
+      "plannedMs": 800,
+      "screencastFramesInFlight": 50,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__04-area-anteprima__f1.jpg",
+          "atMs": 97
+        },
+        {
+          "file": "threejs__camera-fast__04-area-anteprima__f2.jpg",
+          "atMs": 297
+        },
+        {
+          "file": "threejs__camera-fast__04-area-anteprima__f3.jpg",
+          "atMs": 464
+        },
+        {
+          "file": "threejs__camera-fast__04-area-anteprima__f4.jpg",
+          "atMs": 664
+        },
+        {
+          "file": "threejs__camera-fast__04-area-anteprima__f5.jpg",
+          "atMs": 797
+        }
+      ]
+    },
+    {
+      "name": "05-posto-posto",
+      "measuredMs": 325,
+      "plannedMs": 300,
+      "screencastFramesInFlight": 21,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__05-posto-posto__f1.jpg",
+          "atMs": 42
+        },
+        {
+          "file": "threejs__camera-fast__05-posto-posto__f2.jpg",
+          "atMs": 109
+        },
+        {
+          "file": "threejs__camera-fast__05-posto-posto__f3.jpg",
+          "atMs": 176
+        },
+        {
+          "file": "threejs__camera-fast__05-posto-posto__f4.jpg",
+          "atMs": 259
+        },
+        {
+          "file": "threejs__camera-fast__05-posto-posto__f5.jpg",
+          "atMs": 309
+        }
+      ]
+    },
+    {
+      "name": "06-anteprima-area",
+      "measuredMs": 844,
+      "plannedMs": 800,
+      "screencastFramesInFlight": 52,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__06-anteprima-area__f1.jpg",
+          "atMs": 95
+        },
+        {
+          "file": "threejs__camera-fast__06-anteprima-area__f2.jpg",
+          "atMs": 294
+        },
+        {
+          "file": "threejs__camera-fast__06-anteprima-area__f3.jpg",
+          "atMs": 461
+        },
+        {
+          "file": "threejs__camera-fast__06-anteprima-area__f4.jpg",
+          "atMs": 661
+        },
+        {
+          "file": "threejs__camera-fast__06-anteprima-area__f5.jpg",
+          "atMs": 794
+        }
+      ]
+    },
+    {
+      "name": "07-area-esterno",
+      "measuredMs": 980,
+      "plannedMs": 950,
+      "screencastFramesInFlight": 59,
+      "saved": [
+        {
+          "file": "threejs__camera-fast__07-area-esterno__f1.jpg",
+          "atMs": 114
+        },
+        {
+          "file": "threejs__camera-fast__07-area-esterno__f2.jpg",
+          "atMs": 348
+        },
+        {
+          "file": "threejs__camera-fast__07-area-esterno__f3.jpg",
+          "atMs": 531
+        },
+        {
+          "file": "threejs__camera-fast__07-area-esterno__f4.jpg",
+          "atMs": 764
+        },
+        {
+          "file": "threejs__camera-fast__07-area-esterno__f5.jpg",
+          "atMs": 931
+        }
+      ]
+    }
+  ]
+}

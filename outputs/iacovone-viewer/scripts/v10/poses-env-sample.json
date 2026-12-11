@@ -1,0 +1,30 @@
+[
+ {
+  "name": "01-hero-distance",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(40,95,215);a.controls.target.set(100,4,92);a.camera.fov=28;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "02-mid-photo1",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(155,45,232);a.controls.target.set(0,8,0);a.camera.fov=36;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "03-sample-oblique",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(60,32,150);a.controls.target.set(100,5,90);a.camera.fov=40;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "04-street-front",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(130.5,1.8,137.0);a.controls.target.set(105.6,5,121.1);a.camera.fov=52;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "05-street-road",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(66,1.8,112);a.controls.target.set(99.7,5,84.4);a.camera.fov=52;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "06-pad-view",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(79.4,2.2,86.6);a.controls.target.set(102.7,5,70.3);a.camera.fov=55;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "07-courtyard-low",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(128,2.0,98);a.controls.target.set(100,6,98);a.camera.fov=55;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const p=getComputedStyle(e).position;if(p==='fixed'||p==='absolute')e.style.visibility='hidden'});return true})()"
+ }
+]

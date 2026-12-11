@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-10T20:56:10.478Z",
+  "loadAvg1min": 20.2,
+  "concurrentChromeProcesses": "other agents may run headless Chrome at the same time (see CAMERA.md)",
+  "mode": "v9",
+  "url": "http://127.0.0.1:5199/?intro=0",
+  "viewport": "1440x900",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "paths": [
+    {
+      "from": "explore",
+      "request": "sector {}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 88.52,
+      "duration": 2.4
+    },
+    {
+      "from": "explore",
+      "request": "sector {\"sector\":\"west\"}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 88.52,
+      "duration": 2.4
+    },
+    {
+      "from": "explore",
+      "request": "sector {\"sector\":\"north\"}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 84.41,
+      "duration": 2.4
+    },
+    {
+      "from": "explore",
+      "request": "seats {\"sector\":\"east\",\"view\":\"preview\"}",
+      "to": "eye",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 1.18,
+      "duration": 3
+    },
+    {
+      "from": "overview",
+      "request": "sector {\"sector\":\"south\"}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 88.15,
+      "duration": 1.9
+    },
+    {
+      "from": "overview",
+      "request": "explore {}",
+      "to": "explore",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 192.44,
+      "duration": 2.6
+    },
+    {
+      "from": "focus",
+      "request": "seats {\"sector\":\"west\"}",
+      "to": "drawer",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 88.52,
+      "duration": 1
+    },
+    {
+      "from": "focus",
+      "request": "seats {\"sector\":\"west\",\"view\":\"preview\"}",
+      "to": "eye",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 1.18,
+      "duration": 3
+    },
+    {
+      "from": "focus",
+      "request": "explore {}",
+      "to": "explore",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 89.61,
+      "duration": 2.6
+    },
+    {
+      "from": "focus",
+      "request": "sector {}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 88.52,
+      "duration": 1
+    },
+    {
+      "from": "eye",
+      "request": "explore {}",
+      "to": "explore",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 1.42,
+      "duration": 3.6
+    },
+    {
+      "from": "eye",
+      "request": "seats {\"sector\":\"north\",\"view\":\"map\"}",
+      "to": "drawer",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 1.36,
+      "duration": 2.8
+    },
+    {
+      "from": "eye",
+      "request": "sector {\"sector\":\"north\"}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 1.36,
+      "duration": 2.8
+    },
+    {
+      "from": "eye",
+      "request": "sector {}",
+      "to": "focus",
+      "samples": 160,
+      "segmentHits": [],
+      "minHeightAboveSurface": 1.36,
+      "duration": 2.8
+    }
+  ]
+}

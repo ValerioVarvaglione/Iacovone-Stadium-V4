@@ -1,0 +1,2062 @@
+[
+ {
+  "name": "V4_baked_M_SatinSilver",
+  "orig_fmt": "png",
+  "w": 128,
+  "h": 128,
+  "orig_bytes": 3454,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 1507,
+    "psnr": 41.95,
+    "ssim": 0.9496
+   },
+   "jpeg_q85": {
+    "bytes": 760,
+    "psnr": 40.24,
+    "ssim": 0.9269
+   },
+   "jpeg_q78": {
+    "bytes": 560,
+    "psnr": 38.26,
+    "ssim": 0.8807
+   },
+   "webp_q90": {
+    "bytes": 1548,
+    "psnr": 43.95,
+    "ssim": 0.967
+   },
+   "webp_q80": {
+    "bytes": 102,
+    "psnr": 37.73,
+    "ssim": 0.8466
+   },
+   "webp_q70": {
+    "bytes": 108,
+    "psnr": 37.7,
+    "ssim": 0.8461
+   },
+   "avif_q60": {
+    "bytes": 431,
+    "psnr": 43.23,
+    "ssim": 0.9647
+   },
+   "avif_q45": {
+    "bytes": 393,
+    "psnr": 41.4,
+    "ssim": 0.942
+   }
+  }
+ },
+ {
+  "name": "V4_baked_URB_gray_roof",
+  "orig_fmt": "png",
+  "w": 256,
+  "h": 256,
+  "orig_bytes": 102388,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 17733,
+    "psnr": 38.69,
+    "ssim": 0.9303
+   },
+   "jpeg_q85": {
+    "bytes": 10161,
+    "psnr": 36.39,
+    "ssim": 0.8686
+   },
+   "jpeg_q78": {
+    "bytes": 7099,
+    "psnr": 35.67,
+    "ssim": 0.837
+   },
+   "webp_q90": {
+    "bytes": 14628,
+    "psnr": 41.36,
+    "ssim": 0.9587
+   },
+   "webp_q80": {
+    "bytes": 6674,
+    "psnr": 36.46,
+    "ssim": 0.863
+   },
+   "webp_q70": {
+    "bytes": 2768,
+    "psnr": 34.92,
+    "ssim": 0.7861
+   },
+   "avif_q60": {
+    "bytes": 5180,
+    "psnr": 36.02,
+    "ssim": 0.8432
+   },
+   "avif_q45": {
+    "bytes": 1205,
+    "psnr": 34.3,
+    "ssim": 0.751
+   }
+  }
+ },
+ {
+  "name": "V4_baked_URB_white_roof",
+  "orig_fmt": "png",
+  "w": 256,
+  "h": 256,
+  "orig_bytes": 102380,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 17697,
+    "psnr": 38.85,
+    "ssim": 0.9305
+   },
+   "jpeg_q85": {
+    "bytes": 10159,
+    "psnr": 36.48,
+    "ssim": 0.8682
+   },
+   "jpeg_q78": {
+    "bytes": 7074,
+    "psnr": 35.7,
+    "ssim": 0.8368
+   },
+   "webp_q90": {
+    "bytes": 14200,
+    "psnr": 41.22,
+    "ssim": 0.9589
+   },
+   "webp_q80": {
+    "bytes": 5516,
+    "psnr": 36.04,
+    "ssim": 0.8509
+   },
+   "webp_q70": {
+    "bytes": 1918,
+    "psnr": 34.65,
+    "ssim": 0.769
+   },
+   "avif_q60": {
+    "bytes": 5173,
+    "psnr": 36.05,
+    "ssim": 0.842
+   },
+   "avif_q45": {
+    "bytes": 994,
+    "psnr": 34.26,
+    "ssim": 0.7467
+   }
+  }
+ },
+ {
+  "name": "V4_baked_fine_normal",
+  "orig_fmt": "png",
+  "w": 128,
+  "h": 128,
+  "orig_bytes": 22395,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 3208,
+    "psnr": 37.56,
+    "ssim": 0.8934,
+    "ang_mean_deg": 2.18,
+    "ang_p99_deg": 6.52
+   },
+   "jpeg_q85": {
+    "bytes": 635,
+    "psnr": 36.21,
+    "ssim": 0.8137,
+    "ang_mean_deg": 2.67,
+    "ang_p99_deg": 5.79
+   },
+   "jpeg_q78": {
+    "bytes": 436,
+    "psnr": 36.23,
+    "ssim": 0.8152,
+    "ang_mean_deg": 2.66,
+    "ang_p99_deg": 5.44
+   },
+   "webp_q90": {
+    "bytes": 830,
+    "psnr": 36.69,
+    "ssim": 0.8378,
+    "ang_mean_deg": 2.47,
+    "ang_p99_deg": 6.09
+   },
+   "webp_q80": {
+    "bytes": 192,
+    "psnr": 36.17,
+    "ssim": 0.8143,
+    "ang_mean_deg": 2.65,
+    "ang_p99_deg": 5.78
+   },
+   "webp_q70": {
+    "bytes": 142,
+    "psnr": 36.11,
+    "ssim": 0.8138,
+    "ang_mean_deg": 2.66,
+    "ang_p99_deg": 5.52
+   },
+   "avif_q60": {
+    "bytes": 462,
+    "psnr": 36.36,
+    "ssim": 0.8214,
+    "ang_mean_deg": 2.6,
+    "ang_p99_deg": 5.79
+   },
+   "avif_q45": {
+    "bytes": 336,
+    "psnr": 36.29,
+    "ssim": 0.8165,
+    "ang_mean_deg": 2.63,
+    "ang_p99_deg": 5.44
+   }
+  }
+ },
+ {
+  "name": "V4_facade_atlas_URB_cream",
+  "orig_fmt": "png",
+  "w": 384,
+  "h": 384,
+  "orig_bytes": 194166,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 23631,
+    "psnr": 42.74,
+    "ssim": 0.9615
+   },
+   "jpeg_q85": {
+    "bytes": 13190,
+    "psnr": 40.34,
+    "ssim": 0.9486
+   },
+   "jpeg_q78": {
+    "bytes": 9479,
+    "psnr": 39.73,
+    "ssim": 0.9429
+   },
+   "webp_q90": {
+    "bytes": 6922,
+    "psnr": 40.95,
+    "ssim": 0.9529
+   },
+   "webp_q80": {
+    "bytes": 1546,
+    "psnr": 39.84,
+    "ssim": 0.9411
+   },
+   "webp_q70": {
+    "bytes": 1210,
+    "psnr": 38.94,
+    "ssim": 0.9366
+   },
+   "avif_q60": {
+    "bytes": 1570,
+    "psnr": 41.66,
+    "ssim": 0.9469
+   },
+   "avif_q45": {
+    "bytes": 1002,
+    "psnr": 41.38,
+    "ssim": 0.946
+   }
+  }
+ },
+ {
+  "name": "V4_facade_atlas_URB_gray",
+  "orig_fmt": "png",
+  "w": 384,
+  "h": 384,
+  "orig_bytes": 191945,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 22924,
+    "psnr": 42.84,
+    "ssim": 0.9621
+   },
+   "jpeg_q85": {
+    "bytes": 12972,
+    "psnr": 41.47,
+    "ssim": 0.9523
+   },
+   "jpeg_q78": {
+    "bytes": 9320,
+    "psnr": 40.85,
+    "ssim": 0.9463
+   },
+   "webp_q90": {
+    "bytes": 6112,
+    "psnr": 41.57,
+    "ssim": 0.9508
+   },
+   "webp_q80": {
+    "bytes": 1490,
+    "psnr": 40.29,
+    "ssim": 0.9422
+   },
+   "webp_q70": {
+    "bytes": 1182,
+    "psnr": 39.84,
+    "ssim": 0.9406
+   },
+   "avif_q60": {
+    "bytes": 1512,
+    "psnr": 41.49,
+    "ssim": 0.9458
+   },
+   "avif_q45": {
+    "bytes": 1028,
+    "psnr": 41.28,
+    "ssim": 0.9461
+   }
+  }
+ },
+ {
+  "name": "V4_facade_atlas_URB_peach",
+  "orig_fmt": "png",
+  "w": 384,
+  "h": 384,
+  "orig_bytes": 206085,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 24219,
+    "psnr": 42.56,
+    "ssim": 0.9596
+   },
+   "jpeg_q85": {
+    "bytes": 13193,
+    "psnr": 38.7,
+    "ssim": 0.9431
+   },
+   "jpeg_q78": {
+    "bytes": 9588,
+    "psnr": 38.12,
+    "ssim": 0.9355
+   },
+   "webp_q90": {
+    "bytes": 6250,
+    "psnr": 39.59,
+    "ssim": 0.9479
+   },
+   "webp_q80": {
+    "bytes": 1558,
+    "psnr": 38.7,
+    "ssim": 0.9373
+   },
+   "webp_q70": {
+    "bytes": 1186,
+    "psnr": 38.18,
+    "ssim": 0.9342
+   },
+   "avif_q60": {
+    "bytes": 1520,
+    "psnr": 41.48,
+    "ssim": 0.9466
+   },
+   "avif_q45": {
+    "bytes": 1024,
+    "psnr": 41.27,
+    "ssim": 0.946
+   }
+  }
+ },
+ {
+  "name": "V4_facade_atlas_URB_pearl",
+  "orig_fmt": "png",
+  "w": 384,
+  "h": 384,
+  "orig_bytes": 209022,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 23617,
+    "psnr": 42.86,
+    "ssim": 0.9611
+   },
+   "jpeg_q85": {
+    "bytes": 13074,
+    "psnr": 40.48,
+    "ssim": 0.9489
+   },
+   "jpeg_q78": {
+    "bytes": 9401,
+    "psnr": 40.08,
+    "ssim": 0.943
+   },
+   "webp_q90": {
+    "bytes": 5944,
+    "psnr": 41.15,
+    "ssim": 0.9514
+   },
+   "webp_q80": {
+    "bytes": 1414,
+    "psnr": 39.77,
+    "ssim": 0.9404
+   },
+   "webp_q70": {
+    "bytes": 1154,
+    "psnr": 39.19,
+    "ssim": 0.9383
+   },
+   "avif_q60": {
+    "bytes": 1578,
+    "psnr": 41.79,
+    "ssim": 0.9464
+   },
+   "avif_q45": {
+    "bytes": 1011,
+    "psnr": 41.48,
+    "ssim": 0.9457
+   }
+  }
+ },
+ {
+  "name": "V4_facade_atlas_URB_sand",
+  "orig_fmt": "png",
+  "w": 384,
+  "h": 384,
+  "orig_bytes": 201440,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 24413,
+    "psnr": 42.89,
+    "ssim": 0.9613
+   },
+   "jpeg_q85": {
+    "bytes": 13361,
+    "psnr": 39.01,
+    "ssim": 0.9433
+   },
+   "jpeg_q78": {
+    "bytes": 9645,
+    "psnr": 38.21,
+    "ssim": 0.9363
+   },
+   "webp_q90": {
+    "bytes": 6180,
+    "psnr": 39.71,
+    "ssim": 0.9491
+   },
+   "webp_q80": {
+    "bytes": 1570,
+    "psnr": 38.82,
+    "ssim": 0.9382
+   },
+   "webp_q70": {
+    "bytes": 1168,
+    "psnr": 38.1,
+    "ssim": 0.9341
+   },
+   "avif_q60": {
+    "bytes": 1515,
+    "psnr": 41.87,
+    "ssim": 0.9477
+   },
+   "avif_q45": {
+    "bytes": 1035,
+    "psnr": 41.49,
+    "ssim": 0.9463
+   }
+  }
+ },
+ {
+  "name": "V4_facade_atlas_URB_white",
+  "orig_fmt": "png",
+  "w": 384,
+  "h": 384,
+  "orig_bytes": 201303,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 23355,
+    "psnr": 42.95,
+    "ssim": 0.9612
+   },
+   "jpeg_q85": {
+    "bytes": 12929,
+    "psnr": 40.66,
+    "ssim": 0.9494
+   },
+   "jpeg_q78": {
+    "bytes": 9314,
+    "psnr": 40.24,
+    "ssim": 0.9431
+   },
+   "webp_q90": {
+    "bytes": 6230,
+    "psnr": 41.18,
+    "ssim": 0.9513
+   },
+   "webp_q80": {
+    "bytes": 1466,
+    "psnr": 39.75,
+    "ssim": 0.9408
+   },
+   "webp_q70": {
+    "bytes": 1180,
+    "psnr": 38.92,
+    "ssim": 0.9369
+   },
+   "avif_q60": {
+    "bytes": 1590,
+    "psnr": 41.76,
+    "ssim": 0.9457
+   },
+   "avif_q45": {
+    "bytes": 994,
+    "psnr": 41.53,
+    "ssim": 0.9457
+   }
+  }
+ },
+ {
+  "name": "V51_galvanized_base",
+  "orig_fmt": "png",
+  "w": 256,
+  "h": 256,
+  "orig_bytes": 88169,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 8705,
+    "psnr": 44.12,
+    "ssim": 0.9694
+   },
+   "jpeg_q85": {
+    "bytes": 5094,
+    "psnr": 43.31,
+    "ssim": 0.9633
+   },
+   "jpeg_q78": {
+    "bytes": 3659,
+    "psnr": 42.77,
+    "ssim": 0.9593
+   },
+   "webp_q90": {
+    "bytes": 1840,
+    "psnr": 42.58,
+    "ssim": 0.9578
+   },
+   "webp_q80": {
+    "bytes": 656,
+    "psnr": 41.88,
+    "ssim": 0.9525
+   },
+   "webp_q70": {
+    "bytes": 508,
+    "psnr": 40.99,
+    "ssim": 0.9438
+   },
+   "avif_q60": {
+    "bytes": 577,
+    "psnr": 42.66,
+    "ssim": 0.9568
+   },
+   "avif_q45": {
+    "bytes": 455,
+    "psnr": 42.24,
+    "ssim": 0.9551
+   }
+  }
+ },
+ {
+  "name": "V51_galvanized_normal",
+  "orig_fmt": "png",
+  "w": 256,
+  "h": 256,
+  "orig_bytes": 1781,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 1052,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "jpeg_q85": {
+    "bytes": 668,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "jpeg_q78": {
+    "bytes": 668,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "webp_q90": {
+    "bytes": 178,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "webp_q80": {
+    "bytes": 178,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "webp_q70": {
+    "bytes": 180,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "avif_q60": {
+    "bytes": 317,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "avif_q45": {
+    "bytes": 314,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   }
+  }
+ },
+ {
+  "name": "asphalt_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 220254,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 325807,
+    "psnr": 50.03,
+    "ssim": 0.999
+   },
+   "jpeg_q85": {
+    "bytes": 282006,
+    "psnr": 44.13,
+    "ssim": 0.996
+   },
+   "jpeg_q78": {
+    "bytes": 253026,
+    "psnr": 42.9,
+    "ssim": 0.9945
+   },
+   "webp_q90": {
+    "bytes": 364434,
+    "psnr": 42.17,
+    "ssim": 0.9937
+   },
+   "webp_q80": {
+    "bytes": 255408,
+    "psnr": 37.31,
+    "ssim": 0.9805
+   },
+   "webp_q70": {
+    "bytes": 204558,
+    "psnr": 34.74,
+    "ssim": 0.9649
+   },
+   "avif_q60": {
+    "bytes": 183317,
+    "psnr": 39.67,
+    "ssim": 0.9888
+   },
+   "avif_q45": {
+    "bytes": 110147,
+    "psnr": 31.5,
+    "ssim": 0.9194
+   }
+  }
+ },
+ {
+  "name": "asphalt_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 163667,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 311771,
+    "psnr": 46.01,
+    "ssim": 0.9916,
+    "ang_mean_deg": 0.62,
+    "ang_p99_deg": 2.02
+   },
+   "jpeg_q85": {
+    "bytes": 189988,
+    "psnr": 39.83,
+    "ssim": 0.9695,
+    "ang_mean_deg": 1.48,
+    "ang_p99_deg": 5.37
+   },
+   "jpeg_q78": {
+    "bytes": 168016,
+    "psnr": 38.91,
+    "ssim": 0.9602,
+    "ang_mean_deg": 1.68,
+    "ang_p99_deg": 5.73
+   },
+   "webp_q90": {
+    "bytes": 272116,
+    "psnr": 40.55,
+    "ssim": 0.9713,
+    "ang_mean_deg": 1.39,
+    "ang_p99_deg": 4.14
+   },
+   "webp_q80": {
+    "bytes": 155192,
+    "psnr": 36.32,
+    "ssim": 0.9248,
+    "ang_mean_deg": 2.31,
+    "ang_p99_deg": 7.01
+   },
+   "webp_q70": {
+    "bytes": 112190,
+    "psnr": 34.42,
+    "ssim": 0.8833,
+    "ang_mean_deg": 2.9,
+    "ang_p99_deg": 9.1
+   },
+   "avif_q60": {
+    "bytes": 145826,
+    "psnr": 41.54,
+    "ssim": 0.9767,
+    "ang_mean_deg": 1.19,
+    "ang_p99_deg": 3.92
+   },
+   "avif_q45": {
+    "bytes": 83328,
+    "psnr": 34.43,
+    "ssim": 0.8774,
+    "ang_mean_deg": 2.91,
+    "ang_p99_deg": 9.14
+   }
+  }
+ },
+ {
+  "name": "asphalt_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 23751,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 47265,
+    "psnr": 48.48,
+    "ssim": 0.9906
+   },
+   "jpeg_q85": {
+    "bytes": 27619,
+    "psnr": 43.51,
+    "ssim": 0.9744
+   },
+   "jpeg_q78": {
+    "bytes": 24919,
+    "psnr": 42.26,
+    "ssim": 0.9645
+   },
+   "webp_q90": {
+    "bytes": 39036,
+    "psnr": 42.29,
+    "ssim": 0.9621
+   },
+   "webp_q80": {
+    "bytes": 19516,
+    "psnr": 38.3,
+    "ssim": 0.9061
+   },
+   "webp_q70": {
+    "bytes": 11256,
+    "psnr": 36.58,
+    "ssim": 0.8539
+   },
+   "avif_q60": {
+    "bytes": 22184,
+    "psnr": 44.85,
+    "ssim": 0.9789
+   },
+   "avif_q45": {
+    "bytes": 12639,
+    "psnr": 38.23,
+    "ssim": 0.9027
+   }
+  }
+ },
+ {
+  "name": "concrete_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 59526,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 90944,
+    "psnr": 55.97,
+    "ssim": 0.9981
+   },
+   "jpeg_q85": {
+    "bytes": 71295,
+    "psnr": 53.26,
+    "ssim": 0.9966
+   },
+   "jpeg_q78": {
+    "bytes": 68395,
+    "psnr": 50.68,
+    "ssim": 0.9937
+   },
+   "webp_q90": {
+    "bytes": 76380,
+    "psnr": 45.88,
+    "ssim": 0.981
+   },
+   "webp_q80": {
+    "bytes": 38636,
+    "psnr": 41.85,
+    "ssim": 0.9507
+   },
+   "webp_q70": {
+    "bytes": 24424,
+    "psnr": 40.39,
+    "ssim": 0.9316
+   },
+   "avif_q60": {
+    "bytes": 48383,
+    "psnr": 48.0,
+    "ssim": 0.9885
+   },
+   "avif_q45": {
+    "bytes": 23994,
+    "psnr": 41.43,
+    "ssim": 0.946
+   }
+  }
+ },
+ {
+  "name": "concrete_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 109287,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 211207,
+    "psnr": 48.24,
+    "ssim": 0.9916,
+    "ang_mean_deg": 0.45,
+    "ang_p99_deg": 1.64
+   },
+   "jpeg_q85": {
+    "bytes": 123347,
+    "psnr": 42.81,
+    "ssim": 0.9756,
+    "ang_mean_deg": 0.98,
+    "ang_p99_deg": 3.92
+   },
+   "jpeg_q78": {
+    "bytes": 113206,
+    "psnr": 41.39,
+    "ssim": 0.9651,
+    "ang_mean_deg": 1.21,
+    "ang_p99_deg": 4.33
+   },
+   "webp_q90": {
+    "bytes": 145528,
+    "psnr": 41.79,
+    "ssim": 0.9657,
+    "ang_mean_deg": 1.17,
+    "ang_p99_deg": 3.4
+   },
+   "webp_q80": {
+    "bytes": 82138,
+    "psnr": 38.13,
+    "ssim": 0.9225,
+    "ang_mean_deg": 1.82,
+    "ang_p99_deg": 5.51
+   },
+   "webp_q70": {
+    "bytes": 56012,
+    "psnr": 36.49,
+    "ssim": 0.8873,
+    "ang_mean_deg": 2.21,
+    "ang_p99_deg": 6.98
+   },
+   "avif_q60": {
+    "bytes": 95513,
+    "psnr": 44.19,
+    "ssim": 0.9803,
+    "ang_mean_deg": 0.85,
+    "ang_p99_deg": 2.82
+   },
+   "avif_q45": {
+    "bytes": 50430,
+    "psnr": 37.48,
+    "ssim": 0.9091,
+    "ang_mean_deg": 1.96,
+    "ang_p99_deg": 6.24
+   }
+  }
+ },
+ {
+  "name": "concrete_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 13071,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 29986,
+    "psnr": 50.61,
+    "ssim": 0.9907
+   },
+   "jpeg_q85": {
+    "bytes": 14889,
+    "psnr": 49.07,
+    "ssim": 0.9866
+   },
+   "jpeg_q78": {
+    "bytes": 12845,
+    "psnr": 47.92,
+    "ssim": 0.9829
+   },
+   "webp_q90": {
+    "bytes": 13766,
+    "psnr": 45.6,
+    "ssim": 0.9711
+   },
+   "webp_q80": {
+    "bytes": 6748,
+    "psnr": 42.66,
+    "ssim": 0.948
+   },
+   "webp_q70": {
+    "bytes": 4428,
+    "psnr": 41.69,
+    "ssim": 0.9345
+   },
+   "avif_q60": {
+    "bytes": 9250,
+    "psnr": 45.97,
+    "ssim": 0.9714
+   },
+   "avif_q45": {
+    "bytes": 4908,
+    "psnr": 43.36,
+    "ssim": 0.9531
+   }
+  }
+ },
+ {
+  "name": "galvanized_steel_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 9455,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 19698,
+    "psnr": 66.55,
+    "ssim": 0.9998
+   },
+   "jpeg_q85": {
+    "bytes": 11599,
+    "psnr": 62.89,
+    "ssim": 0.9995
+   },
+   "jpeg_q78": {
+    "bytes": 11302,
+    "psnr": 62.65,
+    "ssim": 0.9994
+   },
+   "webp_q90": {
+    "bytes": 7148,
+    "psnr": 50.52,
+    "ssim": 0.9968
+   },
+   "webp_q80": {
+    "bytes": 3320,
+    "psnr": 49.51,
+    "ssim": 0.9955
+   },
+   "webp_q70": {
+    "bytes": 2910,
+    "psnr": 49.02,
+    "ssim": 0.9949
+   },
+   "avif_q60": {
+    "bytes": 3873,
+    "psnr": 52.66,
+    "ssim": 0.9954
+   },
+   "avif_q45": {
+    "bytes": 1641,
+    "psnr": 51.44,
+    "ssim": 0.9946
+   }
+  }
+ },
+ {
+  "name": "galvanized_steel_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 3413,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 12613,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "jpeg_q85": {
+    "bytes": 6444,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "jpeg_q78": {
+    "bytes": 6444,
+    "psnr": 99.0,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "webp_q90": {
+    "bytes": 1946,
+    "psnr": 75.05,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "webp_q80": {
+    "bytes": 1946,
+    "psnr": 74.7,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "webp_q70": {
+    "bytes": 2066,
+    "psnr": 66.29,
+    "ssim": 0.9999,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "avif_q60": {
+    "bytes": 507,
+    "psnr": 73.87,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   },
+   "avif_q45": {
+    "bytes": 452,
+    "psnr": 75.51,
+    "ssim": 1.0,
+    "ang_mean_deg": 0.0,
+    "ang_p99_deg": 0.0
+   }
+  }
+ },
+ {
+  "name": "galvanized_steel_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 1569,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 3954,
+    "psnr": 68.53,
+    "ssim": 0.9999
+   },
+   "jpeg_q85": {
+    "bytes": 2268,
+    "psnr": 68.32,
+    "ssim": 0.9999
+   },
+   "jpeg_q78": {
+    "bytes": 2226,
+    "psnr": 63.43,
+    "ssim": 0.9998
+   },
+   "webp_q90": {
+    "bytes": 1396,
+    "psnr": 52.72,
+    "ssim": 0.9983
+   },
+   "webp_q80": {
+    "bytes": 1006,
+    "psnr": 51.66,
+    "ssim": 0.9974
+   },
+   "webp_q70": {
+    "bytes": 986,
+    "psnr": 51.14,
+    "ssim": 0.997
+   },
+   "avif_q60": {
+    "bytes": 868,
+    "psnr": 57.39,
+    "ssim": 0.9986
+   },
+   "avif_q45": {
+    "bytes": 600,
+    "psnr": 55.05,
+    "ssim": 0.9981
+   }
+  }
+ },
+ {
+  "name": "grass_field_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 205226,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 362715,
+    "psnr": 46.8,
+    "ssim": 0.9962
+   },
+   "jpeg_q85": {
+    "bytes": 251040,
+    "psnr": 40.58,
+    "ssim": 0.985
+   },
+   "jpeg_q78": {
+    "bytes": 223965,
+    "psnr": 39.13,
+    "ssim": 0.9788
+   },
+   "webp_q90": {
+    "bytes": 326354,
+    "psnr": 40.2,
+    "ssim": 0.9837
+   },
+   "webp_q80": {
+    "bytes": 206852,
+    "psnr": 35.86,
+    "ssim": 0.9566
+   },
+   "webp_q70": {
+    "bytes": 160586,
+    "psnr": 33.87,
+    "ssim": 0.9316
+   },
+   "avif_q60": {
+    "bytes": 176827,
+    "psnr": 40.43,
+    "ssim": 0.9845
+   },
+   "avif_q45": {
+    "bytes": 100569,
+    "psnr": 32.76,
+    "ssim": 0.9029
+   }
+  }
+ },
+ {
+  "name": "grass_field_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 190291,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 368070,
+    "psnr": 45.25,
+    "ssim": 0.9921,
+    "ang_mean_deg": 0.99,
+    "ang_p99_deg": 3.09
+   },
+   "jpeg_q85": {
+    "bytes": 219123,
+    "psnr": 37.17,
+    "ssim": 0.9508,
+    "ang_mean_deg": 2.49,
+    "ang_p99_deg": 7.83
+   },
+   "jpeg_q78": {
+    "bytes": 194281,
+    "psnr": 36.26,
+    "ssim": 0.9382,
+    "ang_mean_deg": 2.83,
+    "ang_p99_deg": 8.52
+   },
+   "webp_q90": {
+    "bytes": 310802,
+    "psnr": 39.23,
+    "ssim": 0.9687,
+    "ang_mean_deg": 2.21,
+    "ang_p99_deg": 6.37
+   },
+   "webp_q80": {
+    "bytes": 188474,
+    "psnr": 35.0,
+    "ssim": 0.9179,
+    "ang_mean_deg": 3.62,
+    "ang_p99_deg": 10.73
+   },
+   "webp_q70": {
+    "bytes": 139780,
+    "psnr": 33.02,
+    "ssim": 0.8699,
+    "ang_mean_deg": 4.55,
+    "ang_p99_deg": 13.73
+   },
+   "avif_q60": {
+    "bytes": 168608,
+    "psnr": 40.61,
+    "ssim": 0.9778,
+    "ang_mean_deg": 1.88,
+    "ang_p99_deg": 6.02
+   },
+   "avif_q45": {
+    "bytes": 101486,
+    "psnr": 33.02,
+    "ssim": 0.8638,
+    "ang_mean_deg": 4.57,
+    "ang_p99_deg": 13.78
+   }
+  }
+ },
+ {
+  "name": "grass_field_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 54605,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 103158,
+    "psnr": 43.06,
+    "ssim": 0.9869
+   },
+   "jpeg_q85": {
+    "bytes": 64851,
+    "psnr": 37.86,
+    "ssim": 0.964
+   },
+   "jpeg_q78": {
+    "bytes": 55969,
+    "psnr": 37.21,
+    "ssim": 0.958
+   },
+   "webp_q90": {
+    "bytes": 96582,
+    "psnr": 39.63,
+    "ssim": 0.9749
+   },
+   "webp_q80": {
+    "bytes": 59590,
+    "psnr": 35.34,
+    "ssim": 0.9345
+   },
+   "webp_q70": {
+    "bytes": 45812,
+    "psnr": 33.37,
+    "ssim": 0.8982
+   },
+   "avif_q60": {
+    "bytes": 47576,
+    "psnr": 38.8,
+    "ssim": 0.966
+   },
+   "avif_q45": {
+    "bytes": 27711,
+    "psnr": 32.28,
+    "ssim": 0.8591
+   }
+  }
+ },
+ {
+  "name": "ground_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 130241,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 206355,
+    "psnr": 51.46,
+    "ssim": 0.9975
+   },
+   "jpeg_q85": {
+    "bytes": 160650,
+    "psnr": 48.93,
+    "ssim": 0.9959
+   },
+   "jpeg_q78": {
+    "bytes": 149564,
+    "psnr": 45.84,
+    "ssim": 0.9912
+   },
+   "webp_q90": {
+    "bytes": 189716,
+    "psnr": 42.45,
+    "ssim": 0.9818
+   },
+   "webp_q80": {
+    "bytes": 115046,
+    "psnr": 38.44,
+    "ssim": 0.9537
+   },
+   "webp_q70": {
+    "bytes": 86060,
+    "psnr": 36.49,
+    "ssim": 0.9265
+   },
+   "avif_q60": {
+    "bytes": 108791,
+    "psnr": 44.24,
+    "ssim": 0.9875
+   },
+   "avif_q45": {
+    "bytes": 59910,
+    "psnr": 36.31,
+    "ssim": 0.9173
+   }
+  }
+ },
+ {
+  "name": "ground_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 105626,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 207272,
+    "psnr": 48.11,
+    "ssim": 0.9919,
+    "ang_mean_deg": 0.42,
+    "ang_p99_deg": 1.78
+   },
+   "jpeg_q85": {
+    "bytes": 118882,
+    "psnr": 42.27,
+    "ssim": 0.9762,
+    "ang_mean_deg": 0.9,
+    "ang_p99_deg": 4.62
+   },
+   "jpeg_q78": {
+    "bytes": 107495,
+    "psnr": 41.11,
+    "ssim": 0.9678,
+    "ang_mean_deg": 1.08,
+    "ang_p99_deg": 5.03
+   },
+   "webp_q90": {
+    "bytes": 148524,
+    "psnr": 41.96,
+    "ssim": 0.9701,
+    "ang_mean_deg": 1.09,
+    "ang_p99_deg": 3.85
+   },
+   "webp_q80": {
+    "bytes": 78820,
+    "psnr": 37.95,
+    "ssim": 0.9267,
+    "ang_mean_deg": 1.74,
+    "ang_p99_deg": 6.47
+   },
+   "webp_q70": {
+    "bytes": 53760,
+    "psnr": 36.26,
+    "ssim": 0.8957,
+    "ang_mean_deg": 2.1,
+    "ang_p99_deg": 8.33
+   },
+   "avif_q60": {
+    "bytes": 93758,
+    "psnr": 44.04,
+    "ssim": 0.9812,
+    "ang_mean_deg": 0.81,
+    "ang_p99_deg": 3.21
+   },
+   "avif_q45": {
+    "bytes": 56152,
+    "psnr": 37.72,
+    "ssim": 0.9246,
+    "ang_mean_deg": 1.75,
+    "ang_p99_deg": 7.12
+   }
+  }
+ },
+ {
+  "name": "ground_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 31560,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 65430,
+    "psnr": 46.15,
+    "ssim": 0.9851
+   },
+   "jpeg_q85": {
+    "bytes": 34823,
+    "psnr": 40.03,
+    "ssim": 0.9548
+   },
+   "jpeg_q78": {
+    "bytes": 31301,
+    "psnr": 38.7,
+    "ssim": 0.9397
+   },
+   "webp_q90": {
+    "bytes": 40264,
+    "psnr": 40.77,
+    "ssim": 0.9534
+   },
+   "webp_q80": {
+    "bytes": 23578,
+    "psnr": 37.51,
+    "ssim": 0.9051
+   },
+   "webp_q70": {
+    "bytes": 16404,
+    "psnr": 35.61,
+    "ssim": 0.8579
+   },
+   "avif_q60": {
+    "bytes": 26823,
+    "psnr": 43.53,
+    "ssim": 0.9712
+   },
+   "avif_q45": {
+    "bytes": 14304,
+    "psnr": 36.62,
+    "ssim": 0.8879
+   }
+  }
+ },
+ {
+  "name": "paving_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 95876,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 152564,
+    "psnr": 52.41,
+    "ssim": 0.9971
+   },
+   "jpeg_q85": {
+    "bytes": 116116,
+    "psnr": 49.59,
+    "ssim": 0.9949
+   },
+   "jpeg_q78": {
+    "bytes": 108842,
+    "psnr": 46.85,
+    "ssim": 0.9897
+   },
+   "webp_q90": {
+    "bytes": 138108,
+    "psnr": 43.57,
+    "ssim": 0.9775
+   },
+   "webp_q80": {
+    "bytes": 73744,
+    "psnr": 39.28,
+    "ssim": 0.9363
+   },
+   "webp_q70": {
+    "bytes": 48722,
+    "psnr": 37.62,
+    "ssim": 0.9059
+   },
+   "avif_q60": {
+    "bytes": 80308,
+    "psnr": 45.84,
+    "ssim": 0.9869
+   },
+   "avif_q45": {
+    "bytes": 45015,
+    "psnr": 38.74,
+    "ssim": 0.9236
+   }
+  }
+ },
+ {
+  "name": "paving_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 41014,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 78578,
+    "psnr": 52.51,
+    "ssim": 0.9974,
+    "ang_mean_deg": 0.15,
+    "ang_p99_deg": 1.59
+   },
+   "jpeg_q85": {
+    "bytes": 45816,
+    "psnr": 46.0,
+    "ssim": 0.9913,
+    "ang_mean_deg": 0.35,
+    "ang_p99_deg": 3.59
+   },
+   "jpeg_q78": {
+    "bytes": 41752,
+    "psnr": 44.74,
+    "ssim": 0.9884,
+    "ang_mean_deg": 0.42,
+    "ang_p99_deg": 4.23
+   },
+   "webp_q90": {
+    "bytes": 40810,
+    "psnr": 45.56,
+    "ssim": 0.9899,
+    "ang_mean_deg": 0.52,
+    "ang_p99_deg": 3.31
+   },
+   "webp_q80": {
+    "bytes": 21520,
+    "psnr": 42.68,
+    "ssim": 0.9816,
+    "ang_mean_deg": 0.71,
+    "ang_p99_deg": 5.03
+   },
+   "webp_q70": {
+    "bytes": 15712,
+    "psnr": 40.71,
+    "ssim": 0.9737,
+    "ang_mean_deg": 0.87,
+    "ang_p99_deg": 6.74
+   },
+   "avif_q60": {
+    "bytes": 27289,
+    "psnr": 47.73,
+    "ssim": 0.9924,
+    "ang_mean_deg": 0.35,
+    "ang_p99_deg": 2.66
+   },
+   "avif_q45": {
+    "bytes": 16066,
+    "psnr": 43.64,
+    "ssim": 0.9835,
+    "ang_mean_deg": 0.58,
+    "ang_p99_deg": 4.7
+   }
+  }
+ },
+ {
+  "name": "paving_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 13987,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 27894,
+    "psnr": 49.76,
+    "ssim": 0.9937
+   },
+   "jpeg_q85": {
+    "bytes": 15266,
+    "psnr": 44.92,
+    "ssim": 0.9842
+   },
+   "jpeg_q78": {
+    "bytes": 13674,
+    "psnr": 43.32,
+    "ssim": 0.9781
+   },
+   "webp_q90": {
+    "bytes": 15742,
+    "psnr": 44.12,
+    "ssim": 0.9729
+   },
+   "webp_q80": {
+    "bytes": 7744,
+    "psnr": 41.54,
+    "ssim": 0.9534
+   },
+   "webp_q70": {
+    "bytes": 5486,
+    "psnr": 39.61,
+    "ssim": 0.9377
+   },
+   "avif_q60": {
+    "bytes": 11441,
+    "psnr": 46.73,
+    "ssim": 0.9854
+   },
+   "avif_q45": {
+    "bytes": 6733,
+    "psnr": 42.74,
+    "ssim": 0.9638
+   }
+  }
+ },
+ {
+  "name": "pilot_atlas_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 44734,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 71808,
+    "psnr": 55.5,
+    "ssim": 0.9991
+   },
+   "jpeg_q85": {
+    "bytes": 54509,
+    "psnr": 52.57,
+    "ssim": 0.9983
+   },
+   "jpeg_q78": {
+    "bytes": 50864,
+    "psnr": 49.97,
+    "ssim": 0.9977
+   },
+   "webp_q90": {
+    "bytes": 39736,
+    "psnr": 46.35,
+    "ssim": 0.9937
+   },
+   "webp_q80": {
+    "bytes": 22258,
+    "psnr": 42.91,
+    "ssim": 0.9855
+   },
+   "webp_q70": {
+    "bytes": 16074,
+    "psnr": 41.47,
+    "ssim": 0.9817
+   },
+   "avif_q60": {
+    "bytes": 16214,
+    "psnr": 46.3,
+    "ssim": 0.9918
+   },
+   "avif_q45": {
+    "bytes": 9289,
+    "psnr": 42.5,
+    "ssim": 0.9859
+   }
+  }
+ },
+ {
+  "name": "pilot_atlas_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 18532,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 42586,
+    "psnr": 53.11,
+    "ssim": 0.999,
+    "ang_mean_deg": 0.11,
+    "ang_p99_deg": 1.79
+   },
+   "jpeg_q85": {
+    "bytes": 22266,
+    "psnr": 43.19,
+    "ssim": 0.9951,
+    "ang_mean_deg": 0.36,
+    "ang_p99_deg": 7.59
+   },
+   "jpeg_q78": {
+    "bytes": 21090,
+    "psnr": 43.09,
+    "ssim": 0.9946,
+    "ang_mean_deg": 0.37,
+    "ang_p99_deg": 7.11
+   },
+   "webp_q90": {
+    "bytes": 4438,
+    "psnr": 43.38,
+    "ssim": 0.9958,
+    "ang_mean_deg": 0.34,
+    "ang_p99_deg": 6.97
+   },
+   "webp_q80": {
+    "bytes": 4152,
+    "psnr": 42.12,
+    "ssim": 0.9939,
+    "ang_mean_deg": 0.4,
+    "ang_p99_deg": 7.67
+   },
+   "webp_q70": {
+    "bytes": 3744,
+    "psnr": 41.21,
+    "ssim": 0.9932,
+    "ang_mean_deg": 0.45,
+    "ang_p99_deg": 9.35
+   },
+   "avif_q60": {
+    "bytes": 1715,
+    "psnr": 49.31,
+    "ssim": 0.9982,
+    "ang_mean_deg": 0.17,
+    "ang_p99_deg": 3.23
+   },
+   "avif_q45": {
+    "bytes": 1220,
+    "psnr": 45.0,
+    "ssim": 0.9955,
+    "ang_mean_deg": 0.31,
+    "ang_p99_deg": 5.28
+   }
+  }
+ },
+ {
+  "name": "pilot_atlas_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 2578,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 10646,
+    "psnr": 52.73,
+    "ssim": 0.9964
+   },
+   "jpeg_q85": {
+    "bytes": 4749,
+    "psnr": 46.36,
+    "ssim": 0.9903
+   },
+   "jpeg_q78": {
+    "bytes": 4165,
+    "psnr": 45.9,
+    "ssim": 0.9894
+   },
+   "webp_q90": {
+    "bytes": 1794,
+    "psnr": 46.59,
+    "ssim": 0.9933
+   },
+   "webp_q80": {
+    "bytes": 1542,
+    "psnr": 45.86,
+    "ssim": 0.9909
+   },
+   "webp_q70": {
+    "bytes": 1376,
+    "psnr": 44.92,
+    "ssim": 0.9893
+   },
+   "avif_q60": {
+    "bytes": 972,
+    "psnr": 56.02,
+    "ssim": 0.9987
+   },
+   "avif_q45": {
+    "bytes": 873,
+    "psnr": 53.01,
+    "ssim": 0.9974
+   }
+  }
+ },
+ {
+  "name": "pitch_color",
+  "orig_fmt": "jpg",
+  "w": 2560,
+  "h": 1700,
+  "orig_bytes": 178177,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 265158,
+    "psnr": 54.79,
+    "ssim": 0.9978
+   },
+   "jpeg_q85": {
+    "bytes": 171461,
+    "psnr": 49.43,
+    "ssim": 0.9946
+   },
+   "jpeg_q78": {
+    "bytes": 152615,
+    "psnr": 46.7,
+    "ssim": 0.9911
+   },
+   "webp_q90": {
+    "bytes": 106958,
+    "psnr": 46.76,
+    "ssim": 0.9894
+   },
+   "webp_q80": {
+    "bytes": 57476,
+    "psnr": 44.6,
+    "ssim": 0.9841
+   },
+   "webp_q70": {
+    "bytes": 42380,
+    "psnr": 43.42,
+    "ssim": 0.9818
+   },
+   "avif_q60": {
+    "bytes": 56743,
+    "psnr": 47.69,
+    "ssim": 0.9886
+   },
+   "avif_q45": {
+    "bytes": 33831,
+    "psnr": 45.96,
+    "ssim": 0.986
+   }
+  }
+ },
+ {
+  "name": "pitch_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 7561,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 14604,
+    "psnr": 54.56,
+    "ssim": 0.9962
+   },
+   "jpeg_q85": {
+    "bytes": 8300,
+    "psnr": 50.96,
+    "ssim": 0.9911
+   },
+   "jpeg_q78": {
+    "bytes": 6969,
+    "psnr": 50.19,
+    "ssim": 0.99
+   },
+   "webp_q90": {
+    "bytes": 6342,
+    "psnr": 47.84,
+    "ssim": 0.9764
+   },
+   "webp_q80": {
+    "bytes": 2940,
+    "psnr": 45.8,
+    "ssim": 0.9673
+   },
+   "webp_q70": {
+    "bytes": 2022,
+    "psnr": 44.94,
+    "ssim": 0.9624
+   },
+   "avif_q60": {
+    "bytes": 3982,
+    "psnr": 49.01,
+    "ssim": 0.9853
+   },
+   "avif_q45": {
+    "bytes": 2038,
+    "psnr": 46.93,
+    "ssim": 0.975
+   }
+  }
+ },
+ {
+  "name": "plaster_color",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 215839,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 322877,
+    "psnr": 48.79,
+    "ssim": 0.9983
+   },
+   "jpeg_q85": {
+    "bytes": 274790,
+    "psnr": 43.42,
+    "ssim": 0.9943
+   },
+   "jpeg_q78": {
+    "bytes": 244124,
+    "psnr": 42.15,
+    "ssim": 0.9918
+   },
+   "webp_q90": {
+    "bytes": 369280,
+    "psnr": 41.97,
+    "ssim": 0.9917
+   },
+   "webp_q80": {
+    "bytes": 254220,
+    "psnr": 36.93,
+    "ssim": 0.9736
+   },
+   "webp_q70": {
+    "bytes": 205772,
+    "psnr": 34.54,
+    "ssim": 0.9551
+   },
+   "avif_q60": {
+    "bytes": 184280,
+    "psnr": 39.52,
+    "ssim": 0.9859
+   },
+   "avif_q45": {
+    "bytes": 115290,
+    "psnr": 31.77,
+    "ssim": 0.9073
+   }
+  }
+ },
+ {
+  "name": "plaster_normal",
+  "orig_fmt": "jpg",
+  "w": 1024,
+  "h": 1024,
+  "orig_bytes": 192039,
+  "normal": true,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 356199,
+    "psnr": 45.66,
+    "ssim": 0.993,
+    "ang_mean_deg": 0.81,
+    "ang_p99_deg": 2.67
+   },
+   "jpeg_q85": {
+    "bytes": 223259,
+    "psnr": 38.25,
+    "ssim": 0.9663,
+    "ang_mean_deg": 1.97,
+    "ang_p99_deg": 6.86
+   },
+   "jpeg_q78": {
+    "bytes": 197176,
+    "psnr": 37.31,
+    "ssim": 0.9564,
+    "ang_mean_deg": 2.23,
+    "ang_p99_deg": 7.37
+   },
+   "webp_q90": {
+    "bytes": 318908,
+    "psnr": 39.59,
+    "ssim": 0.9733,
+    "ang_mean_deg": 1.79,
+    "ang_p99_deg": 5.46
+   },
+   "webp_q80": {
+    "bytes": 196912,
+    "psnr": 35.38,
+    "ssim": 0.9301,
+    "ang_mean_deg": 2.93,
+    "ang_p99_deg": 9.11
+   },
+   "webp_q70": {
+    "bytes": 144396,
+    "psnr": 33.25,
+    "ssim": 0.8874,
+    "ang_mean_deg": 3.75,
+    "ang_p99_deg": 12.05
+   },
+   "avif_q60": {
+    "bytes": 170303,
+    "psnr": 40.32,
+    "ssim": 0.9779,
+    "ang_mean_deg": 1.64,
+    "ang_p99_deg": 5.53
+   },
+   "avif_q45": {
+    "bytes": 103402,
+    "psnr": 33.19,
+    "ssim": 0.8797,
+    "ang_mean_deg": 3.79,
+    "ang_p99_deg": 12.49
+   }
+  }
+ },
+ {
+  "name": "plaster_orm",
+  "orig_fmt": "jpg",
+  "w": 512,
+  "h": 512,
+  "orig_bytes": 4660,
+  "normal": false,
+  "variants": {
+   "jpeg_q92": {
+    "bytes": 11215,
+    "psnr": 55.36,
+    "ssim": 0.9956
+   },
+   "jpeg_q85": {
+    "bytes": 5481,
+    "psnr": 53.94,
+    "ssim": 0.992
+   },
+   "jpeg_q78": {
+    "bytes": 4699,
+    "psnr": 56.01,
+    "ssim": 0.9964
+   },
+   "webp_q90": {
+    "bytes": 4626,
+    "psnr": 50.03,
+    "ssim": 0.9847
+   },
+   "webp_q80": {
+    "bytes": 2454,
+    "psnr": 48.18,
+    "ssim": 0.9775
+   },
+   "webp_q70": {
+    "bytes": 1870,
+    "psnr": 47.24,
+    "ssim": 0.9723
+   },
+   "avif_q60": {
+    "bytes": 3025,
+    "psnr": 50.89,
+    "ssim": 0.9869
+   },
+   "avif_q45": {
+    "bytes": 1637,
+    "psnr": 48.49,
+    "ssim": 0.9752
+   }
+  }
+ }
+]

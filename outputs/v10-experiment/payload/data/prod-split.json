@@ -1,0 +1,298 @@
+{
+ "rows": [
+  {
+   "group": "urb_buildings_other",
+   "meshes": 174,
+   "tris": 23639,
+   "geoBytes": 369661,
+   "texBytesExclusive": 1881246,
+   "nTexExclusive": 12,
+   "examples": [
+    "URB_campoB_turf",
+    "URB_campoB_mark_0",
+    "URB_campoB_mark_1"
+   ]
+  },
+  {
+   "group": "envelope_roof_truss_facade",
+   "meshes": 9,
+   "tris": 84096,
+   "geoBytes": 2090119,
+   "texBytesExclusive": 89950,
+   "nTexExclusive": 2,
+   "examples": [
+    "ROOF_V51_panels",
+    "ROOF_V51_ribs",
+    "FACADE_V51_panels"
+   ]
+  },
+  {
+   "group": "urb_ground_backdrop",
+   "meshes": 7,
+   "tris": 52742,
+   "geoBytes": 662541,
+   "texBytesExclusive": 418304,
+   "nTexExclusive": 6,
+   "examples": [
+    "URB_ground_asphalt",
+    "URB_ground_markings",
+    "URB_ground_walk"
+   ]
+  },
+  {
+   "group": "urb_pilot_buildings(LOD0/1/2)",
+   "meshes": 17,
+   "tris": 31556,
+   "geoBytes": 890155,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "URB_pilot_397710526_LOD0",
+    "URB_pilot_397710526_LOD1",
+    "URB_pilot_397710526_LOD2"
+   ]
+  },
+  {
+   "group": "interiors_seat_rows_arch_details",
+   "meshes": 36,
+   "tris": 7640,
+   "geoBytes": 369123,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "ARCH_lower_rake",
+    "ARCH_upper_rake",
+    "ARCH_mid_concourse"
+   ]
+  },
+  {
+   "group": "structure_foundation_stands",
+   "meshes": 9,
+   "tris": 22464,
+   "geoBytes": 319999,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "FOUND_podium_slab",
+    "STRUCT_lower_stand_body",
+    "STRUCT_mezzanine_slab"
+   ]
+  },
+  {
+   "group": "signage",
+   "meshes": 3,
+   "tris": 10928,
+   "geoBytes": 251851,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "SIGN_screen_body",
+    "SIGN_screen_face",
+    "SIGN_IACOVONE_STADIUM"
+   ]
+  },
+  {
+   "group": "pitch",
+   "meshes": 8,
+   "tris": 112,
+   "geoBytes": 2190,
+   "texBytesExclusive": 185738,
+   "nTexExclusive": 2,
+   "examples": [
+    "PITCH_base",
+    "GOAL_crossbar_-1",
+    "GOAL_post_-1_-3.66"
+   ]
+  },
+  {
+   "group": "other:FACADE",
+   "meshes": 3,
+   "tris": 1056,
+   "geoBytes": 16261,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "FACADE_dark_glazing",
+    "FACADE_base_plinth",
+    "FACADE_glass_reveal"
+   ]
+  },
+  {
+   "group": "lights_facade_strips",
+   "meshes": 11,
+   "tris": 504,
+   "geoBytes": 11516,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "LIGHT_facade_strip_00",
+    "LIGHT_facade_strip_01",
+    "LIGHT_facade_strip_02"
+   ]
+  },
+  {
+   "group": "other:ENV",
+   "meshes": 1,
+   "tris": 356,
+   "geoBytes": 6731,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "ENV_asphalt_forecourt"
+   ]
+  },
+  {
+   "group": "other:ROOF",
+   "meshes": 2,
+   "tris": 208,
+   "geoBytes": 4365,
+   "texBytesExclusive": 0,
+   "nTexExclusive": 0,
+   "examples": [
+    "ROOF_outer_fascia",
+    "ROOF_inner_edge"
+   ]
+  }
+ ],
+ "sharedTextures": [
+  {
+   "tex": "concrete_color",
+   "bytes": 59526,
+   "groups": [
+    "interiors_seat_rows_arch_details",
+    "other:FACADE",
+    "pitch",
+    "structure_foundation_stands"
+   ]
+  },
+  {
+   "tex": "concrete_orm",
+   "bytes": 13071,
+   "groups": [
+    "interiors_seat_rows_arch_details",
+    "other:FACADE",
+    "pitch",
+    "structure_foundation_stands"
+   ]
+  },
+  {
+   "tex": "concrete_normal",
+   "bytes": 109287,
+   "groups": [
+    "interiors_seat_rows_arch_details",
+    "other:FACADE",
+    "pitch",
+    "structure_foundation_stands"
+   ]
+  },
+  {
+   "tex": "asphalt_color",
+   "bytes": 220254,
+   "groups": [
+    "other:ENV",
+    "urb_ground_backdrop",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "asphalt_orm",
+   "bytes": 23751,
+   "groups": [
+    "other:ENV",
+    "urb_ground_backdrop",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "asphalt_normal",
+   "bytes": 163667,
+   "groups": [
+    "other:ENV",
+    "urb_ground_backdrop",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "V4_baked_M_SatinSilver",
+   "bytes": 3454,
+   "groups": [
+    "interiors_seat_rows_arch_details",
+    "other:ROOF"
+   ]
+  },
+  {
+   "tex": "galvanized_steel_color",
+   "bytes": 9455,
+   "groups": [
+    "envelope_roof_truss_facade",
+    "lights_facade_strips"
+   ]
+  },
+  {
+   "tex": "galvanized_steel_orm",
+   "bytes": 1569,
+   "groups": [
+    "envelope_roof_truss_facade",
+    "lights_facade_strips"
+   ]
+  },
+  {
+   "tex": "galvanized_steel_normal",
+   "bytes": 3413,
+   "groups": [
+    "envelope_roof_truss_facade",
+    "lights_facade_strips"
+   ]
+  },
+  {
+   "tex": "plaster_color",
+   "bytes": 215839,
+   "groups": [
+    "urb_pilot_buildings(LOD0/1/2)",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "plaster_orm",
+   "bytes": 4660,
+   "groups": [
+    "urb_pilot_buildings(LOD0/1/2)",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "plaster_normal",
+   "bytes": 192039,
+   "groups": [
+    "urb_pilot_buildings(LOD0/1/2)",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "pilot_atlas_color",
+   "bytes": 44734,
+   "groups": [
+    "urb_pilot_buildings(LOD0/1/2)",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "pilot_atlas_orm",
+   "bytes": 2578,
+   "groups": [
+    "urb_pilot_buildings(LOD0/1/2)",
+    "urb_buildings_other"
+   ]
+  },
+  {
+   "tex": "pilot_atlas_normal",
+   "bytes": 18532,
+   "groups": [
+    "urb_pilot_buildings(LOD0/1/2)",
+    "urb_buildings_other"
+   ]
+  }
+ ],
+ "sharedBytes": 1085829,
+ "jsonBytes": 0
+}

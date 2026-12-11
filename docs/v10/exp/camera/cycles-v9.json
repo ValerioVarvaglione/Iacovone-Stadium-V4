@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-10T21:00:56.924Z",
+  "loadAvg1min": 5.56,
+  "concurrentChromeProcesses": "other agents may run headless Chrome at the same time (see CAMERA.md)",
+  "mode": "v9",
+  "url": "http://127.0.0.1:5199/?intro=0",
+  "viewport": "1440x900",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "cycles": 10,
+  "start": {
+    "geometries": 96,
+    "textures": 60,
+    "programs": 36,
+    "heapMB": 38.55,
+    "step": "explore",
+    "camera": [
+      -110,
+      144.5,
+      -331.7
+    ]
+  },
+  "rows": [
+    {
+      "cycle": 1,
+      "sector": "west",
+      "wallMs": 13421,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.54,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 2,
+      "sector": "east",
+      "wallMs": 13465,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.62,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 3,
+      "sector": "north",
+      "wallMs": 13434,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.68,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 4,
+      "sector": "south",
+      "wallMs": 13482,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.69,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 5,
+      "sector": "west",
+      "wallMs": 13493,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.73,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 6,
+      "sector": "east",
+      "wallMs": 13484,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.75,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 7,
+      "sector": "north",
+      "wallMs": 13479,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.74,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 8,
+      "sector": "south",
+      "wallMs": 13473,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.76,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 9,
+      "sector": "west",
+      "wallMs": 13518,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.77,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    },
+    {
+      "cycle": 10,
+      "sector": "east",
+      "wallMs": 13559,
+      "geometries": 113,
+      "textures": 61,
+      "programs": 40,
+      "heapMB": 39.78,
+      "step": "explore",
+      "camera": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    }
+  ],
+  "summary": {
+    "geometriesDelta": 0,
+    "texturesDelta": 0,
+    "programsDelta": 0,
+    "heapDeltaMB": 0.09,
+    "heapStartMB": 38.55,
+    "heapEndMB": 39.78,
+    "referenceCycle": 4,
+    "endsAtExplore": true
+  }
+}

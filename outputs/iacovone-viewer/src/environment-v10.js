@@ -1,18 +1,19 @@
 import * as THREE from 'three';
+import { createLightingV10 } from './lighting-v10.js';
+import { CLAD_UNI } from './cladding-v10.js';
 
 /*
  V10 environment pilot, ?env=v10 (off by default; the module is only imported in the dev server and in the LAN preview build, see scene-3d.js).
- Goal: reproduce what the private photos show (1, 3, 4, 5, 7, 9, 11; the video's teal/orange grading is NOT a colour source):
-   light concrete / sand-cement plaza around the stadium, pale grey roads (not near-black asphalt), arid ochre-straw terrain with dry-scrub patches, sand strips,
-   muted Mediterranean pines, warm low sun with cool sky fill, a sky reflection for the metal skin with warm (sun side) and cool (shade side) sides.
- EVERY colour below is ESTIMATED by eye from the photos (no colorimetric survey, no calibrated camera): they are tuning values.
- No geometry is added: ground materials get a world-space grade in the fragment shader (tint + low-frequency colour breakup) that keeps the existing texture detail
- (relative luminance of the albedo against the map mean). Night is untouched: the grade and the light changes fade out between tod 0.05 and 0.5, exactly where the day IBL fades.
+ Cycle 3 (rev. 3): the sky / IBL / fog / sun / shadow redesign lives in lighting-v10.js (?lp=low|noon|overcast); this file keeps the GROUND grade and wires both together.
+ Ground rev. 3: the "camouflage" of rev. 2 came from 4 flat colours mixed with smoothstep(f1,f2,f3) at 20-180 m wavelengths (hard-edged blobs). Now ONE dominant dry-straw/ochre tone per surface,
+ low-contrast fractal drift (+-8 %) over 5 octaves from ~600 m down to ~0.3 m, the fine octaves faded by the pixel footprint (no shimmer), rare low-contrast scrub; paved kinds get slow
+ +-4 % drift, 0.5 m grain and soft stains; plaza/road/walk get a faint contact darkening against the stadium footprint (analytic rounded-rectangle distance, a stand-in for the missing AO of the ground).
+ EVERY colour is ESTIMATED by eye from the photos (1, 3, 4, 5, 7, 9, 11); the video's grading is NOT a source. Night is untouched: weights fade out between tod 0.05 and 0.5.
 */
 export const ENV_V10 = {
   // sRGB hex, ESTIMATED from photos
-  plaza: '#c9c1b0', road: '#8b8c8e', walk: '#cdc7ba', parking: '#98989a', kerb: '#cfcabf', sand: '#d8c596',
-  terrain: { ochre: '#a98a58', straw: '#c3a96f', soil: '#8b6d47', scrub: '#667242' },
+  plaza: '#c5bfb2', road: '#86878a', walk: '#cbc6ba', parking: '#94959a', kerb: '#cdc8bd', sand: '#d3c392',
+  terrain: { ochre: '#a38a62', straw: '#bba777', soil: '#8c7350', scrub: '#79744a' },
   tree: '#9db18f',
   sun: { color: 0xffe0b4, intensity: 3.0, elevationDeg: 33 },
   hemi: { sky: 0xbdd2ee, ground: 0xb59b70, intensity: 0.32 },
@@ -64,27 +65,38 @@ function meanLuma(texture) {
 
 const GLSL_PARS = `
   varying vec3 vEnvW; uniform float uEnvW, uEnvKind, uEnvMapL, uEnvC0; uniform vec3 uEnvA, uEnvB, uEnvC, uEnvD;
-  float evH(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }      // sin-free hash (cheaper on the large ground quads)
+  float evH(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }      // sin-free hash
   float evN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(evH(i), evH(i + vec2(1.0, 0.0)), f.x), mix(evH(i + vec2(0.0, 1.0)), evH(i + vec2(1.0, 1.0)), f.x), f.y); }
-  float evF(vec2 p){ return evN(p) * 0.65 + evN(p * 2.3 + 3.1) * 0.35; }`;
+  float evF(vec2 p){ float a = 0.5, s = 0.0; mat2 r = mat2(0.8, -0.6, 0.6, 0.8); for (int i = 0; i < 4; i++) { s += a * evN(p); p = r * p * 2.03 + 11.7; a *= 0.5; } return s / 0.9375; }
+  float evRR(vec2 p, vec2 c, float r){ vec2 q = abs(p) - (c - r); return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }      // signed distance to the stadium footprint (rounded rectangle)`;
 const GLSL_GRADE = `
   {
-    vec2 w = vEnvW.xz; float f1 = evF(w * 0.0055), f2 = evF(w * 0.021 + 7.0), f3 = evN(w * 0.075 + 3.0);
+    vec2 w = vEnvW.xz; float fp = max(fwidth(w.x), fwidth(w.y));                           // metres per pixel
+    float aFine = 1.0 - smoothstep(0.35, 1.1, fp), aMicro = 1.0 - smoothstep(0.08, 0.30, fp), aMed = 1.0 - smoothstep(2.0, 8.0, fp);
+    float big = evF(w * 0.0017), mid = evF(w * 0.0085 + 5.0), med = 0.5, fine = 0.5, micro = 0.5, grain = 0.5;      // far pixels skip the octaves they cannot resolve (cost: the terrain covers most of the hero frame)
+    if (aMed > 0.0) med = evF(w * 0.045 + 2.0);
+    if (aFine > 0.0) { fine = evN(w * 1.7); grain = evN(w * 2.9 + 8.0); }
+    if (aMicro > 0.0) micro = evN(w * 7.3 + 4.0);
     float luma = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), dim = dot(diffuse, vec3(0.2126, 0.7152, 0.0722)) / uEnvC0;
-    float rel = clamp(luma / max(dot(diffuse, vec3(0.2126, 0.7152, 0.0722)) * uEnvMapL, 1e-4), 0.5, 1.7);   // texture detail relative to the map mean, dimming from the context tint kept in 'dim'
+    float rel = clamp(luma / max(dot(diffuse, vec3(0.2126, 0.7152, 0.0722)) * uEnvMapL, 1e-4), 0.55, 1.6);   // texture detail relative to the map mean
     vec3 tint;
-    if (uEnvKind > 3.5) {                                           // terrain: ochre <-> straw by wide noise, dry soil, patches of scrub
-      tint = mix(uEnvA, uEnvB, smoothstep(0.30, 0.70, f1));
-      tint = mix(tint, uEnvC, smoothstep(0.52, 0.80, f3) * 0.55);
-      tint = mix(tint, uEnvD, smoothstep(0.58, 0.78, f2) * smoothstep(0.35, 0.6, f1) * 0.7);
-      tint *= 0.90 + 0.20 * f2;
-    } else {                                                        // paved / sand: light slow drift, warm stains, soot-grey patches
-      tint = uEnvA * (0.93 + 0.14 * f1) * (0.96 + 0.08 * f3);
-      tint = mix(tint, tint * vec3(0.90, 0.88, 0.85), smoothstep(0.60, 0.80, f2) * 0.6);
-      if (uEnvKind < 1.5) {                                         // plaza: very faint slab joints every 6 m, derivative-faded (never aliases)
+    if (uEnvKind > 3.5) {                                                       // terrain: dry straw / ochre, soft drift, grass speckle, rare scrub
+      tint = mix(uEnvA, uEnvB, smoothstep(0.25, 0.75, big) * 0.8);
+      tint *= 0.93 + 0.14 * mid;
+      tint = mix(tint, tint * vec3(1.06, 0.98, 0.88), smoothstep(0.45, 0.8, med) * 0.5 * aMed);
+      tint *= 1.0 + ((fine - 0.5) * 0.20 * aFine + (micro - 0.5) * 0.18 * aMicro);
+      tint = mix(tint, uEnvC, smoothstep(0.70, 0.86, mid * 0.6 + med * 0.4) * 0.30);   // dry scrub: sparse, low contrast
+      tint = mix(tint, uEnvD, smoothstep(0.62, 0.80, mid * 0.5 + big * 0.5 + (med - 0.5) * 0.3) * 0.22);   // bare soil / tracks
+    } else {                                                                      // paved / sand: slow drift, 0.5 m grain, soft stains
+      tint = uEnvA * (0.96 + 0.08 * big) * (0.97 + 0.06 * mid);
+      tint *= 1.0 + (grain - 0.5) * 0.06 * aFine + (micro - 0.5) * 0.05 * aMicro;
+      tint = mix(tint, tint * vec3(0.90, 0.89, 0.87), smoothstep(0.55, 0.85, med) * 0.35 * aMed);
+      if (uEnvKind < 1.5) {                                                       // plaza: very faint slab joints every 6 m, derivative-faded
         vec2 g = abs(fract(w / 6.0 + 0.5) - 0.5) * 6.0, fw = max(fwidth(w), vec2(1e-4)); vec2 jh = max(vec2(0.04), fw), jl = (1.0 - min(vec2(1.0), g / jh)) * 0.04 / jh;
         tint *= 1.0 - 0.10 * max(jl.x, jl.y);
       }
+      float sd = evRR(w, vec2(96.3, 74.3), 23.7);
+      tint *= 1.0 - 0.20 * exp(-max(sd, 0.0) / 3.5) - 0.10 * exp(-max(sd, 0.0) / 16.0);   // contact darkening against the skin / plinth (stand-in for ground AO)
     }
     diffuseColor.rgb = mix(diffuseColor.rgb, tint * pow(rel, 0.9) * dim, uEnvW);
   }`;
@@ -106,11 +118,12 @@ function gradeMaterial(material, spec, uniformsOut) {
 }
 
 /**
- * @param ctx { THREE objects of the scene: scene, renderer, sun, hemi, sunOffset (mutable Vector3), refreshShadow() }
- * @returns { update(tod), dispose(), report }
+ * @param ctx { scene, renderer, sun, hemi, sunOffset (mutable Vector3), refreshShadow() }
+ * @returns { update(tod), dispose(), lighting, report }
  */
 export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow }) {
   const uniforms = [], graded = new Set(), trees = new Set();
+  const lighting = createLightingV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow });
   scene.traverse(object => {
     if (!object.isMesh) return;
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
@@ -120,25 +133,13 @@ export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, re
     }
   });
   for (const material of trees) { material.color.set(ENV_V10.tree); material.needsUpdate = true; }
-
-  // sun: lower, warmer; keep the azimuth of the V9 sun (south-west) so the hero composition and the sign side do not change
-  const original = { offset: sunOffset.clone(), sunColor: sun.color.clone(), hemiSky: hemi.color.clone(), hemiGround: hemi.groundColor.clone() };
-  const horizontal = Math.hypot(original.offset.x, original.offset.z), length = original.offset.length(), el = THREE.MathUtils.degToRad(ENV_V10.sun.elevationDeg);
-  sunOffset.set(original.offset.x / horizontal * length * Math.cos(el), length * Math.sin(el), original.offset.z / horizontal * length * Math.cos(el)); refreshShadow();
-  const dir = sunOffset.clone().normalize(), env = bakeSkyEnv(renderer, dir), warm = new THREE.Color(ENV_V10.sun.color), skyC = new THREE.Color(ENV_V10.hemi.sky), groundC = new THREE.Color(ENV_V10.hemi.ground);
-  const baseSunI = 2.8, baseHemiI = 0.3;
-  let last = -1;
-  /** Called at the end of applyTod(): blends the day-only changes by w = 1 at tod <= 0.05 ... 0 at tod >= 0.5 (no change at night, no pop at the IBL swap at tod 0.5). */
+  /** Called at the end of applyTod(): day-only changes blended by w = 1 at tod <= 0.05 ... 0 at tod >= 0.5 (no change at night, no pop at the IBL swap at tod 0.5). */
   function update(tod) {
     const w = 1 - THREE.MathUtils.smoothstep(tod, 0.05, 0.5);
     for (const u of uniforms) u.uEnvW.value = w;
-    if (w > 0) {
-      sun.color.copy(original.sunColor).lerp(warm, w); sun.intensity *= THREE.MathUtils.lerp(1, ENV_V10.sun.intensity / baseSunI, w);
-      hemi.color.lerp(skyC, w); hemi.groundColor.lerp(groundC, w); hemi.intensity *= THREE.MathUtils.lerp(1, ENV_V10.hemi.intensity / baseHemiI, w);
-      renderer.toneMappingExposure *= THREE.MathUtils.lerp(1, ENV_V10.exposure, w);
-      if (tod <= 0.5) scene.environment = env;                     // same swap point as the day/night IBL swap of applyTod: no extra pop
-    } else sun.color.copy(original.sunColor);
-    last = tod;
+    CLAD_UNI.uNight.value = THREE.MathUtils.smoothstep(tod, 0.35, 0.9);
+    lighting.update(tod);
   }
-  return { update, uniforms, env, sunDirection: dir, report: { graded: [...graded].map(m => m.name), trees: trees.size, sunElevationDeg: ENV_V10.sun.elevationDeg } };
+  window.__lightV10 = lighting;      // dev handle: __lightV10.setPreset('noon'); then __iacovone.setTod(0)
+  return { update, uniforms, lighting, dispose: () => lighting.dispose(), report: { graded: [...graded].map(m => m.name), trees: trees.size, lighting: lighting.report } };
 }

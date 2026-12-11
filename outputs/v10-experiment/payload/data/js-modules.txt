@@ -1,0 +1,56 @@
+index-x7TmlFt7.js 52344
+      13113 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/main-premium.js
+       8766 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/booking-ui.js
+       8163 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seatmap.js
+       3543 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/ui/sheet.js
+       3053 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/theme/theme.js
+       1924 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/ui/sector-plan.js
+       1795 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/areas.js
+       1689 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seat-layout.js
+       1688 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/sector-geometry.js
+       1561 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/selection.js
+       1424 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/inventory.js
+       1347 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seat-map-model.js
+       1318 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/theme/themes/taranto.js
+        973 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/theme/themes/neutral.js
+  top modules:
+      13113 /valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/main-premium.js
+       8766 rs/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/booking-ui.js
+       8163 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seatmap.js
+       3543 sers/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/ui/sheet.js
+       3053 s/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/theme/theme.js
+       1924 alerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/ui/sector-plan.js
+       1795 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/areas.js
+       1689 s/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seat-layout.js
+       1688 lerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/sector-geometry.js
+       1561 ers/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/selection.js
+       1424 ers/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/inventory.js
+       1347 alerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seat-map-model.js
+scene-3d-BUfmEWpx.js 923598
+     714633 three: core/math/objects/geometries
+      95982 three/examples (loaders, libs)
+      37751 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/scene-3d.js
+      21784 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/cladding-v10.js
+       5752 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seat-geometry.js
+       4780 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seats.js
+       4486 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/signage.js
+       4243 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/expanded-metal.js
+       3877 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/terraces.js
+       3379 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/sky.js
+       3265 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/director.js
+       2501 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/adaptive-quality.js
+       1926 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/batch-static.js
+       1907 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/stadium-details.js
+  top modules:
+     371738 covone-Stadium-V4/outputs/iacovone-viewer/node_modules/three/build/three.core.js
+     342895 vone-Stadium-V4/outputs/iacovone-viewer/node_modules/three/build/three.module.js
+      43392 V4/outputs/iacovone-viewer/node_modules/three/examples/jsm/loaders/GLTFLoader.js
+      37751 sers/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/scene-3d.js
+      22070 s/iacovone-viewer/node_modules/three/examples/jsm/libs/meshopt_decoder.module.js
+      21784 /valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/cladding-v10.js
+      19124 utputs/iacovone-viewer/node_modules/three/examples/jsm/controls/OrbitControls.js
+       6190 uts/iacovone-viewer/node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
+       5752 valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seat-geometry.js
+       4780 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/seats.js
+       4486 Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/signage.js
+       4243 alerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/src/expanded-metal.js

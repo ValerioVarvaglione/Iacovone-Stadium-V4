@@ -1,0 +1,134 @@
+[
+ {
+  "shot": "west",
+  "check": {
+   "url": "http://127.0.0.1:5199/?glb=exp-int&intro=0",
+   "objects": 697,
+   "v10i": 16
+  },
+  "state": {
+   "step": "seats",
+   "sectorFocus": "west",
+   "view": "preview",
+   "seat": "L-09-0313",
+   "loaded": true,
+   "tod": 0,
+   "introDone": true,
+   "travelling": false,
+   "roofOpacity": 1,
+   "facadeOpacity": 1,
+   "ctxDim": 0.3,
+   "camera": [
+    -10.4,
+    6.6,
+    -53
+   ],
+   "fov": 64,
+   "intro": false,
+   "selected": [],
+   "flat": false,
+   "sheet": "compact"
+  },
+  "calls": 93,
+  "tri": 898538
+ },
+ {
+  "shot": "north",
+  "check": {
+   "url": "http://127.0.0.1:5199/?glb=exp-int&intro=0",
+   "objects": 697,
+   "v10i": 16
+  },
+  "state": {
+   "step": "seats",
+   "sectorFocus": "north",
+   "view": "preview",
+   "seat": "L-09-0453",
+   "loaded": true,
+   "tod": 0,
+   "introDone": true,
+   "travelling": false,
+   "roofOpacity": 1,
+   "facadeOpacity": 1,
+   "ctxDim": 0.3,
+   "camera": [
+    72,
+    6.6,
+    7.7
+   ],
+   "fov": 64,
+   "intro": false,
+   "selected": [],
+   "flat": false,
+   "sheet": "compact"
+  },
+  "calls": 97,
+  "tri": 917328
+ },
+ {
+  "shot": "east",
+  "check": {
+   "url": "http://127.0.0.1:5199/?glb=exp-int&intro=0",
+   "objects": 697,
+   "v10i": 16
+  },
+  "state": {
+   "step": "seats",
+   "sectorFocus": "east",
+   "view": "preview",
+   "seat": "L-09-0069",
+   "loaded": true,
+   "tod": 0,
+   "introDone": true,
+   "travelling": false,
+   "roofOpacity": 1,
+   "facadeOpacity": 1,
+   "ctxDim": 0.3,
+   "camera": [
+    10.4,
+    6.6,
+    53
+   ],
+   "fov": 64,
+   "intro": false,
+   "selected": [],
+   "flat": false,
+   "sheet": "compact"
+  },
+  "calls": 94,
+  "tri": 917006
+ },
+ {
+  "shot": "upper-west",
+  "check": {
+   "url": "http://127.0.0.1:5199/?glb=exp-int&intro=0",
+   "objects": 697,
+   "v10i": 16
+  },
+  "state": {
+   "step": "seats",
+   "sectorFocus": "west",
+   "view": "preview",
+   "seat": "U-06-0399",
+   "loaded": true,
+   "tod": 0,
+   "introDone": true,
+   "travelling": false,
+   "roofOpacity": 1,
+   "facadeOpacity": 1,
+   "ctxDim": 0.3,
+   "camera": [
+    -10.4,
+    16.3,
+    -67.5
+   ],
+   "fov": 64,
+   "intro": false,
+   "selected": [],
+   "flat": false,
+   "sheet": "compact"
+  },
+  "calls": 93,
+  "tri": 830242
+ }
+]

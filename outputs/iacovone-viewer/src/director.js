@@ -49,7 +49,7 @@ export function createDirector({ camera, controls, now: clock = () => performanc
   };
   const targetCurveFor = points => points.length === 2 ? new THREE.LineCurve3(points[0], points[1]) : new THREE.CatmullRomCurve3(points, false, 'centripetal');
 
-  function fly({ position, target, aim = target, fov, duration, via = [], targetVia = [], easing = null, lead = 0.08, frame = 0, subject = null, onUpdate, onDone }) {
+  function fly({ position, target, aim = target, fov, duration, via = [], targetVia = [], easing = null, lead = 0.08, frame = 0, subject = null, minDuration = 0.9, carry = 1, onUpdate, onDone }) {
     const start = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov, quaternion: camera.quaternion.clone() };
     if (duration <= 0) {
       camera.position.copy(position); controls.target.copy(target);
@@ -62,7 +62,7 @@ export function createDirector({ camera, controls, now: clock = () => performanc
     let m0 = 0;
     if (tween && speed > 0.5) {
       const chord = start.position.distanceTo(position);
-      points.splice(1, 0, start.position.clone().addScaledVector(velocity, Math.min(0.4, 0.25 * chord / speed)));
+      if (carry > 0) points.splice(1, 0, start.position.clone().addScaledVector(velocity, Math.min(0.4, 0.25 * chord / speed) * carry));   // carry: 1 = V9; the ?cam=fast flights use less so a quick redirect does not overshoot
     }
     const curve = curveFor(points), length = Math.max(curve.getLength(), 1e-3);
     let t0 = clock();
@@ -70,7 +70,7 @@ export function createDirector({ camera, controls, now: clock = () => performanc
       // Slope at take-off (path fraction per flight) = speed · duration / length, along the curve tangent.
       // If the camera is faster than a monotonic profile allows, shorten the flight instead of braking abruptly.
       const along = Math.max(0, velocity.dot(curve.getTangentAt(0)));
-      if (along * duration / length > MAX_TAKEOFF_SLOPE) duration = Math.max(0.9, Math.min(duration, MAX_TAKEOFF_SLOPE * length / along));
+      if (along * duration / length > MAX_TAKEOFF_SLOPE) duration = Math.max(minDuration, Math.min(duration, MAX_TAKEOFF_SLOPE * length / along));   // minDuration: 0.9 s (V9 flights are all longer); the ?cam=fast flights pass a shorter floor
       m0 = Math.min(MAX_TAKEOFF_SLOPE, along * duration / length);
       t0 = lastTime ?? t0;                         // the camera was at the start point at the last frame: no stalled frame
     }

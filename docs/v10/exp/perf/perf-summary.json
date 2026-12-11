@@ -1,0 +1,747 @@
+{
+ "files": [
+  "raw-A-desktop-s1.json",
+  "raw-A-desktop-s2.json",
+  "raw-A-mobile-s1.json",
+  "raw-A-mobile-s2.json",
+  "raw-B-desktop-s1.json",
+  "raw-B-desktop-s2.json",
+  "raw-B-mobile-s1.json",
+  "raw-B-mobile-s2.json",
+  "raw-C-desktop-s1.json",
+  "raw-C-desktop-s2.json"
+ ],
+ "summary": {
+  "load-A-desktop": {
+   "loadedMsMedian": 1017.5,
+   "totalMB": 14.147294998168945,
+   "glbMB": 8.970992088317871,
+   "texFilesMB": 1.3200607299804688,
+   "heapMB": 38.6
+  },
+  "load-B-desktop": {
+   "loadedMsMedian": 1132,
+   "totalMB": 14.730852127075195,
+   "glbMB": 9.404486656188965,
+   "texFilesMB": 1.3200607299804688,
+   "heapMB": 39.9
+  },
+  "load-C-desktop": {
+   "loadedMsMedian": 1044,
+   "totalMB": 14.147294998168945,
+   "glbMB": 8.970992088317871,
+   "texFilesMB": 1.3200607299804688,
+   "heapMB": 38.6
+  },
+  "pose-hero-front-desktop": {
+   "A": {
+    "ms": 10.2,
+    "calls": 108,
+    "tris": 289460,
+    "p90": 10.8
+   },
+   "B": {
+    "ms": 14.55,
+    "calls": 131,
+    "tris": 375064,
+    "p90": 15.6
+   }
+  },
+  "pose-corner-tele-desktop": {
+   "A": {
+    "ms": 9.600000000000001,
+    "calls": 106,
+    "tris": 281448,
+    "p90": 10.4
+   },
+   "B": {
+    "ms": 12.05,
+    "calls": 126,
+    "tris": 366371,
+    "p90": 12.75
+   }
+  },
+  "pose-facade-close-desktop": {
+   "A": {
+    "ms": 8.85,
+    "calls": 106,
+    "tris": 284800,
+    "p90": 10.1
+   },
+   "B": {
+    "ms": 10.45,
+    "calls": 127,
+    "tris": 370371,
+    "p90": 11.649999999999999
+   }
+  },
+  "pose-seat-west-desktop": {
+   "A": {
+    "ms": 10.4,
+    "calls": 72,
+    "tris": 870784,
+    "p90": 10.7
+   },
+   "B": {
+    "ms": 15.6,
+    "calls": 93,
+    "tris": 958969,
+    "p90": 16.65
+   }
+  },
+  "pose-seat-north-desktop": {
+   "A": {
+    "ms": 12.100000000000001,
+    "calls": 72,
+    "tris": 870784,
+    "p90": 12.7
+   },
+   "B": {
+    "ms": 15.049999999999999,
+    "calls": 93,
+    "tris": 958969,
+    "p90": 15.4
+   }
+  },
+  "mem-A-desktop": {
+   "geometries": 101,
+   "textures": 61,
+   "programs": 38,
+   "heapAfterPosesMB": 39.05,
+   "gpuEst": {
+    "textureCountCounted": 55,
+    "textureBytesMB": 164.8,
+    "geometryBuffersCounted": 2097,
+    "geometryBytesMB": 17.1,
+    "texturesWithoutSize": 0,
+    "totalEstimateMB": 181.9,
+    "top8Textures": [
+     [
+      "pitch_color",
+      2560,
+      1700,
+      23210667
+     ],
+     [
+      "shadowmap",
+      2048,
+      2048,
+      16777216
+     ],
+     [
+      "PMREM.cubeUv",
+      768,
+      1024,
+      6291456
+     ],
+     [
+      "concrete_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "concrete_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "galvanized_steel_color",
+      1024,
+      1024,
+      5592405
+     ]
+    ]
+   }
+  },
+  "mem-B-desktop": {
+   "geometries": 122,
+   "textures": 59,
+   "programs": 47,
+   "heapAfterPosesMB": 40.4,
+   "gpuEst": {
+    "textureCountCounted": 51,
+    "textureBytesMB": 159.5,
+    "geometryBuffersCounted": 2167,
+    "geometryBytesMB": 17.7,
+    "texturesWithoutSize": 0,
+    "totalEstimateMB": 177.2,
+    "top8Textures": [
+     [
+      "pitch_color",
+      2560,
+      1700,
+      23210667
+     ],
+     [
+      "shadowmap",
+      2048,
+      2048,
+      16777216
+     ],
+     [
+      "PMREM.cubeUv",
+      768,
+      1024,
+      6291456
+     ],
+     [
+      "concrete_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "concrete_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "galvanized_steel_color",
+      1024,
+      1024,
+      5592405
+     ]
+    ]
+   }
+  },
+  "flight-Esterno → Settore-A-desktop": {
+   "flightMs": 2446,
+   "frameMean": 16.695,
+   "p95": 16.8,
+   "max": 33.3,
+   "frames": 585,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.69
+  },
+  "flight-Esterno → Settore-B-desktop": {
+   "flightMs": 946,
+   "frameMean": 17.515,
+   "p95": 25.049999999999997,
+   "max": 33.4,
+   "frames": 216,
+   "hitch33": 1,
+   "hitch50": 0,
+   "cpu": 1.94
+  },
+  "flight-Esterno → Settore-C-desktop": {
+   "flightMs": 964.5,
+   "frameMean": 16.67,
+   "p95": 16.7,
+   "max": 16.8,
+   "frames": 227,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.98
+  },
+  "flight-Settore → Anello-A-desktop": {
+   "flightMs": 1946,
+   "frameMean": 16.67,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 466,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.685
+  },
+  "flight-Settore → Anello-B-desktop": {
+   "flightMs": 546,
+   "frameMean": 16.67,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 132,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.6099999999999999
+  },
+  "flight-Settore → Anello-C-desktop": {
+   "flightMs": 548.5,
+   "frameMean": 16.795,
+   "p95": 16.7,
+   "max": 33.3,
+   "frames": 129,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.2850000000000001
+  },
+  "flight-Anello → Area-A-desktop": {
+   "flightMs": 1038,
+   "frameMean": 16.735,
+   "p95": 16.75,
+   "max": 33.4,
+   "frames": 247,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.67
+  },
+  "flight-Anello → Area-B-desktop": {
+   "flightMs": 434,
+   "frameMean": 16.67,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 104,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.455
+  },
+  "flight-Anello → Area-C-desktop": {
+   "flightMs": 443,
+   "frameMean": 16.67,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 104,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.42
+  },
+  "flight-Area → Anteprima dal posto-A-desktop": {
+   "flightMs": 3045,
+   "frameMean": 16.6,
+   "p95": 16.7,
+   "max": 33.2,
+   "frames": 735,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.87
+  },
+  "flight-Area → Anteprima dal posto-B-desktop": {
+   "flightMs": 850,
+   "frameMean": 16.51,
+   "p95": 16.7,
+   "max": 33.4,
+   "frames": 207,
+   "hitch33": 1,
+   "hitch50": 0,
+   "cpu": 2.17
+  },
+  "flight-Area → Anteprima dal posto-C-desktop": {
+   "flightMs": 840,
+   "frameMean": 16.67,
+   "p95": 16.8,
+   "max": 33.41,
+   "frames": 204,
+   "hitch33": 1,
+   "hitch50": 0,
+   "cpu": 1.5750000000000002
+  },
+  "flight-Posto → posto adiacente-A-desktop": {
+   "flightMs": 208,
+   "frameMean": 16.67,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 52,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.865
+  },
+  "flight-Posto → posto adiacente-B-desktop": {
+   "flightMs": 320.5,
+   "frameMean": 16.66,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 78,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.895
+  },
+  "flight-Posto → posto adiacente-C-desktop": {
+   "flightMs": 316,
+   "frameMean": 16.67,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 78,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.475
+  },
+  "flight-Anteprima → Esterno-A-desktop": {
+   "flightMs": 3625,
+   "frameMean": 16.72,
+   "p95": 16.75,
+   "max": 49.98,
+   "frames": 866,
+   "hitch33": 1,
+   "hitch50": 0,
+   "cpu": 2.4349999999999996
+  },
+  "flight-Anteprima → Esterno-B-desktop": {
+   "flightMs": 1030,
+   "frameMean": 16.67,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 245,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 2.79
+  },
+  "flight-Anteprima → Esterno-C-desktop": {
+   "flightMs": 1033.5,
+   "frameMean": 16.67,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 244,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 2.47
+  },
+  "load-A-mobile": {
+   "loadedMsMedian": 1267.5,
+   "totalMB": 14.147294998168945,
+   "glbMB": 8.970992088317871,
+   "texFilesMB": 1.3200607299804688,
+   "heapMB": 38.9
+  },
+  "load-B-mobile": {
+   "loadedMsMedian": 1087,
+   "totalMB": 14.730852127075195,
+   "glbMB": 9.404486656188965,
+   "texFilesMB": 1.3200607299804688,
+   "heapMB": 40.2
+  },
+  "pose-hero-front-mobile": {
+   "A": {
+    "ms": 8.7,
+    "calls": 108,
+    "tris": 277908,
+    "p90": 10.05
+   },
+   "B": {
+    "ms": 10.600000000000001,
+    "calls": 131,
+    "tris": 360516,
+    "p90": 11.7
+   }
+  },
+  "pose-corner-tele-mobile": {
+   "A": {
+    "ms": 8.15,
+    "calls": 92,
+    "tris": 264258,
+    "p90": 9.2
+   },
+   "B": {
+    "ms": 9.05,
+    "calls": 112,
+    "tris": 349195,
+    "p90": 10.85
+   }
+  },
+  "pose-facade-close-mobile": {
+   "A": {
+    "ms": 9.8,
+    "calls": 96,
+    "tris": 268342,
+    "p90": 11.5
+   },
+   "B": {
+    "ms": 9.8,
+    "calls": 117,
+    "tris": 353292,
+    "p90": 10.35
+   }
+  },
+  "pose-seat-west-mobile": {
+   "A": {
+    "ms": 7.65,
+    "calls": 67,
+    "tris": 870684,
+    "p90": 9.85
+   },
+   "B": {
+    "ms": 8.55,
+    "calls": 89,
+    "tris": 958903,
+    "p90": 9.600000000000001
+   }
+  },
+  "pose-seat-north-mobile": {
+   "A": {
+    "ms": 9.95,
+    "calls": 67,
+    "tris": 870684,
+    "p90": 11.75
+   },
+   "B": {
+    "ms": 9.850000000000001,
+    "calls": 89,
+    "tris": 958903,
+    "p90": 10.75
+   }
+  },
+  "mem-A-mobile": {
+   "geometries": 101,
+   "textures": 61,
+   "programs": 38,
+   "heapAfterPosesMB": 39.2,
+   "gpuEst": {
+    "textureCountCounted": 55,
+    "textureBytesMB": 164.8,
+    "geometryBuffersCounted": 2097,
+    "geometryBytesMB": 17.1,
+    "texturesWithoutSize": 0,
+    "totalEstimateMB": 181.9,
+    "top8Textures": [
+     [
+      "pitch_color",
+      2560,
+      1700,
+      23210667
+     ],
+     [
+      "shadowmap",
+      2048,
+      2048,
+      16777216
+     ],
+     [
+      "PMREM.cubeUv",
+      768,
+      1024,
+      6291456
+     ],
+     [
+      "concrete_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "concrete_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "galvanized_steel_color",
+      1024,
+      1024,
+      5592405
+     ]
+    ]
+   }
+  },
+  "mem-B-mobile": {
+   "geometries": 124,
+   "textures": 59,
+   "programs": 47,
+   "heapAfterPosesMB": 40.6,
+   "gpuEst": {
+    "textureCountCounted": 51,
+    "textureBytesMB": 159.5,
+    "geometryBuffersCounted": 2167,
+    "geometryBytesMB": 17.7,
+    "texturesWithoutSize": 0,
+    "totalEstimateMB": 177.2,
+    "top8Textures": [
+     [
+      "pitch_color",
+      2560,
+      1700,
+      23210667
+     ],
+     [
+      "shadowmap",
+      2048,
+      2048,
+      16777216
+     ],
+     [
+      "PMREM.cubeUv",
+      768,
+      1024,
+      6291456
+     ],
+     [
+      "concrete_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "concrete_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_color",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "asphalt_normal",
+      1024,
+      1024,
+      5592405
+     ],
+     [
+      "galvanized_steel_color",
+      1024,
+      1024,
+      5592405
+     ]
+    ]
+   }
+  },
+  "flight-Esterno → Settore-A-mobile": {
+   "flightMs": 2450.5,
+   "frameMean": 16.78,
+   "p95": 16.7,
+   "max": 50.03,
+   "frames": 292,
+   "hitch33": 1,
+   "hitch50": 1,
+   "cpu": 1.53
+  },
+  "flight-Esterno → Settore-B-mobile": {
+   "flightMs": 957.5,
+   "frameMean": 16.82,
+   "p95": 16.8,
+   "max": 33.4,
+   "frames": 111,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.94
+  },
+  "flight-Settore → Anello-A-mobile": {
+   "flightMs": 1948.5,
+   "frameMean": 16.67,
+   "p95": 16.7,
+   "max": 16.8,
+   "frames": 235,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.655
+  },
+  "flight-Settore → Anello-B-mobile": {
+   "flightMs": 541,
+   "frameMean": 16.67,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 65,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.73
+  },
+  "flight-Anello → Area-A-mobile": {
+   "flightMs": 1061,
+   "frameMean": 16.67,
+   "p95": 16.7,
+   "max": 16.8,
+   "frames": 126,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.185
+  },
+  "flight-Anello → Area-B-mobile": {
+   "flightMs": 454.5,
+   "frameMean": 16.990000000000002,
+   "p95": 16.75,
+   "max": 33.4,
+   "frames": 53,
+   "hitch33": 1,
+   "hitch50": 0,
+   "cpu": 1.24
+  },
+  "flight-Area → Anteprima dal posto-A-mobile": {
+   "flightMs": 3046,
+   "frameMean": 16.67,
+   "p95": 16.755000000000003,
+   "max": 16.8,
+   "frames": 367,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.975
+  },
+  "flight-Area → Anteprima dal posto-B-mobile": {
+   "flightMs": 842.5,
+   "frameMean": 16.5,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 103,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.815
+  },
+  "flight-Posto → posto adiacente-A-mobile": {
+   "flightMs": 203,
+   "frameMean": 16.66,
+   "p95": 16.7,
+   "max": 16.7,
+   "frames": 25,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.895
+  },
+  "flight-Posto → posto adiacente-B-mobile": {
+   "flightMs": 308.5,
+   "frameMean": 16.66,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 38,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 1.45
+  },
+  "flight-Anteprima → Esterno-A-mobile": {
+   "flightMs": 3624.5,
+   "frameMean": 16.67,
+   "p95": 16.75,
+   "max": 16.8,
+   "frames": 431,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 2.5250000000000004
+  },
+  "flight-Anteprima → Esterno-B-mobile": {
+   "flightMs": 1034.5,
+   "frameMean": 16.665,
+   "p95": 16.8,
+   "max": 16.8,
+   "frames": 119,
+   "hitch33": 0,
+   "hitch50": 0,
+   "cpu": 2.865
+  }
+ }
+}

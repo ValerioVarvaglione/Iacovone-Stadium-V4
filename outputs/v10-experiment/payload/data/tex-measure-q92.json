@@ -1,0 +1,74 @@
+[
+ {
+  "name": "V4_baked_URB_gray_roof",
+  "bytes_A": 102388,
+  "bytes_B": 12030,
+  "psnr": 37.41,
+  "ssim": 0.8939,
+  "max_abs_diff": 15
+ },
+ {
+  "name": "V4_baked_URB_white_roof",
+  "bytes_A": 102380,
+  "bytes_B": 12033,
+  "psnr": 37.53,
+  "ssim": 0.894,
+  "max_abs_diff": 15
+ },
+ {
+  "name": "V4_facade_atlas_URB_cream",
+  "bytes_A": 194166,
+  "bytes_B": 16702,
+  "psnr": 42.48,
+  "ssim": 0.9579,
+  "max_abs_diff": 28
+ },
+ {
+  "name": "V4_facade_atlas_URB_gray",
+  "bytes_A": 191945,
+  "bytes_B": 16341,
+  "psnr": 42.57,
+  "ssim": 0.9581,
+  "max_abs_diff": 22
+ },
+ {
+  "name": "V4_facade_atlas_URB_peach",
+  "bytes_A": 206085,
+  "bytes_B": 17313,
+  "psnr": 42.33,
+  "ssim": 0.9565,
+  "max_abs_diff": 27
+ },
+ {
+  "name": "V4_facade_atlas_URB_pearl",
+  "bytes_A": 209022,
+  "bytes_B": 16982,
+  "psnr": 42.67,
+  "ssim": 0.9576,
+  "max_abs_diff": 26
+ },
+ {
+  "name": "V4_facade_atlas_URB_sand",
+  "bytes_A": 201440,
+  "bytes_B": 17454,
+  "psnr": 42.63,
+  "ssim": 0.9575,
+  "max_abs_diff": 28
+ },
+ {
+  "name": "V4_facade_atlas_URB_white",
+  "bytes_A": 201303,
+  "bytes_B": 16666,
+  "psnr": 42.72,
+  "ssim": 0.9575,
+  "max_abs_diff": 28
+ },
+ {
+  "name": "V51_galvanized_base",
+  "bytes_A": 88169,
+  "bytes_B": 5660,
+  "psnr": 43.69,
+  "ssim": 0.9661,
+  "max_abs_diff": 6
+ }
+]

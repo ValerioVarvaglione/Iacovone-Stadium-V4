@@ -1,0 +1,57 @@
+{
+ "note": "real Apple M1 via ANGLE/Metal (headless Chrome), 1440x900 DPR1, desktop only",
+ "results": [
+  {
+   "tag": "V9light",
+   "query": "glb=exp-env&clad=P",
+   "pose": "hero",
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "stillMedianMs": 11.3,
+   "stillP90Ms": 12.7,
+   "drawCalls": 103,
+   "triangles": 329487,
+   "programs": 38,
+   "textures": 55,
+   "heapMB": 70.6
+  },
+  {
+   "tag": "V9light",
+   "query": "glb=exp-env&clad=P",
+   "pose": "d30",
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "stillMedianMs": 11.3,
+   "stillP90Ms": 12,
+   "drawCalls": 96,
+   "triangles": 321039,
+   "programs": 38,
+   "textures": 55,
+   "heapMB": 71.3
+  },
+  {
+   "tag": "P",
+   "query": "glb=exp-env&clad=P&env=v10",
+   "pose": "hero",
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "stillMedianMs": 14.7,
+   "stillP90Ms": 16.1,
+   "drawCalls": 103,
+   "triangles": 329487,
+   "programs": 41,
+   "textures": 56,
+   "heapMB": 114.5
+  },
+  {
+   "tag": "P",
+   "query": "glb=exp-env&clad=P&env=v10",
+   "pose": "d30",
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "stillMedianMs": 8.8,
+   "stillP90Ms": 10.9,
+   "drawCalls": 96,
+   "triangles": 321039,
+   "programs": 41,
+   "textures": 56,
+   "heapMB": 115.2
+  }
+ ]
+}

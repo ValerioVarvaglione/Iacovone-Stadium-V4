@@ -1,0 +1,22 @@
+// Usage: node glb-diff.mjs <orig.glb> <copy.glb>  -- non-regression of structure: node/mesh/material names and ids, counts, bounds, max POSITION / UV deviation, texture dims/materials slots.
+import {createRequire} from 'node:module';
+const req = createRequire('/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
+const {NodeIO} = req('@gltf-transform/core'), {EXTMeshoptCompression, KHRONOS_EXTENSIONS} = req('@gltf-transform/extensions'), {MeshoptDecoder} = req('meshoptimizer'), sharp = req('sharp');
+await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression]).registerDependencies({'meshopt.decoder': MeshoptDecoder});
+const [a, b] = await Promise.all(process.argv.slice(2, 4).map(f => io.read(f))), ra = a.getRoot(), rb = b.getRoot(), r = {};
+const names = (x, f) => x.map(f).join('|');
+r.nodeNamesEqual = names(ra.listNodes(), n => n.getName()) === names(rb.listNodes(), n => n.getName());
+r.nodeExtrasEqual = JSON.stringify(ra.listNodes().map(n => n.getExtras())) === JSON.stringify(rb.listNodes().map(n => n.getExtras()));
+r.materialNamesEqual = names(ra.listMaterials(), m => m.getName()) === names(rb.listMaterials(), m => m.getName());
+r.materialParamsEqual = JSON.stringify(ra.listMaterials().map(m => [m.getBaseColorFactor(), m.getRoughnessFactor(), m.getMetallicFactor(), m.getEmissiveFactor(), m.getAlphaMode(), m.getExtras()])) === JSON.stringify(rb.listMaterials().map(m => [m.getBaseColorFactor(), m.getRoughnessFactor(), m.getMetallicFactor(), m.getEmissiveFactor(), m.getAlphaMode(), m.getExtras()]));
+r.counts = {meshes: [ra.listMeshes().length, rb.listMeshes().length], textures: [ra.listTextures().length, rb.listTextures().length]};
+let maxPos = 0, maxUv = 0, trisEq = true, attrEq = true; const ma = ra.listMeshes(), mb = rb.listMeshes();
+ma.forEach((m, i) => m.listPrimitives().forEach((p, j) => { const q = mb[i].listPrimitives()[j]; if (p.getIndices()?.getCount() !== q.getIndices()?.getCount()) trisEq = false; if (p.listSemantics().join() !== q.listSemantics().join()) attrEq = false;
+  const d = (s, cur) => { const x = p.getAttribute(s)?.getArray(), y = q.getAttribute(s)?.getArray(); if (!x) return cur; let m = cur; for (let k = 0; k < x.length; k++) m = Math.max(m, Math.abs(x[k] - y[k])); return m; }; maxPos = d('POSITION', maxPos); maxUv = d('TEXCOORD_0', maxUv); }));
+Object.assign(r, {trianglesEqual: trisEq, attributeSetsEqual: attrEq, maxPositionDeviation_m: +maxPos.toFixed(5), maxUvDeviation: +maxUv.toExponential(2)});
+const dims = async doc => Promise.all(doc.getRoot().listTextures().map(async t => { const m = await sharp(Buffer.from(t.getImage())).metadata(); return t.getName() + ':' + m.width + 'x' + m.height; }));
+r.textureDimsEqual = (await dims(a)).join() === (await dims(b)).join();
+const slot = d => d.getRoot().listMaterials().map(m => [m.getBaseColorTexture(), m.getNormalTexture(), m.getMetallicRoughnessTexture(), m.getOcclusionTexture()].map(t => t?.getName() ?? '-').join('/')).join('|');
+r.textureSlotsEqual = slot(a) === slot(b);
+console.log(JSON.stringify(r, null, 1));

@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-10T20:58:31.753Z",
+  "loadAvg1min": 7.16,
+  "concurrentChromeProcesses": "other agents may run headless Chrome at the same time (see CAMERA.md)",
+  "mode": "fast",
+  "url": "http://127.0.0.1:5199/?intro=0&cam=fast",
+  "viewport": "1440x900",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "reducedMatches": true,
+  "r": [
+    {
+      "label": "Esterno → Settore",
+      "travellingAfter40ms": false,
+      "flightsStarted": 1,
+      "step": "sector",
+      "view": "map",
+      "seat": null,
+      "cam": [
+        -45.3,
+        212.6,
+        134.8
+      ]
+    },
+    {
+      "label": "Settore → Anello",
+      "travellingAfter40ms": false,
+      "flightsStarted": 1,
+      "step": "sector",
+      "view": "map",
+      "seat": null,
+      "cam": [
+        -47.5,
+        92,
+        47
+      ]
+    },
+    {
+      "label": "Anello → Area",
+      "travellingAfter40ms": false,
+      "flightsStarted": 1,
+      "step": "seats",
+      "view": "map",
+      "seat": null,
+      "cam": [
+        -47.5,
+        92,
+        47
+      ]
+    },
+    {
+      "label": "Area → Anteprima",
+      "travellingAfter40ms": false,
+      "flightsStarted": 1,
+      "step": "seats",
+      "view": "preview",
+      "seat": "L-09-0313",
+      "cam": [
+        -10.4,
+        6.6,
+        -53
+      ]
+    },
+    {
+      "label": "Posto → posto",
+      "travellingAfter40ms": false,
+      "flightsStarted": 0,
+      "step": "seats",
+      "view": "preview",
+      "seat": "L-09-0314",
+      "cam": [
+        -9.5,
+        6.6,
+        -53
+      ]
+    },
+    {
+      "label": "Anteprima → Esterno",
+      "travellingAfter40ms": false,
+      "flightsStarted": 1,
+      "step": "explore",
+      "view": "map",
+      "seat": "L-09-0314",
+      "cam": [
+        -111.6,
+        92.8,
+        -217.3
+      ]
+    }
+  ]
+}

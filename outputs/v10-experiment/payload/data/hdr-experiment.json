@@ -1,0 +1,48 @@
+[
+ {
+  "variant": "original_1024x512_file",
+  "bytes": 1183701,
+  "gzip9": 655433
+ },
+ {
+  "variant": "re-encoded_1024x512 (our RLE writer, control)",
+  "bytes": 1195632,
+  "gzip9": 658117
+ },
+ {
+  "variant": "768x384",
+  "bytes": 708342,
+  "gzip9": 405734,
+  "tonemapped_psnr_vs_orig": 63.14,
+  "mean_radiance_ratio": [
+   0.9999,
+   0.9999,
+   0.9999
+  ],
+  "max_radiance_orig": 7.46875
+ },
+ {
+  "variant": "512x256",
+  "bytes": 328006,
+  "gzip9": 188966,
+  "tonemapped_psnr_vs_orig": 61.13,
+  "mean_radiance_ratio": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "max_radiance_orig": 7.46875
+ },
+ {
+  "variant": "384x192",
+  "bytes": 190961,
+  "gzip9": 117546,
+  "tonemapped_psnr_vs_orig": 58.38,
+  "mean_radiance_ratio": [
+   0.9999,
+   0.9999,
+   0.9999
+  ],
+  "max_radiance_orig": 7.46875
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "name": "pitch-edge-roof",
+  "position": [
+   -10,
+   1.7,
+   30
+  ],
+  "target": [
+   -10,
+   16,
+   -60
+  ],
+  "fov": 55
+ },
+ {
+  "name": "goal-close",
+  "position": [
+   30,
+   1.6,
+   10
+  ],
+  "target": [
+   52.5,
+   1.2,
+   0
+  ],
+  "fov": 50
+ },
+ {
+  "name": "corner-close",
+  "position": [
+   44,
+   1.6,
+   22
+  ],
+  "target": [
+   52.5,
+   0.4,
+   34
+  ],
+  "fov": 50
+ },
+ {
+  "name": "roof-up",
+  "position": [
+   -10,
+   2.5,
+   -30
+  ],
+  "target": [
+   -10,
+   25,
+   55
+  ],
+  "fov": 70
+ }
+]

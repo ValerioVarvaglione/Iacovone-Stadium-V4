@@ -65,7 +65,7 @@ ZB0, ZBS, NZB = 12.0, 0.5, 26
 need = np.full((N, NZB), -9.0)            # required skin offset (rel. ring 2) at bin centres = structure + stand-off; -9 = no structure near the skin
 for ob in bpy.data.objects:
     n = ob.name
-    if ob.type != 'MESH' or n.startswith(('URB', 'ENV', 'FACADE_', 'ROOF', 'SIGN', 'BASE_V51')) or 'ROOF' in n: continue
+    if ob.type != 'MESH' or n.startswith(('URB', 'ENV', 'FACADE_', 'ROOF', 'SIGN', 'BASE_V51', 'V10U_', 'PILOT', 'BLDG', 'OSM')) or 'ROOF' in n: continue
     me = ob.data; k = len(me.vertices)
     if not k: continue
     a = np.empty(k*3); me.vertices.foreach_get('co', a); a = a.reshape(-1, 3)
@@ -78,6 +78,7 @@ for ob in bpy.data.objects:
     zi = ((a[:, 2] - ZB0)/ZBS).astype(int)
     for j in range(len(a)):
         zc = ZB0 + (zi[j] + 0.5)*ZBS
+        if o[j] > 2.0: continue                                  # not part of the stadium (neighbouring buildings, pilot block): the measured maximum structure excess is 1.15 m
         if o[j] - v9_skin(idx[j], zc) > -1.2:                         # only structure that is near or beyond the skin line matters
             need[idx[j], zi[j]] = max(need[idx[j], zi[j]], o[j] + STANDOFF)
 

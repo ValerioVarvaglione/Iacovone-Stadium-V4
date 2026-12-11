@@ -29,3 +29,18 @@ ffmpeg/ffprobe, Blender 4.5.2 in headless, Chrome headless via CDP con GPU Apple
 
 ## Dati e privacy
 Foto e video originali non modificati, non copiati fuori dalla macchina, non inviati a servizi esterni. I derivati stanno in `private/references/iacovone/` (ignorata da git). Gli agenti hanno letto solo file locali.
+
+## Ciclo «Architectural Reconstruction & Visual Quality Reset» (2026-12-10/11): agenti realmente invocati
+Tutti con il tipo registrato indicato; interrotti una volta dal limite d'uso e ripresi via SendMessage (stesso agente). I loro rapporti sono dati, non approvazioni; il parere QA è trascritto in `docs/v10/exp/QA.md`.
+
+| Agente (tipo) | Esito | Documento |
+|---|---|---|
+| `iacovone-material-lighting-artist` | consegnato: `?clad=P/Q`, `src/lighting-v10.js`, `?lp=…` | `docs/v10/exp/MATERIAL_LIGHTING.md` |
+| `iacovone-blender-technical-artist` | consegnato: stage20 interni, `?int=v10` | `docs/v10/exp/INTERIOR.md` |
+| `iacovone-environment-artist` | consegnato: stage21, un solo campione ambientale | `docs/v10/exp/ENVIRONMENT.md` |
+| `iacovone-ux-interaction-engineer` | consegnato: `?cam=fast`, test e misure | `docs/v10/exp/CAMERA.md` |
+| `iacovone-asset-pipeline-engineer` | consegnato: piano payload (analisi statica su copie) | `docs/v10/exp/PAYLOAD_PLAN.md` |
+| `iacovone-threejs-performance-engineer` | consegnato: V9 vs `exp-all`, 2 serie | `docs/v10/exp/PERFORMANCE_EXP.md` |
+| `iacovone-visual-qa-reviewer` | parere: hero PARTIAL, facciata FAIL, interno PARTIAL, ambiente PARTIAL | `docs/v10/exp/QA.md` |
+
+Il Lead ha fatto: stage19 (involucro), pipeline `build.sh`, GLB combinato `exp-all` (ordine stage17→20→21→19: stage19 per ultimo perché rimuove oggetti letti dagli altri), le quattro tavole, il fix dell'anteprima dal posto (`ccd7dcb`).

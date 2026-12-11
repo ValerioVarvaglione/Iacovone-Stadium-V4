@@ -1,0 +1,1 @@
+{"uv_total":1321193,"uv_unused":0,"tan_total":176851,"tan_unused":0,"tan_roof":11005,"col_total":235805,"col_flat":462,"col_lowvar":0}

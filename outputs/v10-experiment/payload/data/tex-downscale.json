@@ -1,0 +1,98 @@
+[
+ {
+  "name": "asphalt_color",
+  "bytes_1024": 220254,
+  "bytes_512_q80": 73006,
+  "psnr": 26.97,
+  "ssim": 0.736,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "asphalt_normal",
+  "bytes_1024": 163667,
+  "bytes_512_q80": 35585,
+  "psnr": 30.56,
+  "ssim": 0.6586,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "concrete_color",
+  "bytes_1024": 59526,
+  "bytes_512_q80": 22688,
+  "psnr": 39.92,
+  "ssim": 0.9258,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "concrete_normal",
+  "bytes_1024": 109287,
+  "bytes_512_q80": 32862,
+  "psnr": 34.12,
+  "ssim": 0.8139,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "grass_field_color",
+  "bytes_1024": 205226,
+  "bytes_512_q80": 64329,
+  "psnr": 28.88,
+  "ssim": 0.745,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "grass_field_normal",
+  "bytes_1024": 190291,
+  "bytes_512_q80": 44209,
+  "psnr": 29.09,
+  "ssim": 0.6014,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "ground_color",
+  "bytes_1024": 130241,
+  "bytes_512_q80": 48320,
+  "psnr": 33.7,
+  "ssim": 0.851,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "ground_normal",
+  "bytes_1024": 105626,
+  "bytes_512_q80": 30590,
+  "psnr": 33.79,
+  "ssim": 0.8255,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "paving_color",
+  "bytes_1024": 95876,
+  "bytes_512_q80": 31557,
+  "psnr": 35.79,
+  "ssim": 0.8659,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "paving_normal",
+  "bytes_1024": 41014,
+  "bytes_512_q80": 14302,
+  "psnr": 36.95,
+  "ssim": 0.9437,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "plaster_color",
+  "bytes_1024": 215839,
+  "bytes_512_q80": 61322,
+  "psnr": 26.41,
+  "ssim": 0.6338,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ },
+ {
+  "name": "plaster_normal",
+  "bytes_1024": 192039,
+  "bytes_512_q80": 42078,
+  "psnr": 28.44,
+  "ssim": 0.5867,
+  "gpu_MiB_saved_rgba8_mips": 4.0
+ }
+]

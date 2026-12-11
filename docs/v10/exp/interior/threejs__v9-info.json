@@ -1,0 +1,35 @@
+[
+ {
+  "shot": "west",
+  "check": {
+   "url": "http://127.0.0.1:5199/?intro=0",
+   "objects": 690,
+   "v10i": 0
+  },
+  "state": {
+   "step": "seats",
+   "sectorFocus": "west",
+   "view": "preview",
+   "seat": "L-09-0313",
+   "loaded": true,
+   "tod": 0,
+   "introDone": true,
+   "travelling": false,
+   "roofOpacity": 1,
+   "facadeOpacity": 1,
+   "ctxDim": 0.3,
+   "camera": [
+    -10.4,
+    6.6,
+    -53
+   ],
+   "fov": 64,
+   "intro": false,
+   "selected": [],
+   "flat": false,
+   "sheet": "compact"
+  },
+  "calls": 72,
+  "tri": 870784
+ }
+]

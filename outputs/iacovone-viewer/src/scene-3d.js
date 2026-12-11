@@ -324,8 +324,20 @@ const camKeyOf = (stepName, view, sector) => stepName === 'explore' ? 'explore'
   : stepName === 'sector' ? (sector ? 'focus' : 'overview') : (view === 'preview' ? 'eye' : 'drawer');
 const camKey = () => camKeyOf(step, seatsView, sectorFocus);
 
+/* V10 experiment (?cam=fast): lighter flights AFTER the intro. Without the flag plan() below is untouched (V9 behaviour by construction). */
+const CAM_FAST = params.get('cam') === 'fast';
+const FAST_MS = { explore_overview: 900, explore_focus: 950, explore_drawer: 950, overview_focus: 500, overview_drawer: 550, focus_drawer: 400, drawer_focus: 400,
+  focus_overview: 500, drawer_overview: 500, overview_explore: 900, focus_explore: 950, drawer_explore: 950, eye_explore: 1000, eye_overview: 850, eye_focus: 800, eye_drawer: 800,
+  drawer_eye: 800, focus_eye: 850, overview_eye: 950, explore_eye: 1000 };
+function planFast(fromKey, toKey, ctx = {}) {
+  const shot = toKey === 'explore' ? heroShot() : toKey === 'overview' ? overviewShot() : toKey === 'eye' ? eyeShot(ctx.seat) : focusShot(ctx.sector);
+  const duration = (FAST_MS[`${fromKey}_${toKey}`] ?? 800) / 1000;
+  const via = fromKey === 'eye' && toKey === 'explore' ? [V(seatApproach(ctx.seat).x * 0.35, 110, seatApproach(ctx.seat).z * 0.35)] : [];   // one lift over the pitch, only to leave the bowl; every other flight is a straight line
+  return { fromKey, toKey, shot, via, duration, easing: ease.inOutCubic, frame: shot.position.distanceTo(camera.position) < 40 ? 0 : 0.25, minDuration: 0.15, carry: 0.35 };   // frame: keep the pitch in view on long flights only; a near-static flight must not swing the view towards it and back
+}
 /* Build the flight between two camera keys. Shared by go() and the path probe. */
 function plan(fromKey, toKey, ctx = {}) {
+  if (CAM_FAST) return planFast(fromKey, toKey, ctx);
   const start = camera.position.clone();
   let shot, via = [], duration = 2.2, easing = ease.inOutCubic;
   const mid = (lift, k = 0.5) => start.clone().lerp(shot.position, k).add(V(0, lift, 0));
@@ -395,7 +407,7 @@ function go(next, opts = {}) {
   step = next; seatsView = view; app.dataset.step = next;
   seats.setSelectionVisible(toKey !== 'eye', toKey === 'eye' ? previewSeat?.id : null);                          // no beams, rings or markers inside the immersive seat view
   introSkip();
-  travel = { from: fromKey, to: toKey };
+  travel = { from: fromKey, to: toKey }; glide = false; braking = null; flightEnd = flight.shot.position;
   controls.enabled = false; controls.autoRotate = false; autoRotateUntil = 0;
   host.hideHint();
   if (fromKey === 'eye') setShadowFocus(null);
@@ -407,7 +419,7 @@ function go(next, opts = {}) {
   // The director owns the camera during a flight, and an instant change must not be clamped by the previous step's limits.
   if (duration === 0) applyConstraints(toKey); else releaseConstraints();
   director.fly({
-    position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: 0.7, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
+    position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: flight.frame ?? 0.7, minDuration: flight.minDuration, carry: flight.carry, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
     onDone() {
       travel = null;
       if (toKey === 'explore') { lod = 'OVERVIEW'; setSeatLOD(lod, profile); updateContextVisibility(); autoRotateUntil = 0; }
@@ -420,27 +432,15 @@ function go(next, opts = {}) {
   requestRender();
 }
 /* Preview → another selected seat: a quick dip to black instead of a flight between neighbouring seats. */
+let glide = false;      // ?cam=fast: a short flight between two seats of the preview (the camera key stays 'eye')
 function switchPreviewSeat(seat) {
+  if (CAM_FAST && !reduced && seat && seat !== previewSeat && camKey() === 'eye') { glideToSeat(seat); return; }
   if (!seat || seat === previewSeat || director.active) return;
   previewSeat = seat; seats.setSelectionVisible(false, seat.id);
   if (reduced) { applyEye(); return; }
   fadeCut.classList.add('on');
   setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); }, 190);
 }
-function applyEye() {
-  const shot = eyeShot(previewSeat);
-  setSeatLOD('SEAT', profile, previewSeat);
-  setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
-  director.cancel(); releaseConstraints();
-  camera.position.copy(shot.position); controls.target.copy(shot.target); camera.fov = shot.fov; camera.updateProjectionMatrix();
-  applyConstraints('eye'); controls.update(); shadowDirty = true; requestRender();
-}
-function releaseConstraints() {
-  Object.assign(controls, { enableZoom: false, minDistance: 0, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI });
-}
-function applyConstraints(key) {
-  if (key === 'eye') {
-    Object.assign(controls, { enableZoom: false, minDistance: 0.05, maxDistance: 1, minPolarAngle: 0.15, maxPolarAngle: Math.PI * 0.86, rotateSpeed: 0.45 });
 /* ?cam=fast: neighbouring seats (≤ 45 m): ~300 ms glide that can be redirected or stopped; distant ones: a ~100 ms dip to black (no straight line through the stand). */
 function glideToSeat(seat) {
   const shot = eyeShot(seat), here = camera.position, far = here.distanceTo(shot.position) > 45;
@@ -487,6 +487,20 @@ function finishStop(key) {
   if (key === 'eye') setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
   controls.enabled = true; shadowDirty = true; requestRender();
 }
+function applyEye() {
+  const shot = eyeShot(previewSeat);
+  setSeatLOD('SEAT', profile, previewSeat);
+  setShadowFocus(V(previewSeat.x, previewSeat.floorY ?? previewSeat.y, previewSeat.z));
+  director.cancel(); releaseConstraints();
+  camera.position.copy(shot.position); controls.target.copy(shot.target); camera.fov = shot.fov; camera.updateProjectionMatrix();
+  applyConstraints('eye'); controls.update(); shadowDirty = true; requestRender();
+}
+function releaseConstraints() {
+  Object.assign(controls, { enableZoom: false, minDistance: 0, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI });
+}
+function applyConstraints(key) {
+  if (key === 'eye') {
+    Object.assign(controls, { enableZoom: false, minDistance: 0.05, maxDistance: 1, minPolarAngle: 0.15, maxPolarAngle: Math.PI * 0.86, rotateSpeed: 0.45 });
   } else if (key === 'overview' || key === 'focus' || key === 'drawer') {
     Object.assign(controls, { enableZoom: true, minDistance: 30, maxDistance: 430, minPolarAngle: 0, maxPolarAngle: Math.PI * 0.47, rotateSpeed: 0.6 });
   } else {
@@ -581,6 +595,7 @@ renderer.domElement.addEventListener('pointerup', event => {
   const rowHit = raycaster.intersectObjects(rowTargets, false)[0];
   if (rowHit) host.pickSector(sideFromPoint(rowHit.point));
 });
+if (CAM_FAST) for (const name of ['pointerdown', 'wheel', 'touchstart']) renderer.domElement.addEventListener(name, () => { if (stopFlight()) { pointerDown.x = pointerDown.y = 1e9; } }, { passive: true });      // registered after the pick handlers: the stopping tap is not a pick
 function sideFromPoint(p) {
   if (Math.abs(p.x) / 95 > Math.abs(p.z) / 73) return p.x > 0 ? 'north' : 'south';
   return p.z > 0 ? 'east' : 'west';
@@ -765,7 +780,9 @@ function onModel(gltf) {
   });
   mountSigns(replacedSigns);
   addStadiumDetails();
+  INT_V10?.tuneModel(stadium);
   seats = createSeatRenderer(scene);
+  INT_V10?.widenSeats(seats);
   terraces = createTerraces(scene);
   collision.push(...terraces.group.children.filter(child => child.name.startsWith('TERRACE_') && !child.name.includes('rails')));
   setSeatLOD(lod, profile);
@@ -1013,6 +1030,8 @@ await MeshoptDecoder.ready;
 // V10: pilot models live in public/v10/ and are selectable with ?glb=<name> in the Vite dev server and in the LAN preview build (VITE_PILOT_PREVIEW=1) ONLY; stripped from the public build (one GLB ships).
 const PILOT_GLB = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') ? new URLSearchParams(location.search).get('glb') : null;
 const ENV_V10_MODULE = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('env') === 'v10' ? await import('./environment-v10.js') : null;
+// V10 interior experiment: ?int=v10 (dev / LAN preview only), see interior-v10.js
+const INT_V10 = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('int') === 'v10' ? await import('./interior-v10.js') : null;
 const MODEL_URL = PILOT_GLB && /^[\w-]+$/.test(PILOT_GLB) ? `${BASE}v10/${PILOT_GLB}-web.glb` : `${BASE}iacovone-v4-professional-web.glb`;
 new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(MODEL_URL, onModel,
   event => { if (event.total) host.onProgress(event.loaded / event.total * 0.9); },

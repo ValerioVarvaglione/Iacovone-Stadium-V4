@@ -1,0 +1,372 @@
+{
+ "tag": "A-mobile-s1",
+ "variant": "A",
+ "series": 1,
+ "url": "http://127.0.0.1:5199/?intro=0",
+ "mobile": "EMULATED 390x844 DPR2 touch on desktop M1 GPU (not a phone)",
+ "date": "2026-12-11T16:20:36.384Z",
+ "loadStart": {
+  "uptime": "17:20  up 5 days, 21:58, 2 users, load averages: 1.87 4.91 9.65"
+ },
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+ "load": {
+  "loadedMs": 999,
+  "netAtLoaded": {
+   "requests": 98,
+   "totalBytes": 14834514,
+   "glbBytes": 9406767,
+   "separateTextureBytes": 1384184,
+   "jsBytes": 3898362,
+   "otherBytes": 145201,
+   "glb": [
+    {
+     "url": "/iacovone-v4-professional-web.glb",
+     "bytes": 9406767
+    }
+   ],
+   "textureFiles": [
+    {
+     "url": "/private/taranto-crest.png",
+     "bytes": 32889
+    },
+    {
+     "url": "/hdri/sky_day_1k.hdr",
+     "bytes": 1183963
+    },
+    {
+     "url": "/textures/grass_detail_color.jpg",
+     "bytes": 85193
+    },
+    {
+     "url": "/textures/grass_detail_normal.jpg",
+     "bytes": 64780
+    },
+    {
+     "url": "/textures/seat_plastic_normal.jpg",
+     "bytes": 17359
+    }
+   ]
+  },
+  "netSettled": {
+   "requests": 98,
+   "totalBytes": 14834514,
+   "glbBytes": 9406767,
+   "separateTextureBytes": 1384184,
+   "jsBytes": 3898362,
+   "otherBytes": 145201,
+   "glb": [
+    {
+     "url": "/iacovone-v4-professional-web.glb",
+     "bytes": 9406767
+    }
+   ],
+   "textureFiles": [
+    {
+     "url": "/private/taranto-crest.png",
+     "bytes": 32889
+    },
+    {
+     "url": "/hdri/sky_day_1k.hdr",
+     "bytes": 1183963
+    },
+    {
+     "url": "/textures/grass_detail_color.jpg",
+     "bytes": 85193
+    },
+    {
+     "url": "/textures/grass_detail_normal.jpg",
+     "bytes": 64780
+    },
+    {
+     "url": "/textures/seat_plastic_normal.jpg",
+     "bytes": 17359
+    }
+   ]
+  },
+  "heapAfterLoadMB": 38.9
+ },
+ "poses": [
+  {
+   "pose": "hero-front",
+   "stillMedianMs": 9.1,
+   "stillP90Ms": 10,
+   "drawCalls": 108,
+   "triangles": 277908,
+   "points": 0,
+   "lines": 0,
+   "programs": 36,
+   "geometries": 96,
+   "textures": 60,
+   "heapMB": 39.7
+  },
+  {
+   "pose": "corner-tele",
+   "stillMedianMs": 9.6,
+   "stillP90Ms": 10.4,
+   "drawCalls": 92,
+   "triangles": 264258,
+   "points": 0,
+   "lines": 0,
+   "programs": 36,
+   "geometries": 96,
+   "textures": 60,
+   "heapMB": 40.3
+  },
+  {
+   "pose": "facade-close",
+   "stillMedianMs": 10,
+   "stillP90Ms": 12.1,
+   "drawCalls": 96,
+   "triangles": 268342,
+   "points": 0,
+   "lines": 0,
+   "programs": 36,
+   "geometries": 98,
+   "textures": 60,
+   "heapMB": 39.1
+  },
+  {
+   "pose": "seat-west",
+   "stillMedianMs": 7.2,
+   "stillP90Ms": 9.5,
+   "drawCalls": 67,
+   "triangles": 870684,
+   "points": 0,
+   "lines": 0,
+   "programs": 38,
+   "geometries": 101,
+   "textures": 61,
+   "heapMB": 39.6
+  },
+  {
+   "pose": "seat-north",
+   "stillMedianMs": 10.5,
+   "stillP90Ms": 12.9,
+   "drawCalls": 67,
+   "triangles": 870684,
+   "points": 0,
+   "lines": 0,
+   "programs": 38,
+   "geometries": 101,
+   "textures": 61,
+   "heapMB": 40.9
+  }
+ ],
+ "gpuEstimateInPage": {
+  "textureCountCounted": 55,
+  "textureBytesMB": 164.8,
+  "geometryBuffersCounted": 2097,
+  "geometryBytesMB": 17.1,
+  "texturesWithoutSize": 0,
+  "totalEstimateMB": 181.9,
+  "top8Textures": [
+   [
+    "pitch_color",
+    2560,
+    1700,
+    23210667
+   ],
+   [
+    "shadowmap",
+    2048,
+    2048,
+    16777216
+   ],
+   [
+    "PMREM.cubeUv",
+    768,
+    1024,
+    6291456
+   ],
+   [
+    "concrete_color",
+    1024,
+    1024,
+    5592405
+   ],
+   [
+    "concrete_normal",
+    1024,
+    1024,
+    5592405
+   ],
+   [
+    "asphalt_color",
+    1024,
+    1024,
+    5592405
+   ],
+   [
+    "asphalt_normal",
+    1024,
+    1024,
+    5592405
+   ],
+   [
+    "galvanized_steel_color",
+    1024,
+    1024,
+    5592405
+   ]
+  ]
+ },
+ "heapAfterPosesMB": 39.2,
+ "rendererInfoMemory": {
+  "geometries": 101,
+  "textures": 61,
+  "programs": 38,
+  "programNames": 14
+ },
+ "flights": [
+  {
+   "label": "Esterno → Settore",
+   "n": 1,
+   "runs": [
+    {
+     "sector": "west",
+     "flightMs": 2452,
+     "frames": 147,
+     "endView": "map",
+     "endStep": "sector"
+    }
+   ],
+   "flightMsMedian": 2452,
+   "frames": 146,
+   "frameMeanMs": 16.67,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "hitchOver33ms": 0,
+   "hitchOver50ms": 0,
+   "cpuRenderMeanMs": 1.54,
+   "cpuRenderP95Ms": 2.1,
+   "cpuRenderMaxMs": 13.7
+  },
+  {
+   "label": "Settore → Anello",
+   "n": 1,
+   "runs": [
+    {
+     "sector": "west",
+     "flightMs": 1948,
+     "frames": 118,
+     "endView": "map",
+     "endStep": "sector"
+    }
+   ],
+   "flightMsMedian": 1948,
+   "frames": 117,
+   "frameMeanMs": 16.67,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "hitchOver33ms": 0,
+   "hitchOver50ms": 0,
+   "cpuRenderMeanMs": 1.47,
+   "cpuRenderP95Ms": 2.2,
+   "cpuRenderMaxMs": 2.4
+  },
+  {
+   "label": "Anello → Area",
+   "n": 1,
+   "runs": [
+    {
+     "sector": "west",
+     "flightMs": 1063,
+     "frames": 64,
+     "endView": "map",
+     "endStep": "seats"
+    }
+   ],
+   "flightMsMedian": 1063,
+   "frames": 63,
+   "frameMeanMs": 16.67,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "hitchOver33ms": 0,
+   "hitchOver50ms": 0,
+   "cpuRenderMeanMs": 1.27,
+   "cpuRenderP95Ms": 2.1,
+   "cpuRenderMaxMs": 2.3
+  },
+  {
+   "label": "Area → Anteprima dal posto",
+   "n": 1,
+   "runs": [
+    {
+     "sector": "west",
+     "flightMs": 3053,
+     "frames": 185,
+     "endView": "preview",
+     "endStep": "seats"
+    }
+   ],
+   "flightMsMedian": 3053,
+   "frames": 184,
+   "frameMeanMs": 16.67,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.8,
+   "frameMaxMs": 16.8,
+   "hitchOver33ms": 0,
+   "hitchOver50ms": 0,
+   "cpuRenderMeanMs": 1.93,
+   "cpuRenderP95Ms": 2.9,
+   "cpuRenderMaxMs": 3.4
+  },
+  {
+   "label": "Posto → posto adiacente",
+   "n": 1,
+   "runs": [
+    {
+     "sector": "west",
+     "flightMs": 212,
+     "frames": 14,
+     "endView": "preview",
+     "endStep": "seats"
+    }
+   ],
+   "flightMsMedian": 212,
+   "frames": 13,
+   "frameMeanMs": 16.65,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.7,
+   "hitchOver33ms": 0,
+   "hitchOver50ms": 0,
+   "cpuRenderMeanMs": 1.81,
+   "cpuRenderP95Ms": 2.3,
+   "cpuRenderMaxMs": 2.3
+  },
+  {
+   "label": "Anteprima → Esterno",
+   "n": 1,
+   "runs": [
+    {
+     "sector": "west",
+     "flightMs": 3626,
+     "frames": 217,
+     "endView": "map",
+     "endStep": "explore"
+    }
+   ],
+   "flightMsMedian": 3626,
+   "frames": 216,
+   "frameMeanMs": 16.67,
+   "frameMedianMs": 16.7,
+   "frameP95Ms": 16.7,
+   "frameMaxMs": 16.8,
+   "hitchOver33ms": 0,
+   "hitchOver50ms": 0,
+   "cpuRenderMeanMs": 2.39,
+   "cpuRenderP95Ms": 3.3,
+   "cpuRenderMaxMs": 45.8
+  }
+ ],
+ "flightsNote": "frame dt = requestAnimationFrame intervals from the call until the camera stops moving (vsync-capped at ~16.7 ms); cpuRender = JS time inside renderer.render (draw submission), NOT GPU time",
+ "loadEnd": {
+  "uptime": "17:21  up 5 days, 21:59, 2 users, load averages: 1.90 4.50 9.26",
+  "load1": 1.9
+ },
+ "chromeProcessesTotal": 24
+}

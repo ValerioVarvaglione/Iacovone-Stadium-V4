@@ -15,13 +15,19 @@ for (const variant of variants) {
   await page.send('Page.navigate', { url: `${base}?${query}${query ? '&' : ''}intro=0` });
   await sleep(1500); await waitLoaded(page); await sleep(2500);
   await page.evaluate('window.__iacovone.skipIntro()');
+  // guard against attaching to another agent's page: the loaded URL and (for ?glb=) the scene objects must match this variant
+  const seen = await page.evaluate(`({ href: location.href, names: (() => { const n = new Set(); window.__iacovone.scene.traverse(o => n.add(o.name)); return [...n]; })() })`);
+  const glb = new URLSearchParams(query).get('glb');
+  if (!seen.href.includes(query.split('&')[0]) || (glb === 'exp-env' && !seen.names.includes('FACADE_V10_skin')) || (glb === 'exp-int' && seen.names.some(n => n === 'FACADE_V51_panels') && !seen.names.some(n => /V10|INT_|exp/i.test(n)))) throw new Error(`page mismatch for ${tag}: ${seen.href}`);
   // raw canvas only: hide the DOM UI (cards, bars) so every tile shows the same unobstructed Three.js frame (no pixels are altered)
   await page.evaluate(`(() => { const c = window.__iacovone.renderer.domElement; const keep = new Set(); for (let e = c; e; e = e.parentElement) keep.add(e);
     const st = document.createElement('style'); st.textContent = 'body *:not(canvas){pointer-events:none}'; document.head.append(st);
     for (const e of document.body.querySelectorAll('*')) if (!keep.has(e) && !c.contains(e)) { let anc = false; for (let x = e.parentElement; x; x = x.parentElement) if (keep.has(x) && x !== document.body) { anc = true; break; } if (anc || e.parentElement === document.body) e.style.visibility = 'hidden'; } })()`); if (tod !== null) await page.evaluate(`window.__iacovone.setTod(${tod})`);
   for (const name of names) {
     const v = POSES[name]; if (!v) throw new Error(`unknown pose ${name}`);
-    if (v.hero) await page.evaluate('window.__iacovone.go("explore", { instant: true }); window.__iacovone.snap()');
+    if (v.tod !== undefined) await page.evaluate(`window.__iacovone.setTod(${v.tod})`); else if (tod === null) await page.evaluate('window.__iacovone.setTod(0)');
+    if (v.cmd) await page.evaluate(v.cmd);          // e.g. seek('seats', {sector:'west', view:'preview'}): the in-app seat view
+    else if (v.hero) await page.evaluate('window.__iacovone.go("explore", { instant: true }); window.__iacovone.snap()');
     else await page.evaluate(`(() => { const a = window.__iacovone; a.director.cancel(); a.controls.minDistance = 0; a.controls.minPolarAngle = 0; a.controls.maxPolarAngle = Math.PI; a.camera.near = 0.2;
       a.camera.position.set(${v.position.join(',')}); a.controls.target.set(${v.target.join(',')}); a.camera.fov = ${v.fov ?? 40}; a.camera.updateProjectionMatrix(); a.controls.update(); a.camera.lookAt(a.controls.target); a.snap?.(); return true; })()`);
     await sleep(1400);

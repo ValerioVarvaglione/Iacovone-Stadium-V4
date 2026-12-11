@@ -1,0 +1,565 @@
+{
+  "date": "2026-12-10T20:57:50.321Z",
+  "loadAvg1min": 8.49,
+  "concurrentChromeProcesses": "other agents may run headless Chrome at the same time (see CAMERA.md)",
+  "mode": "v9",
+  "url": "http://127.0.0.1:5199/?intro=0",
+  "viewport": "1440x900",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+  "results": [
+    {
+      "name": "tap sul 3D a metà di Esterno→Anello",
+      "mode": "v9",
+      "endStep": "sector",
+      "endSector": "west",
+      "endView": "map",
+      "endSeat": null,
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": 0,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            4.8,
+            0.4,
+            16.6
+          ],
+          [
+            4.9,
+            0.4,
+            16.7
+          ],
+          [
+            5.2,
+            0.5,
+            16.6
+          ],
+          [
+            5.3,
+            0.5,
+            16.7
+          ],
+          [
+            5.5,
+            0.5,
+            16.7
+          ],
+          [
+            5.7,
+            0.5,
+            16.6
+          ],
+          [
+            5.9,
+            0.6,
+            16.7
+          ],
+          [
+            6.1,
+            0.6,
+            16.7
+          ],
+          [
+            6.3,
+            0.7,
+            16.7
+          ],
+          [
+            6.5,
+            0.7,
+            16.6
+          ],
+          [
+            6.7,
+            0.8,
+            16.7
+          ]
+        ],
+        "maxSpeedStepM": 0.2,
+        "maxBeforeM": 4.9,
+        "maxAfterM": 5.7,
+        "maxBeforeDeg": 0.5,
+        "maxAfterDeg": 0.5
+      },
+      "extra": {
+        "cameraAtTapM": 10.45,
+        "stoppedWithin500ms": false,
+        "brakeDistanceM": 205.71,
+        "stepAfterTap": "sector",
+        "pickedSectorByTap": false
+      },
+      "exceptions": 0
+    },
+    {
+      "name": "rotellina a metà di Esterno→Anello, poi Anello→Area",
+      "mode": "v9",
+      "endStep": "seats",
+      "endSector": "west",
+      "endView": "map",
+      "endSeat": null,
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": 0,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            4.7,
+            0.4,
+            16.6
+          ],
+          [
+            4.9,
+            0.4,
+            16.7
+          ],
+          [
+            5.1,
+            0.4,
+            16.7
+          ],
+          [
+            5.3,
+            0.5,
+            16.7
+          ],
+          [
+            5.5,
+            0.5,
+            16.6
+          ],
+          [
+            5.6,
+            0.5,
+            16.7
+          ],
+          [
+            5.9,
+            0.6,
+            16.7
+          ],
+          [
+            6.1,
+            0.6,
+            16.6
+          ],
+          [
+            6.2,
+            0.7,
+            16.6
+          ],
+          [
+            6.4,
+            0.7,
+            16.7
+          ],
+          [
+            6.7,
+            0.8,
+            16.7
+          ]
+        ],
+        "maxSpeedStepM": 0.2,
+        "maxBeforeM": 4.9,
+        "maxAfterM": 5.6,
+        "maxBeforeDeg": 0.5,
+        "maxAfterDeg": 0.5
+      },
+      "extra": {
+        "activeAfterWheel": true
+      },
+      "exceptions": 0
+    },
+    {
+      "name": "reindirizzo: Esterno→Anello, a metà torna a Esterno",
+      "mode": "v9",
+      "endStep": "explore",
+      "endSector": null,
+      "endView": "map",
+      "endSeat": null,
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": 0,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            4.7,
+            0.4,
+            16.7
+          ],
+          [
+            4.8,
+            0.4,
+            16.7
+          ],
+          [
+            5,
+            0.4,
+            16.7
+          ],
+          [
+            4.7,
+            1.7,
+            16.6
+          ],
+          [
+            4.5,
+            1.6,
+            50
+          ],
+          [
+            13.1,
+            4,
+            16.7
+          ],
+          [
+            2.5,
+            1.2,
+            16.6
+          ],
+          [
+            4.1,
+            1.1,
+            16.7
+          ],
+          [
+            4,
+            1.1,
+            16.6
+          ],
+          [
+            3.9,
+            1,
+            16.7
+          ],
+          [
+            3.9,
+            0.9,
+            16.7
+          ]
+        ],
+        "maxSpeedStepM": 8.6,
+        "maxBeforeM": 4.8,
+        "maxAfterM": 13.1,
+        "maxBeforeDeg": 0.5,
+        "maxAfterDeg": 4
+      },
+      "extra": {},
+      "exceptions": 0
+    },
+    {
+      "name": "quattro reindirizzi ravvicinati (110 ms) → Anteprima",
+      "mode": "v9",
+      "endStep": "seats",
+      "endSector": "east",
+      "endView": "preview",
+      "endSeat": "L-09-0069",
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": 0,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            3.8,
+            1,
+            16.6
+          ],
+          [
+            3.6,
+            0.9,
+            16.7
+          ],
+          [
+            3.5,
+            0.8,
+            16.7
+          ],
+          [
+            3.4,
+            0.9,
+            16.6
+          ],
+          [
+            3.4,
+            0.9,
+            16.7
+          ],
+          [
+            3.4,
+            0.9,
+            16.6
+          ],
+          [
+            3.4,
+            0.8,
+            16.7
+          ],
+          [
+            3.5,
+            0.8,
+            16.7
+          ],
+          [
+            3.5,
+            0.8,
+            16.7
+          ],
+          [
+            3.5,
+            0.8,
+            16.7
+          ],
+          [
+            3.5,
+            0.7,
+            16.6
+          ]
+        ],
+        "maxSpeedStepM": 0.2,
+        "maxBeforeM": 4.7,
+        "maxAfterM": 3.5,
+        "maxBeforeDeg": 1.5,
+        "maxAfterDeg": 0.9
+      },
+      "extra": {},
+      "exceptions": 0
+    },
+    {
+      "name": "Esc a metà di Area→Anteprima",
+      "mode": "v9",
+      "endStep": "seats",
+      "endSector": "west",
+      "endView": "map",
+      "endSeat": "L-09-0069",
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": 0,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            1.4,
+            0.6,
+            16.7
+          ],
+          [
+            1.5,
+            0.7,
+            16.6
+          ],
+          [
+            1.6,
+            0.7,
+            16.7
+          ],
+          [
+            1.5,
+            0.7,
+            16.7
+          ],
+          [
+            1.5,
+            0.7,
+            16.6
+          ],
+          [
+            1.4,
+            0.7,
+            16.7
+          ],
+          [
+            1.5,
+            0.7,
+            16.6
+          ],
+          [
+            1.5,
+            0.6,
+            16.8
+          ],
+          [
+            1.5,
+            0.6,
+            16.6
+          ],
+          [
+            1.5,
+            0.6,
+            16.7
+          ],
+          [
+            1.5,
+            0.6,
+            16.6
+          ]
+        ],
+        "maxSpeedStepM": 0.1,
+        "maxBeforeM": 5.7,
+        "maxAfterM": 1.6,
+        "maxBeforeDeg": 3.5,
+        "maxAfterDeg": 0.7
+      },
+      "extra": {},
+      "exceptions": 0
+    },
+    {
+      "name": "tap sul 3D a metà di Area→Anteprima",
+      "mode": "v9",
+      "endStep": "seats",
+      "endSector": "west",
+      "endView": "preview",
+      "endSeat": "L-09-0069",
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": null,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            1.5,
+            0.6,
+            16.7
+          ],
+          [
+            1.5,
+            0.7,
+            16.7
+          ],
+          [
+            1.6,
+            0.7,
+            16.6
+          ],
+          [
+            1.7,
+            0.8,
+            16.6
+          ],
+          [
+            1.7,
+            0.9,
+            16.7
+          ],
+          [
+            1.8,
+            0.9,
+            16.7
+          ],
+          [
+            1.9,
+            0.8,
+            16.7
+          ],
+          [
+            2,
+            0.8,
+            16.6
+          ],
+          [
+            2,
+            0.8,
+            16.7
+          ],
+          [
+            2.1,
+            0.8,
+            16.6
+          ],
+          [
+            2.2,
+            0.7,
+            16.8
+          ]
+        ],
+        "maxSpeedStepM": 0.1,
+        "maxBeforeM": 8.1,
+        "maxAfterM": 1.8,
+        "maxBeforeDeg": 3.8,
+        "maxAfterDeg": 0.9
+      },
+      "extra": {
+        "stoppedWithin500ms": false,
+        "brakeDistanceM": 72.83,
+        "camKey": "eye"
+      },
+      "exceptions": 0
+    },
+    {
+      "name": "posto→posto: due cambi ravvicinati + tap",
+      "mode": "v9",
+      "endStep": "seats",
+      "endSector": "west",
+      "endView": "preview",
+      "endSeat": "L-09-0071",
+      "travelling": false,
+      "controlsEnabled": true,
+      "finalPoseErrorM": null,
+      "jumpAtLastEvent": {
+        "around": [
+          [
+            0,
+            0,
+            16.6
+          ],
+          [
+            0,
+            0,
+            16.7
+          ],
+          [
+            0,
+            0,
+            16.7
+          ],
+          [
+            0,
+            0,
+            16.6
+          ],
+          [
+            0,
+            0,
+            16.7
+          ],
+          [
+            0,
+            0,
+            16.7
+          ],
+          [
+            1.8,
+            1.4,
+            16.6
+          ],
+          [
+            0,
+            0,
+            16.7
+          ],
+          [
+            0,
+            0,
+            16.7
+          ],
+          [
+            0,
+            0,
+            16.6
+          ],
+          [
+            0,
+            0,
+            16.7
+          ]
+        ],
+        "maxSpeedStepM": 0,
+        "maxBeforeM": 7.2,
+        "maxAfterM": 0,
+        "maxBeforeDeg": 10.6,
+        "maxAfterDeg": 0
+      },
+      "extra": {
+        "expectedSeat": "L-09-0071",
+        "activeAfter": false
+      },
+      "exceptions": 0
+    }
+  ]
+}
