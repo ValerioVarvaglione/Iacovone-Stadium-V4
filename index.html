@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="it">
-  <head><script>(function(){var q=location.search;if(/[?&]v=9\b/.test(q)||/[?&](glb|clad|env|int|cam|lp)=/.test(q))return;
-history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast'+location.hash);})();
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='Anteprima sperimentale V10 · aggiungi ?v=9 all’indirizzo per la V9';
-b.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:99999;background:rgba(10,20,40,.78);color:#fff;font:12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none';document.body.appendChild(b);});</script>
+  <head><script>(function(){var q=location.search;if(/[?&](glb|clad|env|int|cam|lp|sb|sky|night)=/.test(q))return;
+history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2'+location.hash);})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#122f4e" />
@@ -17,8 +15,8 @@ b.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z
         });
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-C-xc4KyK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C8u_6Yyf.css">
+    <script type="module" crossorigin src="./assets/index-tDAzDDg1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-KUXyzGmA.css">
   </head>
   <body>
     <!-- SVG sprite: icons, sector pictograms and the seat-state patterns (the glyph inside each seat is part of its state: never colour alone) -->
@@ -73,7 +71,8 @@ b.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z
         <nav class="stepper" aria-label="Percorso">
           <button type="button" data-step-btn="explore" aria-current="step"><b>1</b><span>Esplora lo stadio</span></button>
           <button type="button" data-step-btn="sector"><b>2</b><span>Scegli il settore</span></button>
-          <button type="button" data-step-btn="seats"><b>3</b><span>Scegli i posti</span></button>
+          <button type="button" data-step-btn="area"><b>3</b><span>Scegli l’area</span></button>
+          <button type="button" data-step-btn="seats"><b>4</b><span>Scegli i posti</span></button>
         </nav>
         <div class="appbar-actions">
           <button type="button" id="tod" class="icon-btn" aria-label="Passa alla vista notturna" aria-pressed="false">
@@ -196,6 +195,7 @@ b.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z
 
       <!-- Optional immersive seat preview: no beams, rings or markers; the commercial selection is untouched -->
       <section class="preview-bar" id="preview-bar" aria-label="Anteprima della visuale" hidden>
+        <p class="eyebrow" id="preview-eyebrow">Passo 4 di 4 · Anteprima</p>
         <div class="preview-line"><p class="preview-id"><strong id="preview-id">—</strong><span id="preview-meta"></span></p></div>
         <div class="chips" id="preview-chips" aria-label="Cambia posto"></div>
         <p class="fine">Visuale rappresentativa dal modello 3D, non una ripresa esatta del posto.</p>
