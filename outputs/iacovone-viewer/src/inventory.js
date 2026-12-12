@@ -7,6 +7,7 @@
 //     summary({sector?, tier?}): Record<SeatStatus, number>, importSeasonTickets(ids): {applied, unknown} }
 //
 // Seat selection is NOT part of the inventory: see selection.js.
+import { scoreboardBaySeats, NON_SELLABLE_REASON } from './scoreboard-bays.js';
 export const SeatStatus = Object.freeze({
   AVAILABLE: 'AVAILABLE',
   SUBSCRIBER_RESERVED: 'SUBSCRIBER_RESERVED',
@@ -37,6 +38,7 @@ const MIX = { west: [0.46, 0.2], east: [0.3, 0.22], north: [0.38, 0.24], south: 
 export function createDemoInventoryProvider({ seats, seed = 'demo-v1', subscriberIds = null } = {}) {
   const status = new Map();
   const known = new Set(seats.map(seat => seat.id));
+  const nonSellable = scoreboardBaySeats(seats);          // R3: ids kept, never offered (BLOCKED = «Non vendibile»)
   const generate = () => {
     status.clear();
     for (const seat of seats) {
@@ -52,12 +54,14 @@ export function createDemoInventoryProvider({ seats, seed = 'demo-v1', subscribe
       status.set(seat.id, value);
     }
     if (subscriberIds) importSeasonTickets(subscriberIds);
+    for (const id of nonSellable.keys()) status.set(id, SeatStatus.BLOCKED);
   };
   function importSeasonTickets(ids) {
     const unknown = [];
     let applied = 0;
     for (const id of ids) {
       if (!known.has(id)) { unknown.push(id); continue; }
+      if (nonSellable.has(id)) continue;                                  // a structural non-sellable seat never becomes a subscriber seat
       status.set(id, SeatStatus.SUBSCRIBER_RESERVED); applied++;
     }
     return { applied, unknown };
@@ -67,6 +71,8 @@ export function createDemoInventoryProvider({ seats, seed = 'demo-v1', subscribe
     id: 'demo', label: 'Inventario dimostrativo', isDemo: true,
     async refresh() { /* a real provider would call its API here */ },
     statusOf: id => status.get(id) ?? SeatStatus.BLOCKED,
+    /** why a seat is not sellable, when the reason is structural (null otherwise) */
+    reasonOf: id => nonSellable.has(id) ? NON_SELLABLE_REASON : null,
     importSeasonTickets,
     summary({ sector, tier } = {}) {
       const counts = Object.fromEntries(Object.values(SeatStatus).map(key => [key, 0]));

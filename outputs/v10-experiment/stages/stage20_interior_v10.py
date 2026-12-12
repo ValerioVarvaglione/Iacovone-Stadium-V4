@@ -263,9 +263,11 @@ ring = [Vector((x, y, 0)) for x, y in ring_pts]; NR = len(ring)
 def ring_normal(i):                                                  # outward (away from the pitch) normal of the closed ring at vertex i
     t = ring[(i + 1) % NR] - ring[(i - 1) % NR]; return Vector((t.y, -t.x, 0)).normalized()
 WALL_TOP = PITCH_Z + 1.20; WOFF = 0.06; WT = 0.16            # R2: 1.2 m (was 1.5): OSS video 13 t007 the wall reaches the chest of the people near the goal; STI 1.0-1.3 m                      # wall plane sits 6 cm in front of the rake edge, 16 cm thick
+# R3: the technical areas are on the WEST side (OSS footage 13, first ~6 s: the dugouts stand in front of the red-seat stand opposite the TARANTO stand, the camera then pans 180° to the east stand). BENCH_Y_SIGN = +1 -> blender y > 0 (three z < 0). The player tunnel stays east (side not documented).
+BENCH_Y_SIGN = 1                     # +1: bench side is blender y > 0 (west); -1 would be the old east side
 def in_gap(p):
     if p.y < 0 and abs(p.x) < 3.0: return True                       # player tunnel (DETAIL_player_tunnel)
-    if p.y < 0 and 15.9 < abs(p.x) < 24.1 and abs(p.y) > 38: return True        # technical-area benches (PITCH_bench_*)
+    if p.y * BENCH_Y_SIGN > 0 and 15.9 < abs(p.x) < 24.1 and abs(p.y) > 38: return True        # technical-area benches (R3: WEST side, blender y > 0)
     return False
 wall = M(); wcap = M(); gap_strip = M()
 for i in range(NR):
@@ -330,21 +332,20 @@ apron.build('V10I_apron', [M_APRON], 'pitch', 'PITCH_base', props={'evidence': '
 # OSS video 13 t022 / t004 / t019: long bench under a curved translucent hood with a red top beam, black bucket seats with red inner panel on a single pedestal, white concrete pad, blue synthetic strip in front.
 # Dimensions STI (seat pitch 0.66 m, 12 seats; hood height 2.3-2.6 m). The two benches keep the footprints of the old PITCH_bench_* (x = +-20, blender y < 0).
 archive('PITCH_bench_', prefix=True)
-def ring_y_at(x):                                                                       # blender y of the wall plane at x on the y < 0 side
-    best = None
+def ring_y_at(x):                                                                       # blender y of the wall plane at x on the bench side (R3: y > 0 = west)
     for i in range(NR):
         a, b = ring[i], ring[(i + 1) % NR]
-        if a.y < 0 and b.y < 0 and (a.x - x) * (b.x - x) <= 0 and abs(a.x - b.x) > 1e-6: return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x)
-    return -39.5
+        if a.y * BENCH_Y_SIGN > 0 and b.y * BENCH_Y_SIGN > 0 and (a.x - x) * (b.x - x) <= 0 and abs(a.x - b.x) > 1e-6: return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x)
+    return 39.5 * BENCH_Y_SIGN
 bn = M(); NS = 12; SP = 0.66; LEN = NS * SP
 for cxb in (-20.0, 20.0):
-    yb = ring_y_at(cxb) + WOFF + 0.02; BZ = AZ                                         # d = 0 at the (cut) wall plane, towards the pitch = +y
-    P_ = lambda lx, d, z: Vector((cxb + lx, yb + d, z))
+    yb = ring_y_at(cxb) - BENCH_Y_SIGN * (WOFF + 0.02); BZ = AZ; SGB = -BENCH_Y_SIGN                  # d = 0 at the (cut) wall plane, towards the pitch = SGB * y (+y on the old east side)
+    P_ = lambda lx, d, z: Vector((cxb + lx, yb + SGB * d, z))
     bn.box(P_(0, 1.55, BZ + 0.035), LEN + 1.6, 3.1, 0.07, 0, bottom=False)                                 # white concrete pad
     prof = [(0.05, 0.30), (0.05, 1.25), (0.14, 1.95), (0.50, 2.38), (1.05, 2.56), (1.62, 2.50), (2.12, 2.28)]     # hood profile (d, z): curved back, shallow canopy
     for k in range(len(prof) - 1):
         (d0, z0), (d1, z1) = prof[k], prof[k + 1]
-        bn.quad_dir(P_(-LEN / 2 - 0.2, d0, BZ + z0), P_(LEN / 2 + 0.2, d0, BZ + z0), P_(LEN / 2 + 0.2, d1, BZ + z1), P_(-LEN / 2 - 0.2, d1, BZ + z1), Vector((0, 1, 0)), 1)
+        bn.quad_dir(P_(-LEN / 2 - 0.2, d0, BZ + z0), P_(LEN / 2 + 0.2, d0, BZ + z0), P_(LEN / 2 + 0.2, d1, BZ + z1), P_(-LEN / 2 - 0.2, d1, BZ + z1), Vector((0, SGB, 0)), 1)
     for rx in [-LEN / 2 - 0.2 + k * (LEN + 0.4) / 4 for k in range(5)]:                                    # hood ribs
         for k in range(len(prof) - 1):
             (d0, z0), (d1, z1) = prof[k], prof[k + 1]; bn.beam(P_(rx, d0, BZ + z0), P_(rx, d1, BZ + z1), 0.05, 0.05, 2)

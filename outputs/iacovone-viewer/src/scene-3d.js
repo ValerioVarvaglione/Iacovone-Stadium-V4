@@ -22,7 +22,7 @@ import { applyVertexAO } from './vertex-ao.js';
 import { createSky } from './sky.js';
 import { createDirector, ease, OrbitCurve } from './director.js';
 import { motionProfile, easingOf, usesOrbit, fadeWindowFor, fadeAt } from './camera-motion.js';
-import { representativeSeat } from './seat-layout.js';
+import { representativeSeat, tierOf } from './seat-layout.js';
 import { config, assetUrl } from './release-config.js';
 import { diag, parseUA, report as diagReport } from './diagnostics.js';
 import { createAssetState, createProgressiveLoader, fetchManifest, manifestUrlFor } from './progressive-v10.js';      // R3 ASSET: core-first loading, see progressive-v10.js
@@ -316,10 +316,27 @@ function focusShot(sector) {
   return compose({ position, target: centre.clone().addScaledVector(n, 8).setY(5), fov: 40 });
 }
 /* Seated eye position: ~1.18 m above the tread, looking along the row normal blended with the pitch centre. */
+/* R3: the last two rows of the lower ring sit BEHIND the concrete body of the stand (the eye is 1.4 m from the back of a wall and ~1 m under the mezzanine: the view was a dark wall, owner report L-16-0089).
+   The architecture and the seat ids stay as they are; the PREVIEW camera of such a seat is taken from the nearest row ahead whose line of sight is free (the preview is already declared «rappresentativa»).
+   Pure runtime: one short ray per seat, cached; only back rows of a tier are ever moved, never more than 4 rows. */
+const eyeCache = new Map(); let eyeBlockers = null;
+function clearEyePosition(seat, position, facing) {
+  if (!stadium) return position;
+  const tier = tierOf(seat.tier);
+  if (!tier || seat.row < tier.rows - 3) return position;
+  if (eyeCache.has(seat.id)) return eyeCache.get(seat.id).clone();
+  if (!eyeBlockers) { eyeBlockers = []; stadium.traverse(o => { if (o.isMesh && /^STRUCT_(lower|upper)_stand_body|^STRUCT_mezzanine/.test(o.name)) eyeBlockers.push(o); }); }
+  const ray = new THREE.Raycaster(); ray.near = 0; ray.far = 3;
+  const blocked = p => { ray.set(p, facing); return ray.intersectObjects(eyeBlockers, false).length > 0; };
+  let result = position, k = 0;
+  while (blocked(result) && k < 4) { k++; result = position.clone().addScaledVector(facing, tier.step * k); result.y -= tier.rise * k; }
+  if (k >= 4 && blocked(result)) result = position;                // never found a free row: keep the original pose rather than invent one
+  eyeCache.set(seat.id, result.clone()); return result;
+}
 function eyeShot(seat) {
   const floor = seat.floorY ?? seat.y - 0.12;
-  const position = V(seat.x, floor + 1.18, seat.z);
   const facing = V(-Math.sin(seat.yaw ?? Math.atan2(seat.x, seat.z)), 0, -Math.cos(seat.yaw ?? Math.atan2(seat.x, seat.z)));
+  const position = clearEyePosition(seat, V(seat.x, floor + 1.18, seat.z), facing);
   const aim = V(0, 1.2, 0).multiplyScalar(0.7).addScaledVector(position.clone().addScaledVector(facing, 45).setY(1.2), 0.3);
   const towards = aim.sub(position).normalize();
   // target: the 0.3 m orbit pivot used by the seat-view controls; aim: far point on the same ray, used by the director
