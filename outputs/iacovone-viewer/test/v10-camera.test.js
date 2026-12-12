@@ -18,8 +18,8 @@ function rig() {
 const run = (step, maxMs = 5000) => { const poses = []; let guard = 0; while (guard++ < maxMs / 16 && step()) poses.push(1); return guard; };
 
 test('?cam=fast: il flag è l\'unico interruttore e plan() senza flag resta il percorso V9', () => {
-  assert.match(scene3d, /const CAM_FAST = params\.get\('cam'\) === 'fast';/);
-  assert.match(scene3d, /function plan\(fromKey, toKey, ctx = \{\}\) \{\n  if \(CAM_FAST\) return planFast\(fromKey, toKey, ctx\);/);
+  assert.match(scene3d, /const CAM_FAST = params\.get\('cam'\) === 'fast' \|\| MOTION !== null;/, 'R3: un profilo ?motion= implica il motore veloce');
+  assert.match(scene3d, /function plan\(fromKey, toKey, ctx = \{\}\) \{\n  if \(MOTION\) return planMotion\(fromKey, toKey, ctx\);\n  if \(CAM_FAST\) return planFast\(fromKey, toKey, ctx\);/);
   assert.match(scene3d, /if \(CAM_FAST\) for \(const name of \['pointerdown', 'wheel', 'touchstart'\]\)/, 'l\'interruzione da input 3D esiste solo con il flag');
   assert.match(scene3d, /if \(CAM_FAST && !reduced && seat && seat !== previewSeat/, 'lo scorrimento tra posti esiste solo con il flag e mai con reduced motion');
   // the V9 durations are still in the file, untouched
@@ -34,7 +34,7 @@ test('?cam=fast: durate pianificate nelle fasce richieste', () => {
   within(['focus_drawer', 'drawer_focus'], 300, 500);                                // Anello ↔ Area
   within(['drawer_eye', 'eye_drawer', 'focus_eye', 'eye_focus'], 600, 1000);         // Anteprima dal posto e ritorno
   within(['explore_focus', 'explore_drawer', 'focus_explore', 'drawer_explore', 'eye_explore', 'explore_eye', 'eye_overview', 'overview_eye', 'overview_drawer', 'drawer_overview'], 400, 1000);
-  assert.match(scene3d, /duration: 0\.3, easing: ease\.inOutCubic/, 'passaggio tra posti 300 ms (fascia 200–350)');
+  assert.match(scene3d, /: 0\.3, easing: MOTION \? easingOf\(MOTION\.ease\) : ease\.inOutCubic/, 'passaggio tra posti 300 ms (fascia 200–350) col riferimento cam=fast');
 });
 
 test('volo corto con inOutCubic: monotono, nessun rimbalzo, arriva esatto e fermo', () => {

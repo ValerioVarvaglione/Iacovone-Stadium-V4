@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { config } from './release-config.js';
 import { createLightingV10 } from './lighting-v10.js';
 import { CLAD_UNI } from './cladding-v10.js';
 import { createVegetationV10 } from './vegetation-v10.js';
@@ -148,10 +149,12 @@ const chroma = c => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; r
 const SAMPLE_BASE = { V10U_apron_pad: [0.94, 0.96, 0.97], V10U_apron_walk: [0.88, 0.90, 0.92], V10U_wall_front: [0.78, 0.74, 0.66] };
 const WIN_THREE = [52, 150, 28, 148];      // sample window in three metres (Blender x 52..150, y -148..-28 -> z 28..148)
 function meanOf(a) { const s = [0, 0, 0]; for (let i = 0; i < a.count; i++) { s[0] += a.getX(i); s[1] += a.getY(i); s[2] += a.getZ(i); } return s.map(v => v / a.count); }
-export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow }) {
-  const uniforms = [], graded = new Set(), trees = new Set();
+export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow, deferVegetation = false }) {
+  const uniforms = [], graded = new Set(), trees = new Set(), lifted = new WeakSet();
   const lighting = createLightingV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow });
-  scene.traverse(object => {
+  /* R3 ASSET: the ground grade / tree tint / niche pass is a function of a ROOT: it runs on the core scene now and again, unchanged, on every secondary GLB part (ground, context) when it joins */
+  const adopt = root => {
+  root.traverse(object => {
     if (!object.isMesh) return;
     if (object.name.startsWith('V10U_') && !Array.isArray(object.material) && GROUND[object.material?.name]) {      // sample meshes: private material (clone keeps the shared patches) so the chroma pass only runs on them
       const shared = object.material, own = shared.clone(); own.onBeforeCompile = shared.onBeforeCompile; own.customProgramCacheKey = shared.customProgramCacheKey; own.name = shared.name;
@@ -166,10 +169,13 @@ export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, re
   });
   for (const material of trees) { material.color.set(ENV_V10.tree); material.needsUpdate = true; }
   // R2 material pass: the niche under the skin read as a black hole (dark recess + smoked glazing mirroring the dark ground bounce). Lift the recess albedo and make the glazing less of a mirror: structure and columns stay readable (photos 4, 5: dark, not black).
-  const niche = new Set(); scene.traverse(o => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && /^(V10_dark_recess|M_DarkSteel|M_SmokedGlazing)/.test(m.name)) niche.add(m); });
-  for (const m of niche) { if (/^V10_dark_recess/.test(m.name)) m.color.multiplyScalar(1.45); else { m.metalness = Math.min(m.metalness, 0.38); m.color.multiplyScalar(1.15); } m.needsUpdate = true; }
+  const niche = new Set(); root.traverse(o => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && /^(V10_dark_recess|M_DarkSteel|M_SmokedGlazing)/.test(m.name)) niche.add(m); });
+  for (const m of niche) { if (lifted.has(m)) continue; lifted.add(m); if (/^V10_dark_recess/.test(m.name)) m.color.multiplyScalar(1.45); else { m.metalness = Math.min(m.metalness, 0.38); m.color.multiplyScalar(1.15); } m.needsUpdate = true; }
+  };
+  adopt(scene);
   // R2: contextual vegetation sample (instanced cards + LOD + impostor); created AFTER the traverse above so the V9 crown recolouring never touches it. ?veg=off disables it (A/B and measurements).
-  const vegetation = new URLSearchParams(location.search).get('veg') === 'off' ? null : createVegetationV10({ scene, renderer }); window.__vegV10 = vegetation;
+  const makeVegetation = () => (config().veg === 'off' ? null : createVegetationV10({ scene, renderer }));
+  let vegetation = deferVegetation ? null : makeVegetation(); window.__vegV10 = vegetation;      // R3: deferVegetation -> startVegetation() once the secondary parts are in
   /** Called at the end of applyTod(): day-only changes blended by w = 1 at tod <= 0.05 ... 0 at tod >= 0.5 (no change at night, no pop at the IBL swap at tod 0.5). */
   function update(tod) {
     const w = 1 - THREE.MathUtils.smoothstep(tod, 0.05, 0.5);
@@ -178,5 +184,5 @@ export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, re
     lighting.update(tod);
   }
   window.__lightV10 = lighting;      // dev handle: __lightV10.setPreset('noon'); then __iacovone.setTod(0)
-  return { update, uniforms, lighting, dispose: () => { vegetation?.dispose(); lighting.dispose(); }, vegetation, report: { vegetation: vegetation?.report(), graded: [...graded].map(m => m.name), trees: trees.size, lighting: lighting.report } };
+  return { update, uniforms, lighting, adopt, startVegetation() { if (!vegetation) { vegetation = makeVegetation(); window.__vegV10 = vegetation; } return vegetation; }, dispose: () => { vegetation?.dispose(); lighting.dispose(); }, get vegetation() { return vegetation; }, report: { vegetation: vegetation?.report(), graded: [...graded].map(m => m.name), trees: trees.size, lighting: lighting.report } };
 }

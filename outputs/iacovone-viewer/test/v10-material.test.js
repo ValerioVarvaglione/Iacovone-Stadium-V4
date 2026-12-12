@@ -21,10 +21,14 @@ test('V10: nessuna linea di cucitura è cotta in una mappa di colore; A, P e Q n
   assert.doesNotMatch(clad, /roughnessMap: maps|map: maps\.color/);
   assert.match(clad, /if \(variant === 'A' \|\| variant === 'P' \|\| variant === 'Q'\) return \{\};/);
 });
-test('V10: l\'ambiente ?env=v10 è spento di default e limitato a dev server / build LAN', async () => {
+test('V10: l\'ambiente V10 è governato dalla configurazione di release (R3), mai importato staticamente e mai fatale se il modulo non carica', async () => {
+  // RIPUNTATO nel ciclo R3 (motivazione scritta): fino a R2 l'ambiente era «spento di default e limitato a dev/LAN» tramite `import.meta.env.DEV || VITE_PILOT_PREVIEW`.
+  // Il proprietario (2026-12-12) ha deciso che le funzioni V10 approvate sono il DEFAULT del sito pubblicato e che l'indirizzo non va più riscritto:
+  // il default sta in src/release-config.js (test/r3-release.test.js ne verifica default, vecchi link e override), qui resta la garanzia di isolamento del codice.
   const scene = await read('scene-3d.js');
-  assert.match(scene, /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_PILOT_PREVIEW === '1'\) && new URLSearchParams\(location\.search\)\.get\('env'\) === 'v10' \? await optionalModule\(\(\) => import\('\.\/environment-v10\.js'\)\) : null/);
-  assert.doesNotMatch(scene, /^import .*environment-v10/m, 'nessun import statico: il codice non entra nel bundle pubblico');
+  assert.match(scene, /CFG\.env === 'v10' \? optionalModule\('environment-v10', \(\) => import\('\.\/environment-v10\.js'\)\)/);
+  assert.doesNotMatch(scene, /^import .*environment-v10/m, 'nessun import statico: il modulo è un chunk a parte, il caricamento è in try/catch');
+  assert.doesNotMatch(scene, /new URLSearchParams\(location\.search\)/, 'nessuna lettura sparsa dell\'indirizzo: tutto passa da release-config.js');
 });
 test('V10 ciclo 3: P/Q sono analitiche (niente UV/tangenti/texture), metalness 1 e i dettagli sub-pixel diventano roughness; il codice di luce è solo dinamico', async () => {
   const clad = await read('cladding-v10.js'), env = await read('environment-v10.js'), light = await read('lighting-v10.js'), scene = await read('scene-3d.js');

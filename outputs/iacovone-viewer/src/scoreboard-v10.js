@@ -2,7 +2,7 @@
    Hook in scene-3d.js (one line, after the model is prepared): `SB_V10?.createScoreboard({ stadium, getTod: () => tod, requestRender })`.
 
    What it does
-   - finds the mesh `V10SB_display` (one quad, UV 0..1, u = left→right seen from the pitch) and gives it ONE CanvasTexture (default 640×360 = the 16:9 of the board), used as emissiveMap;
+   - finds the meshes `V10SB_display*` (R3: two quads, one per end of the east stand, sharing one material; each one quad, UV 0..1, u = left→right seen from the pitch) and gives it ONE CanvasTexture (default 640×360 = the 16:9 of the board), used as emissiveMap;
    - the canvas is rendered when the content CHANGES (createScoreboard, setContent, fonts ready): there is NO animation loop, no video, no per-frame draw. Render-on-demand is preserved
      (`requestRender()` is called once after a redraw);
    - emissive intensity is "controlled": daylight value / night value, interpolated with the time of day. The value is synchronised from `mesh.onBeforeRender` (cheap, only touches a uniform), so no
@@ -74,8 +74,9 @@ export function drawScoreboard(ctx, cfg) {
 }
 
 export function createScoreboard({ stadium, getTod = () => 0, requestRender = () => {}, config = {} } = {}) {
-  let mesh = null; stadium.traverse(o => { if (o.isMesh && o.name === 'V10SB_display') mesh = o; });
-  if (!mesh) return null;                                // old GLB without the board: nothing to do
+  const meshes = []; stadium.traverse(o => { if (o.isMesh && /^V10SB_display/.test(o.name)) meshes.push(o); });   // R3: two boards (SE and NE ends of the east stand) share ONE material and ONE texture
+  if (!meshes.length) return null;
+  const mesh = meshes[0];                                // old GLB without the board: nothing to do
   let cfg = merge(SCOREBOARD_CONFIG, config), lastKey = '', tod = -1;
   const canvas = document.createElement('canvas'); [canvas.width, canvas.height] = cfg.size;
   const ctx = canvas.getContext('2d');
@@ -84,7 +85,7 @@ export function createScoreboard({ stadium, getTod = () => 0, requestRender = ()
   texture.anisotropy = 4; texture.minFilter = THREE.LinearMipmapLinearFilter; texture.generateMipmaps = true;
   const material = mesh.material;
   // the roof channel of scene-3d re-derives colour/metalness from these every applyTod: keep the glass dark and non-metallic
-  mesh.userData.dayColor = new THREE.Color(0x0a0b0d); mesh.userData.dayMetalness = 0;
+  for (const m of meshes) { m.userData.dayColor = new THREE.Color(0x0a0b0d); m.userData.dayMetalness = 0; }
   material.map = null; material.normalMap = null; material.metalnessMap = null; material.roughnessMap = null;
   material.color.set(0x0a0b0d); material.metalness = 0; material.roughness = 0.55; material.envMapIntensity = 0.12;
   material.emissive.set(0xffffff); material.emissiveMap = texture; material.needsUpdate = true;
@@ -98,12 +99,12 @@ export function createScoreboard({ stadium, getTod = () => 0, requestRender = ()
     if (canvas.width !== cfg.size[0] || canvas.height !== cfg.size[1]) [canvas.width, canvas.height] = cfg.size;
     drawScoreboard(ctx, cfg); texture.needsUpdate = true; setNight(getTod()); tod = -1; setNight(getTod()); requestRender(); return true;
   };
-  mesh.onBeforeRender = () => setNight(getTod());          // only a uniform; no allocation
+  for (const m of meshes) m.onBeforeRender = () => setNight(getTod());          // only a uniform; no allocation
   redraw(true);
   document.fonts?.ready?.then(() => redraw(true));          // webfont arrives late: one extra redraw, never a loop
 
   const api = {
-    mesh, texture, canvas,
+    mesh, meshes, texture, canvas,
     get config() { return cfg; },
     /** Replaces part of the content (deep merge; arrays are replaced). Redraws once, only if something changed. */
     setContent(patch) { cfg = merge(cfg, patch); return redraw(); },
@@ -112,7 +113,7 @@ export function createScoreboard({ stadium, getTod = () => 0, requestRender = ()
     /** Emissive level by time of day (0 = day, 1 = night). Also synchronised automatically before each draw of the mesh. */
     setNight,
     redrawCount() { return redraws; },
-    dispose() { texture.dispose(); mesh.onBeforeRender = () => {}; material.emissiveMap = null; },
+    dispose() { texture.dispose(); for (const m of meshes) m.onBeforeRender = () => {}; material.emissiveMap = null; },
   };
   let redraws = 0; const base = redraw; // count real redraws for the budget report
   api.setContent = patch => { cfg = merge(cfg, patch); const did = base(); if (did) redraws++; return did; };

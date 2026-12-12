@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { assetUrl } from './release-config.js';
 
 /*
  Stadium seat in three levels of detail. One shared geometry per level, drawn with GPU instancing.
@@ -128,7 +129,7 @@ export function buildSeatLOD2() {
 let seatGrain = null;
 function grainTexture() {
   if (seatGrain || typeof document === 'undefined') return seatGrain;
-  seatGrain = new THREE.TextureLoader().load(`${import.meta.env?.BASE_URL ?? '/'}textures/seat_plastic_normal.jpg`);
+  seatGrain = new THREE.TextureLoader().load(assetUrl('textures/seat_plastic_normal.jpg', import.meta.env?.BASE_URL ?? '/'));
   seatGrain.wrapS = seatGrain.wrapT = THREE.RepeatWrapping; seatGrain.anisotropy = 4;
   return seatGrain;
 }

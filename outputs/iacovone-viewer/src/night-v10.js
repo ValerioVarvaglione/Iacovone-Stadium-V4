@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { config } from './release-config.js';
 import { SKY_PRESETS } from './sky.js';
 import { CLAD_UNI } from './cladding-v10.js';
 
@@ -22,7 +23,7 @@ import { CLAD_UNI } from './cladding-v10.js';
 
 /** ?led=off|soft|event (ESTIMATED levels): photo 10 (one night, one photo) shows a saturated blue/cyan/magenta wash = 'event'; whether it is permanent is UNKNOWN, so the default is the intermediate 'soft' (a faint chroma on the warm glow) and 'off' is the plain warm-lamp skin. */
 export const LED_LEVELS = { off: { on: 0, sat: 0.4, boost: 1.2 }, soft: { on: 1, sat: 0.40, boost: 1.2 }, event: { on: 1, sat: 0.85, boost: 2.4 } };
-export const nightR2FromQuery = (search = location.search) => new URLSearchParams(search).get('night') === 'r2';
+export const nightR2FromQuery = (search = location.search) => config(search).night === 'r2';
 const ss = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp;
 
 function radialTexture(size = 128, shape = 2.2) {
@@ -60,7 +61,7 @@ function mergeGeo(a, b) {      // tiny non-indexed merge (no BufferGeometryUtils
   return out;
 }
 export function createNightV10({ scene, renderer, sun, hemi }) {
-  const LED = LED_LEVELS[new URLSearchParams(location.search).get('led')] ?? LED_LEVELS.soft;
+  const LED = LED_LEVELS[config().led] ?? LED_LEVELS.soft;
   const preset = { envNight: 0.08 }, report = { windows: 0, glassMeshes: 0, skipped: 0, lamps: 0, spots: 0 };
   // V9 night dome (used by variant A and by night=r2 alone): near-black navy, no light-blue horizon band
   Object.assign(SKY_PRESETS.night, { top: 0x02040a, horizon: 0x0a1120, ground: 0x04070c, glow: 0x1d2c4a, glowAmount: 0.10, tint: 0x4a3322, tintAmount: 0.10 });
@@ -77,8 +78,10 @@ export function createNightV10({ scene, renderer, sun, hemi }) {
   let moon = null; scene.traverse(o => { if (o.isDirectionalLight && Math.abs(o.position.x - 90) < 1 && Math.abs(o.position.z - 60) < 1) moon = o; });
 
   // 2. lit windows: one hash per window pane (the panes are 24-vertex boxes, 1.2 x 1.4 m) -> attribute; emissive in the URB_glass material
-  const winU = { uNightWin: { value: 0 } }, glass = new Set();
-  scene.traverse(o => {
+  const winU = { uNightWin: { value: 0 } };
+  const litWindows = root => {        // R3 ASSET: a function of a ROOT: runs on the core scene and again on every secondary GLB part (the glass of the buildings arrives with the context part)
+  const glass = new Set();
+  root.traverse(o => {
     if (!o.isMesh || o.material?.name !== 'URB_glass') return;
     const g = o.geometry, pos = g.attributes.position; if (pos.count % 24 || g.attributes.aWin) { report.skipped++; return; }
     const a = new Float32Array(pos.count); report.glassMeshes++;
@@ -102,6 +105,8 @@ export function createNightV10({ scene, renderer, sun, hemi }) {
     };
     m.customProgramCacheKey = () => `${key()}+win-v10r2`; m.needsUpdate = true;
   }
+  };
+  litWindows(scene);
 
   // 3. street lamps: additive ground pools + glowing heads
   const lamps = lampPositions(scene); report.lamps = lamps.length;
@@ -148,5 +153,5 @@ export function createNightV10({ scene, renderer, sun, hemi }) {
     scene.remove(pools, heads, poles); poles.geometry.dispose(); poleMat.dispose(); pools.geometry.dispose(); poolMat.dispose(); headGeo.dispose(); headMat.dispose(); poolTex.dispose(); glowTex.dispose();
     CLAD_UNI.uNightLed.value = 0;
   }
-  return { update, dispose, preset, report, spots, pools, heads };
+  return { update, dispose, preset, report, spots, pools, heads, adopt: litWindows };
 }

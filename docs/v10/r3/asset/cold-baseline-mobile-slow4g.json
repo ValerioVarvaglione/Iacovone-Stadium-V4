@@ -1,0 +1,528 @@
+{
+ "label": "baseline-r2all-mobile-slow4g",
+ "net": "slow4g",
+ "mobileEmulation": true,
+ "query": "glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2",
+ "gpuNote": "Apple M1 desktop GPU (headless Chrome); network emulated via CDP, NOT a phone",
+ "machineLoad": [
+  3.82666015625,
+  4.32666015625,
+  7.02099609375
+ ],
+ "marks": {
+  "domReady": 194,
+  "uiCode": 533,
+  "fp": 533,
+  "fcp": 533,
+  "uiUnlocked": 37396,
+  "sceneLoaded": 37396,
+  "introDone": 37432
+ },
+ "assets": null,
+ "state": {
+  "step": "explore",
+  "sectorFocus": null,
+  "view": "map",
+  "seat": null,
+  "loaded": true,
+  "tod": 0,
+  "introDone": true,
+  "travelling": false,
+  "roofOpacity": 1,
+  "facadeOpacity": 1,
+  "ctxDim": 0,
+  "camera": [
+   -163.9,
+   190.5,
+   -379.8
+  ],
+  "fov": 64,
+  "intro": false,
+  "selected": [],
+  "flat": false,
+  "sheet": "compact"
+ },
+ "rendererMemory": {
+  "geometries": 139,
+  "textures": 67
+ },
+ "programs": 111,
+ "transferBytes": 7295700,
+ "requests": [
+  {
+   "url": "/index.html?glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2",
+   "type": "Document",
+   "status": 200,
+   "encoded": 5821,
+   "startMs": 0,
+   "endMs": 180
+  },
+  {
+   "url": "/assets/index-KUXyzGmA.css",
+   "type": "Stylesheet",
+   "status": 200,
+   "encoded": 6702,
+   "startMs": 173,
+   "endMs": 392
+  },
+  {
+   "url": "/assets/index-BnSOuO9R.js",
+   "type": "Script",
+   "status": 200,
+   "encoded": 20591,
+   "startMs": 173,
+   "endMs": 467
+  },
+  {
+   "url": "/private/taranto-crest.png",
+   "type": "Image",
+   "status": 404,
+   "encoded": 157,
+   "startMs": 528,
+   "endMs": 699
+  },
+  {
+   "url": "/assets/barlow-condensed-latin-800-normal-BKzMuPgK.woff2",
+   "type": "Font",
+   "status": 200,
+   "encoded": 22641,
+   "startMs": 411,
+   "endMs": 856
+  },
+  {
+   "url": "/assets/InterVariable-subset-BEj7YJOv.woff2",
+   "type": "Font",
+   "status": 200,
+   "encoded": 99909,
+   "startMs": 406,
+   "endMs": 1622
+  },
+  {
+   "url": "/favicon.ico",
+   "type": "Other",
+   "status": 404,
+   "encoded": 157,
+   "startMs": 1633,
+   "endMs": 1795
+  },
+  {
+   "url": "/assets/scene-3d-Bs2ZjoBq.js",
+   "type": "Script",
+   "status": 200,
+   "encoded": 256162,
+   "startMs": 528,
+   "endMs": 2477
+  },
+  {
+   "url": "/assets/environment-v10-BRETN0FD.js",
+   "type": "Script",
+   "status": 200,
+   "encoded": 27761,
+   "startMs": 2577,
+   "endMs": 3008
+  },
+  {
+   "url": "/assets/interior-v10-BS6JeQ6W.js",
+   "type": "Script",
+   "status": 200,
+   "encoded": 2205,
+   "startMs": 3011,
+   "endMs": 3188
+  },
+  {
+   "url": "/assets/scoreboard-v10-CKmjOKXe.js",
+   "type": "Script",
+   "status": 200,
+   "encoded": 2155,
+   "startMs": 3189,
+   "endMs": 3369
+  },
+  {
+   "url": "/hdri/sky_day_1k.hdr",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 668005,
+   "startMs": 2561,
+   "endMs": 8817
+  },
+  {
+   "url": "/v10/r2-all-web.glb",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 5993910,
+   "startMs": 3371,
+   "endMs": 36204
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/149cf917-a8c4-428a-bdec-b6a00b6b4cc1",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36285,
+   "endMs": 36287
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/ce7dfe3f-8e5f-4ef4-b394-4b6a3a5d83bd",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36286,
+   "endMs": 36288
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/558ec6cc-03ce-4e9c-8ab5-24bc419e0a9a",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36288
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/f1429f28-d37e-4236-a685-ca9d1af57371",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36286,
+   "endMs": 36289
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/3816c9b5-114b-4f9d-b63b-d49e007674a3",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36289
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/95a3f16a-3baa-4801-a45d-15e59544f5bb",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36289
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/16c004da-89c1-450e-aa4b-07658dd9578d",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36289
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/a6c9ae47-0daa-46e1-bb34-7f65275c8ec7",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36286,
+   "endMs": 36290
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/80323581-fbb8-46c8-adb9-83909a057b6f",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36290
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/83508ed3-93dd-4261-bd32-8f9e09f30f4e",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36290
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/4016420b-6172-4d06-b918-d9a4a056cdeb",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36290
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/7a4d4a5b-c67b-4461-9dc8-5bf88e6ae701",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36291
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/07ba51aa-9c47-4582-b039-ec53db77c2c8",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36291
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/98af56c3-c680-4049-b20c-01b8d4d7dde8",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36291
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/ff124775-802e-464f-8e07-d84baf28e701",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36292
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/612ac8bf-b9b6-46c8-8442-271cd40ac395",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36292
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/363a4cb3-016c-4823-87ae-67867648f2de",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36287,
+   "endMs": 36293
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/0cebcd56-496f-4a05-afc3-f61df75b4952",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36293
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/79cb7a65-72ac-4864-bf3c-bed39490c876",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36293
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/2398bf5a-f8c9-4d20-bb0c-55a232248c44",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36293
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/cc7a3881-d681-4638-9af3-50c52d767788",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36293
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/7ea99987-6057-4004-9d13-93030f6ccf2c",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36293
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/3557df93-287d-4eec-a87c-82acfd0cd598",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36294
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/7a409ba1-2d71-4af7-be5f-d18dc13a0ad6",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36294
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/dd15a6ec-255f-46a7-8d77-948dfbda42ae",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36294
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/4e4671b0-b509-4ef2-b711-41f428331f19",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36294
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/4c48d09f-2cd1-4351-bf2d-fd10e3a5ca00",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36294
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/8aa71733-f6b8-4df0-a794-1662ae2fbf3a",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36295
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/cc045d52-d730-4416-b2ef-30ee2523f2d4",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36295
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/3b45d350-02e2-4d3e-8281-4de9e3ac4576",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36295
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/af7b16bc-30e7-4738-88f4-4408dce34987",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36288,
+   "endMs": 36296
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/9b1a01fd-bcb0-472e-b800-547f70e7b858",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36296
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/5b4cbaaa-2990-43c0-8dd3-1009e2f0efba",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36296
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/2c259a78-48a5-4dc8-b5fd-7329312b317a",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36296
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/c4d1a081-4157-4626-bd78-c891b1f70eed",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36296
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/000a97d4-9c20-4597-ace9-aa909d4376f4",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36296
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/e764aade-4e54-4c9c-8f04-82252423e7e8",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36297
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/75cb1731-e68f-4df1-8f60-06ed20eed450",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36297
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/e843f507-1bee-42cb-9833-e2716c149188",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36297
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/abc61a3a-9770-4ec3-ac12-9ad45170b69b",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36298
+  },
+  {
+   "url": "blob:http://127.0.0.1:49283/a56e8e72-9e2f-4f95-9cc9-96c23d1498c0",
+   "type": "Fetch",
+   "status": 200,
+   "encoded": 0,
+   "startMs": 36289,
+   "endMs": 36298
+  },
+  {
+   "url": "/assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+   "type": "Font",
+   "status": 200,
+   "encoded": 22621,
+   "startMs": 36516,
+   "endMs": 36788
+  },
+  {
+   "url": "/textures/seat_plastic_normal.jpg",
+   "type": "Image",
+   "status": 200,
+   "encoded": 17216,
+   "startMs": 37229,
+   "endMs": 37643
+  },
+  {
+   "url": "/textures/grass_detail_normal.jpg",
+   "type": "Image",
+   "status": 200,
+   "encoded": 64637,
+   "startMs": 37229,
+   "endMs": 38139
+  },
+  {
+   "url": "/textures/grass_detail_color.jpg",
+   "type": "Image",
+   "status": 200,
+   "encoded": 85050,
+   "startMs": 37229,
+   "endMs": 38237
+  }
+ ],
+ "serverLog": 17,
+ "selectCheck": {
+  "selectedBefore": 0
+ },
+ "bytesBefore_domReady": 5821,
+ "bytesBefore_uiCode": 33114,
+ "bytesBefore_fp": 33114,
+ "bytesBefore_fcp": 33114,
+ "bytesBefore_uiUnlocked": 7128797,
+ "bytesBefore_sceneLoaded": 7128797,
+ "bytesBefore_introDone": 7128797
+}

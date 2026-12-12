@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { config } from './release-config.js';
 import { skyVariantFromQuery, createAtmosphereV10, neutralTone, ATM_NIGHT } from './atmosphere-v10.js';
 import { SKY_V9_CHUNK } from './sky.js';
 import { nightR2FromQuery, createNightV10 } from './night-v10.js';
@@ -131,12 +132,12 @@ const V9_KEYS = ['uTop', 'uHorizon', 'uGround', 'uGlow', 'uGlowDir', 'uGlowPower
 const v9Uniforms = material => Object.fromEntries(V9_KEYS.filter(k => material?.uniforms?.[k]).map(k => [k, material.uniforms[k]]));
 
 export function createLightingV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow }) {
-  const query = new URLSearchParams(location.search), name = LIGHT_PRESETS[query.get('lp')] ? query.get('lp') : 'low';
+  const query = config().params, name = LIGHT_PRESETS[query.get('lp')] ? query.get('lp') : 'low';
   /* R2: ?sky=A|B|C (atmosphere-v10.js) replaces the day sky / IBL / fog / far ground and uses its own sun + hemisphere preset; without it everything below is unchanged */
   const skyVariant = skyVariantFromQuery(), atm = skyVariant ? createAtmosphereV10({ variant: skyVariant, scene, renderer }) : null;
   let preset = atm ? { ...LIGHT_PRESETS.noon, ...atm.preset } : LIGHT_PRESETS[name], presetName = atm ? `sky${skyVariant}` : name;
   if (atm) LIGHT_PRESETS[presetName] = preset;
-  const usePCSS = query.get('pcss') !== '0' && installPCSS();
+  const usePCSS = !['0', 'off'].includes(query.get('pcss')) && installPCSS();
   installFog(preset.fogPower);
   const dome = scene.getObjectByName('SKY_dome'), originalDomeMaterial = dome?.material;
   const domeMaterial = atm?.domeMaterial ?? new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { ...skyUniforms(preset, new THREE.Vector3(0, 1, 0), { disc: 1 }), uNight: { value: 0 }, uOp: { value: 1 }, ...v9Uniforms(originalDomeMaterial) }, vertexShader: SKY_VERT, fragmentShader: DOME_FRAG });

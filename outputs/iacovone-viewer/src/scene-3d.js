@@ -20,8 +20,12 @@ import { createSign, adoptSign, fitSignPlane } from './signage.js';
 import { categoryOf, channelOfCategory } from './visibility-matrix.js';
 import { applyVertexAO } from './vertex-ao.js';
 import { createSky } from './sky.js';
-import { createDirector, ease } from './director.js';
+import { createDirector, ease, OrbitCurve } from './director.js';
+import { motionProfile, easingOf, usesOrbit, fadeWindowFor, fadeAt } from './camera-motion.js';
 import { representativeSeat } from './seat-layout.js';
+import { config, assetUrl } from './release-config.js';
+import { diag, parseUA, report as diagReport } from './diagnostics.js';
+import { createAssetState, createProgressiveLoader, fetchManifest, manifestUrlFor } from './progressive-v10.js';      // R3 ASSET: core-first loading, see progressive-v10.js
 
 const BASE = import.meta.env.BASE_URL;   // '/' for the local launcher, './' for the static (GitHub Pages) build
 
@@ -31,6 +35,7 @@ const BASE = import.meta.env.BASE_URL;   // '/' for the local launcher, './' for
 export async function startScene(host) {
 /* ───────────────────────── setup ───────────────────────── */
 const { params, app, viewport } = host;
+const CFG = host.config ?? config();      // R3: effective configuration (release defaults + allowed overrides + recovery level), see release-config.js
 const $ = selector => document.querySelector(selector);
 const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
 let reduced = reducedQuery.matches;
@@ -38,15 +43,18 @@ reducedQuery.addEventListener('change', event => { reduced = event.matches; });
 
 /* V9: the haze is lighter (live-build review: too milky). Geometry defects are fixed in the model, never hidden by fog. */
 const FOG_DAY = 0.00036, FOG_NIGHT = 0.00058;
-const { renderer, report: rendererReport } = createRenderer(THREE, { params });      // V9 adapter: truthful backend report, WebGL2 in production
+const capMetal = value => (CFG.recoveryPlan.pmrem ? value : Math.min(value, 0.2));      // R3 recovery 2 has no environment map: a metal without one renders black, so the metalness is capped
+const { renderer, report: rendererReport } = createRenderer(THREE, { params, recovery: CFG.recoveryLevel });      // V9 adapter: truthful backend report, WebGL2 in production
 renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.debug.onShaderError = (gl, program, vertexShader, fragmentShader) => diag.shaderError({ program: String(program?.__webglProgramName ?? ''), log: String(gl.getProgramInfoLog(program) ?? '').slice(0, 300), vs: String(gl.getShaderInfoLog(vertexShader) ?? '').slice(0, 300), fs: String(gl.getShaderInfoLog(fragmentShader) ?? '').slice(0, 300) });   // R3 ?debug=1
+diag.mark('rendererCreated');
 renderer.toneMapping = THREE.NeutralToneMapping;      // keeps club colours saturated; ACES washed them out
 renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;                // the sun never moves: re-render shadows only when needed
 viewport.append(renderer.domElement);
-watchContext(renderer.domElement, rendererReport, { onRestored: () => { shadowDirty = true; requestRender(); }, onFailed: () => host.onError(new Error('WebGL context lost')) });
+watchContext(renderer.domElement, rendererReport, { onLost: () => diag.contextEvent('lost'), onRestored: () => { diag.contextEvent('restored'); shadowDirty = true; requestRender(); }, onFailed: () => { diag.contextEvent('not restored within the grace period'); host.onError(new Error('WebGL context lost'), 'context-lost'); } });
 
 const scene = new THREE.Scene();
 const sky = createSky(); scene.add(sky.mesh);
@@ -60,6 +68,7 @@ const director = createDirector({ camera, controls });
 /* V6 orientation fix: day lighting turned 180° about the vertical axis (+x = north): the sun now stands in the south-west, as an afternoon sun in Taranto does,
    and lights the Tribuna Ovest façade that carries the sign; the hero camera and the intro flight were turned with it so the composition is unchanged. */
 const hemi = new THREE.HemisphereLight(0xdde7f0, 0x9a8f78, 0.6); scene.add(hemi);
+if (!CFG.recoveryPlan.pmrem) scene.add(new THREE.AmbientLight(0xdfe8f2, 1.4));      // R3 recovery 2: no environment map, so the lit side must come from somewhere (cheap, no extra pass)
 const sun = new THREE.DirectionalLight(0xfff1dc, 2.8); sun.position.set(-120, 141, -90);
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -150, right: 150, top: 130, bottom: -130, near: 20, far: 460 });
@@ -83,7 +92,7 @@ function profileFromChoice() {
 }
 function applyProfile() {
   profile = profileFromChoice();
-  dprMax = Math.min(devicePixelRatio, profile === 'LOW' ? 1 : profile === 'MEDIUM' ? 1.5 : profile === 'HIGH' ? 2 : 2.5);
+  dprMax = Math.min(devicePixelRatio, CFG.recoveryPlan.dprCap, profile === 'LOW' ? 1 : profile === 'MEDIUM' ? 1.5 : profile === 'HIGH' ? 2 : 2.5);   // R3: recovery caps
   const shadowSize = profile === 'ULTRA' ? 4096 : 2048;
   if (sun.shadow.mapSize.x !== shadowSize) { sun.shadow.mapSize.set(shadowSize, shadowSize); sun.shadow.map?.dispose(); sun.shadow.map = null; }
   dpr = dprMax;
@@ -130,16 +139,17 @@ function horizonOf(texture) {                 // mean linear colour of the equir
   }
   return out.multiplyScalar(1 / n);
 }
-const envs = { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) };   // procedural first frame
-/* V7: photographic HDRI (Poly Haven, CC0): daytime sky background + image-based light. Prepared by pbr/prepare_hdri.py (sun rotated to the light's azimuth, solar disc clamped). */
-{
+const envs = CFG.recoveryPlan.pmrem ? { day: sky.bakeEnvironment(renderer, 0), night: sky.bakeEnvironment(renderer, 1) } : { day: null, night: null };   // recovery 2: no PMREM at all   // procedural first frame
+/* V7: photographic HDRI (Poly Haven, CC0): daytime sky background + image-based light. Prepared by pbr/prepare_hdri.py (sun rotated to the light's azimuth, solar disc clamped).
+   R3: not loaded when the release sky (B/C of atmosphere-v10) replaces it anyway (1.2 MB + float decode + PMREM saved on phones) nor in recovery mode. */
+if (CFG.hdri) {
   const loader = new RGBELoader(), pmrem = new THREE.PMREMGenerator(renderer);
-  loader.loadAsync(`${BASE}hdri/sky_day_1k.hdr`).then(day => {
+  loader.loadAsync(assetUrl('hdri/sky_day_1k.hdr', BASE)).then(day => {
     day.mapping = THREE.EquirectangularReflectionMapping; day.minFilter = day.magFilter = THREE.LinearFilter;
     envs.day = pmrem.fromEquirectangular(day).texture; pmrem.dispose();      // night keeps the procedural environment
     dayHorizon = horizonOf(day);        // fog = the HDRI's own haze just above the horizon: the ground fades into the sky without a visible band
     sky.useHDRI(day); scene.environment = null; applyTod(); requestRender();
-  }).catch(error => console.warn('HDRI not loaded, procedural sky kept', error));
+  }).catch(error => { console.warn('HDRI not loaded, procedural sky kept', error); diag.asset({ url: 'hdri/sky_day_1k.hdr', kind: 'hdri', ok: false, error }); });
 }
 const roof = [], facade = [], envelopeBase = [], signs = [];   // facade = cladding skin only (fades); envelopeBase = ground-floor plinth/glazing (always drawn)
 const lerp = THREE.MathUtils.lerp, tmpColor = new THREE.Color(), tmpColor2 = new THREE.Color();
@@ -166,16 +176,16 @@ function applyTod() {
   for (const object of roof) {
     const material = object.material;
     material.color.copy(object.userData.dayColor).multiplyScalar(lerp(1, object.name.includes('perimeter_skin') ? 0.16 : 0.5, tod));
-    material.metalness = lerp(object.userData.dayMetalness ?? (V10_SKIN.test(object.name) ? 0.38 : 0.55), 0.2, tod);
+    material.metalness = capMetal(lerp(object.userData.dayMetalness ?? (V10_SKIN.test(object.name) ? 0.38 : 0.55), 0.2, tod));
   }
   for (const object of [...facade, ...envelopeBase]) {
     const material = object.material;
     if (V10_SKIN.test(object.name)) {
-      material.metalness = lerp(0.9, 0.55, tod);
+      material.metalness = capMetal(lerp(0.9, 0.55, tod));
       material.emissive.set(0x000000).lerp(tmpColor.set(0x8da4b8), tod); material.emissiveIntensity = lerp(0, 0.3, tod);
     } else {
       const continuous = object.name.includes('continuous');
-      material.metalness = lerp(0.65, 0.3, tod);
+      material.metalness = capMetal(lerp(0.65, 0.3, tod));
       material.emissive.set(0x16232c).lerp(tmpColor.set(continuous ? 0x7696c5 : 0x1b395c), tod);
       material.emissiveIntensity = lerp(0.08, continuous ? 0.75 : 0.22, tod);
     }
@@ -190,6 +200,7 @@ function applyTod() {
 
 /* ───────────────────────── scene state ───────────────────────── */
 let stadium = null, loaded = false, rowTargets = [], urbanMeshes = [], ctxMaterials = [], collision = [];
+const assetState = createAssetState(); let progressive = null, revealing = [];      // R3 ASSET: window.__iacovone.assets; secondary parts fading in
 let step = 'explore', sectorFocus = null, lod = 'OVERVIEW';
 let roofOpacity = 1, facadeOpacity = 1, ctxDim = 0, ctxDimTarget = 0;
 let frameQueued = false, autoRotateUntil = 0, introDone = false, travel = null;
@@ -325,7 +336,9 @@ const camKeyOf = (stepName, view, sector) => stepName === 'explore' ? 'explore'
 const camKey = () => camKeyOf(step, seatsView, sectorFocus);
 
 /* V10 experiment (?cam=fast): lighter flights AFTER the intro. Without the flag plan() below is untouched (V9 behaviour by construction). */
-const CAM_FAST = params.get('cam') === 'fast';
+/* R3: ?motion=smooth|cinematic selects an experimental motion profile (camera-motion.js); `?cam=fast` alone stays the R2 reference. A profile implies the fast engine (interruptible flights, seat glide). */
+const MOTION = motionProfile(params.get('motion'));
+const CAM_FAST = params.get('cam') === 'fast' || MOTION !== null;
 const FAST_MS = { explore_overview: 900, explore_focus: 950, explore_drawer: 950, overview_focus: 500, overview_drawer: 550, focus_drawer: 400, drawer_focus: 400,
   focus_overview: 500, drawer_overview: 500, overview_explore: 900, focus_explore: 950, drawer_explore: 950, eye_explore: 1000, eye_overview: 850, eye_focus: 800, eye_drawer: 800,
   drawer_eye: 800, focus_eye: 850, overview_eye: 950, explore_eye: 1000 };
@@ -335,8 +348,21 @@ function planFast(fromKey, toKey, ctx = {}) {
   const via = fromKey === 'eye' && toKey === 'explore' ? [V(seatApproach(ctx.seat).x * 0.35, 110, seatApproach(ctx.seat).z * 0.35)] : [];   // one lift over the pitch, only to leave the bowl; every other flight is a straight line
   return { fromKey, toKey, shot, via, duration, easing: ease.inOutCubic, frame: shot.position.distanceTo(camera.position) < 40 ? 0 : 0.25, minDuration: 0.15, carry: 0.35 };   // frame: keep the pitch in view on long flights only; a near-static flight must not swing the view towards it and back
 }
+/* R3 motion profile: same poses and via points as planFast, but C2 easing, roll-free orientation, an arc about the stadium for the exterior <-> stand flights,
+   a flight clock that a long frame cannot skip, and no flight at all when the camera already is on the destination pose (ring -> area share one pose). */
+function planMotion(fromKey, toKey, ctx = {}) {
+  const base = planFast(fromKey, toKey, ctx), shot = base.shot, profileOf = MOTION;
+  const ms = profileOf.ms[`${fromKey}_${toKey}`] ?? 900;
+  const here = camera.position, still = here.distanceTo(shot.position) < 0.5 && Math.abs(camera.fov - shot.fov) < 0.2;
+  const orbit = profileOf.orbit && usesOrbit(fromKey, toKey) && here.distanceTo(shot.position) > 60;
+  const curve = orbit ? new OrbitCurve(here.clone(), shot.position.clone(), V(0, 0, 0), profileOf.orbitSwell) : null;
+  return { ...base, via: orbit ? [] : base.via, curve, duration: still ? 0 : ms / 1000, easing: easingOf(profileOf.ease), minDuration: 0.15,
+    frame: orbit ? 0.15 : here.distanceTo(shot.position) < 40 ? 0 : profileOf.frameLong,
+    opts: { quintic: true, level: true, stallGuard: profileOf.stallGuardMs, fovWithRotation: true, curve, rotEase: orbit ? null : easingOf(profileOf.rotation) } };
+}
 /* Build the flight between two camera keys. Shared by go() and the path probe. */
 function plan(fromKey, toKey, ctx = {}) {
+  if (MOTION) return planMotion(fromKey, toKey, ctx);
   if (CAM_FAST) return planFast(fromKey, toKey, ctx);
   const start = camera.position.clone();
   let shot, via = [], duration = 2.2, easing = ease.inOutCubic;
@@ -378,8 +404,15 @@ function applyViewOffset(w = viewport.clientWidth, h = viewport.clientHeight) {
   if (Math.abs(offsetY) < 0.5 && Math.abs(offsetTarget) < 0.5) { offsetY = 0; if (camera.view?.enabled) camera.clearViewOffset(); return; }
   camera.setViewOffset(w, h, 0, Math.round(offsetY), w, h);
 }
+let offsetVel = 0;       // R3 motion profiles: the image shift (bottom sheet) is a critically damped spring, so it starts with zero velocity instead of the exponential's maximum
 function stepViewOffset(dt) {
-  if (offsetY === offsetTarget) return false;
+  if (offsetY === offsetTarget) { offsetVel = 0; return false; }
+  if (MOTION) {
+    const w = 16, n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+    for (let i = 0; i < n; i++) { offsetVel += (-2 * w * offsetVel - w * w * (offsetY - offsetTarget)) * h; offsetY += offsetVel * h; }
+    if (Math.abs(offsetY - offsetTarget) < 0.5 && Math.abs(offsetVel) < 8) { offsetY = offsetTarget; offsetVel = 0; }
+    applyViewOffset(); return offsetY !== offsetTarget;
+  }
   const k = 1 - Math.exp(-dt * 10); offsetY += (offsetTarget - offsetY) * k;
   if (Math.abs(offsetY - offsetTarget) < 0.5) offsetY = offsetTarget;
   applyViewOffset(); return offsetY !== offsetTarget;
@@ -391,6 +424,8 @@ function stepViewOffset(dt) {
    exterior → sector, sector → seat preview, preview → selection, anything → exterior. */
 const lodOfKey = { explore: 'OVERVIEW', overview: 'SECTOR', focus: 'SECTOR', drawer: 'SECTOR', eye: 'SEAT' };
 let seatsView = 'map', previewSeat = null;
+const flightArgs = (flight, duration) => ({ position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: flight.frame ?? 0.7, minDuration: flight.minDuration, carry: flight.carry,
+  fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing, ...(flight.opts ?? {}) });
 function go(next, opts = {}) {
   if (!loaded) return;
   if (next === 'seat') { next = 'seats'; opts = { view: 'preview', ...opts }; }          // legacy alias used by tests
@@ -418,9 +453,12 @@ function go(next, opts = {}) {
   const duration = opts.instant || reduced ? 0 : flight.duration;
   // The director owns the camera during a flight, and an instant change must not be clamped by the previous step's limits.
   if (duration === 0) applyConstraints(toKey); else releaseConstraints();
+  fadePlan = MOTION && duration > 0 ? { from: { roof: roofOpacity, facade: facadeOpacity, ctx: ctxDim }, to: { ...fadeTargetsFor(toKey, fromKey), ctx: ctxDimTarget }, win: fadeWindowFor(fromKey, toKey) } : null;
   director.fly({
-    position: flight.shot.position, target: flight.shot.target, aim: flight.shot.aim, subject: V(0, 3, 0), frame: flight.frame ?? 0.7, minDuration: flight.minDuration, carry: flight.carry, fov: flight.shot.fov, via: flight.via, duration, easing: flight.easing,
+    ...flightArgs(flight, duration),
     onDone() {
+      if (fadePlan) { roofOpacity = fadePlan.to.roof; facadeOpacity = fadePlan.to.facade; ctxDim = fadePlan.to.ctx; }
+      fadePlan = null;
       travel = null;
       if (toKey === 'explore') { lod = 'OVERVIEW'; setSeatLOD(lod, profile); updateContextVisibility(); autoRotateUntil = 0; }
       applyConstraints(toKey);
@@ -447,13 +485,15 @@ function glideToSeat(seat) {
   previewSeat = seat; seats.setSelectionVisible(false);
   if (far) {
     director.cancel(); glide = false; travel = null;
-    fadeCut.style.transitionDuration = '90ms'; fadeCut.classList.add('on');
-    setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); setTimeout(() => { fadeCut.style.transitionDuration = ''; }, 120); }, 100);
+    const dip = MOTION ? MOTION.seatFarDipMs : 90;
+    fadeCut.style.transitionDuration = `${dip}ms`; fadeCut.classList.add('on');
+    setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); setTimeout(() => { fadeCut.style.transitionDuration = ''; }, dip + 30); }, dip + 10);
     return;
   }
   introSkip(); travel = null; glide = true; braking = null; flightEnd = shot.position; controls.enabled = false; releaseConstraints();
   setSeatLOD('SEAT', profile, previewSeat);
-  director.fly({ position: shot.position, target: shot.target, aim: shot.aim, fov: shot.fov, duration: 0.3, easing: ease.inOutCubic, minDuration: 0.15, carry: 0.35,
+  director.fly({ position: shot.position, target: shot.target, aim: shot.aim, fov: shot.fov, duration: MOTION ? MOTION.seatMs / 1000 : 0.3, easing: MOTION ? easingOf(MOTION.ease) : ease.inOutCubic, minDuration: 0.15, carry: 0.35,
+    ...(MOTION ? { quintic: true, level: true, stallGuard: MOTION.stallGuardMs, fovWithRotation: true } : {}),
     onDone() { glide = false; applyConstraints('eye'); setShadowFocus(V(seat.x, seat.floorY ?? seat.y, seat.z)); controls.enabled = true; shadowDirty = true; requestRender(); } });
   requestRender();
 }
@@ -465,7 +505,7 @@ function stopFlight() {
   const key = travel?.to ?? (glide ? 'eye' : null);
   if (!key || !director.active || introRunning) return false;
   const speed = director.speed, forward = camera.getWorldDirection(V()), distance = key === 'eye' ? 0.3 : THREE.MathUtils.clamp(camera.position.distanceTo(controls.target), 30, 430);
-  travel = null; glide = false;
+  travel = null; glide = false; fadePlan = null;
   if (speed < 0.5) { director.cancel(); controls.target.copy(camera.position).addScaledVector(forward, distance); finishStop(key); return true; }
   // brake: a short flight along the current direction of travel, entered at the current speed (the director keeps the velocity continuous) and ending at rest,
   // with the view levelled (no roll) and the orbit pivot straight ahead; it never runs past the destination
@@ -510,6 +550,11 @@ function applyConstraints(key) {
 }
 
 /* ───────────────────────── fades (roof / facade / context) ───────────────────────── */
+/* what the roof / facade finally want at a destination camera key (R3 motion profiles drive the fades over the flight progress towards these) */
+function fadeTargetsFor(toKey, fromKey) {
+  return { roof: toKey === 'explore' || toKey === 'eye' ? 1 : 0, facade: toKey === 'explore' || toKey === 'eye' ? 1 : 0 };
+}
+let fadePlan = null;     // R3: { from, to, win } while a motion-profile flight runs; the opacity then follows the flight progress, not an exponential chase of a stepped target
 function fadeTargets() {
   const key = camKey(), progress = director.progress, moving = travel !== null;
   let roofTarget = 1, facadeTarget = 1;
@@ -521,7 +566,7 @@ function fadeTargets() {
 function setOpacity(objects, value) {
   let toggled = false;
   for (const object of objects) {
-    const visible = value > 0.025;
+    const visible = value > (MOTION ? 0.002 : 0.025);
     if (object.visible !== visible) toggled = true;
     object.visible = visible;
     const material = object.material;
@@ -547,7 +592,7 @@ function updateContextVisibility() {
   for (const object of urbanMeshes) {
     if (object.name.includes('URB_terrain')) { object.visible = true; continue; }       // the ground never disappears
     const layer = layerOf(object.name);
-    object.visible = on.includes(layer) && !(profile === 'LOW' && object.name.includes('BATCH_FAR')) && !object.userData.lodOff;
+    object.visible = on.includes(layer) && !(profile === 'LOW' && object.name.includes('BATCH_FAR')) && !object.userData.lodOff && !object.userData.hold;
   }
   if (backdrop) { backdrop.userData.wanted = on.includes('C') && profile !== 'LOW'; updateContextTint(); }
 }
@@ -572,7 +617,7 @@ function updateContextTint() {
   }
   if (!ctxMaterials.length) return;
   sky.horizonColor(hazeColor);
-  for (const entry of ctxMaterials) entry.material.color.copy(entry.base).lerp(hazeColor, ctxDim * 0.7);
+  for (const entry of ctxMaterials) entry.material.color.copy(entry.base).lerp(hazeColor, Math.max(ctxDim * 0.7, (entry.reveal ?? 0) * 0.85));      // R3: .reveal = fade-in of a secondary part (1 hidden in the haze -> 0)
 }
 
 const fadeCut = document.createElement('div'); fadeCut.className = 'fade-cut'; viewport.after(fadeCut);
@@ -618,16 +663,22 @@ function renderFrame(now) {
   if (Math.abs(tod - todTarget) > 0.002) { tod += Math.sign(todTarget - tod) * Math.min(Math.abs(todTarget - tod), dt / 1.4); applyTod(); active = true; }
   else if (tod !== todTarget) { tod = todTarget; applyTod(); }
   const { roofTarget, facadeTarget } = fadeTargets(), k = 1 - Math.exp(-dt * (reduced ? 60 : 6));
-  roofOpacity += (roofTarget - roofOpacity) * k; facadeOpacity += (facadeTarget - facadeOpacity) * k; ctxDim += (ctxDimTarget - ctxDim) * k;
-  if (Math.abs(roofOpacity - roofTarget) < 0.004) roofOpacity = roofTarget;
-  if (Math.abs(facadeOpacity - facadeTarget) < 0.004) facadeOpacity = facadeTarget;
-  if (Math.abs(ctxDim - ctxDimTarget) < 0.004) ctxDim = ctxDimTarget; else updateContextTint();
-  if (roofOpacity !== roofTarget || facadeOpacity !== facadeTarget || ctxDim !== ctxDimTarget) active = true;
+  if (fadePlan && travel && director.active) {     // R3 motion profiles: the shell fades over the flight progress (smootherstep window), finished by the landing
+    const u = director.progress, { from, to, win } = fadePlan;
+    roofOpacity = fadeAt(from.roof, to.roof, win.roof, u); facadeOpacity = fadeAt(from.facade, to.facade, win.facade, u); ctxDim = fadeAt(from.ctx, to.ctx, win.ctx, u); updateContextTint();
+  } else {
+    roofOpacity += (roofTarget - roofOpacity) * k; facadeOpacity += (facadeTarget - facadeOpacity) * k; ctxDim += (ctxDimTarget - ctxDim) * k;
+    if (Math.abs(roofOpacity - roofTarget) < 0.004) roofOpacity = roofTarget;
+    if (Math.abs(facadeOpacity - facadeTarget) < 0.004) facadeOpacity = facadeTarget;
+    if (Math.abs(ctxDim - ctxDimTarget) < 0.004) ctxDim = ctxDimTarget; else updateContextTint();
+    if (roofOpacity !== roofTarget || facadeOpacity !== facadeTarget || ctxDim !== ctxDimTarget) active = true;
+  }
   setOpacity(roof, roofOpacity); setOpacity(facade, facadeOpacity); for (const sign of signs) sign.setOpacity(facadeOpacity);
   controls.autoRotate = step === 'explore' && !reduced && now < autoRotateUntil && !director.active;
   if (controls.autoRotate) active = true;
   if (!flying) controls.update();            // the director is the only controller while a flight runs
   if (stepViewOffset(dt)) active = true;
+  if (stepReveal(dt)) active = true;      // R3: secondary parts fading in
   sky.mesh.position.copy(camera.position);
   if (pilotLod?.update(camera.position)) updateContextVisibility();      // V9: building pilot LOD (hysteresis inside)
   host.onFrame({ camera, width: viewport.clientWidth, height: viewport.clientHeight, key: camKey() });
@@ -706,7 +757,7 @@ const maxAniso = () => Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
 let expandedMaps = null, cladMaps = null;
 /* V10 material pilot: ?clad=A|B|C swaps the facade skin (and the roof panels) for the solid-silver variants of cladding-v10.js; absent = V9 look unchanged. */
-const CLAD_VARIANT = (() => { const v = new URLSearchParams(location.search).get('clad')?.toUpperCase(); return CLAD.variants.includes(v) ? v : null; })();
+const CLAD_VARIANT = (() => { const v = CFG.clad?.toUpperCase(); return CLAD.variants.includes(v) ? v : null; })();
 function onModel(gltf) {
   loadedAt = performance.now(); stadium = gltf.scene; scene.add(stadium);
   const seen = new Set(), textures = new Set();
@@ -751,6 +802,7 @@ function onModel(gltf) {
     if (object.name.startsWith('ENV_') || object.name.startsWith('PITCH_') || object.name.includes('_ROW_')) object.receiveShadow = true;
   });
   textures.forEach(texture => { texture.anisotropy = maxAniso(); });
+  if (!CFG.recoveryPlan.pmrem) for (const material of seen) if ('metalness' in material) material.metalness = capMetal(material.metalness);      // R3 recovery 2
   collision = [];
   stadium.traverse(object => { if (object.isMesh && (object.name.startsWith('ARCH_') || object.name.includes('_ROW_'))) collision.push(object); });
 
@@ -759,25 +811,7 @@ function onModel(gltf) {
   batch.batched.forEach(mesh => { if (mesh.name.includes('mowing')) mesh.receiveShadow = true; });
   instanceColumns(stadium, scene);
   const replacedSigns = removeLegacySigns();
-  const urbanPolicy = createUrbanPolicy(stadium);
-  let leafMaterial = null;
-  stadium.traverse(object => { if (object.isMesh && isCrown(object)) { leafMaterial ??= Object.assign(object.material.clone(), { vertexColors: true, metalness: 0, roughness: 0.88, map: null, normalMap: null, roughnessMap: null, metalnessMap: null, aoMap: null }); leafMaterial.color.set(0xffffff); object.material = leafMaterial; } });
-  const urban = batchUrban(stadium, scene, { decide: urbanPolicy.decide, replace: object => (isCrown(object) ? crownFor(object) : null) });
-  window.__urban = { report: urbanPolicy.report, dropped: urban.dropped.length };
-  urbanMeshes = [...urban.batches, ...urban.remaining];
-  pilotLod = createPilotLod(stadium);
-  const impostors = stadium.getObjectByName('URB_backdrop_impostors'); if (impostors) prepareBackdrop(impostors);
-  const baseColors = new Map();
-  for (const object of urbanMeshes) {
-    const material = Array.isArray(object.material) ? object.material[0] : object.material;
-    if (material && !baseColors.has(material)) baseColors.set(material, material.color.clone());
-  }
-  ctxMaterials = [...baseColors].map(([material, base]) => ({ material, base }));
-  for (const entry of ctxMaterials) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
-  stadium.traverse(object => {   // paving and asphalt are matte: the roughness of the ORM maps is below 0.6 and turned the floodlights into a hot spot on the forecourt at night
-    if (!object.isMesh) return;
-    for (const m of Array.isArray(object.material) ? object.material : [object.material]) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_asphalt', 'M_Asphalt.001'].includes(m?.name)) { m.roughnessMap = null; m.roughness = 0.93; if (m.name === 'M_Asphalt.001') softenDistantDetail(m); }
-  });
+  adoptUrban(stadium);      // R3: the urban step is a function of a root: the core calls it on itself, every secondary part calls it on its own scene
   mountSigns(replacedSigns);
   addStadiumDetails();
   INT_V10?.tuneModel(stadium);
@@ -788,10 +822,90 @@ function onModel(gltf) {
   collision.push(...terraces.group.children.filter(child => child.name.startsWith('TERRACE_') && !child.name.includes('rails')));
   setSeatLOD(lod, profile);
   updateContextVisibility(); applyTod(); snapFades(); applyConstraints('explore');
-  if (ENV_V10_MODULE) { envV10 = ENV_V10_MODULE.createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow: () => setShadowFocus() }); applyTod(); }
-  prewarmInteriors();
+  if (ENV_V10_MODULE) { envV10 = ENV_V10_MODULE.createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow: () => setShadowFocus(), deferVegetation: assetState.mode === 'progressive' }); applyTod(); }
+  diag.mark('prewarmStart'); prewarmInteriors(); diag.mark('prewarmEnd');
   const hero = heroShot(); camera.position.copy(hero.position); controls.target.copy(hero.target); camera.fov = hero.fov; camera.updateProjectionMatrix();
-  loaded = true; host.onLoaded({ seats: seats.seats }); updateViewOffset(); requestRender();
+  loaded = true; diag.mark('sceneLoaded'); host.onLoaded({ seats: seats.seats }); updateViewOffset(); requestRender();
+}
+function adoptUrban(root) {
+  const urbanPolicy = createUrbanPolicy(stadium);      // hull + building entities always from the whole stadium graph (the part root is attached to it before this runs)
+  let leafMaterial = null;
+  root.traverse(object => { if (object.isMesh && isCrown(object)) { leafMaterial ??= Object.assign(object.material.clone(), { vertexColors: true, metalness: 0, roughness: 0.88, map: null, normalMap: null, roughnessMap: null, metalnessMap: null, aoMap: null }); leafMaterial.color.set(0xffffff); object.material = leafMaterial; } });
+  const urban = batchUrban(root, scene, { decide: urbanPolicy.decide, replace: object => (isCrown(object) ? crownFor(object) : null) });
+  { const before = window.__urban, zones = { ...(before?.zones ?? { A: 0, B: 0, C: 0 }) }; for (const k of Object.keys(urbanPolicy.report.zones)) zones[k] = (zones[k] ?? 0) + urbanPolicy.report.zones[k]; window.__urban = { report: urbanPolicy.report, dropped: (before?.dropped ?? 0) + urban.dropped.length, zones }; }      // R3: accumulates over the core and every secondary part
+  const mine = [...urban.batches, ...urban.remaining]; urbanMeshes.push(...mine);
+  { const levels = createPilotLod(root); if (!pilotLod || levels.pilots.size) pilotLod = levels; }
+  const impostors = root.getObjectByName('URB_backdrop_impostors'); if (impostors) prepareBackdrop(impostors);
+  const baseColors = new Map();
+  for (const object of mine) {
+    const material = Array.isArray(object.material) ? object.material[0] : object.material;
+    if (material && !baseColors.has(material)) baseColors.set(material, material.color.clone());
+  }
+  const entries = [...baseColors].map(([material, base]) => ({ material, base })); ctxMaterials.push(...entries);
+  for (const entry of entries) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_field', 'URB_asphalt'].includes(entry.material.name)) softenDistantDetail(entry.material);
+  root.traverse(object => {   // paving and asphalt are matte: the roughness of the ORM maps is below 0.6 and turned the floodlights into a hot spot on the forecourt at night
+    if (!object.isMesh) return;
+    for (const m of Array.isArray(object.material) ? object.material : [object.material]) if (['URB_ground', 'URB_walk', 'URB_parking', 'URB_asphalt', 'M_Asphalt.001'].includes(m?.name)) { m.roughnessMap = null; m.roughness = 0.93; if (m.name === 'M_Asphalt.001') softenDistantDetail(m); }
+  });
+  return { objects: mine, entries };
+}
+/* R3 ASSET — secondary GLB parts (ground, context): adopted only when the scene is idle (progressive-v10.js asks isSceneBusy()), never during a flight, an intro or while the user orbits.
+   Sequence: attach to the stadium graph (hidden) -> same urban/materials treatment as the core -> V10 environment grade + night windows -> compile the new programs (compileAsync, off the render path)
+   -> upload the textures in small idle slices -> show and fade in (material colour toward the haze: no opacity, no transparent toggle, so no shader recompile while the camera moves). */
+let lastInteractionAt = -1e9, interacting = false;
+controls.addEventListener('start', () => { interacting = true; }); controls.addEventListener('end', () => { interacting = false; lastInteractionAt = performance.now(); });
+const isSceneBusy = () => director.active || introRunning || interacting || performance.now() - lastInteractionAt < 700 || renderedFrames < 4;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const whenQuiet = async () => { while (isSceneBusy()) await sleep(250); };
+const materialsOf = object => (Array.isArray(object.material) ? object.material : [object.material]).filter(Boolean);
+const TEXTURE_SLOTS = ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'emissiveMap'];
+async function adoptSecondary(gltf, part) {
+  const root = gltf.scene, tick = name => { assetState.timings[`${part.name}_${name}`] = Math.round(performance.now()); };
+  root.name = `PART_${part.name}`; root.visible = false; tick('parsed');
+  const textures = new Set(), materials = new Set();
+  root.traverse(object => {
+    if (object.isLight) { object.visible = false; return; }
+    if (!object.isMesh) return;
+    if (object.name.startsWith('ENV_') || object.name.startsWith('PITCH_')) object.receiveShadow = true;
+    for (const material of materialsOf(object)) { materials.add(material); for (const key of TEXTURE_SLOTS) if (material[key]) textures.add(material[key]); }
+  });
+  textures.forEach(texture => { texture.anisotropy = maxAniso(); });
+  stadium.add(root);
+  const { objects, entries } = adoptUrban(root);
+  for (const object of objects) { object.userData.hold = true; object.visible = false; }      // batches live in `scene`, not under the hidden root: held out of the frame (updateContextVisibility honours .hold) until compiled
+  sky.horizonColor(hazeColor); for (const entry of entries) entry.reveal = 1;                     // born in the haze
+  envV10?.adopt?.(root); envV10?.lighting?.atm?.adoptFades?.(root); envV10?.lighting?.night?.adopt?.(root);      // same order as at creation: grade, then the atmosphere fade retune (outermost), then the night windows
+  applyTod(); tick('adopted');
+  try {
+    await Promise.race([Promise.all([...new Set([...objects, ...root.children])].map(object => renderer.compileAsync(object, camera, scene))), sleep(4000)]);      // programs for the new materials, compiled in parallel by the driver
+  } catch (error) { console.warn('secondary compile skipped', part.name, error); }
+  tick('compiled');
+  let budget = performance.now();
+  for (const texture of textures) {                                      // GPU upload, a few textures per idle slice
+    if (!texture.image) continue;
+    try { renderer.initTexture?.(texture); } catch { /* the first draw uploads it */ }
+    if (performance.now() - budget > 6) { await new Promise(resolve => (globalThis.requestIdleCallback ? requestIdleCallback(resolve, { timeout: 200 }) : setTimeout(resolve, 16))); budget = performance.now(); }
+  }
+  tick('uploaded');
+  await whenQuiet();
+  const known = new Set(ctxMaterials.map(entry => entry.material));
+  revealing.push(...entries);
+  for (const material of materials) if (!known.has(material) && material.color) { const entry = { material, base: material.color.clone(), reveal: 1, own: true }; entry.material.color.copy(entry.base).lerp(hazeColor, 0.85); revealing.push(entry); }
+  for (const object of objects) object.userData.hold = false;
+  root.visible = true; updateContextVisibility(); updateContextTint(); tick('shown'); requestRender();
+}
+/** advances the fade-in of the secondary parts; true while anything is still revealing (the render loop must keep drawing) */
+function stepReveal(dt) {
+  if (!revealing.length) return false;
+  const step = dt / (reduced ? 0.05 : 1.4); sky.horizonColor(hazeColor);
+  for (const entry of revealing) {
+    entry.t = Math.max(0, (entry.t ?? 1) - step); entry.reveal = entry.t * entry.t * (3 - 2 * entry.t);
+    if (entry.own) entry.material.color.copy(entry.base).lerp(hazeColor, entry.reveal * 0.85);
+  }
+  updateContextTint();
+  revealing = revealing.filter(entry => entry.t > 0);
+  if (!revealing.length) updateContextTint();
+  return true;
 }
 /* The GLB carries a thin white concept lettering (URB_brand_*) floating off the façade, mirrored on some sides. It is removed from
    the scene graph (the asset itself is untouched) and replaced by the configurable 3D sign below. */
@@ -872,7 +986,7 @@ let pitchDetail = null;
 function patchPitch(material) {
   if (!pitchDetail) {
     const loader = new THREE.TextureLoader();
-    pitchDetail = { color: loader.load(`${BASE}textures/grass_detail_color.jpg`, requestRender), normal: loader.load(`${BASE}textures/grass_detail_normal.jpg`, requestRender) };
+    pitchDetail = { color: loader.load(assetUrl('textures/grass_detail_color.jpg', BASE), requestRender), normal: loader.load(assetUrl('textures/grass_detail_normal.jpg', BASE), requestRender) };
     for (const t of Object.values(pitchDetail)) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso(); }
     pitchDetail.color.colorSpace = THREE.SRGBColorSpace;
   }
@@ -942,18 +1056,18 @@ function perfReport() {
   const d = diagnostics(), iv = frameIntervals.filter(v => v < 200), mem = performance.memory;
   const fixed = v => (v == null ? null : +Number(v).toFixed(2));
   return { schema: 'iacovone-debug-report/1', generatedAt: new Date().toISOString(), page: location.origin + location.pathname,
-    device: { userAgent: navigator.userAgent, viewport: [innerWidth, innerHeight], devicePixelRatio, deviceMemory: navigator.deviceMemory ?? null, hardwareConcurrency: navigator.hardwareConcurrency ?? null, coarsePointer: matchMedia('(pointer: coarse)').matches, reducedMotion: reduced },
+    device: { ...parseUA(navigator.userAgent, { maxTouchPoints: navigator.maxTouchPoints, platform: navigator.platform }), viewport: [innerWidth, innerHeight], devicePixelRatio, deviceMemory: navigator.deviceMemory ?? null, hardwareConcurrency: navigator.hardwareConcurrency ?? null, coarsePointer: matchMedia('(pointer: coarse)').matches, reducedMotion: reduced },
     renderer: rendererReport, quality: { choice: qualityChoice, profile: d.profile, dpr: d.dpr, governorLog: governor ? governor.log.slice(-12) : null },
     frame: { samples: iv.length, p50: fixed(percentile(iv, 0.5)), p95: fixed(percentile(iv, 0.95)), p99: fixed(percentile(iv, 0.99)), fps: fixed(d.fps), cpuP50: fixed(d.cpuMs) },
     scene: { step, camera: camKey(), drawCalls: d.drawCalls, triangles: d.triangles, geometries: d.geometries, textures: d.textures, programs: renderer.info.programs?.length ?? null, seatInstances: d.seatInstances, seatDetail: d.seatDetail, seatLevels: d.seatLevels, pilotLod: pilotLod?.currentLevels() ?? {} },
     memory: mem ? { usedJSHeapMB: fixed(mem.usedJSHeapSize / 1048576), totalJSHeapMB: fixed(mem.totalJSHeapSize / 1048576) } : null,
     loading: { glbLoadMs: d.glbLoadMs }, intro: introReport, longTasks: longTasks.slice(-20), note: 'Measured on the device that produced it. Not sent anywhere: copied to the clipboard only.' };
 }
-if (!debugPanel.hidden) {
+if (!debugPanel.hidden && !$('#debug-copy')) {      // R3: main-premium mounts the report button first (it must also exist in 2D mode); this is the fallback
   const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copia report JSON'; copy.id = 'debug-copy';
   copy.style.cssText = 'margin-top:8px;pointer-events:auto;font:600 11px ui-monospace,monospace;padding:6px 9px;border-radius:5px;border:1px solid #6d8a99;background:#12303d;color:#e6f2f6;cursor:pointer';
   copy.addEventListener('click', async () => {
-    const text = JSON.stringify(perfReport(), null, 2);
+    const text = JSON.stringify(diagReport(perfReport()), null, 2);
     try { await navigator.clipboard.writeText(text); copy.textContent = 'Copiato ✓'; }
     catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); copy.textContent = 'Copiato ✓'; }
     setTimeout(() => { copy.textContent = 'Copia report JSON'; }, 2200);
@@ -975,12 +1089,15 @@ if (!debugPanel.hidden) setInterval(() => { if (!document.hidden && loaded) publ
 /* Test/benchmark hook. GPU time is measured with a synchronous read-back, so it
    does not depend on requestAnimationFrame (throttled in hidden/occluded panes). */
 const api = {
-  scene, THREE, camera, controls, renderer, director, seats: () => seats, go, state: () => ({ step, sectorFocus, view: seatsView, seat: previewSeat?.id ?? null, loaded, tod, introDone, travelling: director.active, roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov, intro: introRunning }),
+  scene, THREE, camera, controls, renderer, director, seats: () => seats, go, state: () => ({ step, sectorFocus, view: seatsView, seat: previewSeat?.id ?? null, loaded, tod, introDone, travelling: director.active, motion: MOTION?.name ?? (CAM_FAST ? 'fast' : 'v9'), roofOpacity, facadeOpacity, ctxDim, camera: camera.position.toArray().map(v => +v.toFixed(1)), fov: camera.fov, intro: introRunning }),
+  assets: assetState, cancelSecondary: () => progressive?.cancel(),      // R3 ASSET: { mode, core, secondary[], failed[], timings, complete }
   diagnostics, report: perfReport, snap: snapFades, finishIntro: () => { introSkip(); finishIntro(true); },
   setTod(t) { todTarget = tod = t; applyTod(); requestRender(); },
   setTodTarget(t) { todTarget = t; requestRender(); },
   envSwap: ENV_SWAP, skipIntro, introPlan, introReport: () => introReport, interruptIntro,
   pilotLevels: () => pilotLod?.currentLevels() ?? {},
+  /* R3 PERF test hook: switch the graphics profile at run time with the same path the governor uses (applyProfile), so profile changes can be measured. */
+  setProfile(name) { if (!['LOW', 'MEDIUM', 'HIGH', 'ULTRA'].includes(name)) return profile; if (governor) { governor.profile = name; governor.dprMax = Math.min(devicePixelRatio, { LOW: 1, MEDIUM: 1.5, HIGH: 2, ULTRA: 2.5 }[name]); governor.dpr = governor.dprMax; } else qualityChoice = name; applyProfile(); return profile; },
   switchPreviewSeat,
   updateViewOffset,
   /* the UI owns the commercial selection; this only mirrors it in the model (beams, rings and markers stay off inside the seat view) */
@@ -1006,6 +1123,16 @@ const api = {
     dpr = savedDpr; renderer.setPixelRatio(dpr); renderer.setSize(viewport.clientWidth, viewport.clientHeight);
     return results;
   },
+  /* R3: deterministic kinematics of a planned flight (no rendering, no wall clock): a throw-away director on a copy of the camera, a synthetic clock at `hz`.
+     Returns per-step position, orientation, target, fov. Same plan() and same director arguments as go(). */
+  kin(fromKey, toKey, { sector = 'west', seat = null, hz = 240 } = {}) {
+    const seatObj = seat ?? previewSeat ?? host.representative(sector), flight = plan(fromKey, toKey, { sector, seat: seatObj });
+    const cam = camera.clone(), ctl = { target: controls.target.clone() }; let t = 0;
+    const d = createDirector({ camera: cam, controls: ctl, now: () => t });
+    d.fly(flightArgs(flight, flight.duration)); const rows = [], dt = 1000 / hz;
+    for (let i = 0; i < 20000; i++) { t += dt; const run = d.update(t); rows.push({ t, p: cam.position.toArray(), q: cam.quaternion.toArray(), tg: ctl.target.toArray(), fov: cam.fov, prog: d.progress }); if (!run) break; }
+    return { from: fromKey, to: toKey, plannedMs: flight.duration * 1000, rows };
+  },
   // Sample the planned camera flight and report intersections with stands/concourse geometry.
   checkPath(next, opts = {}) {
     if (!loaded) return null;
@@ -1013,7 +1140,7 @@ const api = {
     const sector = opts.sector ?? sectorFocus ?? 'west', seat = opts.seat ?? previewSeat ?? host.representative(sector);
     const fromKey = camKey(), toKey = camKeyOf(stepName, view, stepName === 'explore' ? null : sector);
     const flight = plan(fromKey, toKey, { sector, seat });
-    const curve = flight.via.length ? new THREE.CatmullRomCurve3([camera.position.clone(), ...flight.via, flight.shot.position], false, 'centripetal') : new THREE.LineCurve3(camera.position.clone(), flight.shot.position);
+    const curve = flight.curve ?? (flight.via.length ? new THREE.CatmullRomCurve3([camera.position.clone(), ...flight.via, flight.shot.position], false, 'centripetal') : new THREE.LineCurve3(camera.position.clone(), flight.shot.position));
     const n = 160, hits = []; let prev = curve.getPoint(0), minClear = Infinity;
     const down = new THREE.Raycaster();
     for (let i = 1; i <= n; i++) {
@@ -1031,20 +1158,45 @@ const api = {
 camera.aspect = viewport.clientWidth / viewport.clientHeight; camera.updateProjectionMatrix();
 camera.position.set(-430, 250, 430); controls.target.set(0, 0, 0);
 applyProfile(); applyTod();
+// R3 ASSET: the manifest of the split model (~1.7 KB) is requested first of all, in parallel with the wasm decoder and the V10 modules; null = single GLB (prog=off, recovery, production without a manifest, missing file)
+const manifestUrl = manifestUrlFor(CFG, BASE, import.meta.env), manifestPromise = manifestUrl ? fetchManifest(manifestUrl) : Promise.resolve(null);
 await MeshoptDecoder.ready;
-// V10: pilot models live in public/v10/ and are selectable with ?glb=<name> in the Vite dev server and in the LAN preview build (VITE_PILOT_PREVIEW=1) ONLY; stripped from the public build (one GLB ships).
-const PILOT_GLB = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') ? new URLSearchParams(location.search).get('glb') : null;
-/* a broken experimental module must never take the viewer down to 2D (R2 UX finding): optional modules load inside a try/catch */
-const optionalModule = async load => { try { return await load(); } catch (error) { console.warn('optional V10 module skipped', error); return null; } };
-const ENV_V10_MODULE = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('env') === 'v10' ? await optionalModule(() => import('./environment-v10.js')) : null;
-// V10 interior experiment: ?int=v10 (dev / LAN preview only), see interior-v10.js
-const INT_V10 = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('int') === 'v10' ? await optionalModule(() => import('./interior-v10.js')) : null;
-// V10 R2 scoreboard (?sb=v10, dev / LAN preview only): CanvasTexture on the V10SB_display mesh, content in scoreboard-v10.js
-const SB_V10 = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('sb') === 'v10' ? await optionalModule(() => import('./scoreboard-v10.js')) : null;
-const MODEL_URL = PILOT_GLB && /^[\w-]+$/.test(PILOT_GLB) ? `${BASE}v10/${PILOT_GLB}-web.glb` : `${BASE}iacovone-v4-professional-web.glb`;
-new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(MODEL_URL, onModel,
-  event => { if (event.total) host.onProgress(event.loaded / event.total * 0.9); },
-  error => { console.error(error); host.onError(error); });
+// R3: the models and the V10 modules come from the effective configuration (release-config.js): the release build ships the approved ones, ?glb=/?clad=/... only count in dev, LAN preview, ?debug=1 / ?exp=1.
+/* a broken experimental module must never take the viewer down to 2D (R2 UX finding): optional modules load inside a try/catch (and the failure is reported by ?debug=1) */
+const optionalModule = async (name, load) => { const t0 = performance.now(); try { const m = await load(); diag.asset({ url: name, kind: 'module', ok: true, ms: Math.round(performance.now() - t0) }); return m; } catch (error) { console.warn('optional V10 module skipped', name, error); diag.asset({ url: name, kind: 'module', ok: false, error }); return null; } };
+let ENV_V10_MODULE = null, INT_V10 = null, SB_V10 = null;       // V10 environment / interior / scoreboard: loaded IN PARALLEL with the GLB (they used to be awaited one after the other BEFORE the download started)
+const v10Modules = Promise.all([
+  CFG.env === 'v10' ? optionalModule('environment-v10', () => import('./environment-v10.js')) : null,
+  CFG.int === 'v10' ? optionalModule('interior-v10', () => import('./interior-v10.js')) : null,
+  CFG.sb === 'v10' ? optionalModule('scoreboard-v10', () => import('./scoreboard-v10.js')) : null,
+]).then(([env, int, sb]) => { ENV_V10_MODULE = env; INT_V10 = int; SB_V10 = sb; });
+const MODEL_URL = CFG.modelUrl(BASE), modelStart = performance.now(), makeLoader = () => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+function loadSingleModel() {           // the whole model in one file: release without a manifest, prog=off, recovery levels, or a failed core part
+  assetState.mode = 'single'; assetState.core.url = MODEL_URL; diag.mark('modelRequested');
+  makeLoader().load(MODEL_URL, gltf => {
+      diag.asset({ url: MODEL_URL, kind: 'glb', ok: true, ms: Math.round(performance.now() - modelStart) }); diag.mark('modelDownloaded'); assetState.core.downloadedAt = Math.round(performance.now());
+      v10Modules.then(() => onModel(gltf)).then(() => { diag.mark('modelReady'); assetState.core.loaded = assetState.complete = true; assetState.core.readyAt = assetState.timings.completeAt = Math.round(performance.now()); }).catch(error => { diag.error('onModel', error?.stack ?? error); host.onError(error, 'onModel'); });
+    },
+    event => { host.heartbeat?.(event.loaded); if (event.total) host.onProgress(event.loaded / event.total * 0.9); },
+    error => { console.error(error); diag.asset({ url: MODEL_URL, kind: 'glb', ok: false, ms: Math.round(performance.now() - modelStart), error }); host.onError(error, 'glb'); });
+}
+const manifest = await manifestPromise;
+if (!manifest) loadSingleModel();
+else {
+  diag.mark('modelRequested');
+  progressive = createProgressiveLoader({
+    manifest, baseUrl: manifestUrl, makeLoader, state: assetState, diag, isBusy: isSceneBusy,
+    heartbeat: loaded => host.heartbeat?.(loaded), onProgress: fraction => host.onProgress(fraction * 0.9),
+    onCore: async gltf => { diag.mark('modelDownloaded'); await v10Modules; onModel(gltf); diag.mark('modelReady'); },
+    onPart: adoptSecondary,
+    onSettled: async () => { await whenQuiet(); envV10?.startVegetation?.(); applyTod(); requestRender(); },      // vegetation (instanced cards, no bytes in the GLB) comes last, after every part
+  });
+  progressive.start().catch(error => {
+    if (assetState.core.loaded) { console.warn('secondary assets stopped', error); assetState.failed.push({ part: '*', phase: 'run', error: String(error?.message ?? error).slice(0, 200) }); return; }
+    if (!assetState.core.downloadedAt) { console.warn('core part failed, falling back to the single GLB', error); assetState.failed.push({ part: 'core', phase: 'fetch', error: String(error?.message ?? error).slice(0, 200) }); loadSingleModel(); return; }
+    diag.error('onModel', error?.stack ?? error); host.onError(error, 'onModel');
+  });
+}
 host.onProgress(0.08);
 return api;
 }

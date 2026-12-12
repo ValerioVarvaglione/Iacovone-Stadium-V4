@@ -1,5 +1,6 @@
 // Entry point. Owns the UI, the booking flow and the step state; the 3D scene (three.js, ~700 kB) is a separate, lazily loaded module (scene-3d.js).
 // Consequence: the theme, the sector choice and the whole seat map work without the 3D scene (?scene=0, no WebGL, load error, "Continua senza 3D").
+import './compat.js';      // R3: runtime API gaps of older phones (Array.at) before anything else runs
 import './premium.css';
 import { applyTheme, resolveTheme } from './theme/theme.js';
 import { createSeatLayout, representativeSeat } from './seat-layout.js';
@@ -12,8 +13,19 @@ import { createSectorPlan } from './ui/sector-plan.js';
 import { stepNumber as stepNumberOf, stepperState } from './ui/steps.js';
 import { sectorFootprints } from './sector-geometry.js';
 import { areaFootprint } from './areas.js';
+import { config, buildContext } from './release-config.js';
+import { diag, install as installDiagnostics, probeGL, mountPanel, report as diagReport } from './diagnostics.js';
+import * as recovery from './recovery.js';
 
-const params = new URLSearchParams(location.search);
+/* R3 boot: the EFFECTIVE configuration (release defaults + the overrides the build allows + the recovery level, release-config.js) replaces direct reads of location.search.
+   The address bar is never rewritten. The recovery record lives in sessionStorage (recovery.js). */
+installDiagnostics(); diag.mark('mainStart');
+const storage = (() => { try { return window.sessionStorage; } catch { return null; } })();
+const urlRecovery = new URLSearchParams(location.search).get('recovery');
+const bootPlan = recovery.bootPlan(recovery.read(storage), { urlLevel: urlRecovery === null ? null : Number.parseInt(urlRecovery, 10) });
+let record = bootPlan.record;
+const cfg = config(location.search, buildContext(), { recoveryLevel: bootPlan.level });
+const params = cfg.params;
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const app = $('#app'), viewport = $('#viewport');
@@ -27,6 +39,7 @@ const layout = createSeatLayout();
 const seatIndex = createSeatIndex(layout);
 const provider = createDemoInventoryProvider({ seats: layout });
 const selection = createSelection({ provider, index: seatIndex });
+if (bootPlan.restore && record.selection?.length) selection.replace(record.selection);      // R3: a recovery / retry reload keeps the seats chosen so far
 const footprints = sectorFootprints(layout);
 const freeCount = (sector, tier = null) => provider.summary({ sector, tier })[SeatStatus.AVAILABLE];
 
@@ -235,12 +248,17 @@ const host = {
   layout: () => sheet.layout(),
   onStep, onFrame,
   onProgress: fraction => { els.progressBar.style.width = `${Math.round(fraction * 100)}%`; },
+  config: cfg,
+  heartbeat() { lastBytesAt = performance.now(); },
   onLoaded() {
+    if (flat) return;                                         // the user left the 3D mode while the model was still preparing
+    diag.mark('hostLoaded'); clearInterval(watchdog); recordStatus('ok', { lastGood: cfg.recoveryLevel, attempts: 0, staleReloaded: false, causes: [] });
     sceneReady = true; app.dataset.scene = '3d'; els.skip.hidden = true;
     scene.setSelection(selection.seats());
     render();
+    if (bootPlan.restore && record.sector && !restoredSector) { restoredSector = true; go('sector', { sector: record.sector, instant: true }); }      // R3: back where the recovery reload interrupted
   },
-  onError(error) { console.error(error); enterFlat('Impossibile caricare il modello 3D: puoi comunque scegliere settore e posti.'); },
+  onError(error, stage = 'glb') { console.error(error); sceneFailed(recovery.classify(error, stage), error, stage); },
   hideIntro() { introHidden = true; els.intro.classList.add('done'); },
   hideHint() { els.hint.classList.add('gone'); },
   pickSector: sector => go('sector', { sector }),
@@ -255,17 +273,58 @@ const host = {
 
 /* ───────────────────────── flat mode (no 3D) ───────────────────────── */
 let plan = null;
-function enterFlat(message) {
+/* ── R3: failure handling + recovery (recovery.js decides, this file executes) ── */
+let lastBytesAt = performance.now(), watchdog = null, recovering = false, debugPanel = null, restoredSector = false;
+function recordStatus(status, patch = {}) { record = { ...record, ...patch, status, level: patch.level ?? record.level }; recovery.write(storage, record); }
+const persistSelection = () => { if (record.status === 'loading') recovery.write(storage, { ...record, selection: selection.ids(), sector: state.sector }); };   // a tab killed by the OS leaves no error: the record keeps the seats
+/** a failure of the 3D scene: retry simplified (reload), or fall back to 2D with the exact cause on record */
+function sceneFailed(cause, error, stage) {
+  if (flat || recovering) return;
+  clearInterval(watchdog);
+  const message = String(error?.message ?? error ?? cause);
+  diag.recovery({ lastFailure: { cause, stage, message: message.slice(0, 200), level: cfg.recoveryLevel } });
+  const decision = recovery.decide({ cause, record });
+  if (decision.action === 'reload') {
+    const next = recovery.beforeReload(record, decision, { cause, selection: selection.ids(), sector: state.sector });
+    if (recovery.write(storage, next)) {                 // without a working sessionStorage a reload could not remember its level: never loop
+      recovering = true; record = next; diag.recovery({ decision });
+      const sub = $('#intro .sub'); if (sub) sub.textContent = decision.plain ? 'Aggiorno la pagina…' : 'Provo una versione 3D più leggera per il tuo dispositivo…';
+      els.skip.hidden = true; els.progressBar.style.width = '4%';
+      setTimeout(() => location.reload(), 250); return;
+    }
+    diag.note('sessionStorage unavailable: recovery reload skipped');
+  }
+  recordStatus('failed');
+  enterFlat(`${recovery.CAUSE_TEXT[cause] ?? 'La vista 3D non è disponibile.'} Puoi comunque scegliere settore e posti.`, { cause, message, stage, level: cfg.recoveryLevel, decision: decision.why });
+}
+/** "Riprova 3D": reloads with the seats kept; one new cycle of recovery attempts (never automatic and endless) */
+function retry3D(voluntary) {
+  const next = recovery.manualRetry(record, { selection: selection.ids(), sector: state.sector, voluntary });
+  recovery.write(storage, next); location.reload();
+}
+function showRetryBanner(info) {
+  if (cfg.flat || info?.cause === 'no-webgl2') return;                  // ?scene=0 is a choice; without WebGL2 a retry cannot help
+  const bar = document.createElement('div'); bar.id = 'retry3d'; bar.setAttribute('role', 'status');
+  bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 66px);z-index:40;max-width:min(94vw,520px);display:flex;gap:10px;align-items:center;padding:8px 8px 8px 14px;border-radius:14px;background:rgba(18,47,78,.95);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.28)';
+  const text = document.createElement('span'); text.textContent = 'Vista 2D attiva.'; text.style.whiteSpace = 'nowrap';
+  const button = document.createElement('button'); button.type = 'button'; button.textContent = 'Riprova 3D'; button.id = 'retry3d-btn';
+  button.style.cssText = 'font:700 13px system-ui,sans-serif;padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#122f4e;cursor:pointer;min-height:36px;white-space:nowrap';
+  button.addEventListener('click', () => retry3D(info?.cause === 'voluntary'));
+  bar.append(text, button); app.append(bar);
+}
+function enterFlat(message, info = null) {
   if (flat) return;
-  flat = true; sceneReady = false; scene = null; sceneGo = null;
+  if (info) diag.fallback({ cause: info.cause, message: info.message ?? message, stage: info.stage ?? null, level: info.level ?? cfg.recoveryLevel, decision: info.decision ?? null });
+  flat = true; sceneReady = false; scene = null; sceneGo = null; clearInterval(watchdog);
   app.dataset.scene = 'flat';
   host.hideIntro(); els.skip.hidden = true;
   viewport.hidden = true;
   const planHost = document.createElement('div'); planHost.id = 'plan'; app.insertBefore(planHost, $('.appbar'));
   plan = createSectorPlan({ host: planHost, seats: layout, onPick: sector => go('sector', { sector }), freeCount: sector => freeCount(sector) });
   $('#tod').hidden = true; els.markers.hidden = true;
-  state.step = 'explore'; flatGo('sector', {});
+  state.step = 'explore'; flatGo('sector', bootPlan.restore && record.sector ? { sector: record.sector } : {});
   if (message) booking.say(message);
+  showRetryBanner(info); debugPanel?.refresh();
 }
 
 /* ───────────────────────── interaction ───────────────────────── */
@@ -314,8 +373,9 @@ const toggleInfo = open => { els.info.hidden = !open; els.infoBtn.setAttribute('
 els.infoBtn.addEventListener('click', () => toggleInfo(els.info.hidden));
 $('#info-close').addEventListener('click', () => toggleInfo(false));
 els.intro.addEventListener('click', event => { if (!event.target.closest('button')) scene?.skipIntro(); });
-els.skip.addEventListener('click', () => enterFlat('Anteprima 3D saltata: scegli settore e posti dalla mappa.'));
+els.skip.addEventListener('click', () => { recordStatus('failed'); enterFlat('Anteprima 3D saltata: scegli settore e posti dalla mappa.', { cause: 'voluntary', message: 'user pressed Continua senza 3D', stage: 'loading', level: cfg.recoveryLevel }); });
 selection.subscribe(() => { renderFooter(); scene?.setSelection(selection.seats()); if (viewKey() === 'preview') renderPreviewBar(); });
+selection.subscribe(persistSelection);      // R3: while loading, the record keeps the seats (a tab killed by the OS leaves no error)
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (!els.info.hidden) { toggleInfo(false); return; }
@@ -337,17 +397,36 @@ window.__iacovone = {
 };
 
 /* ───────────────────────── boot ───────────────────────── */
-function webglAvailable() { try { const c = document.createElement('canvas'); return Boolean(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
 refreshCounts(); render();
 sheet.snapTo('compact', { instant: true });
-if (params.get('scene') === '0' || !webglAvailable()) enterFlat();
+window.__r3 = { cfg, diag, record: () => record, report: () => diagReport((() => { try { return window.__iacovone?.report?.() ?? null; } catch { return null; } })()) };      // test / support hook (read-only)
+if (cfg.debug) debugPanel = mountPanel();                  // ?debug=1: the "Copia report JSON" button exists in 2D mode too (the scene's own overlay never runs there)
+const gl = probeGL(); diag.mark('glProbed');                // capabilities from a throw-away context (released at once); three.js needs WebGL2: WebGL1 alone is NOT enough
+diag.recovery({ level: cfg.recoveryLevel, crashSuspected: bootPlan.crashSuspected, restored: bootPlan.restore, attemptsSoFar: record.attempts, causes: record.causes });
+if (cfg.recoveryLevel > 0) { const sub = $('#intro .sub'); if (sub) sub.textContent = 'Versione 3D alleggerita per il tuo dispositivo.'; }
+if (cfg.flat) enterFlat(undefined, { cause: 'scene-off', message: '?scene=0', level: cfg.recoveryLevel });
+else if (!gl.webgl2) { recordStatus('failed'); enterFlat(recovery.CAUSE_TEXT['no-webgl2'], { cause: 'no-webgl2', message: gl.webgl1 ? 'only WebGL1 available' : (gl.error ?? 'getContext(webgl2) returned null'), level: cfg.recoveryLevel }); }
+else if (gl.wasm === false) { recordStatus('failed'); enterFlat(recovery.CAUSE_TEXT['no-wasm'], { cause: 'no-wasm', message: 'WebAssembly is not available (Meshopt-compressed GLB cannot be decoded)', level: cfg.recoveryLevel }); }
 else {
-  setTimeout(() => { if (!sceneReady && !flat) els.skip.hidden = false; }, 6000);       // slow connection: offer the 2D path while the model streams in
-  import('./scene-3d.js').then(module => module.startScene(host)).then(api => {
+  recordStatus('loading', { level: cfg.recoveryLevel, selection: selection.ids(), sector: state.sector });
+  addEventListener('pagehide', () => { if (record.status === 'loading' && !flat) recordStatus('left'); });         // a user who leaves is not a crash
+  // slow connection: the model is ~10 MB. Say so and keep the 2D path available but not tempting: the button used to appear after 6 s, i.e. on almost every phone connection.
+  setTimeout(() => { if (!sceneReady && !flat) { const sub = $('#intro .sub'); if (sub && !recovering) sub.textContent = 'Sto scaricando il modello 3D (circa 10 MB): su rete mobile può richiedere qualche istante.'; } }, 6000);
+  setTimeout(() => { if (!sceneReady && !flat && !recovering) els.skip.hidden = false; }, 20000);
+  watchdog = setInterval(() => {                           // never an automatic 2D switch while bytes keep arriving
+    const m = diag.state.marks, now = performance.now();
+    if (m.modelDownloaded && !sceneReady && now - m.modelDownloaded > 45000) sceneFailed('processing-timeout', new Error('model downloaded but the scene was not ready after 45 s'), 'prepare');
+    else if (!m.modelDownloaded && m.modelRequested && now - lastBytesAt > 30000 && els.skip.hidden) { els.skip.hidden = false; diag.note('no bytes for 30 s: connection stalled'); }
+  }, 2000);
+  (async () => {
+    let module; try { module = await import('./scene-3d.js'); } catch (error) { console.error(error); return sceneFailed('import', error, 'import'); }
+    diag.mark('sceneImported');
+    let api; try { api = await module.startScene(host); } catch (error) { console.error(error); return sceneFailed(recovery.classify(error, 'startScene'), error, 'startScene'); }
+    if (flat || recovering) return;
     scene = api; sceneGo = api.go;
     const sceneState = api.state;
     Object.assign(api, { go, state: () => ({ ...sceneState(), selected: selection.ids(), flat: false, sheet: sheet.snap }), theme, sheet });
     window.__iacovone = api;
     if (api.state().loaded && !sceneReady) host.onLoaded();
-  }).catch(error => { console.error(error); enterFlat('Impossibile avviare la scena 3D: puoi comunque scegliere settore e posti.'); });
+  })();
 }

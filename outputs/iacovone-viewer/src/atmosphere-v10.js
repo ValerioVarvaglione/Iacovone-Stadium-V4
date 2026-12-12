@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { config } from './release-config.js';
 
 /*
  V10 R2 atmosphere (ML). Experimental sky / horizon variants, dev server / LAN preview only (imported by lighting-v10.js, which is itself imported dynamically by environment-v10.js),
@@ -19,7 +20,7 @@ import * as THREE from 'three';
 */
 
 export function skyVariantFromQuery(search = location.search) {
-  const v = new URLSearchParams(search).get('sky');
+  const v = config(search).sky;   // R3: release default (B) + overrides allowed by the build, see release-config.js
   return v && ['A', 'B', 'C'].includes(v.toUpperCase()) ? v.toUpperCase() : null;
 }
 
@@ -215,5 +216,5 @@ export function createAtmosphereV10({ variant, scene, renderer }) {
     }
   }
   function dispose() { scene.remove(far.mesh); far.dispose(); domeMaterial?.dispose(); env?.dispose(); }
-  return { variant, preset, sunDir, domeMaterial, bakeEnv, update, dispose, horizonLinear, far };
+  return { variant, preset, sunDir, domeMaterial, bakeEnv, update, dispose, horizonLinear, far, adoptFades: root => retuneFades(root) };      // R3 ASSET: adoptFades(root) = the same fade retune for a secondary GLB part that joins later
 }

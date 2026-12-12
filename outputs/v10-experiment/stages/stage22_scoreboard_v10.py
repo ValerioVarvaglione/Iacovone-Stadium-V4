@@ -24,10 +24,12 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 P = os.environ.get('IAC_BLEND', ROOT + '/outputs/iacovone-v4-professional.blend')
 bpy.ops.wm.open_mainfile(filepath=P)
 
-CX, FY = 38.0, -62.0          # Blender: bx of the board centre, by of the display plane (east stand = negative by; the board faces +by, toward the pitch)
-W, H, ZB = 12.0, 6.75, 17.6   # ESTIMATED display size and bottom edge height
+# R3: TWO boards (OBSERVED in footage 13: SE end ~8-11 s, NE end ~16-18 s, one at each end of the east stand), re-measured by AR (docs/v10/r3/TABELLONE_EVIDENZA.md). ALL numbers ESTIMATED.
+W, H, ZB = 15.0, 8.44, 10.7   # display size 16:9 (+-20 %), bottom edge sits on the blue band on top of the lower ring
 ZT = ZB + H
-BEZEL, CAB = 0.28, 1.0        # bezel width, cabinet depth (towards the rear = -by)
+BEZEL, CAB = 0.10, 0.35       # barely any frame was visible in the footage (<0.15 m); shallow cabinet
+BOARDS = {'SE': (-78.0, -62.0), 'NE': (78.0, -62.0)}   # Blender (bx, by): east stand = negative by; centre along the stand ±10 m, depth ±6 m
+FACE = Vector((0.0, 0.0, 0.0))                         # point the boards face: the pitch centre (normal tolerance ±20°)
 
 template = bpy.data.objects['SIGN_screen_body']
 props = {k: template[k] for k in ('v6_group', 'v7_category', 'v7_host') if k in template}
@@ -81,68 +83,48 @@ def commit(name, geo, material, smooth=False, uv=None, recalc=True):
     for c in colls: c.objects.link(ob)
     for k, v in props.items(): ob[k] = v
     ob['v10_exp'] = True; ob['v10_scoreboard'] = True
-    ob['v10_position_status'] = 'ESTIMATED'          # side of the stand OBSERVED, lateral position / size / mounting ESTIMATED: NOT definitive
-    ob['v10_display_size_m'] = [W, H]
+    ob['v10_position_status'] = 'ESTIMATED'          # end of the east stand and count (2) OBSERVED; lateral position / size / mounting ESTIMATED: NOT definitive
+    ob['v10_display_size_m'] = [W, H]; ob['v10_r3'] = True
     return ob
 
-xl, xr = CX - W/2, CX + W/2
-fy = FY                        # display plane
-# ── display: one quad. u=0 at the viewer's LEFT (viewer on the pitch looks toward -by: his right is -bx), v=1 at the top ──
-dg = Geo(); dg.v = [(xr, fy, ZB), (xl, fy, ZB), (xl, fy, ZT), (xr, fy, ZT)]; dg.f = [(0, 1, 2, 3)]
-disp = commit('V10SB_display', dg, M_DISP, smooth=True, recalc=False)
-me = disp.data; lay = me.uv_layers.new(name='UVMap')
-for poly in me.polygons:
-    for li, vi in zip(poly.loop_indices, poly.vertices): lay.data[li].uv = [(0, 0), (1, 0), (1, 1), (0, 1)][vi]
-if me.polygons[0].normal.y < 0:                       # must face +by (toward the pitch)
-    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.reverse_faces(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
-disp['v10_canvas_px'] = [640, 360]
+def build_board(tag, cx, fy):
+    """Build one board in a LOCAL frame (display plane y=0 facing +y, centre x=0), then rotate about Z to face the pitch centre and move to (cx, fy)."""
+    xl, xr = -W/2, W/2
+    dg = Geo(); dg.v = [(xr, 0, ZB), (xl, 0, ZB), (xl, 0, ZT), (xr, 0, ZT)]; dg.f = [(0, 1, 2, 3)]
+    disp = commit('V10SB_display_' + tag, dg, M_DISP, smooth=True, recalc=False)
+    me = disp.data; lay = me.uv_layers.new(name='UVMap')
+    for poly in me.polygons:
+        for li, vi in zip(poly.loop_indices, poly.vertices): lay.data[li].uv = [(0, 0), (1, 0), (1, 1), (0, 1)][vi]
+    if me.polygons[0].normal.y < 0:
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.reverse_faces(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    disp['v10_canvas_px'] = [640, 360]
+    yb = -CAB
+    cg = Geo()
+    cg.box(xl - BEZEL, xr + BEZEL, yb, 0.04, ZB - BEZEL, ZB); cg.box(xl - BEZEL, xr + BEZEL, yb, 0.04, ZT, ZT + BEZEL)       # thin frame
+    cg.box(xl - BEZEL, xl, yb, 0.04, ZB, ZT); cg.box(xr, xr + BEZEL, yb, 0.04, ZB, ZT)
+    cg.box(xl, xr, yb, -0.02, ZB, ZT)                                                                                          # shallow rear cabinet
+    cab = commit('V10SB_cabinet_' + tag, cg, M_CAB)
+    # steel lattice wall behind the board (the open bay's own structure, OBSERVED as tubular posts, horizontal chords and diagonals): 4 posts, 3 chords, X bracing
+    sg = Geo(); ry = yb - 0.25; z_lo, z_hi = ZB - 0.4, ZT + 1.2
+    posts = [xl - 0.9, xl + W/3, xr - W/3, xr + 0.9]
+    for x in posts: sg.box(x - 0.12, x + 0.12, ry - 0.12, ry + 0.12, z_lo, z_hi)
+    zs = [z_lo + 0.1, (ZB + ZT)/2, z_hi - 0.1]
+    for z in zs: sg.tube((posts[0], ry, z), (posts[-1], ry, z), 0.06)
+    for a_, b_ in zip(posts[:-1], posts[1:]):
+        for z0, z1 in zip(zs[:-1], zs[1:]): sg.tube((a_, ry, z0), (b_, ry, z1), 0.04); sg.tube((b_, ry, z0), (a_, ry, z1), 0.04)
+    for x in (posts[1], posts[2]): sg.tube((x, ry + 0.12, (ZB + ZT)/2), (x, yb, (ZB + ZT)/2), 0.04)                              # stubs to the cabinet
+    st = commit('V10SB_structure_' + tag, sg, M_STEEL)
+    # place: local +y -> direction to the pitch centre
+    d = FACE - Vector((cx, fy, 0)); d.z = 0; d.normalize()
+    ang = math.atan2(-d.x, d.y)
+    for o in (disp, cab, st):
+        o.rotation_euler = (0, 0, ang); o.location = (cx, fy, 0)
+    bpy.context.view_layer.update()
+    return [disp, cab, st], ang
 
-# ── cabinet: bezel (4 strips standing 0.06 proud of the glass), rear box, ribs, hood, service ledge ──
-cg = Geo(); yf = fy - 0.02                            # glass is 0.02 behind the bezel front plane (face = +by)
-yb = fy - CAB
-cg.box(xl - BEZEL, xr + BEZEL, yb, fy + 0.06, ZB - BEZEL, ZB)            # bottom strip (full width)
-cg.box(xl - BEZEL, xr + BEZEL, yb, fy + 0.06, ZT, ZT + BEZEL)           # top strip
-cg.box(xl - BEZEL, xl, yb, fy + 0.06, ZB, ZT)                            # sides
-cg.box(xr, xr + BEZEL, yb, fy + 0.06, ZB, ZT)
-cg.box(xl, xr, yb, fy - 0.02, ZB, ZT)                                    # rear cabinet behind the glass plane
-cg.box(xl - BEZEL - 0.05, xr + BEZEL + 0.05, fy - 0.6, fy + 0.34, ZT + BEZEL, ZT + BEZEL + 0.07)   # top hood: thin plate that shades the glass
-for i in range(11):                                                       # vertical cooling ribs on the back
-    x = xl + 0.5 + i*(W - 1.0)/10; cg.box(x - 0.06, x + 0.06, yb - 0.14, yb, ZB + 0.3, ZT - 0.3)
-cg.box(xl - BEZEL, xr + BEZEL, fy - 0.9, fy + 0.5, ZB - BEZEL - 0.12, ZB - BEZEL)   # service ledge under the board (catwalk edge in front of it)
-commit('V10SB_cabinet', cg, M_CAB)
-
-# ── rear structure: posts, chords, bracing, catwalk, hangers, ties ──
-sg = Geo(); r = 0.09; ry = yb - 0.14 - 0.55           # rear frame plane, 0.55 m behind the ribs
-z_lo, z_hi = ZB - 0.5, ZT + BEZEL + 0.25
-posts = [xl + 0.8, CX, xr - 0.8]
-for x in posts:
-    sg.box(x - 0.14, x + 0.14, ry - 0.14, ry + 0.14, z_lo, z_hi)                         # posts (box section)
-    sg.tube((x, ry + 0.14, ZB + 1.0), (x, yb - 0.14, ZB + 1.0), 0.05)                    # stubs to the cabinet
-    sg.tube((x, ry + 0.14, ZT - 1.0), (x, yb - 0.14, ZT - 1.0), 0.05)
-zs = [z_lo + 0.2, ZB + 2.3, ZB + 4.5, ZT - 0.2]
-for z in zs:                                                                              # horizontal chords
-    sg.tube((posts[0], ry, z), (posts[-1], ry, z), 0.07)
-for a, b in zip(posts[:-1], posts[1:]):                                                   # X bracing per bay and storey
-    for z0, z1 in zip(zs[:-1], zs[1:]):
-        sg.tube((a, ry, z0), (b, ry, z1), 0.045); sg.tube((b, ry, z0), (a, ry, z1), 0.045)
-# service catwalk: grating plate + front rail + posts every 3 m
-cw_z = ZB - BEZEL - 0.12 - 0.08
-sg.box(xl - 0.5, xr + 0.5, fy - 1.0, fy + 0.52, cw_z - 0.06, cw_z)
-rail_z = cw_z + 1.05
-sg.tube((xl - 0.5, fy + 0.5, rail_z), (xr + 0.5, fy + 0.5, rail_z), 0.035); sg.tube((xl - 0.5, fy + 0.5, rail_z - 0.5), (xr + 0.5, fy + 0.5, rail_z - 0.5), 0.03)
-for i in range(5):
-    x = xl - 0.5 + i*(W + 1.0)/4; sg.tube((x, fy + 0.5, cw_z), (x, fy + 0.5, rail_z), 0.035)
-for x in posts: sg.tube((x, ry, cw_z - 0.06), (x, fy + 0.5, cw_z - 0.06), 0.07)         # catwalk brackets
-# hangers: from the board top to the lowest member of the roof main trusses (z at by≈-63.2 ≈ 25.9: measured in the base model, see report) and ties to the masts
-roof_under = 25.9
-for x in (xl + 0.2, xr - 0.2):
-    for y in (yb + 0.2, fy - 0.2):
-        sg.tube((x, y, ZT + BEZEL + 0.07), (x, y, roof_under), 0.045)
-mast_top = (None, -70.6, 21.65)                       # TRUSS_V6_masts: by -71.5…-70.6, top z 21.65 (VERIFIED model data)
-for x in (xl + 0.8, xr - 0.8):
-    sg.tube((x, ry, z_hi), (x, mast_top[1], mast_top[2] + 0.0), 0.06)
-    sg.tube((x, ry, z_lo), (x, mast_top[1], 17.0), 0.06)                                 # lower ties to the top of the upper back wall (z 17.0)
-commit('V10SB_structure', sg, M_STEEL)
+placed = {}
+for tag, (cx, fy) in BOARDS.items():
+    objs, ang = build_board(tag, cx, fy); placed[tag] = {'objects': [o.name for o in objs], 'yaw_deg': round(math.degrees(ang), 1)}
 
 # ── remove the V9 placeholder ──
 removed = []
@@ -155,12 +137,14 @@ for n in ('SIGN_screen_body', 'SIGN_screen_face'):
 # ── report: clearance of the assembly to the nearest model geometry (roof trusses, masts, rows) ──
 def world(o):
     me = o.data; k = len(me.vertices); a = np.empty(k*3); me.vertices.foreach_get('co', a); a = a.reshape(-1, 3); M = np.array(o.matrix_world); return (M[:3, :3] @ a.T).T + M[:3, 3]
-lo = np.array([xl - 1.0, ry - 0.5, z_lo - 0.1]); hi = np.array([xr + 1.0, fy + 0.7, z_hi + 0.2])
 hits = {}
-for o in bpy.data.objects:
-    if o.type != 'MESH' or o.name.startswith('V10SB_') or o.name.startswith(('URB', 'ENV', 'CTX')): continue
-    a = world(o); m = ((a >= lo) & (a <= hi)).all(1)
-    if m.any(): hits[o.name] = int(m.sum())
+for tag in BOARDS:
+    ob = bpy.data.objects['V10SB_display_' + tag]; bb = world(ob); lo = bb.min(0) - [0.5, 0.5, 0.0]; hi = bb.max(0) + [0.5, 0.5, 0.0]
+    lo[2] = ZB - 0.3; hi[2] = ZT + 0.3
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or o.name.startswith('V10SB_') or o.name.startswith(('URB', 'ENV', 'CTX')): continue
+        a = world(o); m = ((a >= lo) & (a <= hi)).all(1)
+        if m.any(): hits[tag + ':' + o.name] = int(m.sum())
 tris = {o.name: sum(max(1, len(p.vertices) - 2) for p in o.data.polygons) for o in bpy.data.objects if o.name.startswith('V10SB_')}
 bpy.ops.wm.save_as_mainfile(filepath=P)
-print('JSON' + json.dumps({'removed': removed, 'tris': tris, 'tris_total': sum(tris.values()), 'bbox_lo': lo.round(2).tolist(), 'bbox_hi': hi.round(2).tolist(), 'vertices_of_other_objects_inside_assembly_box': hits}))
+print('JSON' + json.dumps({'removed': removed, 'tris': tris, 'tris_total': sum(tris.values()), 'placed': placed, 'vertices_of_other_objects_inside_assembly_box': hits}))
