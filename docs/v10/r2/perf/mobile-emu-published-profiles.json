@@ -1,0 +1,457 @@
+{
+ "schema": "iacovone-bench-r2-profiles/1",
+ "label": "mobile-emu-profiles",
+ "note": "EMULAZIONE mobile 390x844 DPR2 touch sulla GPU desktop M1 (NON uno smartphone). Profili forzati con ?quality=. Un solo run per profilo.",
+ "runs": [
+  {
+   "schema": "iacovone-bench-r2/1",
+   "label": "mobile-LOW",
+   "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=LOW",
+   "date": "2026-12-12T00:15:33.481Z",
+   "mode": "EMULATED mobile 390x844 DPR2 touch on the desktop M1 GPU (not a phone)",
+   "quality": "LOW",
+   "series": 2,
+   "cpuThrottleEmulated": 1,
+   "loadStart": "15.95",
+   "payloadAtLoaded": {
+    "requests": 54,
+    "totalKB": 7110.11,
+    "glbKB": 5856.58,
+    "jsKB": 277.53,
+    "textureAndOtherKB": 976
+   },
+   "loadedMs": 10783,
+   "payloadSettled": {
+    "requests": 54,
+    "totalKB": 7110.11,
+    "glbKB": 5856.58,
+    "jsKB": 277.53,
+    "textureAndOtherKB": 976
+   },
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "href": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=LOW&glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast",
+   "viewport": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "devicePixelRatio": 2,
+    "canvas": [
+     390,
+     844
+    ],
+    "pixelRatio": 1
+   },
+   "poses": [
+    {
+     "pose": "hero",
+     "desc": "hero (explore) framing as the app solves it",
+     "note": null,
+     "drawCalls": 235,
+     "triangles": 282208,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 228,
+     "textures": 55,
+     "msPerFrameMedian": 10.5,
+     "msPerFrameSeriesMedians": [
+      10.5,
+      10.4
+     ],
+     "msP90": 12.7,
+     "profileAfter": "LOW",
+     "dprAfter": 1,
+     "heapMB": 43.9
+    },
+    {
+     "pose": "facade-close",
+     "desc": "close view of the west facade (fixed camera)",
+     "note": null,
+     "drawCalls": 221,
+     "triangles": 274984,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 232,
+     "textures": 55,
+     "msPerFrameMedian": 11,
+     "msPerFrameSeriesMedians": [
+      11,
+      11.3
+     ],
+     "msP90": 15.7,
+     "profileAfter": "LOW",
+     "dprAfter": 1,
+     "heapMB": 46.3
+    },
+    {
+     "pose": "tabellone",
+     "desc": "scoreboard / sign screen: camera 45 m in front of the SIGN_screen_body bounding box (PLACEHOLDER pose: the model and the position of the scoreboard are being reworked by BT-A; override with --poses)",
+     "note": "SIGN_screen_body box [[-5,24.69999933242798,-56.360000759363174],[5,28.899999141693115,-56.04000076651573]]",
+     "drawCalls": 212,
+     "triangles": 262163,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 232,
+     "textures": 55,
+     "msPerFrameMedian": 8.5,
+     "msPerFrameSeriesMedians": [
+      8.5,
+      8
+     ],
+     "msP90": 10,
+     "profileAfter": "LOW",
+     "dprAfter": 1,
+     "heapMB": 48.4
+    },
+    {
+     "pose": "seat",
+     "desc": "seat preview, west sector (a.seek seats/preview)",
+     "note": null,
+     "drawCalls": 88,
+     "triangles": 338931,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 238,
+     "textures": 58,
+     "msPerFrameMedian": 10.1,
+     "msPerFrameSeriesMedians": [
+      9.5,
+      11.6
+     ],
+     "msP90": 15.3,
+     "profileAfter": "LOW",
+     "dprAfter": 1,
+     "heapMB": 37.7
+    },
+    {
+     "pose": "sky-horizon",
+     "desc": "low camera looking at the horizon away from the stadium (sky dome, fog, ground edge)",
+     "note": null,
+     "drawCalls": 2,
+     "triangles": 19192,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 238,
+     "textures": 58,
+     "msPerFrameMedian": 2.5,
+     "msPerFrameSeriesMedians": [
+      2.8,
+      2.2
+     ],
+     "msP90": 10.9,
+     "profileAfter": "LOW",
+     "dprAfter": 1,
+     "heapMB": 37.5
+    }
+   ],
+   "heapAfterGcMB": 37,
+   "programsFinal": 45,
+   "loadEnd": "19.21",
+   "chromeProcesses": 45
+  },
+  {
+   "schema": "iacovone-bench-r2/1",
+   "label": "mobile-MEDIUM",
+   "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=MEDIUM",
+   "date": "2026-12-12T00:16:14.009Z",
+   "mode": "EMULATED mobile 390x844 DPR2 touch on the desktop M1 GPU (not a phone)",
+   "quality": "MEDIUM",
+   "series": 2,
+   "cpuThrottleEmulated": 1,
+   "loadStart": "19.21",
+   "payloadAtLoaded": {
+    "requests": 54,
+    "totalKB": 7109.96,
+    "glbKB": 5856.65,
+    "jsKB": 277.41,
+    "textureAndOtherKB": 975.91
+   },
+   "loadedMs": 7269,
+   "payloadSettled": {
+    "requests": 54,
+    "totalKB": 7109.96,
+    "glbKB": 5856.65,
+    "jsKB": 277.41,
+    "textureAndOtherKB": 975.91
+   },
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "href": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=MEDIUM&glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast",
+   "viewport": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "devicePixelRatio": 2,
+    "canvas": [
+     585,
+     1266
+    ],
+    "pixelRatio": 1.5
+   },
+   "poses": [
+    {
+     "pose": "hero",
+     "desc": "hero (explore) framing as the app solves it",
+     "note": null,
+     "drawCalls": 131,
+     "triangles": 360516,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 117,
+     "textures": 58,
+     "msPerFrameMedian": 15.6,
+     "msPerFrameSeriesMedians": [
+      15.3,
+      15.7
+     ],
+     "msP90": 20,
+     "profileAfter": "MEDIUM",
+     "dprAfter": 1.5,
+     "heapMB": 46
+    },
+    {
+     "pose": "facade-close",
+     "desc": "close view of the west facade (fixed camera)",
+     "note": null,
+     "drawCalls": 117,
+     "triangles": 353292,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 121,
+     "textures": 58,
+     "msPerFrameMedian": 10.8,
+     "msPerFrameSeriesMedians": [
+      10,
+      11.4
+     ],
+     "msP90": 13.9,
+     "profileAfter": "MEDIUM",
+     "dprAfter": 1.5,
+     "heapMB": 48.1
+    },
+    {
+     "pose": "tabellone",
+     "desc": "scoreboard / sign screen: camera 45 m in front of the SIGN_screen_body bounding box (PLACEHOLDER pose: the model and the position of the scoreboard are being reworked by BT-A; override with --poses)",
+     "note": "SIGN_screen_body box [[-5,24.69999933242798,-56.360000759363174],[5,28.899999141693115,-56.04000076651573]]",
+     "drawCalls": 108,
+     "triangles": 340471,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 121,
+     "textures": 58,
+     "msPerFrameMedian": 7.4,
+     "msPerFrameSeriesMedians": [
+      6.6,
+      7.8
+     ],
+     "msP90": 10.7,
+     "profileAfter": "MEDIUM",
+     "dprAfter": 1.5,
+     "heapMB": 37.6
+    },
+    {
+     "pose": "seat",
+     "desc": "seat preview, west sector (a.seek seats/preview)",
+     "note": null,
+     "drawCalls": 89,
+     "triangles": 958903,
+     "lines": 0,
+     "points": 0,
+     "programs": 47,
+     "geometries": 124,
+     "textures": 59,
+     "msPerFrameMedian": 9.1,
+     "msPerFrameSeriesMedians": [
+      9.2,
+      9.1
+     ],
+     "msP90": 10.2,
+     "profileAfter": "MEDIUM",
+     "dprAfter": 1.5,
+     "heapMB": 44.5
+    },
+    {
+     "pose": "sky-horizon",
+     "desc": "low camera looking at the horizon away from the stadium (sky dome, fog, ground edge)",
+     "note": null,
+     "drawCalls": 3,
+     "triangles": 27348,
+     "lines": 0,
+     "points": 0,
+     "programs": 47,
+     "geometries": 124,
+     "textures": 59,
+     "msPerFrameMedian": 4.2,
+     "msPerFrameSeriesMedians": [
+      4.3,
+      4.1
+     ],
+     "msP90": 11.9,
+     "profileAfter": "MEDIUM",
+     "dprAfter": 1.5,
+     "heapMB": 50
+    }
+   ],
+   "heapAfterGcMB": 37.1,
+   "programsFinal": 47,
+   "loadEnd": "17.46",
+   "chromeProcesses": 60
+  },
+  {
+   "schema": "iacovone-bench-r2/1",
+   "label": "mobile-HIGH",
+   "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=HIGH",
+   "date": "2026-12-12T00:16:49.174Z",
+   "mode": "EMULATED mobile 390x844 DPR2 touch on the desktop M1 GPU (not a phone)",
+   "quality": "HIGH",
+   "series": 2,
+   "cpuThrottleEmulated": 1,
+   "loadStart": "17.91",
+   "payloadAtLoaded": {
+    "requests": 51,
+    "totalKB": 6946.82,
+    "glbKB": 5856.6,
+    "jsKB": 277.46,
+    "textureAndOtherKB": 812.76
+   },
+   "loadedMs": 9174,
+   "payloadSettled": {
+    "requests": 54,
+    "totalKB": 7110.16,
+    "glbKB": 5856.6,
+    "jsKB": 277.46,
+    "textureAndOtherKB": 976.1
+   },
+   "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+   "href": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=HIGH&glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast",
+   "viewport": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "devicePixelRatio": 2,
+    "canvas": [
+     780,
+     1688
+    ],
+    "pixelRatio": 2
+   },
+   "poses": [
+    {
+     "pose": "hero",
+     "desc": "hero (explore) framing as the app solves it",
+     "note": null,
+     "drawCalls": 131,
+     "triangles": 360516,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 117,
+     "textures": 58,
+     "msPerFrameMedian": 13.2,
+     "msPerFrameSeriesMedians": [
+      11.6,
+      19.3
+     ],
+     "msP90": 24.2,
+     "profileAfter": "HIGH",
+     "dprAfter": 2,
+     "heapMB": 52.6
+    },
+    {
+     "pose": "facade-close",
+     "desc": "close view of the west facade (fixed camera)",
+     "note": null,
+     "drawCalls": 117,
+     "triangles": 353292,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 121,
+     "textures": 58,
+     "msPerFrameMedian": 8.6,
+     "msPerFrameSeriesMedians": [
+      8.9,
+      8.4
+     ],
+     "msP90": 9.5,
+     "profileAfter": "HIGH",
+     "dprAfter": 2,
+     "heapMB": 54.7
+    },
+    {
+     "pose": "tabellone",
+     "desc": "scoreboard / sign screen: camera 45 m in front of the SIGN_screen_body bounding box (PLACEHOLDER pose: the model and the position of the scoreboard are being reworked by BT-A; override with --poses)",
+     "note": "SIGN_screen_body box [[-5,24.69999933242798,-56.360000759363174],[5,28.899999141693115,-56.04000076651573]]",
+     "drawCalls": 108,
+     "triangles": 340471,
+     "lines": 0,
+     "points": 0,
+     "programs": 45,
+     "geometries": 121,
+     "textures": 58,
+     "msPerFrameMedian": 7.3,
+     "msPerFrameSeriesMedians": [
+      8,
+      6.7
+     ],
+     "msP90": 10.3,
+     "profileAfter": "HIGH",
+     "dprAfter": 2,
+     "heapMB": 56.9
+    },
+    {
+     "pose": "seat",
+     "desc": "seat preview, west sector (a.seek seats/preview)",
+     "note": null,
+     "drawCalls": 89,
+     "triangles": 958903,
+     "lines": 0,
+     "points": 0,
+     "programs": 47,
+     "geometries": 124,
+     "textures": 59,
+     "msPerFrameMedian": 12.6,
+     "msPerFrameSeriesMedians": [
+      12.1,
+      15.5
+     ],
+     "msP90": 18.3,
+     "profileAfter": "HIGH",
+     "dprAfter": 2,
+     "heapMB": 63.5
+    },
+    {
+     "pose": "sky-horizon",
+     "desc": "low camera looking at the horizon away from the stadium (sky dome, fog, ground edge)",
+     "note": null,
+     "drawCalls": 3,
+     "triangles": 27348,
+     "lines": 0,
+     "points": 0,
+     "programs": 47,
+     "geometries": 124,
+     "textures": 59,
+     "msPerFrameMedian": 4.4,
+     "msPerFrameSeriesMedians": [
+      4.1,
+      5.4
+     ],
+     "msP90": 5.7,
+     "profileAfter": "HIGH",
+     "dprAfter": 2,
+     "heapMB": 37.2
+    }
+   ],
+   "heapAfterGcMB": 37.1,
+   "programsFinal": 47,
+   "loadEnd": "14.17",
+   "chromeProcesses": 62
+  }
+ ]
+}

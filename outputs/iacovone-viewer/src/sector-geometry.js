@@ -68,7 +68,17 @@ export function rowContour(seats, { tolerance = CONTOUR_TOLERANCE, endTolerance 
   return ring.filter((p, i) => i === 0 || p[0] !== ring[i - 1][0] || p[1] !== ring[i - 1][1]);
 }
 
-/** → { west: { all, L, U }, … } each { points: [[x, z]…], y, centre: [x, z] }. Outlines follow the seat rows (see rowContour), ≤ CONTOUR_MAX_POINTS points. */
+/**
+ * Height (y, metres) of every contour vertex: the vertices are real seats, and the rows rise with the rake of the stand (±3 m inside a ring, ±8 m for a whole sector),
+ * so the outline must be drawn at the height of each vertex, not on one flat plane at the mean height (R2: the flat plane floated off the rows when seen obliquely).
+ */
+export function contourHeights(points, seats) {
+  const byXZ = new Map(seats.map(seat => [`${seat.x},${seat.z}`, seat.y]));
+  const mean = seats.length ? seats.reduce((s, seat) => s + seat.y, 0) / seats.length : 0;
+  return points.map(([x, z]) => byXZ.get(`${x},${z}`) ?? mean);
+}
+
+/** → { west: { all, L, U }, … } each { points: [[x, z]…], heights: [y…] (one per point), y (mean), centre: [x, z] }. Outlines follow the seat rows (see rowContour), ≤ CONTOUR_MAX_POINTS points. */
 export function sectorFootprints(seats) {
   const groups = new Map();
   for (const seat of seats) {
@@ -81,7 +91,8 @@ export function sectorFootprints(seats) {
   for (const [key, g] of groups) {
     const [sector, tier] = key.split('|');
     const n = g.seats.length, cx = g.seats.reduce((s, p) => s + p.x, 0) / n, cz = g.seats.reduce((s, p) => s + p.z, 0) / n;
-    (out[sector] ??= {})[tier] = { points: rowContour(g.seats), y: g.y / n, centre: [cx, cz] };
+    const points = rowContour(g.seats);
+    (out[sector] ??= {})[tier] = { points, heights: contourHeights(points, g.seats), y: g.y / n, centre: [cx, cz] };
   }
   return out;
 }

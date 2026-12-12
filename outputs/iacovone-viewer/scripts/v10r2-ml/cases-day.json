@@ -1,0 +1,56 @@
+[
+ {
+  "name": "c00-baseline"
+ },
+ {
+  "name": "c01-fog-density0",
+  "apply": "(()=>{__iacovone.scene.fog.density=0})()"
+ },
+ {
+  "name": "c02-fog-magenta",
+  "apply": "(()=>{__iacovone.scene.fog.color.set(0xff00ff)})()"
+ },
+ {
+  "name": "c03-sky-only",
+  "apply": "(()=>{const s=__iacovone.scene; window.__vis=[]; s.traverse(o=>{if(o.isMesh&&o.name!=='SKY_dome'&&o.visible){__vis.push(o);o.visible=false}})})()",
+  "undo": "(()=>{__vis.forEach(o=>o.visible=true)})()"
+ },
+ {
+  "name": "c04-no-terrain",
+  "apply": "(()=>{const s=__iacovone.scene; window.__vis=[]; s.traverse(o=>{if(o.isMesh&&/URB_terrain|URB_ground|terrain/i.test(o.name)&&o.visible){__vis.push(o);o.visible=false}})})()",
+  "undo": "(()=>{__vis.forEach(o=>o.visible=true)})()"
+ },
+ {
+  "name": "c05-no-backdrop",
+  "apply": "(()=>{const s=__iacovone.scene; window.__vis=[]; s.traverse(o=>{if(o.isMesh&&/backdrop|BATCH_FAR/i.test(o.name)&&o.visible){__vis.push(o);o.visible=false}})})()",
+  "undo": "(()=>{__vis.forEach(o=>o.visible=true)})()"
+ },
+ {
+  "name": "c06-notonemap",
+  "apply": "(()=>{__iacovone.renderer.toneMapping=0})()",
+  "undo": "(()=>{__iacovone.renderer.toneMapping=__iacovone.THREE.NeutralToneMapping})()"
+ },
+ {
+  "name": "c07-env-off",
+  "apply": "(()=>{__iacovone.scene.environment=null})()"
+ },
+ {
+  "name": "c08-hemi-sun-only-dome-red",
+  "apply": "(()=>{const d=__iacovone.scene.getObjectByName('SKY_dome'); d.visible=false; __iacovone.scene.background=new __iacovone.THREE.Color(0xff0000)})()",
+  "undo": "(()=>{__iacovone.scene.getObjectByName('SKY_dome').visible=true; __iacovone.scene.background=null})()"
+ },
+ {
+  "name": "c09-ground-fade-420-900-off",
+  "apply": "(()=>{window.__pt=[];__iacovone.scene.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{const f=m.onBeforeCompile; if(f&&f.toString().includes('420.0, 900.0')){const k=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):()=>'';__pt.push([m,f,m.customProgramCacheKey]); m.onBeforeCompile=function(s,r){f.call(this,s,r); s.fragmentShader=s.fragmentShader.replace(\"'smoothstep( 420.0, 900.0, vFogDepth )'\",'0.0')}; m.customProgramCacheKey=()=>k()+'-nofadeG'; m.needsUpdate=true;}})}); return __pt.length})()",
+  "undo": "(()=>{__pt.forEach(([m,f,k])=>{m.onBeforeCompile=f; m.customProgramCacheKey=k; m.needsUpdate=true})})()"
+ },
+ {
+  "name": "c10-backdrop-fade-300-800-off",
+  "apply": "(()=>{window.__pt=[];__iacovone.scene.traverse(o=>{if(!o.isMesh)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{const f=m.onBeforeCompile; if(f&&f.toString().includes('300.0, 800.0')){const k=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):()=>'';__pt.push([m,f,m.customProgramCacheKey]); m.onBeforeCompile=function(s,r){f.call(this,s,r); s.fragmentShader=s.fragmentShader.replace(\"'smoothstep( 300.0, 800.0, vFogDepth ) * 0.78'\",'0.0')}; m.customProgramCacheKey=()=>k()+'-nofadeB'; m.needsUpdate=true;}})}); return __pt.length})()",
+  "undo": "(()=>{__pt.forEach(([m,f,k])=>{m.onBeforeCompile=f; m.customProgramCacheKey=k; m.needsUpdate=true})})()"
+ },
+ {
+  "name": "c11-fog-and-fades-off",
+  "apply": "(()=>{__iacovone.scene.fog.density=0})()"
+ }
+]

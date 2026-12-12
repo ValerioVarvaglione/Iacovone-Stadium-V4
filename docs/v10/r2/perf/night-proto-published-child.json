@@ -1,0 +1,276 @@
+{
+ "schema": "iacovone-night-proto/1",
+ "label": "published",
+ "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0",
+ "date": "2026-12-12T00:23:04.899Z",
+ "machine": "Apple M1 8 GB, Chrome headless, desktop 1440x900 DPR1 (NOT a phone)",
+ "views": {
+  "hero": {
+   "before": {
+    "fineWorstBandJump": {
+     "from": 0.488,
+     "to": 0.49,
+     "dLum": -2.01,
+     "bandJump": 15.3
+    },
+    "fineWorstLumStep": {
+     "from": 0.488,
+     "to": 0.49,
+     "dLum": -2.01,
+     "bandJump": 15.3
+    },
+    "coarseMedianAbsDLum": 0.86,
+    "coarseWorst": [
+     {
+      "from": 0.48,
+      "to": 0.49,
+      "dLum": -2.5,
+      "mad": 2.3,
+      "bandJump": 15.96
+     },
+     {
+      "from": 0.3,
+      "to": 0.31,
+      "dLum": -2.16,
+      "mad": 1.71,
+      "bandJump": 2.73
+     }
+    ],
+    "msP50": 23.6
+   },
+   "after": {
+    "fineWorstBandJump": {
+     "from": 0.5,
+     "to": 0.502,
+     "dLum": -0.32,
+     "bandJump": 0.78
+    },
+    "fineWorstLumStep": {
+     "from": 0.5,
+     "to": 0.502,
+     "dLum": -0.32,
+     "bandJump": 0.78
+    },
+    "coarseMedianAbsDLum": 0.47,
+    "coarseWorst": [
+     {
+      "from": 0.33,
+      "to": 0.34,
+      "dLum": -2.25,
+      "mad": 1.84,
+      "bandJump": 3
+     },
+     {
+      "from": 0.32,
+      "to": 0.33,
+      "dLum": -2.24,
+      "mad": 1.86,
+      "bandJump": 2.99
+     }
+    ],
+    "msP50": 23.1
+   }
+  },
+  "sector": {
+   "before": {
+    "fineWorstBandJump": {
+     "from": 0.5,
+     "to": 0.502,
+     "dLum": -0.27,
+     "bandJump": 0.71
+    },
+    "fineWorstLumStep": {
+     "from": 0.5,
+     "to": 0.502,
+     "dLum": -0.27,
+     "bandJump": 0.71
+    },
+    "coarseMedianAbsDLum": 0.16,
+    "coarseWorst": [
+     {
+      "from": 0.3,
+      "to": 0.31,
+      "dLum": -0.97,
+      "mad": 1.21,
+      "bandJump": 2.57
+     },
+     {
+      "from": 0.31,
+      "to": 0.32,
+      "dLum": -0.97,
+      "mad": 1.21,
+      "bandJump": 2.56
+     }
+    ],
+    "msP50": 12.5
+   },
+   "after": {
+    "fineWorstBandJump": {
+     "from": 0.5,
+     "to": 0.502,
+     "dLum": -0.27,
+     "bandJump": 0.71
+    },
+    "fineWorstLumStep": {
+     "from": 0.5,
+     "to": 0.502,
+     "dLum": -0.27,
+     "bandJump": 0.71
+    },
+    "coarseMedianAbsDLum": 0.16,
+    "coarseWorst": [
+     {
+      "from": 0.3,
+      "to": 0.31,
+      "dLum": -0.97,
+      "mad": 1.21,
+      "bandJump": 2.57
+     },
+     {
+      "from": 0.31,
+      "to": 0.32,
+      "dLum": -0.97,
+      "mad": 1.21,
+      "bandJump": 2.56
+     }
+    ],
+    "msP50": 13.6
+   }
+  },
+  "seat": {
+   "before": {
+    "fineWorstBandJump": {
+     "from": 0.488,
+     "to": 0.49,
+     "dLum": -8.96,
+     "bandJump": 43.7
+    },
+    "fineWorstLumStep": {
+     "from": 0.488,
+     "to": 0.49,
+     "dLum": -8.96,
+     "bandJump": 43.7
+    },
+    "coarseMedianAbsDLum": 0.22,
+    "coarseWorst": [
+     {
+      "from": 0.48,
+      "to": 0.49,
+      "dLum": -8.75,
+      "mad": 9.35,
+      "bandJump": 43.63
+     },
+     {
+      "from": 0,
+      "to": 0.01,
+      "dLum": 1.34,
+      "mad": 1.82,
+      "bandJump": 2.68
+     }
+    ],
+    "msP50": 16.5
+   },
+   "after": {
+    "fineWorstBandJump": {
+     "from": 0.498,
+     "to": 0.5,
+     "dLum": 0.55,
+     "bandJump": 1.22
+    },
+    "fineWorstLumStep": {
+     "from": 0.498,
+     "to": 0.5,
+     "dLum": 0.55,
+     "bandJump": 1.22
+    },
+    "coarseMedianAbsDLum": 0.3,
+    "coarseWorst": [
+     {
+      "from": 0,
+      "to": 0.01,
+      "dLum": 1.34,
+      "mad": 1.82,
+      "bandJump": 2.68
+     },
+     {
+      "from": 0.01,
+      "to": 0.02,
+      "dLum": 1.28,
+      "mad": 1.75,
+      "bandJump": 2.64
+     }
+    ],
+    "msP50": 24.7
+   }
+  },
+  "horizon": {
+   "before": {
+    "fineWorstBandJump": {
+     "from": 0.488,
+     "to": 0.49,
+     "dLum": -0.15,
+     "bandJump": 42
+    },
+    "fineWorstLumStep": {
+     "from": 0.538,
+     "to": 0.54,
+     "dLum": -0.28,
+     "bandJump": 0.46
+    },
+    "coarseMedianAbsDLum": 1.12,
+    "coarseWorst": [
+     {
+      "from": 0.95,
+      "to": 0.96,
+      "dLum": -6.29,
+      "mad": 5.78,
+      "bandJump": 7.61
+     },
+     {
+      "from": 0.96,
+      "to": 0.97,
+      "dLum": -6.21,
+      "mad": 5.72,
+      "bandJump": 7.56
+     }
+    ],
+    "msP50": 4.6
+   },
+   "after": {
+    "fineWorstBandJump": {
+     "from": 0.468,
+     "to": 0.47,
+     "dLum": -0.16,
+     "bandJump": 0.66
+    },
+    "fineWorstLumStep": {
+     "from": 0.538,
+     "to": 0.54,
+     "dLum": -0.28,
+     "bandJump": 0.46
+    },
+    "coarseMedianAbsDLum": 1.12,
+    "coarseWorst": [
+     {
+      "from": 0.95,
+      "to": 0.96,
+      "dLum": -6.29,
+      "mad": 5.78,
+      "bandJump": 7.61
+     },
+     {
+      "from": 0.96,
+      "to": 0.97,
+      "dLum": -6.21,
+      "mad": 5.72,
+      "bandJump": 7.56
+     }
+    ],
+    "msP50": 8.1
+   }
+  }
+ },
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+ "protoResult": "ok",
+ "programsAfter": 48
+}

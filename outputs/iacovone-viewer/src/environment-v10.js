@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createLightingV10 } from './lighting-v10.js';
 import { CLAD_UNI } from './cladding-v10.js';
+import { createVegetationV10 } from './vegetation-v10.js';
 
 /*
  V10 environment pilot, ?env=v10 (off by default; the module is only imported in the dev server and in the LAN preview build, see scene-3d.js).
@@ -20,6 +21,7 @@ export const ENV_V10 = {
   exposure: 1.0,
 };
 
+const GROUND_SAMPLE = new WeakMap();
 const GROUND = {          // glTF material name -> grading
   'M_Asphalt.001': { kind: 1, tint: ENV_V10.plaza },        // ENV_asphalt_forecourt: 246 x 192 m slab around the stadium
   URB_asphalt: { kind: 2, tint: ENV_V10.road },
@@ -64,12 +66,13 @@ function meanLuma(texture) {
 }
 
 const GLSL_PARS = `
-  varying vec3 vEnvW; uniform float uEnvW, uEnvKind, uEnvMapL, uEnvC0; uniform vec3 uEnvA, uEnvB, uEnvC, uEnvD;
+  varying vec3 vEnvW; uniform float uEnvW, uEnvKind, uEnvMapL, uEnvC0, uEnvVC; uniform vec3 uEnvA, uEnvB, uEnvC, uEnvD; uniform vec4 uEnvVCRef, uEnvWin;
   float evH(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }      // sin-free hash
   float evN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(evH(i), evH(i + vec2(1.0, 0.0)), f.x), mix(evH(i + vec2(0.0, 1.0)), evH(i + vec2(1.0, 1.0)), f.x), f.y); }
   float evF(vec2 p){ float a = 0.5, s = 0.0; mat2 r = mat2(0.8, -0.6, 0.6, 0.8); for (int i = 0; i < 4; i++) { s += a * evN(p); p = r * p * 2.03 + 11.7; a *= 0.5; } return s / 0.9375; }
   float evRR(vec2 p, vec2 c, float r){ vec2 q = abs(p) - (c - r); return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }      // signed distance to the stadium footprint (rounded rectangle)`;
 const GLSL_GRADE = `
+  float evRg = 0.0;
   {
     vec2 w = vEnvW.xz; float fp = max(fwidth(w.x), fwidth(w.y));                           // metres per pixel
     float aFine = 1.0 - smoothstep(0.35, 1.1, fp), aMicro = 1.0 - smoothstep(0.08, 0.30, fp), aMed = 1.0 - smoothstep(2.0, 8.0, fp);
@@ -87,6 +90,16 @@ const GLSL_GRADE = `
       tint *= 1.0 + ((fine - 0.5) * 0.20 * aFine + (micro - 0.5) * 0.18 * aMicro);
       tint = mix(tint, uEnvC, smoothstep(0.70, 0.86, mid * 0.6 + med * 0.4) * 0.30);   // dry scrub: sparse, low contrast
       tint = mix(tint, uEnvD, smoothstep(0.62, 0.80, mid * 0.5 + big * 0.5 + (med - 0.5) * 0.3) * 0.22);   // bare soil / tracks
+      // R2 large-scale variation (photos 1, 9, 11, 12: dry grass in tan/straw, green patches where the ground holds water, pale dust/limestone, rust-brown cuts, dirt tracks). Amplitude fades out beyond ~350 m so the grade meets the far ring (atmosphere-v10) without a seam.
+      float evPat = evF(w * 0.0036 + 31.0), evPat2 = evF(w * 0.0021 + 77.0);
+      float evFar = smoothstep(350.0, 900.0, vFogDepth) * 0.9, evAmp = 1.0 - evFar;
+      vec3 tv = tint;
+      tv = mix(tv, vec3(0.43, 0.46, 0.27), smoothstep(0.50, 0.66, evPat) * 0.62);                  // sparse green-olive patches (dry grass that stayed green)
+      tv = mix(tv, vec3(0.74, 0.67, 0.52), smoothstep(0.45, 0.85, evPat2) * 0.30);                 // pale dust / limestone clearings
+      tv = mix(tv, vec3(0.46, 0.30, 0.19), smoothstep(0.56, 0.72, 1.0 - evPat2 * 0.6 - evPat * 0.4 + 0.15) * 0.34);   // rust-brown cut / burnt-earth drifts
+      tint = mix(tint, tv, evAmp);
+      evRg = (evPat - 0.5) * 0.22;
+      diffuseColor.a *= 1.0 - smoothstep(0.76, 0.99, max(abs(w.x), abs(w.y)) / 900.0);      // R2: the 1.8 km terrain square dissolves over its last ~200 m onto the far ground ring (atmosphere-v10) instead of ending in a line                                                  // rougher/drier on the green + the tracks are smoother
     } else {                                                                      // paved / sand: slow drift, 0.5 m grain, soft stains
       tint = uEnvA * (0.96 + 0.08 * big) * (0.97 + 0.06 * mid);
       tint *= 1.0 + (grain - 0.5) * 0.06 * aFine + (micro - 0.5) * 0.05 * aMicro;
@@ -98,20 +111,29 @@ const GLSL_GRADE = `
       float sd = evRR(w, vec2(96.3, 74.3), 23.7);
       tint *= 1.0 - 0.20 * exp(-max(sd, 0.0) / 3.5) - 0.10 * exp(-max(sd, 0.0) / 16.0);   // contact darkening against the skin / plinth (stand-in for ground AO)
     }
+#ifdef USE_COLOR
+    if (uEnvVC > 0.5) {                                                           // R2 (V10U_* sample meshes only): the vertex-colour CHROMA relative to the base chroma of that mesh survives the grade (gravel, soil, lime-wash, repair slabs...); the base hue stays the graded tone
+      float vl = max(dot(vColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 1e-3);
+      float ek = uEnvWin.y > uEnvWin.x ? smoothstep(0.0, 15.0, min(min(vEnvW.x - uEnvWin.x, uEnvWin.y - vEnvW.x), min(vEnvW.z - uEnvWin.z, uEnvWin.w - vEnvW.z))) : 1.0;      // the ground overlay fades into the untouched terrain over 15 m: so does the amplified contrast
+      tint *= mix(vec3(1.0), pow(clamp((vColor.rgb / vl) / uEnvVCRef.xyz, vec3(0.5), vec3(1.9)), vec3(1.5)) * pow(clamp(vl / uEnvVCRef.w, 0.45, 1.8), 1.4), ek);      // contrast of the sample baked tones is deliberately amplified: the observed field is patchy (+-20 % at 5-30 m), the plain grade was not
+    }
+#endif
     diffuseColor.rgb = mix(diffuseColor.rgb, tint * pow(rel, 0.9) * dim, uEnvW);
   }`;
 
 function gradeMaterial(material, spec, uniformsOut) {
   const hadMap = !!material.map, previous = material.onBeforeCompile, previousKey = material.customProgramCacheKey?.bind(material) ?? (() => '');
   const mapL = meanLuma(material.map) * (material.vertexColors ? 0.88 : 1), c0 = new THREE.Color().copy(material.color).getLuminance?.() ?? 1;
-  const own = { uEnvW: { value: 0 }, uEnvKind: { value: spec.kind }, uEnvMapL: { value: hadMap ? mapL : 1 }, uEnvC0: { value: Math.max(0.05, material.color.r * 0.2126 + material.color.g * 0.7152 + material.color.b * 0.0722) },
+  if (spec.kind > 3.5) material.transparent = true;      // alpha feather at the terrain edge (see GLSL_GRADE)
+  const own = { uEnvVC: { value: spec.vcRef ? 1 : 0 }, uEnvVCRef: { value: new THREE.Vector4(...(spec.vcRef ?? [1, 1, 1, 1])) }, uEnvWin: { value: new THREE.Vector4(...(spec.win ?? [0, 0, 0, 0])) }, uEnvW: { value: 0 }, uEnvKind: { value: spec.kind }, uEnvMapL: { value: hadMap ? mapL : 1 }, uEnvC0: { value: Math.max(0.05, material.color.r * 0.2126 + material.color.g * 0.7152 + material.color.b * 0.0722) },
     uEnvA: { value: new THREE.Color(spec.tint) }, uEnvB: { value: new THREE.Color(ENV_V10.terrain.straw) }, uEnvC: { value: new THREE.Color(ENV_V10.terrain.scrub) }, uEnvD: { value: new THREE.Color(ENV_V10.terrain.soil) } };
   void c0; uniformsOut.push(own);
   material.onBeforeCompile = (shader, r) => {
     previous?.call(material, shader, r);
     Object.assign(shader.uniforms, own);
+    if (shader.vertexShader.includes('varying vec3 vEnvW')) return;      // R2: a private clone of an already graded material inherits the graded onBeforeCompile: patching twice redefined vEnvW (URB_ground) - the second spec only replaces the uniforms above
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vEnvW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvEnvW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>${GLSL_PARS}`).replace('#include <color_fragment>', `#include <color_fragment>${GLSL_GRADE}`);
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>${GLSL_PARS}`).replace('#include <color_fragment>', `#include <color_fragment>${GLSL_GRADE}`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + evRg * uEnvW, 0.35, 1.0);');
   };
   material.customProgramCacheKey = () => `${previousKey()}+env-v10`;
   material.needsUpdate = true;
@@ -121,18 +143,33 @@ function gradeMaterial(material, spec, uniformsOut) {
  * @param ctx { scene, renderer, sun, hemi, sunOffset (mutable Vector3), refreshShadow() }
  * @returns { update(tod), dispose(), lighting, report }
  */
+const chroma = c => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return [c[0] / l, c[1] / l, c[2] / l]; };
+/* base colours that stage21 baked as the "neutral" of each sample mesh (linear); deviations from them are what the vertex colours add */
+const SAMPLE_BASE = { V10U_apron_pad: [0.94, 0.96, 0.97], V10U_apron_walk: [0.88, 0.90, 0.92], V10U_wall_front: [0.78, 0.74, 0.66] };
+const WIN_THREE = [52, 150, 28, 148];      // sample window in three metres (Blender x 52..150, y -148..-28 -> z 28..148)
+function meanOf(a) { const s = [0, 0, 0]; for (let i = 0; i < a.count; i++) { s[0] += a.getX(i); s[1] += a.getY(i); s[2] += a.getZ(i); } return s.map(v => v / a.count); }
 export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow }) {
   const uniforms = [], graded = new Set(), trees = new Set();
   const lighting = createLightingV10({ scene, renderer, sun, hemi, sunOffset, refreshShadow });
   scene.traverse(object => {
     if (!object.isMesh) return;
+    if (object.name.startsWith('V10U_') && !Array.isArray(object.material) && GROUND[object.material?.name]) {      // sample meshes: private material (clone keeps the shared patches) so the chroma pass only runs on them
+      const shared = object.material, own = shared.clone(); own.onBeforeCompile = shared.onBeforeCompile; own.customProgramCacheKey = shared.customProgramCacheKey; own.name = shared.name;
+      const base = object.name === 'V10U_ground_dry' ? meanOf(object.geometry.attributes.color) : SAMPLE_BASE[object.name];
+      if (base) { object.material = own; GROUND_SAMPLE.set(own, { ...GROUND[shared.name], win: object.name === 'V10U_ground_dry' ? WIN_THREE : undefined, vcRef: [...chroma(base), 0.2126 * base[0] + 0.7152 * base[1] + 0.0722 * base[2]] }); }
+    }
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
-      const spec = GROUND[material?.name];
+      const spec = GROUND_SAMPLE.get(material) ?? GROUND[material?.name];
       if (spec && !graded.has(material)) { graded.add(material); gradeMaterial(material, spec, uniforms); }
       if (material?.vertexColors && !spec && /tree|crown/i.test(object.name)) trees.add(material);
     }
   });
   for (const material of trees) { material.color.set(ENV_V10.tree); material.needsUpdate = true; }
+  // R2 material pass: the niche under the skin read as a black hole (dark recess + smoked glazing mirroring the dark ground bounce). Lift the recess albedo and make the glazing less of a mirror: structure and columns stay readable (photos 4, 5: dark, not black).
+  const niche = new Set(); scene.traverse(o => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && /^(V10_dark_recess|M_DarkSteel|M_SmokedGlazing)/.test(m.name)) niche.add(m); });
+  for (const m of niche) { if (/^V10_dark_recess/.test(m.name)) m.color.multiplyScalar(1.45); else { m.metalness = Math.min(m.metalness, 0.38); m.color.multiplyScalar(1.15); } m.needsUpdate = true; }
+  // R2: contextual vegetation sample (instanced cards + LOD + impostor); created AFTER the traverse above so the V9 crown recolouring never touches it. ?veg=off disables it (A/B and measurements).
+  const vegetation = new URLSearchParams(location.search).get('veg') === 'off' ? null : createVegetationV10({ scene, renderer }); window.__vegV10 = vegetation;
   /** Called at the end of applyTod(): day-only changes blended by w = 1 at tod <= 0.05 ... 0 at tod >= 0.5 (no change at night, no pop at the IBL swap at tod 0.5). */
   function update(tod) {
     const w = 1 - THREE.MathUtils.smoothstep(tod, 0.05, 0.5);
@@ -141,5 +178,5 @@ export function createEnvironmentV10({ scene, renderer, sun, hemi, sunOffset, re
     lighting.update(tod);
   }
   window.__lightV10 = lighting;      // dev handle: __lightV10.setPreset('noon'); then __iacovone.setTod(0)
-  return { update, uniforms, lighting, dispose: () => lighting.dispose(), report: { graded: [...graded].map(m => m.name), trees: trees.size, lighting: lighting.report } };
+  return { update, uniforms, lighting, dispose: () => { vegetation?.dispose(); lighting.dispose(); }, vegetation, report: { vegetation: vegetation?.report(), graded: [...graded].map(m => m.name), trees: trees.size, lighting: lighting.report } };
 }

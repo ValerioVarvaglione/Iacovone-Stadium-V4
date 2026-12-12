@@ -19,7 +19,7 @@ import * as THREE from 'three';
 export const CLAD = { tile: 1.2, strip: 1.2, cell: 0.18, reliefTile: 0.72, variants: ['A', 'B', 'C', 'U', 'P', 'Q'],
   facadePlan: { hx: 96.3, hz: 74.3, R: 23.7 }, roofPlan: { hx: 95, hz: 73, R: 23 }, roofRib: 0.45, roofSheet: 26, roofTransverse: 14 };
 /** shared uniforms of the physical (P/Q) shaders; environment-v10.js drives uNight (0 day ... 1 night) */
-export const CLAD_UNI = { uNight: { value: 0 } };
+export const CLAD_UNI = { uNight: { value: 0 }, uNightLed: { value: 0 }, uLedSat: { value: 0.40 }, uLedBoost: { value: 1.2 } };   // uNightLed (R2, night-v10.js): 0 = V10 warm lamp glow, 1 = LED wash (blue -> magenta -> red around the ring, photo 10)
 const perimeter = ({ hx, hz, R }) => 4 * (hx - R) + 4 * (hz - R) + 2 * Math.PI * R;
 
 /** Quilted relief tile (4 x 4 diagonal diamonds, `cell` = diagonal in metres): height is a pillow per diamond, creases on the lattice lines. Returns a tangent-space normal map. */
@@ -206,16 +206,17 @@ const GLSL_PHYS = `
   float clH1(float n){ return fract(sin(n * 12.9898) * 43758.5453); }
   float clH2(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   float clVN2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(clH2(i), clH2(i + vec2(1.0, 0.0)), f.x), mix(clH2(i + vec2(0.0, 1.0)), clH2(i + vec2(1.0, 1.0)), f.x), f.y); }
-  uniform float uNight;`;
+  uniform float uNight, uNightLed, uLedSat, uLedBoost;
+  vec3 clLedColour(float ph){ float t = 0.5 + 0.5 * sin(ph * 12.56637); vec3 c = mix(vec3(0.10, 0.30, 1.0), vec3(1.0, 0.13, 0.20), t); return mix(vec3(1.0), c * 1.15, uLedSat); }`;
 
 function applyAluminium(material, variant, { ownUV = false } = {}) {
   const Q = variant === 'Q';
-  Object.assign(material, { map: null, roughnessMap: null, normalMap: null, metalnessMap: null, alphaMap: null, alphaTest: 0, color: new THREE.Color(0xe6eaed), metalness: 1.0, roughness: Q ? 0.46 : 0.50, side: THREE.DoubleSide, envMapIntensity: 1.0 });
+  Object.assign(material, { map: null, roughnessMap: null, normalMap: null, metalnessMap: null, alphaMap: null, alphaTest: 0, color: new THREE.Color(0xf0f3f6), metalness: 1.0, roughness: Q ? 0.46 : 0.50, side: THREE.DoubleSide, envMapIntensity: 1.3 });
   material.userData.cladding = variant;
   material.onBeforeCompile = shader => {
     const plan = CLAD.facadePlan, strips = Math.round(perimeter(plan) / CLAD.strip), per = perimeter(plan);
-    hookWorld(shader, { ownUV, extra: `${GLSL_COMMON(`#define CL_PLAN ${vec3of(plan)}\n  #define CL_STRIPS ${strips}.0\n  #define CL_TILE ${CLAD.tile.toFixed(3)}\n  #define CL_SSCALE ${(strips * CLAD.tile / per).toFixed(6)}\n  #define CL_D 0.24\n  #define CL_ROW 1.8${Q ? '\n  #define CL_Q' : ''}${ownUV ? '\n  varying vec2 vClUv;\n  #define CL_OWN_UV' : ''}`)}${GLSL_PHYS}` });
-    shader.uniforms.uNight = CLAD_UNI.uNight;
+    hookWorld(shader, { ownUV, extra: `${GLSL_COMMON(`#define CL_PLAN ${vec3of(plan)}\n  #define CL_PER ${per.toFixed(2)}\n  #define CL_STRIPS ${strips}.0\n  #define CL_TILE ${CLAD.tile.toFixed(3)}\n  #define CL_SSCALE ${(strips * CLAD.tile / per).toFixed(6)}\n  #define CL_D 0.24\n  #define CL_ROW 1.8${Q ? '\n  #define CL_Q' : ''}${ownUV ? '\n  varying vec2 vClUv;\n  #define CL_OWN_UV' : ''}`)}${GLSL_PHYS}` });
+    shader.uniforms.uNight = CLAD_UNI.uNight; shader.uniforms.uNightLed = CLAD_UNI.uNightLed; shader.uniforms.uLedSat = CLAD_UNI.uLedSat; shader.uniforms.uLedBoost = CLAD_UNI.uLedBoost;
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
         float clOff; vec2 clN2;
@@ -248,6 +249,14 @@ function applyAluminium(material, variant, { ownUV = false } = {}) {
                       + clStreakAa * (clVN2(vec2(clS * 170.0, 0.5)) - 0.5) * (${Q ? '0.14' : '0.09'});                     // rolled-sheet streaks along the panel
         float clSlopeRms = ${Q ? '0.20' : '0.15'};
         float clR4 = pow(clRough, 4.0) + clLostRel * clSlopeRms * clSlopeRms * 0.35;                                 // detail lost below the pixel = slope variance, not a tone shift
+        // R2 micro-scratches: sparse long hairlines along the rolled sheet (anisotropic noise, thresholded); they scatter light = rougher, never a tone shift; fade out with the pixel footprint (no shimmer)
+        float clScrAa = 1.0 - smoothstep(0.012, 0.06, clFpx);
+        float clScr = smoothstep(0.80, 0.93, clVN2(vec2(clS * 61.0, clV * 1.7) + clPid * 7.3)) * smoothstep(0.55, 0.9, clVN2(vec2(clS * 9.0 + 3.0, clV * 0.5) + clPid * 2.1)) * clScrAa;
+        float clScr2 = smoothstep(0.84, 0.95, clVN2(vec2(clS * 3.0 + clV * 5.5, clV * 9.0 - clS * 1.4))) * clScrAa;                    // crossing scuffs
+        clR4 += (clScr * 0.10 + clScr2 * 0.05);
+        // R2 grazing: at glancing angles the micro-relief shadows the mirror: roughness rises with (1 - N.V)^3, so a low camera sees a satin sheen, not a chrome-plastic skylight
+        float clNV = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+        clR4 += 0.07 * pow(1.0 - clNV, 3.0);
         roughnessFactor = clamp(pow(clR4, 0.25), 0.2, 0.9);`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
         metalnessFactor = mix(metalnessFactor, 1.0, 1.0 - uNight);`)
@@ -278,6 +287,7 @@ function applyAluminium(material, variant, { ownUV = false } = {}) {
             clWs += (clVN2(clPp + vec2(clPe * 20.0, 0.0)) - clP0) * clPf * ${Q ? '0.10' : '0.05'};
             clWv += (clVN2(clPp + vec2(0.0, clPe * 20.0)) - clP0) * clPf * ${Q ? '0.10' : '0.05'};
           }
+          clWs += (clScr - clScr2) * 0.05 * (clH2(clPid + 3.3) > 0.5 ? 1.0 : -1.0) * (1.0 - smoothstep(0.004, 0.02, clFpx));     // R2: scratches catch the light only up close
           // 4. joints bevel (V-groove): the walls tilt towards the gap
           float clJs = clJl > 0.0 && clFpx < 0.02 ? (clEv < clEh * 0.0 + clJw * 1.5 ? (clFx > 0.5 ? -1.0 : 1.0) * 0.7 * clJv : 0.0) : 0.0;
           clWs += clJs;
@@ -287,7 +297,8 @@ function applyAluminium(material, variant, { ownUV = false } = {}) {
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         { vec3 clNwN = inverseTransformDirection(normal, viewMatrix); vec3 clLamp = normalize(vec3(clN2.x, -0.9, clN2.y));       // night: plaza lamps below and outside light the skin from underneath, so the relief catches them (no flat glow)
           float clUp = 0.12 + 1.35 * max(dot(clNwN, clLamp), 0.0) * (1.0 - smoothstep(8.0, 28.0, vClWorld.y));
-          totalEmissiveRadiance *= mix(1.0, clUp, uNight) * mix(vec3(1.0), vec3(1.18, 1.0, 0.78), uNight); }`);
+          clUp *= 1.0 + uLedBoost * uNightLed * (1.0 - smoothstep(1.5, 18.0, vClWorld.y));
+          totalEmissiveRadiance *= mix(1.0, clUp, uNight) * mix(vec3(1.0), mix(vec3(1.18, 1.0, 0.78), clLedColour(fract(clS0 / CL_PER)), uNightLed), uNight); }`);
   };
   material.customProgramCacheKey = () => `iacovone-alu-v10r3-${variant}${ownUV ? '-uv' : ''}`;
   material.needsUpdate = true; return material;

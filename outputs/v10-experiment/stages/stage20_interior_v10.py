@@ -36,7 +36,7 @@ def archive(name_or_prefix, prefix=False):
             ARCH.objects.link(o); o['archived'] = True; o['archive_reason'] = 'V10 interior experiment (stage20): replaced by V10I_* objects'; n += 1
     return n
 
-def mat(name, color, rough=0.6, metal=0.0, emit=None, emit_k=0.0, double=False, alpha_tex=None):
+def mat(name, color, rough=0.6, metal=0.0, emit=None, emit_k=0.0, double=False, alpha_tex=None, alpha=None, normal_tex=None, normal_k=1.0):
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial'); b = nt.nodes.new('ShaderNodeBsdfPrincipled'); nt.links.new(b.outputs['BSDF'], out.inputs['Surface'])
     b.inputs['Base Color'].default_value = (*color, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
@@ -46,20 +46,32 @@ def mat(name, color, rough=0.6, metal=0.0, emit=None, emit_k=0.0, double=False, 
         nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
         try: m.surface_render_method = 'BLENDED'
         except Exception: pass
+    if alpha is not None:
+        b.inputs['Alpha'].default_value = alpha
+        try: m.surface_render_method = 'BLENDED'
+        except Exception: pass
+    if normal_tex:
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(normal_tex, check_existing=True); t.image.colorspace_settings.name = 'Non-Color'; t.extension = 'REPEAT'
+        nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = normal_k
+        nt.links.new(t.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], b.inputs['Normal'])
     m.use_backface_culling = not double
     m['v10_interior'] = True
     return m
 
 class M:
     """Tiny mesh accumulator (vertices, faces with material index, optional UV per face corner)."""
-    def __init__(s): s.v = []; s.f = []; s.mi = []; s.uv = []
-    def vert(s, p): s.v.append((p[0], p[1], p[2])); return len(s.v) - 1
+    def __init__(s): s.v = []; s.f = []; s.mi = []; s.uv = []; s.vc = {}
+    def vert(s, p, c=None):
+        s.v.append((p[0], p[1], p[2]))
+        if c is not None: s.vc[len(s.v) - 1] = c
+        return len(s.v) - 1
     def face(s, idx, mi=0, uv=None): s.f.append(tuple(idx)); s.mi.append(mi); s.uv.append(uv)
-    def quad(s, a, b, c, d, mi=0, uv=None): s.face([s.vert(a), s.vert(b), s.vert(c), s.vert(d)], mi, uv)
-    def quad_dir(s, a, b, c, d, want, mi=0, uv=None):
+    def quad(s, a, b, c, d, mi=0, uv=None, cols=None):
+        cc = cols or (None,) * 4; s.face([s.vert(a, cc[0]), s.vert(b, cc[1]), s.vert(c, cc[2]), s.vert(d, cc[3])], mi, uv)
+    def quad_dir(s, a, b, c, d, want, mi=0, uv=None, cols=None):
         a, b, c, d = Vector(a), Vector(b), Vector(c), Vector(d); n = (b - a).cross(d - a)
-        if n.dot(want) < 0: a, b, c, d = a, d, c, b; uv = [uv[0], uv[3], uv[2], uv[1]] if uv else None
-        s.quad(a, b, c, d, mi, uv)
+        if n.dot(want) < 0: a, b, c, d = a, d, c, b; uv = [uv[0], uv[3], uv[2], uv[1]] if uv else None; cols = [cols[0], cols[3], cols[2], cols[1]] if cols else None
+        s.quad(a, b, c, d, mi, uv, cols)
     def tri_dir(s, a, b, c, want, mi=0):
         a, b, c = Vector(a), Vector(b), Vector(c)
         if (b - a).cross(c - a).dot(want) < 0: b, c = c, b
@@ -98,6 +110,10 @@ class M:
             uvl = me.uv_layers.new(name='UVMap')
             for p, u in zip(me.polygons, s.uv):
                 for k, li in enumerate(p.loop_indices): uvl.data[li].uv = u[k] if u else (0, 0)
+        if s.vc:
+            ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
+            for i in range(len(s.v)): c = s.vc.get(i, (1, 1, 1)); ca.data[i].color = (c[0], c[1], c[2], 1.0)
+            me.color_attributes.active_color = ca; me.color_attributes.render_color_index = list(me.color_attributes.keys()).index('Col')
         ob = bpy.data.objects.new(name, me)
         for c in tpl(template).users_collection: c.objects.link(ob)
         ob['v6_group'] = group
@@ -133,15 +149,19 @@ M_WHITE = mat('V10I_goal_white', (0.82, 0.83, 0.80), 0.42, 0.0)
 M_NET = mat('V10I_goal_net', (0.9, 0.9, 0.9), 0.9, 0.0, double=True, alpha_tex=TEX + '/goal_net.png')
 M_LINE = mat('V10I_line_paint', (0.74, 0.75, 0.71), 0.85, 0.0)
 M_BLACK = mat('V10I_pole_black', (0.015, 0.015, 0.015), 0.5, 0.0)
-M_WALL = mat('V10I_wall_concrete', (0.60, 0.60, 0.57), 0.88, 0.0)
+M_WALL = mat('V10I_wall_concrete', (0.64, 0.65, 0.66), 0.88, 0.0)            # R2: cooler light-grey concrete (OSS video 13 t007/t013: sRGB ~166,166,171, no yellow cast)
 M_WALL_DARK = mat('V10I_wall_shadow', (0.12, 0.12, 0.12), 0.9, 0.0)
-M_APRON = mat('V10I_apron_blue', (0.012, 0.085, 0.36), 0.82, 0.0)
+M_APRON = mat('V10I_apron_blue', (0.006, 0.085, 0.48), 0.86, 0.0)            # R2: OSS video 13 t022: sRGB ~(32,93,190) -> linear (0.014,0.11,0.51), slightly darker for the shaded surface
 M_STEP = mat('V10I_aisle_concrete', (0.50, 0.50, 0.48), 0.9, 0.0)
-M_UNDER = mat('V10I_roof_underside', (0.045, 0.05, 0.058), 0.78, 0.2, double=True)
+M_UNDER = mat('V10I_roof_underside', (0.085, 0.092, 0.105), 0.7, 0.15, double=True, normal_tex=TEX + '/roof_under_normal.png', normal_k=0.8)      # R2: lifted from 0.05 (QA: roof interior too dark; OSS video 13 ceiling sRGB 31-60), trapezoidal-sheet normal map
 M_STEEL = mat('V10I_truss_steel', (0.12, 0.125, 0.135), 0.5, 0.35)
 M_STEEL2 = mat('V10I_truss_secondary', (0.17, 0.175, 0.185), 0.52, 0.3)
 M_SCREEN = mat('V10I_back_screen', (0.03, 0.033, 0.038), 0.85, 0.1)
 M_PROJ = mat('V10I_projector_body', (0.16, 0.17, 0.18), 0.5, 0.6)
+M_GLASS = mat('V10I_glass', (0.72, 0.86, 0.9), 0.05, 0.0, double=True, alpha=0.16)
+M_RAIL = mat('V10I_rail_steel', (0.55, 0.57, 0.6), 0.35, 0.8)
+M_PAD = mat('V10I_tech_pad', (0.70, 0.71, 0.72), 0.9, 0.0)
+M_BRED = mat('V10I_bench_red', (0.42, 0.015, 0.05), 0.45, 0.0)
 M_LENS = mat('V10I_projector_lens', (0.85, 0.88, 0.9), 0.2, 0.0, emit=(0.9, 0.93, 1.0), emit_k=0.6)
 
 # ───────────────────────────── 1. goals ─────────────────────────────
@@ -242,7 +262,7 @@ ring_pts = sorted({(round((W_ @ v.co).x, 3), round((W_ @ v.co).y, 3)) for v in r
 ring = [Vector((x, y, 0)) for x, y in ring_pts]; NR = len(ring)
 def ring_normal(i):                                                  # outward (away from the pitch) normal of the closed ring at vertex i
     t = ring[(i + 1) % NR] - ring[(i - 1) % NR]; return Vector((t.y, -t.x, 0)).normalized()
-WALL_TOP = PITCH_Z + 1.50; WOFF = 0.06; WT = 0.16                      # wall plane sits 6 cm in front of the rake edge, 16 cm thick
+WALL_TOP = PITCH_Z + 1.20; WOFF = 0.06; WT = 0.16            # R2: 1.2 m (was 1.5): OSS video 13 t007 the wall reaches the chest of the people near the goal; STI 1.0-1.3 m                      # wall plane sits 6 cm in front of the rake edge, 16 cm thick
 def in_gap(p):
     if p.y < 0 and abs(p.x) < 3.0: return True                       # player tunnel (DETAIL_player_tunnel)
     if p.y < 0 and 15.9 < abs(p.x) < 24.1 and abs(p.y) > 38: return True        # technical-area benches (PITCH_bench_*)
@@ -263,6 +283,17 @@ for src in (wcap,):
     base = len(wall.v); wall.v += src.v; wall.f += [tuple(i + base for i in f) for f in src.f]; wall.mi += src.mi; wall.uv += src.uv
 wall.build('V10I_front_wall', [M_WALL], 'pitch', 'ARCH_pitch_parapet', props={'evidence': 'OSS video 13 t007/t004: white-grey concrete wall; height 1.5 m STI (range 1.2-2.3)'})
 gap_strip.build('V10I_front_wall_shadow', [M_WALL_DARK], 'pitch', 'ARCH_pitch_parapet')
+# R2: glass balustrade on the wall (OSS photo 8 left, video 13 t022: clear glass panels with slim posts and a steel top rail above the low concrete wall)
+gl = M(); GH = 0.95
+for i in range(NR):
+    j = (i + 1) % NR; p0 = ring[i] - ring_normal(i) * WOFF; p1 = ring[j] - ring_normal(j) * WOFF
+    if in_gap((p0 + p1) / 2): continue
+    n0, n1 = ring_normal(i), ring_normal(j); nm = (n0 + n1).normalized(); q0 = p0 + n0 * 0.10; q1 = p1 + n1 * 0.10; z0 = WALL_TOP + 0.05
+    Zq = lambda p, z: Vector((p.x, p.y, z))
+    gl.quad_dir(Zq(q0, z0), Zq(q1, z0), Zq(q1, z0 + GH), Zq(q0, z0 + GH), -nm, 0)
+    gl.beam(Zq(q0, z0 + GH), Zq(q1, z0 + GH), 0.05, 0.05, 1)                                                   # top rail
+    gl.beam(Zq(q0, z0), Zq(q0, z0 + GH), 0.05, 0.05, 1)                                                        # post
+gl.build('V10I_glass_rail', [M_GLASS, M_RAIL], 'pitch', 'ARCH_pitch_parapet', props={'evidence': 'OSS photo 8 / video 13 t022: glass balustrade on the pitch-side wall; height 0.95 m STI'})
 archive('ARCH_pitch_parapet')
 # apron: ring between the pitch atlas edge (|x| 55, |y| 36.5) and the wall, a short bevel then flat
 apron = M(); AZ = 0.215                                                                       # FOUND_podium_slab top is 0.2
@@ -294,6 +325,40 @@ for k in range(len(angles)):
     apron.quad_dir((m0.x, m0.y, AZ), (m1.x, m1.y, AZ), (o1.x, o1.y, AZ), (o0.x, o0.y, AZ), Vector((0, 0, 1)), 0)
 apron.build('V10I_apron', [M_APRON], 'pitch', 'PITCH_base', props={'evidence': 'OSS video 13 t004/t007: blue synthetic apron; colour/state is a Lead decision (14 shows sand)'})
 
+
+# ───────────────────────────── 4b. technical areas (R2) ─────────────────────────────
+# OSS video 13 t022 / t004 / t019: long bench under a curved translucent hood with a red top beam, black bucket seats with red inner panel on a single pedestal, white concrete pad, blue synthetic strip in front.
+# Dimensions STI (seat pitch 0.66 m, 12 seats; hood height 2.3-2.6 m). The two benches keep the footprints of the old PITCH_bench_* (x = +-20, blender y < 0).
+archive('PITCH_bench_', prefix=True)
+def ring_y_at(x):                                                                       # blender y of the wall plane at x on the y < 0 side
+    best = None
+    for i in range(NR):
+        a, b = ring[i], ring[(i + 1) % NR]
+        if a.y < 0 and b.y < 0 and (a.x - x) * (b.x - x) <= 0 and abs(a.x - b.x) > 1e-6: return a.y + (b.y - a.y) * (x - a.x) / (b.x - a.x)
+    return -39.5
+bn = M(); NS = 12; SP = 0.66; LEN = NS * SP
+for cxb in (-20.0, 20.0):
+    yb = ring_y_at(cxb) + WOFF + 0.02; BZ = AZ                                         # d = 0 at the (cut) wall plane, towards the pitch = +y
+    P_ = lambda lx, d, z: Vector((cxb + lx, yb + d, z))
+    bn.box(P_(0, 1.55, BZ + 0.035), LEN + 1.6, 3.1, 0.07, 0, bottom=False)                                 # white concrete pad
+    prof = [(0.05, 0.30), (0.05, 1.25), (0.14, 1.95), (0.50, 2.38), (1.05, 2.56), (1.62, 2.50), (2.12, 2.28)]     # hood profile (d, z): curved back, shallow canopy
+    for k in range(len(prof) - 1):
+        (d0, z0), (d1, z1) = prof[k], prof[k + 1]
+        bn.quad_dir(P_(-LEN / 2 - 0.2, d0, BZ + z0), P_(LEN / 2 + 0.2, d0, BZ + z0), P_(LEN / 2 + 0.2, d1, BZ + z1), P_(-LEN / 2 - 0.2, d1, BZ + z1), Vector((0, 1, 0)), 1)
+    for rx in [-LEN / 2 - 0.2 + k * (LEN + 0.4) / 4 for k in range(5)]:                                    # hood ribs
+        for k in range(len(prof) - 1):
+            (d0, z0), (d1, z1) = prof[k], prof[k + 1]; bn.beam(P_(rx, d0, BZ + z0), P_(rx, d1, BZ + z1), 0.05, 0.05, 2)
+    bn.box(P_(0, 2.12, BZ + 2.18), LEN + 0.4, 0.12, 0.30, 3, bottom=False)                               # red front beam
+    for k in range(NS):                                                                                  # seats
+        lx = -LEN / 2 + SP * (k + 0.5)
+        bn.box(P_(lx, 0.54, BZ + 0.70), 0.50, 0.09, 0.62, 2)                                              # black backrest shell
+        bn.box(P_(lx, 0.585, BZ + 0.74), 0.38, 0.012, 0.44, 3, bottom=False)                              # red insert on the front face
+        bn.box(P_(lx, 0.80, BZ + 0.43), 0.50, 0.44, 0.07, 2)                                              # black seat shell
+        bn.box(P_(lx, 0.82, BZ + 0.472), 0.38, 0.32, 0.014, 3, bottom=False)                              # red cushion
+        bn.box(P_(lx, 0.72, BZ + 0.22), 0.09, 0.09, 0.38, 2)                                              # pedestal
+        bn.box(P_(lx, 0.72, BZ + 0.015), 0.34, 0.30, 0.03, 2)                                             # foot plate
+bn.build('V10I_bench', [M_PAD, M_GLASS, M_BLACK, M_BRED], 'pitch', 'PITCH_base', props={'evidence': 'OSS video 13 t022/t004/t019: technical-area bench (hood, red beam, black/red seats); sizes and seat count STI'})
+
 # ───────────────────────────── 5. aisle steps ─────────────────────────────
 TIERS = [dict(code='L', rows=17, length=119, width=81, rise=.39, startY=1.7, step=1.32), dict(code='U', rows=12, length=158, width=118, rise=.52, startY=11.8, step=1.30)]
 st = M(); AW = 1.22
@@ -322,10 +387,19 @@ N = 64; A_OUT, A_IN = 94.0, 75.7; PANELS = 10
 under = M(); LOOPN = 12
 levels = [95.0 - (95.0 - 75.5) * k / 8 for k in range(9)]
 rings_ = [loop(a, roof_bottom(a) - 0.045, LOOPN) for a in levels]
+def arcs(pts):
+    acc = [0.0]
+    for i in range(len(pts)): acc.append(acc[-1] + (pts[(i + 1) % len(pts)] - pts[i]).length)
+    return acc
+arc_ = [arcs(r_) for r_ in rings_]; rad_ = [0.0]
+for k in range(8): rad_.append(rad_[-1] + (rings_[k + 1][0] - rings_[k][0]).length)
+AO_IN = [0.55 + 0.45 * (k / 8) ** 0.8 for k in range(9)]                      # vertex AO (COLOR_0): darker at the root where the trusses crowd, lighter at the lip (STI)
 for k in range(8):
     for i in range(len(rings_[0])):
         j = (i + 1) % len(rings_[0])
-        under.quad_dir(rings_[k][i], rings_[k][j], rings_[k + 1][j], rings_[k + 1][i], Vector((0, 0, -1)), 0)
+        uvq = [(arc_[k][i] / 1.8, rad_[k] / 4.0), (arc_[k][i + 1] / 1.8, rad_[k] / 4.0), (arc_[k + 1][i + 1] / 1.8, rad_[k + 1] / 4.0), (arc_[k + 1][i] / 1.8, rad_[k + 1] / 4.0)]
+        cq = [(AO_IN[k],) * 3, (AO_IN[k],) * 3, (AO_IN[k + 1],) * 3, (AO_IN[k + 1],) * 3]
+        under.quad_dir(rings_[k][i], rings_[k][j], rings_[k + 1][j], rings_[k + 1][i], Vector((0, 0, -1)), 0, uvq, cq)
 under.build('V10I_roof_underside', [M_UNDER], 'roof', 'ROOF_V51_panels', props={'evidence': 'OSS video 13: intrados dark anthracite (sRGB 25-50); drone 14 ochre = grading'})
 
 scr = M(); a_s = 94.75; pts_ = loop(a_s, 0, LOOPN)

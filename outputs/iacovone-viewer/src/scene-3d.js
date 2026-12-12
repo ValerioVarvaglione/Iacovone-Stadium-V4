@@ -405,7 +405,7 @@ function go(next, opts = {}) {
   const flight = plan(fromKey, toKey, { sector: sectorFocus, seat: toKey === 'eye' ? previewSeat : (fromSeat ?? previewSeat) });
   const previous = step;
   step = next; seatsView = view; app.dataset.step = next;
-  seats.setSelectionVisible(toKey !== 'eye', toKey === 'eye' ? previewSeat?.id : null);                          // no beams, rings or markers inside the immersive seat view
+  seats.setSelectionVisible(toKey !== 'eye');                          // no beams, rings or markers inside the immersive seat view
   introSkip();
   travel = { from: fromKey, to: toKey }; glide = false; braking = null; flightEnd = flight.shot.position;
   controls.enabled = false; controls.autoRotate = false; autoRotateUntil = 0;
@@ -436,7 +436,7 @@ let glide = false;      // ?cam=fast: a short flight between two seats of the pr
 function switchPreviewSeat(seat) {
   if (CAM_FAST && !reduced && seat && seat !== previewSeat && camKey() === 'eye') { glideToSeat(seat); return; }
   if (!seat || seat === previewSeat || director.active) return;
-  previewSeat = seat; seats.setSelectionVisible(false, seat.id);
+  previewSeat = seat; seats.setSelectionVisible(false);
   if (reduced) { applyEye(); return; }
   fadeCut.classList.add('on');
   setTimeout(() => { applyEye(); fadeCut.classList.remove('on'); }, 190);
@@ -444,7 +444,7 @@ function switchPreviewSeat(seat) {
 /* ?cam=fast: neighbouring seats (≤ 45 m): ~300 ms glide that can be redirected or stopped; distant ones: a ~100 ms dip to black (no straight line through the stand). */
 function glideToSeat(seat) {
   const shot = eyeShot(seat), here = camera.position, far = here.distanceTo(shot.position) > 45;
-  previewSeat = seat; seats.setSelectionVisible(false, seat.id);
+  previewSeat = seat; seats.setSelectionVisible(false);
   if (far) {
     director.cancel(); glide = false; travel = null;
     fadeCut.style.transitionDuration = '90ms'; fadeCut.classList.add('on');
@@ -642,7 +642,7 @@ function renderFrame(now) {
 }
 function adaptResolution() {
   if (!governor) return;
-  const change = governor.evaluate({ now: performance.now(), busy: director.active || document.hidden });
+  const change = governor.evaluate({ now: performance.now(), busy: director.active || document.hidden || Math.abs(tod - todTarget) > 0.002 });
   if (!change) return;
   if (change.profile !== profile) applyProfile();                          // shadows, seat detail, DPR ceiling follow the new profile
   dpr = change.dpr; renderer.setPixelRatio(dpr);
@@ -781,6 +781,7 @@ function onModel(gltf) {
   mountSigns(replacedSigns);
   addStadiumDetails();
   INT_V10?.tuneModel(stadium);
+  SB_V10?.createScoreboard({ stadium, getTod: () => tod, requestRender });      // R2: scoreboard CanvasTexture (?sb=v10), see scoreboard-v10.js
   seats = createSeatRenderer(scene);
   INT_V10?.widenSeats(seats);
   terraces = createTerraces(scene);
@@ -859,6 +860,10 @@ function prewarmInteriors() {
   fading.forEach(material => { material.transparent = true; material.opacity = 0.5; material.depthWrite = false; });
   try { renderer.compile(scene, camera); } catch (error) { console.warn('fade prewarm skipped', error); }
   fading.forEach((material, i) => { [material.transparent, material.opacity, material.depthWrite] = saved[i]; });
+  // R2 (PERF_R2 B/C): draw the night and an intermediate state once, and compile the no-sun-shadow variant, so neither the first day→night switch
+  // nor the governor's step down to LOW stalls (measured: ~110 ms first switch, 0.4–9 s when LOW recompiled ~27 programs).
+  const savedTod = tod; for (const t of [1, 0.3]) { tod = t; applyTod(); try { renderer.render(scene, camera); } catch (error) { console.warn('night warm-up skipped', error); } } tod = savedTod; applyTod();
+  if (sun.castShadow) { sun.castShadow = false; try { renderer.compile(scene, camera); } catch (error) { console.warn('no-shadow prewarm skipped', error); } sun.castShadow = true; }
   setSeatLOD('OVERVIEW', profile);
 }
 /* V7 pitch: the Blender atlas carries everything the eye reads from afar. Close up, a tiled blade-detail layer (ambientCG Grass005, CC0) modulates the
@@ -979,7 +984,7 @@ const api = {
   switchPreviewSeat,
   updateViewOffset,
   /* the UI owns the commercial selection; this only mirrors it in the model (beams, rings and markers stay off inside the seat view) */
-  setSelection(list) { if (!seats) return; seats.setSelection(list); seats.setSelectionVisible(camKey() !== 'eye', camKey() === 'eye' ? previewSeat?.id : null); requestRender(); },
+  setSelection(list) { if (!seats) return; seats.setSelection(list); seats.setSelectionVisible(camKey() !== 'eye'); requestRender(); },
   camKey: () => camKey(),
   seek(next, opts = {}) { go(next, { ...opts, instant: true }); renderFrame(performance.now()); },
   bench({ k = 10, dprs = [1, 1.5, 2], steps = ['explore', 'sector', 'seat'], shadowEveryFrame = false } = {}) {
@@ -1029,9 +1034,13 @@ applyProfile(); applyTod();
 await MeshoptDecoder.ready;
 // V10: pilot models live in public/v10/ and are selectable with ?glb=<name> in the Vite dev server and in the LAN preview build (VITE_PILOT_PREVIEW=1) ONLY; stripped from the public build (one GLB ships).
 const PILOT_GLB = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') ? new URLSearchParams(location.search).get('glb') : null;
-const ENV_V10_MODULE = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('env') === 'v10' ? await import('./environment-v10.js') : null;
+/* a broken experimental module must never take the viewer down to 2D (R2 UX finding): optional modules load inside a try/catch */
+const optionalModule = async load => { try { return await load(); } catch (error) { console.warn('optional V10 module skipped', error); return null; } };
+const ENV_V10_MODULE = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('env') === 'v10' ? await optionalModule(() => import('./environment-v10.js')) : null;
 // V10 interior experiment: ?int=v10 (dev / LAN preview only), see interior-v10.js
-const INT_V10 = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('int') === 'v10' ? await import('./interior-v10.js') : null;
+const INT_V10 = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('int') === 'v10' ? await optionalModule(() => import('./interior-v10.js')) : null;
+// V10 R2 scoreboard (?sb=v10, dev / LAN preview only): CanvasTexture on the V10SB_display mesh, content in scoreboard-v10.js
+const SB_V10 = (import.meta.env.DEV || import.meta.env.VITE_PILOT_PREVIEW === '1') && new URLSearchParams(location.search).get('sb') === 'v10' ? await optionalModule(() => import('./scoreboard-v10.js')) : null;
 const MODEL_URL = PILOT_GLB && /^[\w-]+$/.test(PILOT_GLB) ? `${BASE}v10/${PILOT_GLB}-web.glb` : `${BASE}iacovone-v4-professional-web.glb`;
 new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(MODEL_URL, onModel,
   event => { if (event.total) host.onProgress(event.loaded / event.total * 0.9); },

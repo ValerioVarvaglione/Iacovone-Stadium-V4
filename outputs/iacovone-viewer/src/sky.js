@@ -10,14 +10,14 @@ const vertex = /* glsl */`
     vec4 p = modelViewMatrix * vec4(position, 1.0);
     gl_Position = projectionMatrix * p;
   }`;
-const fragment = /* glsl */`
+/* the V9 dome colour as a function, shared with lighting-v10.js (R2): one dome shader for the whole cycle there (the V10 sky crossfades into this one with a weight: no material swap, no pop at tod ~ 0.49) */
+export const SKY_V9_CHUNK = /* glsl */`
   uniform vec3 uTop; uniform vec3 uHorizon; uniform vec3 uGround;
   uniform vec3 uGlow; uniform vec3 uGlowDir; uniform float uGlowPower; uniform float uGlowAmount;
   uniform vec3 uTint; uniform vec3 uTintDir; uniform float uTintAmount;
   uniform vec3 uHaze; uniform sampler2D uDay; uniform float uTex; uniform float uT; uniform float uSkyGain;
-  varying vec3 vDir;
   vec2 eqUv(vec3 d){ return vec2(atan(d.z, d.x) * 0.15915494 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.31830989 + 0.5); }
-  void main(){
+  vec3 v9Sky(vec3 vDir){
     float h = vDir.y;
     vec3 col = mix(uHorizon, uTop, pow(smoothstep(-0.02, 0.75, h), 0.62));
     col = mix(col, uGround, smoothstep(0.0, -0.35, h));
@@ -32,7 +32,13 @@ const fragment = /* glsl */`
       col = mix(col, uGround, smoothstep(0.0, -0.35, h) * smoothstep(0.0, 1.0, uT));
       col = mix(col, uHaze, smoothstep(0.12, -0.03, h) * (1.0 - smoothstep(0.0, 1.0, uT)));   // by day the dome at/below the horizon is the fog colour (fogged ground and dome go through the same tone mapping): the far end of the ground melts into the sky
     }
-    gl_FragColor = vec4(col, 1.0);
+    return col;
+  }`;
+const fragment = /* glsl */`
+  varying vec3 vDir;
+  ${SKY_V9_CHUNK}
+  void main(){
+    gl_FragColor = vec4(v9Sky(vDir), 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;

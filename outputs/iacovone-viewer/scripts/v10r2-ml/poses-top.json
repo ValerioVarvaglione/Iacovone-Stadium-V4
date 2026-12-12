@@ -1,0 +1,2 @@
+[{"name":"top","free":true,"position":[0,760,0.5],"target":[0,0,0],"fov":42},
+ {"name":"top-near","free":true,"position":[0,330,0.5],"target":[0,0,0],"fov":42}]

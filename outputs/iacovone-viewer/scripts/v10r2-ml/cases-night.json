@@ -1,0 +1,11 @@
+[
+ {"name":"n00-baseline"},
+ {"name":"n01-fog-tonemapped","apply":"(()=>{const a=__iacovone,T=a.THREE,f=a.scene.fog,e=a.renderer.toneMappingExposure,c=f.color.clone().multiplyScalar(e); const x=Math.min(c.r,c.g,c.b), off=x<0.08?x-6.25*x*x:0.04; c.r-=off;c.g-=off;c.b-=off; const pk=Math.max(c.r,c.g,c.b); if(pk>=0.76){const d=0.24,np=1-d*d/(pk+d-0.76); c.multiplyScalar(np/pk)} f.color.copy(c); return [f.color.getHexString(), e]})()"},
+ {"name":"n02-fog-off","apply":"(()=>{__iacovone.scene.fog.density=0})()"},
+ {"name":"n03-fieldlights-off","apply":"(()=>{window.__pl=[];__iacovone.scene.traverse(o=>{if(o.isPointLight&&o.intensity>0){__pl.push([o,o.intensity]);o.intensity=0}}); return __pl.length})()","undo":"(()=>{__pl.forEach(([o,i])=>o.intensity=i)})()"},
+ {"name":"n04-moon-off","apply":"(()=>{window.__dl=[];__iacovone.scene.traverse(o=>{if(o.isDirectionalLight&&o.intensity>0){__dl.push([o,o.intensity]);o.intensity=0}})})()","undo":"(()=>{__dl.forEach(([o,i])=>o.intensity=i)})()"},
+ {"name":"n05-env-off","apply":"(()=>{__iacovone.scene.environment=null})()"},
+ {"name":"n06-dome-only","apply":"(()=>{const s=__iacovone.scene; window.__vis=[]; s.traverse(o=>{if(o.isMesh&&o.name!=='SKY_dome'&&o.visible){__vis.push(o);o.visible=false}})})()","undo":"(()=>{__vis.forEach(o=>o.visible=true)})()"},
+ {"name":"n07-hemi-off","apply":"(()=>{window.__hl=[];__iacovone.scene.traverse(o=>{if(o.isHemisphereLight&&o.intensity>0){__hl.push([o,o.intensity]);o.intensity=0}})})()","undo":"(()=>{__hl.forEach(([o,i])=>o.intensity=i)})()"},
+ {"name":"n08-no-terrain","apply":"(()=>{const s=__iacovone.scene; window.__vis=[]; s.traverse(o=>{if(o.isMesh&&/URB_terrain/i.test(o.name)&&o.visible){__vis.push(o);o.visible=false}})})()","undo":"(()=>{__vis.forEach(o=>o.visible=true)})()"}
+]

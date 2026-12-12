@@ -1,0 +1,44 @@
+// R2 UX: verifies in the real browser that the seat preview ("Visuale") shows no marker above the seats, that switching seat keeps that, and that leaving restores the indicators and the selection.
+// Usage: node --experimental-websocket scripts/v10/ux-r2-preview.mjs <outdir> [--mobile] [--quality LOW|MEDIUM]
+import { writeFile, mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { launch, waitLoaded, sleep } from '../v9/cdp.mjs';
+const args = process.argv.slice(2), out = resolve(args[0]), mobile = args.includes('--mobile');
+const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
+const quality = opt('--quality', 'MEDIUM'), base = opt('--url', 'http://127.0.0.1:5199/');
+const url = `${base}?glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast&intro=0&quality=${quality}`;
+await mkdir(out, { recursive: true });
+const tag = `${mobile ? 'mobile' : 'desktop'}-${quality.toLowerCase()}`;
+const page = await launch({ width: mobile ? 390 : 1440, height: mobile ? 844 : 900, dpr: mobile ? 2 : 1, mobile });
+await page.send('Page.navigate', { url }); await waitLoaded(page); await sleep(2500);
+await page.evaluate('window.__iacovone.skipIntro?.(); 0');
+const SNAP = `(() => { const a = window.__iacovone, vis = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const suspicious = [], named = [];
+  a.scene.traverse(o => { if (!vis(o)) return;
+    const m = o.material, mats = Array.isArray(m) ? m : m ? [m] : [];
+    const noDepth = mats.some(x => x.depthTest === false);
+    const marker = /^(SEAT_selection|SEAT_marker|SEL_|SEAT_beam|SEAT_ring)/i.test(o.name || '');
+    const countZero = o.isInstancedMesh && o.count === 0;
+    if ((noDepth || marker || o.isSprite) && !countZero) suspicious.push({ name: o.name || o.type, type: o.type, noDepth, count: o.count ?? null });
+  });
+  const polys = [...document.querySelectorAll('#sector-overlay polygon')].filter(p => p.getAttribute('points')).map(p => p.getAttribute('class') || p.dataset.sector);
+  const s = a.seats(); const sel = a.scene.getObjectByName('SEAT_selection');
+  return { view: a.state().view, seat: a.state().seat, selected: window.__booking.selection.ids(), suspicious, overlayPolys: polys, selMeshVisible: sel ? vis(sel) : null, selMeshCount: sel?.count ?? null, markerShown: s.markerShown ?? null, selectionShown: s.selectionShown ?? null, previewBarVisible: !document.querySelector('#preview-bar').hidden }; })()`;
+const res = {};
+await page.evaluate(`(() => { const a = window.__iacovone; a.go('seats', { sector: 'north', bookingView: 'map' }); return 0; })()`); await sleep(2500);
+const picked = await page.evaluate(`(() => { const sel = window.__booking.selection, P = window.__booking.provider, all = window.__iacovone.seats().seats.filter(x => x.sector === 'north' && x.tier === 'L' && x.row === 6 && P.statusOf(x.id) === 'AVAILABLE'); const ids = [0, 3, 7, 11, 16].map(i => all[Math.floor(all.length * 0.2) + i].id); ids.forEach(id => sel.toggle(id)); return sel.ids(); })()`); await sleep(1500);
+console.log('selected', picked.join(' '));
+res.before = await page.evaluate(SNAP); await page.shot(`${out}/threejs__preview-${tag}__a-map-5-posti.jpg`);
+await page.evaluate(`(() => { const a = window.__iacovone, id = window.__booking.selection.ids()[2]; a.go('seats', { sector: 'north', view: 'preview', seat: a.seats().byId.get(id) }); return 0; })()`); await sleep(3500);
+res.preview1 = await page.evaluate(SNAP); await page.shot(`${out}/threejs__preview-${tag}__b-anteprima-1.jpg`);
+await page.evaluate(`document.querySelectorAll('#preview-chips [data-preview-seat]')[3].click(); 0`); await sleep(1800);
+res.preview2 = await page.evaluate(SNAP); await page.shot(`${out}/threejs__preview-${tag}__c-anteprima-cambio-posto.jpg`);
+await page.evaluate(`document.querySelectorAll('#preview-chips [data-preview-seat]')[0].click(); 0`); await sleep(1800);
+res.preview3 = await page.evaluate(SNAP);
+await page.evaluate(`document.querySelector('#preview-back').click(); 0`); await sleep(3000);
+res.after = await page.evaluate(SNAP); await page.shot(`${out}/threejs__preview-${tag}__d-uscita.jpg`);
+res.ok = { noSuspiciousInPreview: [res.preview1, res.preview2, res.preview3].every(r => r.suspicious.length === 0 && !r.selMeshVisible && r.overlayPolys.length === 0),
+  selectionKept: [res.preview1, res.preview2, res.preview3, res.after].every(r => JSON.stringify(r.selected) === JSON.stringify(res.before.selected)), indicatorsBack: res.after.selMeshVisible === true && res.after.selMeshCount === res.before.selected.length };
+console.log(tag, JSON.stringify(res.ok), 'before.suspicious=', JSON.stringify(res.before.suspicious), 'preview.suspicious=', JSON.stringify(res.preview1.suspicious), 'after=', res.after.selMeshVisible, res.after.selMeshCount, res.after.view);
+await writeFile(`${out}/preview-markers-${tag}.json`, JSON.stringify(res, null, 1));
+await page.close();

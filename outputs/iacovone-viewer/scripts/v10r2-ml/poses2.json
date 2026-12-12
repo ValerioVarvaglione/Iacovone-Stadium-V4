@@ -1,0 +1,151 @@
+[
+ {
+  "name": "hero",
+  "hero": true
+ },
+ {
+  "name": "orbit-low-sw",
+  "position": [
+   -325,
+   119,
+   -243
+  ],
+  "target": [
+   0,
+   10,
+   0
+  ],
+  "fov": 36
+ },
+ {
+  "name": "orbit-low-ne",
+  "position": [
+   325,
+   119,
+   243
+  ],
+  "target": [
+   0,
+   10,
+   0
+  ],
+  "fov": 36
+ },
+ {
+  "name": "orbit-low-nw",
+  "position": [
+   243,
+   119,
+   -325
+  ],
+  "target": [
+   0,
+   10,
+   0
+  ],
+  "fov": 36
+ },
+ {
+  "name": "orbit-high",
+  "position": [
+   -61,
+   395,
+   -263
+  ],
+  "target": [
+   0,
+   10,
+   0
+  ],
+  "fov": 36
+ },
+ {
+  "name": "orbit-close",
+  "position": [
+   -191,
+   63,
+   -56
+  ],
+  "target": [
+   -60,
+   15,
+   -40
+  ],
+  "fov": 36
+ },
+ {
+  "name": "free-low-horizon-sun",
+  "free": true,
+  "position": [
+   -250,
+   4,
+   -150
+  ],
+  "target": [
+   -900,
+   30,
+   -600
+  ],
+  "fov": 50
+ },
+ {
+  "name": "free-low-horizon-away",
+  "free": true,
+  "position": [
+   250,
+   4,
+   150
+  ],
+  "target": [
+   900,
+   20,
+   600
+  ],
+  "fov": 50
+ },
+ {
+  "name": "free-low-stadium",
+  "free": true,
+  "position": [
+   -330,
+   5,
+   -250
+  ],
+  "target": [
+   0,
+   18,
+   0
+  ],
+  "fov": 40
+ },
+ {
+  "name": "free-high-horizon",
+  "free": true,
+  "position": [
+   -60,
+   120,
+   -60
+  ],
+  "target": [
+   700,
+   50,
+   500
+  ],
+  "fov": 55
+ },
+ {
+  "name": "facade-close",
+  "free": true,
+  "position": [
+   -125,
+   16,
+   -120
+  ],
+  "target": [
+   -86,
+   18,
+   -60
+  ],
+  "fov": 40
+ }
+]

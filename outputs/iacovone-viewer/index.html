@@ -68,7 +68,8 @@
         <nav class="stepper" aria-label="Percorso">
           <button type="button" data-step-btn="explore" aria-current="step"><b>1</b><span>Esplora lo stadio</span></button>
           <button type="button" data-step-btn="sector"><b>2</b><span>Scegli il settore</span></button>
-          <button type="button" data-step-btn="seats"><b>3</b><span>Scegli i posti</span></button>
+          <button type="button" data-step-btn="area"><b>3</b><span>Scegli l’area</span></button>
+          <button type="button" data-step-btn="seats"><b>4</b><span>Scegli i posti</span></button>
         </nav>
         <div class="appbar-actions">
           <button type="button" id="tod" class="icon-btn" aria-label="Passa alla vista notturna" aria-pressed="false">
@@ -191,6 +192,7 @@
 
       <!-- Optional immersive seat preview: no beams, rings or markers; the commercial selection is untouched -->
       <section class="preview-bar" id="preview-bar" aria-label="Anteprima della visuale" hidden>
+        <p class="eyebrow" id="preview-eyebrow">Passo 4 di 4 · Anteprima</p>
         <div class="preview-line"><p class="preview-id"><strong id="preview-id">—</strong><span id="preview-meta"></span></p></div>
         <div class="chips" id="preview-chips" aria-label="Cambia posto"></div>
         <p class="fine">Visuale rappresentativa dal modello 3D, non una ripresa esatta del posto.</p>

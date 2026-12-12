@@ -9,6 +9,7 @@ import { createSelection } from './selection.js';
 import { createBookingUI } from './booking-ui.js';
 import { createSheet } from './ui/sheet.js';
 import { createSectorPlan } from './ui/sector-plan.js';
+import { stepNumber as stepNumberOf, stepperState } from './ui/steps.js';
 import { sectorFootprints } from './sector-geometry.js';
 import { areaFootprint } from './areas.js';
 
@@ -67,6 +68,17 @@ const els = {
 const ARROW = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>';
 const PANE_OF = { explore: 'explore', sector: 'sector', focus: 'focus' };
 
+/* The four steps are the same in the header stepper and in the panel ("Passo n di 4" + progress bar): see ui/steps.js. */
+const stepNumber = (key = viewKey()) => stepNumberOf({ step: state.step, bookingView: booking.view, key });
+function syncStepper(current) {
+  const states = stepperState(current);
+  $$('[data-step-btn]').forEach(button => {
+    const st = states.find(s => s.key === button.dataset.stepBtn); if (!st) return;
+    if (st.status === 'current') button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
+    if (st.status === 'done') button.dataset.done = 'true'; else button.removeAttribute('data-done');
+    button.setAttribute('aria-label', st.aria);
+  });
+}
 function headerFor(key) {
   if (key === 'explore') return { eyebrow: 'Passo 1 di 4', title: theme.stadium.name, back: false, demo: false };
   if (key === 'sector') return { eyebrow: 'Passo 2 di 4', title: 'Dove vuoi sederti?', back: !flat, demo: true };
@@ -116,10 +128,11 @@ function render() {
   sheetEl.dataset.fit = key === 'seats' && booking.view === 'area' ? 'content' : '';
   const h = headerFor(key);
   els.eyebrow.textContent = h.eyebrow; els.title.textContent = h.title; els.back.hidden = !h.back; els.demo.hidden = !h.demo;
-  els.progress.dataset.step = state.step === 'explore' ? '1' : state.step === 'sector' ? '2' : booking.view === 'area' && key !== 'preview' ? '3' : '4';
+  const stepNo = stepNumber(key);
+  els.progress.dataset.step = String(stepNo);
   const paneName = key === 'seats' ? booking.view : PANE_OF[key];
   $$('#sheet [data-pane]').forEach(pane => { pane.hidden = pane.dataset.pane !== paneName; });
-  $$('[data-step-btn]').forEach(button => { if (button.dataset.stepBtn === state.step) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current'); });
+  syncStepper(stepNo);
   $$('.sector-card').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.sector === state.sector)));
   $$('.marker').forEach(marker => marker.setAttribute('aria-pressed', String(marker.dataset.sector === state.sector)));
   plan?.select(state.sector);
@@ -178,9 +191,9 @@ for (const sector of Object.keys(ANCHORS)) { const p = document.createElementNS(
 ringPoly = document.createElementNS(NS, 'polygon'); ringPoly.setAttribute('class', 'ring'); els.overlay.append(ringPoly);
 const areaPoly = document.createElementNS(NS, 'polygon'); areaPoly.setAttribute('class', 'area'); els.overlay.append(areaPoly);
 function hideOverlay() { for (const p of Object.values(polys)) p.removeAttribute('points'); ringPoly.removeAttribute('points'); areaPoly.removeAttribute('points'); }
-function projectPoints(points, y, camera, w, h) {
+function projectPoints(points, y, camera, w, h, heights = null) {            // heights: y of every vertex (the rows rise with the rake: a flat plane floats off them)
   const out = [];
-  for (const [x, z] of points) { tmp.set(x, y, z).project(camera); out.push(`${((tmp.x + 1) / 2 * w).toFixed(1)},${((1 - tmp.y) / 2 * h).toFixed(1)}`); }
+  points.forEach(([x, z], i) => { tmp.set(x, heights?.[i] ?? y, z).project(camera); out.push(`${((tmp.x + 1) / 2 * w).toFixed(1)},${((1 - tmp.y) / 2 * h).toFixed(1)}`); });
   return out.join(' ');
 }
 const needle = $('#compass-needle');
@@ -202,13 +215,13 @@ function onFrame({ camera, width, height }) {
     els.overlay.setAttribute('viewBox', `0 0 ${width} ${height}`);
     for (const [sector, p] of Object.entries(polys)) {
       const show = key === 'sector';
-      if (show) { p.setAttribute('points', projectPoints(footprints[sector].all.points, footprints[sector].all.y, camera, width, height)); p.classList.toggle('on', sector === state.sector); }
+      if (show) { p.setAttribute('points', projectPoints(footprints[sector].all.points, footprints[sector].all.y, camera, width, height, footprints[sector].all.heights)); p.classList.toggle('on', sector === state.sector); }
       else p.removeAttribute('points');
     }
-    if (key === 'focus' || key === 'seats') { const fp = footprints[state.sector][state.ring]; ringPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height)); ringPoly.classList.toggle('dim', key === 'seats'); }
+    if (key === 'focus' || key === 'seats') { const fp = footprints[state.sector][state.ring]; ringPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height, fp.heights)); ringPoly.classList.toggle('dim', key === 'seats'); }
     else ringPoly.removeAttribute('points');
     const area = key === 'seats' && booking.view === 'area' ? booking.area : null;
-    if (area) { const fp = areaFootprint(area, seatIndex); areaPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height)); }
+    if (area) { const fp = areaFootprint(area, seatIndex); areaPoly.setAttribute('points', projectPoints(fp.points, fp.y, camera, width, height, fp.heights)); }
     else areaPoly.removeAttribute('points');
   }
   if (!els.tools.hidden) {                       // north = +x: the needle follows the live camera (screen angle of the +x axis)
@@ -258,7 +271,13 @@ function enterFlat(message) {
 /* ───────────────────────── interaction ───────────────────────── */
 $$('[data-step-btn]').forEach(button => button.addEventListener('click', () => {
   const target = button.dataset.stepBtn;
-  if (target === 'seats') { if (state.sector) go('seats', { sector: state.sector }); else { go('sector'); booking.say('Scegli prima un settore.'); } }
+  if (target === 'area' || target === 'seats') {
+    if (!state.sector) { go('sector'); booking.say('Scegli prima un settore.'); return; }
+    // 3 = area choice; 4 = the seat map of the area already chosen (without one, the area choice comes first)
+    const needArea = target === 'seats' && !(booking.sector === state.sector && booking.area);
+    go('seats', { sector: state.sector, bookingView: target === 'area' || needArea ? 'area' : 'map' });
+    if (needArea) booking.say('Scegli prima un’area.');
+  }
   else if (target === 'sector') go('sector'); else go('explore');
 }));
 els.cta1.addEventListener('click', () => {
@@ -279,7 +298,9 @@ $('#reset-view').addEventListener('click', () => {
   const key = viewKey();
   if (key === 'explore') go('explore', { force: true }); else go('sector', { sector: state.sector, force: true });
 });
-$('#preview-back').addEventListener('click', () => go('seats', { sector: state.sector, view: 'map' }));
+/* leaving the seat preview returns to where it was opened from (the seat map, or the summary); never to the area choice */
+const leavePreview = () => go('seats', { sector: state.sector, view: 'map', bookingView: booking.view === 'summary' ? 'summary' : 'map' });
+$('#preview-back').addEventListener('click', leavePreview);
 els.previewBar.addEventListener('click', event => { const chip = event.target.closest('[data-preview-seat]'); if (chip && scene) { const seat = seatIndex.byId.get(chip.dataset.previewSeat); state.seat = seat; scene.switchPreviewSeat(seat); renderPreviewBar(); } });
 els.chips.addEventListener('click', event => { const chip = event.target.closest('[data-remove]'); if (chip) selection.toggle(chip.dataset.remove); });
 sheetEl.addEventListener('click', event => { const remove = event.target.closest('#summary-list [data-remove]'); if (remove) selection.toggle(remove.dataset.remove); });
@@ -299,7 +320,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (!els.info.hidden) { toggleInfo(false); return; }
     const key = viewKey();
-    if (key === 'preview') go('seats', { sector: state.sector, view: 'map' });
+    if (key === 'preview') leavePreview();
     else if (key === 'seats') { if (!booking.back()) go('sector', { sector: state.sector }); }
     else if (key === 'focus') go('sector'); else if (key === 'sector' && !flat) go('explore');
   } else if (event.key.toLowerCase() === 'd' && !event.metaKey && !event.ctrlKey && !/input|textarea/i.test(event.target.tagName) && !event.target.closest?.('#sheet')) {

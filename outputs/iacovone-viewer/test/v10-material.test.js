@@ -23,7 +23,7 @@ test('V10: nessuna linea di cucitura è cotta in una mappa di colore; A, P e Q n
 });
 test('V10: l\'ambiente ?env=v10 è spento di default e limitato a dev server / build LAN', async () => {
   const scene = await read('scene-3d.js');
-  assert.match(scene, /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_PILOT_PREVIEW === '1'\) && new URLSearchParams\(location\.search\)\.get\('env'\) === 'v10' \? await import\('\.\/environment-v10\.js'\) : null/);
+  assert.match(scene, /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_PILOT_PREVIEW === '1'\) && new URLSearchParams\(location\.search\)\.get\('env'\) === 'v10' \? await optionalModule\(\(\) => import\('\.\/environment-v10\.js'\)\) : null/);
   assert.doesNotMatch(scene, /^import .*environment-v10/m, 'nessun import statico: il codice non entra nel bundle pubblico');
 });
 test('V10 ciclo 3: P/Q sono analitiche (niente UV/tangenti/texture), metalness 1 e i dettagli sub-pixel diventano roughness; il codice di luce è solo dinamico', async () => {

@@ -1,0 +1,125 @@
+{
+ "schema": "iacovone-recordings/1",
+ "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=MEDIUM",
+ "quality": "MEDIUM",
+ "screencast": "jpeg q70, 1024x640, every 2nd compositor frame, encoded to 30 fps constant",
+ "date": "2026-12-12T00:20:29.190Z",
+ "machine": "Apple M1 8 GB, Chrome headless new, desktop 1280x800 DPR1 (NOT a phone)",
+ "clips": [
+  {
+   "name": "day-night",
+   "file": "day-night-published.mp4",
+   "sizeKB": 260,
+   "screencastFrames": 89,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 50,
+   "durationSec": 3.87,
+   "appFrameStats": {
+    "renders": 76,
+    "restingGapsOver250ms": 0,
+    "dtP50": 16.7,
+    "dtP95": 23.3,
+    "dtP99": 27.1,
+    "dtMax": 27.1,
+    "hitchOver25": 3,
+    "hitchOver33": 0,
+    "hitchOver50": 0,
+    "droppedFramesEstimate": 3,
+    "cpuRenderP50": 1.2,
+    "cpuRenderMax": 2.4,
+    "programsBefore": 45,
+    "programsDuring": [
+     45,
+     45
+    ]
+   }
+  },
+  {
+   "name": "night-day",
+   "file": "night-day-published.mp4",
+   "sizeKB": 295,
+   "screencastFrames": 91,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 33.33,
+   "durationSec": 3.85,
+   "appFrameStats": {
+    "renders": 80,
+    "restingGapsOver250ms": 0,
+    "dtP50": 16.7,
+    "dtP95": 17.5,
+    "dtP99": 17.7,
+    "dtMax": 17.7,
+    "hitchOver25": 0,
+    "hitchOver33": 0,
+    "hitchOver50": 0,
+    "droppedFramesEstimate": 0,
+    "cpuRenderP50": 1.1,
+    "cpuRenderMax": 2.1,
+    "programsBefore": 45,
+    "programsDuring": [
+     45,
+     45
+    ]
+   }
+  },
+  {
+   "name": "path-day",
+   "file": "path-day-published.mp4",
+   "sizeKB": 1084,
+   "screencastFrames": 147,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 66.66,
+   "durationSec": 6.95,
+   "appFrameStats": {
+    "renders": 173,
+    "restingGapsOver250ms": 4,
+    "dtP50": 16.8,
+    "dtP95": 29.3,
+    "dtP99": 173.3,
+    "dtMax": 205.7,
+    "hitchOver25": 19,
+    "hitchOver33": 7,
+    "hitchOver50": 4,
+    "droppedFramesEstimate": 50,
+    "cpuRenderP50": 1.1,
+    "cpuRenderMax": 121.4,
+    "programsBefore": 45,
+    "programsDuring": [
+     45,
+     47
+    ]
+   }
+  },
+  {
+   "name": "path-night",
+   "file": "path-night-published.mp4",
+   "sizeKB": 1102,
+   "screencastFrames": 140,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 166.66,
+   "durationSec": 9.32,
+   "appFrameStats": {
+    "renders": 201,
+    "restingGapsOver250ms": 4,
+    "dtP50": 16.7,
+    "dtP95": 26.1,
+    "dtP99": 77.1,
+    "dtMax": 105,
+    "hitchOver25": 10,
+    "hitchOver33": 4,
+    "hitchOver50": 3,
+    "droppedFramesEstimate": 20,
+    "cpuRenderP50": 1.9,
+    "cpuRenderMax": 24.7,
+    "programsBefore": 47,
+    "programsDuring": [
+     47,
+     47
+    ]
+   }
+  }
+ ],
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+ "href": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=MEDIUM&glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast",
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+}

@@ -115,25 +115,17 @@ export function createSeatRenderer(scene) {
     new THREE.CylinderGeometry(0.04, 0.04, 6, 8, 1, true).translate(0, 3.1, 0)]);
   const selMesh = new THREE.InstancedMesh(selGeometry, new THREE.MeshBasicMaterial({ color: 0xff3b52, toneMapped: false, transparent: true, opacity: 0.9, depthWrite: false }), selMax);
   selMesh.name = 'SEAT_selection'; selMesh.count = 0; selMesh.frustumCulled = false; selMesh.visible = false; scene.add(selMesh);
-  // Inside the immersive seat view the tall beam is an obstruction, so the chosen seats around the viewer get only a low ring (never the eye seat itself).
-  const ringMesh = new THREE.InstancedMesh(new THREE.TorusGeometry(0.42, 0.04, 8, 24).rotateX(Math.PI / 2).translate(0, 0.62, 0),
-    new THREE.MeshBasicMaterial({ color: 0xff3b52, toneMapped: false, transparent: true, opacity: 0.95, depthWrite: false, depthTest: false }), selMax);
-  ringMesh.name = 'SEAT_selection_eye'; ringMesh.count = 0; ringMesh.frustumCulled = false; ringMesh.visible = false; ringMesh.renderOrder = 5; scene.add(ringMesh);
-  let selList = [], eyeId = null;
-  function refreshEyeRings() {
-    const list = eyeId ? selList.filter(seat => seat.id !== eyeId) : [];
-    list.forEach((seat, i) => { dummy.position.set(seat.x, seat.floorY ?? seat.y - 0.12, seat.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); ringMesh.setMatrixAt(i, dummy.matrix); });
-    ringMesh.count = list.length; ringMesh.instanceMatrix.needsUpdate = true; ringMesh.visible = list.length > 0;
-  }
+  /* V10: the immersive seat view shows NO marker of any kind (the V10 'low ring' for other chosen seats was drawn without depth test and read as huge red rings over the seats: removed). The chosen seats stay in `selList`; selMesh comes back on leaving the seat view. */
+  let selList = [];
   function setSelection(list) {
-    selList = list; refreshEyeRings();
+    selList = list.slice();
     list = list.slice(0, selMax);
     list.forEach((seat, i) => { dummy.position.set(seat.x, seat.floorY ?? seat.y - 0.12, seat.z); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); selMesh.setMatrixAt(i, dummy.matrix); });
     selMesh.count = list.length; selMesh.instanceMatrix.needsUpdate = true; selShown = list.length > 0; selMesh.visible = selShown && selAllowed;
   }
   /* The red beam/ring is a map-level aid (sector views, flights). Inside the immersive seat view it is an obstruction: the caller switches it off. */
   let selShown = false, selAllowed = true;
-  function setSelectionVisible(allowed, eyeSeatId = null) { selAllowed = !!allowed; selMesh.visible = selShown && selAllowed; marker.visible = marker.visible && selAllowed; eyeId = allowed ? null : eyeSeatId; refreshEyeRings(); }
+  function setSelectionVisible(allowed) { selAllowed = !!allowed; selMesh.visible = selShown && selAllowed; marker.visible = marker.visible && selAllowed; }
   function setLOD(lod, profile, focus = null) {
     const visible = lod !== 'OVERVIEW' || profile !== 'LOW';
     if (visible) populate(lod, profile, focus);
@@ -158,6 +150,8 @@ export function createSeatRenderer(scene) {
     return lane[(at + delta + lane.length) % lane.length];
   }
   return { seats, bodies, byId, marker, setLOD, setSelected, setSelection, setSelectionVisible, seatFromHit, neighbour,
+    selectedSeats: () => selList.slice(),
+    get selectionShown() { return selMesh.visible; }, get markerShown() { return marker.visible; },
     get detail() { return detail; },
     get levelCounts() { return [...levelCounts]; },
     representative: sector => representativeSeat(seats, sector) };

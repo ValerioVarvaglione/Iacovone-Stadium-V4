@@ -3,7 +3,7 @@
 // Areas are NOT official blocks and carry NO official names: they are numbered from the spectator's left, looking at the pitch.
 // Pure module: no DOM, no WebGL, no availability (free counts are asked from the provider by the caller).
 import { buildSectorMap, SECTOR_LABEL, TIER_LABEL } from './seat-map-model.js';
-import { rowContour } from './sector-geometry.js';
+import { rowContour, contourHeights } from './sector-geometry.js';
 
 export const MIN_AREAS = 3, MAX_AREAS = 6, SEATS_PER_AREA_TARGET = 350;
 export const AREA_NOTE = 'Le aree sono suddivisioni indicative del settore, ricavate dalla disposizione dei posti: non sono blocchi ufficiali.';
@@ -73,7 +73,8 @@ export function areaStats(area, { provider, selection, availableStatus }) {
 export function areaFootprint(area, index) {
   if (area.footprint) return area.footprint;
   const seats = area.seatIds.map(id => index.byId.get(id));
-  area.footprint = { points: rowContour(seats), y: seats.reduce((s, seat) => s + seat.y, 0) / seats.length };
+  const points = rowContour(seats);
+  area.footprint = { points, heights: contourHeights(points, seats), y: seats.reduce((s, seat) => s + seat.y, 0) / seats.length };
   return area.footprint;
 }
 

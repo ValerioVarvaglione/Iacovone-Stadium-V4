@@ -1,0 +1,62 @@
+{
+ "schema": "iacovone-shadow-toggle/1",
+ "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0&quality=MEDIUM",
+ "date": "2026-12-12T00:26:57.214Z",
+ "machine": "Apple M1, headless Chrome, desktop 1440x900 DPR1 (not a phone)",
+ "runs": [
+  {
+   "precompiled": false,
+   "precompileCostMs": null,
+   "programsBefore": 45,
+   "programsAfterPrecompile": 45,
+   "firstFrameAfterToggleOffMs": 9300.59999999404,
+   "secondFrameMs": 23.400000005960464,
+   "programsAfterToggle": 72
+  },
+  {
+   "precompiled": true,
+   "precompileCostMs": 162.80000001192093,
+   "programsBefore": 45,
+   "programsAfterPrecompile": 79,
+   "firstFrameAfterToggleOffMs": 82.40000000596046,
+   "secondFrameMs": 20.19999998807907,
+   "programsAfterToggle": 79
+  },
+  {
+   "precompiled": false,
+   "precompileCostMs": null,
+   "programsBefore": 45,
+   "programsAfterPrecompile": 45,
+   "firstFrameAfterToggleOffMs": 387.19999998807907,
+   "secondFrameMs": 13.099999994039536,
+   "programsAfterToggle": 72
+  },
+  {
+   "precompiled": true,
+   "precompileCostMs": 312.80000001192093,
+   "programsBefore": 45,
+   "programsAfterPrecompile": 79,
+   "firstFrameAfterToggleOffMs": 99,
+   "secondFrameMs": 18.30000001192093,
+   "programsAfterToggle": 79
+  },
+  {
+   "precompiled": false,
+   "precompileCostMs": null,
+   "programsBefore": 45,
+   "programsAfterPrecompile": 45,
+   "firstFrameAfterToggleOffMs": 926.3000000119209,
+   "secondFrameMs": 28.900000005960464,
+   "programsAfterToggle": 72
+  },
+  {
+   "precompiled": true,
+   "precompileCostMs": 230.90000000596046,
+   "programsBefore": 45,
+   "programsAfterPrecompile": 79,
+   "firstFrameAfterToggleOffMs": 100.89999997615814,
+   "secondFrameMs": 17.100000023841858,
+   "programsAfterToggle": 79
+  }
+ ]
+}

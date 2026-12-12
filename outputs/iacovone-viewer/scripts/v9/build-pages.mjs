@@ -11,12 +11,11 @@ const keep = new Set(['index.html', 'iacovone-v4-professional-web.glb', 'assets'
 for (const name of await readdir(out)) if (!keep.has(name)) { await rm(join(out, name), { recursive: true, force: true }); console.log('removed', name); }
 if (withCrest) { await mkdir(join(out, 'crest'), { recursive: true }); await copyFile(join(root, 'private/taranto-crest.png'), join(out, 'crest/taranto-crest.png')); }
 if (v10) {
-  // only the combined experimental model is shipped; the page opens on it unless the URL already has parameters or ?v=9 (V9 as published)
-  for (const name of await readdir(join(out, 'v10'))) if (name !== 'exp-all-web.glb') await rm(join(out, 'v10', name), { recursive: true, force: true });
-  const boot = `<script>(function(){var q=location.search;if(/[?&]v=9\\b/.test(q)||/[?&](glb|clad|env|int|cam|lp)=/.test(q))return;
-history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=exp-all&clad=P&env=v10&lp=low&int=v10&cam=fast'+location.hash);})();
-document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='Anteprima sperimentale V10 \u00b7 aggiungi ?v=9 all\u2019indirizzo per la V9';
-b.style.cssText='position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:99999;background:rgba(10,20,40,.78);color:#fff;font:12px/1.2 system-ui,sans-serif;padding:5px 10px;border-radius:12px;pointer-events:none';document.body.appendChild(b);});</script>`;
+  // Owner decision 2026-12-12: GitHub Pages always serves the LATEST build (no V9/V10 switch, no badge). Only the combined R2 model is shipped and the page opens on it
+  // (the experimental flags are added to the address once, unless the URL already carries parameters). Older versions stay in git / earlier gh-pages commits.
+  for (const name of await readdir(join(out, 'v10'))) if (name !== 'r2-all-web.glb') await rm(join(out, 'v10', name), { recursive: true, force: true });
+  const boot = `<script>(function(){var q=location.search;if(/[?&](glb|clad|env|int|cam|lp|sb|sky|night)=/.test(q))return;
+history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2'+location.hash);})();</script>`;
   const file = join(out, 'index.html'); await writeFile(file, (await readFile(file, 'utf8')).replace('<head>', '<head>' + boot));
 }
 await writeFile(join(out, '.nojekyll'), '');

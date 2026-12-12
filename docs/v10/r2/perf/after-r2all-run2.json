@@ -1,0 +1,150 @@
+{
+ "schema": "iacovone-bench-r2/1",
+ "label": "after-r2all-run2",
+ "url": "http://127.0.0.1:5199/?glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2&intro=0",
+ "date": "2026-12-12T08:35:39.749Z",
+ "mode": "desktop 1440x900 DPR1",
+ "quality": "AUTO",
+ "series": 2,
+ "cpuThrottleEmulated": 1,
+ "loadStart": "9.20",
+ "payloadAtLoaded": {
+  "requests": 111,
+  "totalKB": 15698.33,
+  "glbKB": 9711.55,
+  "jsKB": 4470.83,
+  "textureAndOtherKB": 1515.94
+ },
+ "loadedMs": 1493,
+ "payloadSettled": {
+  "requests": 111,
+  "totalKB": 15698.33,
+  "glbKB": 9711.55,
+  "jsKB": 4470.83,
+  "textureAndOtherKB": 1515.94
+ },
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+ "href": "http://127.0.0.1:5199/?glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2&intro=0",
+ "viewport": {
+  "innerWidth": 1440,
+  "innerHeight": 900,
+  "devicePixelRatio": 1,
+  "canvas": [
+   1440,
+   900
+  ],
+  "pixelRatio": 1
+ },
+ "poses": [
+  {
+   "pose": "hero",
+   "desc": "hero (explore) framing as the app solves it",
+   "note": null,
+   "drawCalls": 136,
+   "triangles": 405730,
+   "lines": 0,
+   "points": 0,
+   "programs": 111,
+   "geometries": 140,
+   "textures": 67,
+   "msPerFrameMedian": 18.1,
+   "msPerFrameSeriesMedians": [
+    16.9,
+    18.8
+   ],
+   "msP90": 19.7,
+   "profileAfter": "MEDIUM",
+   "dprAfter": 1,
+   "heapMB": 75.1
+  },
+  {
+   "pose": "facade-close",
+   "desc": "close view of the west facade (fixed camera)",
+   "note": null,
+   "drawCalls": 135,
+   "triangles": 402497,
+   "lines": 0,
+   "points": 0,
+   "programs": 113,
+   "geometries": 143,
+   "textures": 67,
+   "msPerFrameMedian": 12,
+   "msPerFrameSeriesMedians": [
+    12,
+    11.7
+   ],
+   "msP90": 13,
+   "profileAfter": "MEDIUM",
+   "dprAfter": 1,
+   "heapMB": 60.5
+  },
+  {
+   "pose": "tabellone",
+   "desc": "scoreboard / sign screen: camera 45 m in front of the SIGN_screen_body bounding box (PLACEHOLDER pose: the model and the position of the scoreboard are being reworked by BT-A; override with --poses)",
+   "note": "SIGN_screen_body not found: fallback fixed camera",
+   "drawCalls": 133,
+   "triangles": 401763,
+   "lines": 0,
+   "points": 0,
+   "programs": 113,
+   "geometries": 143,
+   "textures": 67,
+   "msPerFrameMedian": 12.1,
+   "msPerFrameSeriesMedians": [
+    11.7,
+    12.4
+   ],
+   "msP90": 13.2,
+   "profileAfter": "MEDIUM",
+   "dprAfter": 1,
+   "heapMB": 48.5
+  },
+  {
+   "pose": "seat",
+   "desc": "seat preview, west sector (a.seek seats/preview)",
+   "note": null,
+   "drawCalls": 102,
+   "triangles": 1004679,
+   "lines": 0,
+   "points": 0,
+   "programs": 115,
+   "geometries": 143,
+   "textures": 67,
+   "msPerFrameMedian": 17.2,
+   "msPerFrameSeriesMedians": [
+    16,
+    17.8
+   ],
+   "msP90": 18.5,
+   "profileAfter": "MEDIUM",
+   "dprAfter": 1,
+   "heapMB": 54.5
+  },
+  {
+   "pose": "sky-horizon",
+   "desc": "low camera looking at the horizon away from the stadium (sky dome, fog, ground edge)",
+   "note": null,
+   "drawCalls": 6,
+   "triangles": 47332,
+   "lines": 0,
+   "points": 0,
+   "programs": 115,
+   "geometries": 143,
+   "textures": 67,
+   "msPerFrameMedian": 5.4,
+   "msPerFrameSeriesMedians": [
+    5.7,
+    5
+   ],
+   "msP90": 5.9,
+   "profileAfter": "MEDIUM",
+   "dprAfter": 1,
+   "heapMB": 57.2
+  }
+ ],
+ "heapAfterGcMB": 44.5,
+ "programsFinal": 115,
+ "loadEnd": "6.78",
+ "chromeProcesses": 57
+}

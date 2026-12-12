@@ -1,0 +1,10 @@
+[
+ {
+  "name": "seat-view",
+  "cmd": "(()=>{const a=window.__iacovone; const S=a.seats(); const arr=Array.isArray(S)?S:(S.seats||[...S]); const l=arr.filter(x=>x.sector==='west'&&x.tier==='L'&&x.row===9); let best=null,bm=1e9; for(const x of l){const m=Math.abs(Math.abs(x.x)-10); if(m<bm){bm=m;best=x;}} a.seek('explore'); a.seek('seats',{sector:'west',view:'preview',seat:best});})()"
+ },
+ {
+  "name": "seat-east",
+  "cmd": "(()=>{const a=window.__iacovone; const S=a.seats(); const arr=Array.isArray(S)?S:(S.seats||[...S]); const l=arr.filter(x=>x.sector==='east'&&x.tier==='L'&&x.row===9); let best=null,bm=1e9; for(const x of l){const m=Math.abs(Math.abs(x.x)-10); if(m<bm){bm=m;best=x;}} a.seek('explore'); a.seek('seats',{sector:'east',view:'preview',seat:best});})()"
+ }
+]

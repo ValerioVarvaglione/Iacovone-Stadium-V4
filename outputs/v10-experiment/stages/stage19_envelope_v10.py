@@ -14,6 +14,12 @@ Method change versus the 192-panel V9 skin and the zone sample of cycle 2:
   * Lower structure: slender dark lattice columns (two chords + X bracing) every ≈9 m on the V9 base ring, header beam; the white piers, lintel, plinth and concrete frame are removed.
 Objects written: FACADE_V10_skin, ROOF_V10_membrane, STRUCT_V10_columns (names the viewer already knows). Removed (whole objects): FACADE_V51_panels, ROOF_V51_panels, ROOF_V51_ribs,
 ROOF_outer_fascia, STRUCT_outer_piers, STRUCT_outer_lintel, FACADE_base_plinth, BASE_V51_frame.
+R2 (ciclo 2026-12-12, BT-A «esterno») — see docs/v10/r2/ESTERNO.md:
+  * skin bottom edge lowered from 12.35 m (inherited from V9, never measured) to ZBOT = 7.5 m: columns/skin height ratio OBSERVED ≈ 0.3-0.55 in photos 9, 5, 4 (trestle legs vs skin) → with the roof edge at 25 m
+    the skin bottom is at z ≈ 5.8-8.9 m (ESTIMATED, ±1.5 m); lower profile follows the structure (scan extended down to z 7), bottom hem tucks in (rolled edge);
+  * eave: corner-dependent barrel (photos 4, 7, 9: pillow-like at the corners, shallow on the straights) + a low flashing upstand at the roof edge (photo 7: thin bright flashing line);
+  * lower structure: trestle frames (2 box columns + tie + knee braces + raking struts to the rear wall) every ≈ 9 m instead of the 2-chord lattice (photo 9), mid-grey steel (OBSERVED light grey in sun), baked vertex AO (contact darkening at the feet and under the skin);
+  * rear wall recess slightly lighter (photo 9: stair/ramp/concrete visible through the legs, not a black void).
 Every dimension is an ESTIMATE from images without scale unless marked VERIFIED (model data)."""
 import bpy, bmesh, math, json, os
 import numpy as np
@@ -23,6 +29,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 P = os.environ.get('IAC_BLEND', ROOT + '/outputs/iacovone-v4-professional.blend')
 bpy.ops.wm.open_mainfile(filepath=P)
 N = 192; SUB = 4
+ZBOT = 7.5               # m, ESTIMATED from photos 9/5/4 (see docstring): lower edge of the skin
+LOW_LEAN = 0.20          # m, the bottom edge is this much OUTSIDE the V9 line at z=12.35 before the convex hull (ESTIMATED)
 STANDOFF = 0.25          # m, ESTIMATED: cladding clips + sub-frame between the structure and the visible skin
 
 def resampled(length, width, radius):
@@ -61,11 +69,11 @@ def v9_skin(i, z):
     if z <= ZK[0]: return OFF[0][i]
     if z <= ZK[1]: t = (z - ZK[0])/(ZK[1]-ZK[0]); return OFF[0][i] + (OFF[1][i]-OFF[0][i])*t
     t = min(1, (z - ZK[1])/(ZK[2]-ZK[1])); return OFF[1][i] + (OFF[2][i]-OFF[1][i])*t
-ZB0, ZBS, NZB = 12.0, 0.5, 26
+ZB0, ZBS, NZB = 7.0, 0.5, 36
 need = np.full((N, NZB), -9.0)            # required skin offset (rel. ring 2) at bin centres = structure + stand-off; -9 = no structure near the skin
 for ob in bpy.data.objects:
     n = ob.name
-    if ob.type != 'MESH' or n.startswith(('URB', 'ENV', 'FACADE_', 'ROOF', 'SIGN', 'BASE_V51', 'V10U_', 'PILOT', 'BLDG', 'OSM')) or 'ROOF' in n: continue
+    if ob.type != 'MESH' or n.startswith(('URB', 'ENV', 'FACADE_', 'ROOF', 'SIGN', 'BASE_V51', 'V10U_', 'V10SB_', 'LIGHT_', 'PILOT', 'BLDG', 'OSM', 'STRUCT_V10')) or 'ROOF' in n: continue
     me = ob.data; k = len(me.vertices)
     if not k: continue
     a = np.empty(k*3); me.vertices.foreach_get('co', a); a = a.reshape(-1, 3)
@@ -79,7 +87,7 @@ for ob in bpy.data.objects:
     for j in range(len(a)):
         zc = ZB0 + (zi[j] + 0.5)*ZBS
         if o[j] > 2.0: continue                                  # not part of the stadium (neighbouring buildings, pilot block): the measured maximum structure excess is 1.15 m
-        if o[j] - v9_skin(idx[j], zc) > -1.2:                         # only structure that is near or beyond the skin line matters
+        if o[j] - v9_skin(idx[j], zc) > -1.2 or zc < ZK[0]:                         # only structure that is near or beyond the skin line matters
             need[idx[j], zi[j]] = max(need[idx[j], zi[j]], o[j] + STANDOFF)
 
 # ── 2. base profile + structure delta, dilated and smoothed so the shell stays one convex surface ──
@@ -89,16 +97,17 @@ def hermite(p0, p1, m0, m1, t, h):
 SLOPE_TOP = 0.256            # d(offset)/dz at the top of the wall: continues the rise of the two lower rings
 def base_off(i, z):          # offsets relative to ring 2 along ring-2 normal (i = module index, may be fractional via interpolation outside)
     o0, o1, o2 = OFF[0][i], OFF[1][i], 0.0
+    if z < ZK[0]: return o0 + LOW_LEAN*(ZK[0] - max(z, ZBOT))/(ZK[0] - ZBOT)          # R2: below the V9 start of the skin: nearly vertical, bottom edge slightly outside
     m0 = (o1 - o0)/(ZK[1]-ZK[0]); m1 = (o2 - o0)/(ZK[2]-ZK[0]); m2 = SLOPE_TOP
     if z <= ZK[1]: return hermite(o0, o1, m0, m1, (z - ZK[0])/(ZK[1]-ZK[0]), ZK[1]-ZK[0])
     return hermite(o1, o2, m1, m2, (z - ZK[1])/(ZK[2]-ZK[1]), ZK[2]-ZK[1])
-WALL_ZS = [12.40] + [12.5 + 0.5*k for k in range(17)] + [20.75]       # 12.5 … 20.5
+WALL_ZS = [ZBOT + 0.7*k for k in range(7)] + [12.40] + [12.5 + 0.5*k for k in range(17)] + [20.75]       # 12.5 … 20.5
 zc_bins = np.array([ZB0 + (b + 0.5)*ZBS for b in range(NZB)])
 delta = np.zeros((N, NZB))
 for b, zc in enumerate(zc_bins):
     if zc > 20.75: continue
     for i in range(N):
-        if need[i, b] > -8: delta[i, b] = max(0.0, need[i, b] - base_off(i, max(zc, ZK[0])))
+        if need[i, b] > -8: delta[i, b] = max(0.0, need[i, b] - base_off(i, zc))
 raw = delta.copy()
 def dilate_i(a, r):
     out = a.copy()
@@ -147,15 +156,25 @@ def cr(p0, p1, p2, p3, t):
 def roll_offset(q):
     s = min(max(q, 0.0), 1.0)*SEG; k = min(int(s), SEG-1); t = s - k
     return cr(ROLL[k], ROLL[k+1], ROLL[k+2], ROLL[k+3], t)
+# R2: plan curvature of ring 2 per module (turning angle), normalised, smoothed along the ring: 0 on the straights, 1 at the corner arcs
+_ang = np.arctan2(T2[:, 1], T2[:, 0]); _turn = np.abs(np.angle(np.exp(1j*(np.roll(_ang, -1) - _ang))))
+_c = _turn/max(_turn.max(), 1e-9); CORNER = np.zeros(N)
+for _s in range(-8, 9): CORNER += np.roll(_c, _s)*np.exp(-0.5*(_s/3.0)**2)
+CORNER = np.clip(CORNER/CORNER.max(), 0.0, 1.0)
+EAVE_CORNER_BULGE = 0.30      # m, ESTIMATED: extra outward barrel at the corners (photos 4, 7, 9: pillow-like at the corners, shallow on the straights)
+EAVE_LIP = 0.10               # m, ESTIMATED: flashing upstand at the roof edge (photo 7: thin bright flashing line)
 def roof_point(i, fu, t):
     o = cr_ring(ROOF_OUT, i, fu)[0]; n = cr_ring(ROOF_IN, i, fu)[0]; q = o + (n - o)*t
-    return Vector((q[0], q[1], 25.02 + 5.8*t))
+    return Vector((q[0], q[1], 25.02 + 5.8*t + (EAVE_LIP if t < 1e-6 else 0.0)))
 def skin_point(i, fu, key):
     pos, tan = cr_ring(R2, i, fu); n = outward_n(tan)
     kind, v = key
+    if kind == 'h':                                              # R2: rolled-under hem of the lower edge: tucks inward and drops slightly
+        d, dz = v; off = PROF[i % N, 0]*(1-fu) + PROF[(i+1) % N, 0]*fu - d; xy = pos + n*off; return Vector((xy[0], xy[1], ZBOT + dz))
     if kind == 'w':
         k = ZINDEX[v]; off = PROF[i % N, k]*(1-fu) + PROF[(i+1) % N, k]*fu; xy = pos + n*off; return Vector((xy[0], xy[1], v))
-    off, z = roll_offset(v); xy = pos + n*off; p = Vector((xy[0], xy[1], z))
+    off, z = roll_offset(v); cb = (CORNER[i % N]*(1-fu) + CORNER[(i+1) % N]*fu)*EAVE_CORNER_BULGE*math.sin(math.pi*min(v/0.8, 1.0))
+    off += cb; xy = pos + n*off; p = Vector((xy[0], xy[1], z))
     if v > 0.7:                                                  # last stretch lands exactly on the outer edge of the roof membrane (shared vertices)
         end = roof_point(i, fu, 0.0); e_off, e_z = roll_offset(1.0); e_xy = pos + n*e_off; d = Vector((end.x - e_xy[0], end.y - e_xy[1], end.z - e_z))
         w = min(1.0, (v - 0.7)/0.3); w = w*w*(3 - 2*w); p += d*w
@@ -163,7 +182,8 @@ def skin_point(i, fu, key):
 def base_off_f(i, fu, z):
     a, b = base_off(i % N, z), base_off((i+1) % N, z); return a*(1-fu) + b*fu
 
-ROWS = [('w', z) for z in WALL_ZS] + [('r', 0.1*k) for k in range(1, 11)]
+HEM = [('h', (0.34, -0.15)), ('h', (0.19, -0.10)), ('h', (0.07, -0.04))]
+ROWS = HEM + [('w', z) for z in WALL_ZS] + [('r', 0.1*k) for k in range(1, 11)]
 fs = [k/SUB for k in range(SUB)]
 cols = [(i, f) for i in range(N) for f in fs] + [(0, 0.0)]            # last column duplicates the first (UV seam), normals are set analytically from the periodic grid
 nr, nc = len(ROWS), len(cols)
@@ -177,7 +197,7 @@ for y in range(nr):
         du = pos[y, (x+1) % core] - pos[y, (x-1) % core]; dv = pos[min(y+1, nr-1), x] - pos[max(y-1, 0), x]
         c = np.cross(du, dv); nrm[y, x] = c/np.linalg.norm(c)
 nrm[:, core] = nrm[:, 0]
-mid = nrm[len(WALL_ZS)//2, 0]; flip = np.dot(mid, np.array([pos[len(WALL_ZS)//2, 0, 0], pos[len(WALL_ZS)//2, 0, 1], 0])) < 0
+_mr = len(HEM) + len(WALL_ZS)//2; mid = nrm[_mr, 0]; flip = np.dot(mid, np.array([pos[_mr, 0, 0], pos[_mr, 0, 1], 0])) < 0
 if flip: nrm = -nrm
 # UVs: u = arc length along ring 2 (m) / tile, with an integer number of tiles around the ring; v = arc length along the profile from the base (m) / tile
 arc = [0.0]
@@ -219,7 +239,7 @@ make_object('FACADE_V10_skin', verts, faces, fac, skin_mat, uv_layer=uvs, normal
 
 # roof membrane: continuous closed ring slab, 2 columns per module, bands t = 0 … 1
 rv, rf, ruv = [], [], []
-fus = [0.0, 0.5]; rcols = [(i, f) for i in range(N) for f in fus]; nrc = len(rcols); ts = [0.0, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]
+fus = [0.0, 0.5]; rcols = [(i, f) for i in range(N) for f in fus]; nrc = len(rcols); ts = [0.0, 0.012, 0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1.0]
 top = [[roof_point(i, f, t) for (i, f) in rcols] for t in ts]; nrr = len(ts)
 for row in top: rv += list(row)
 bot0 = len(rv)
@@ -239,11 +259,12 @@ me = roof_ob.data; me.update()
 if me.polygons[0].normal.z < 0:
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.reverse_faces(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
 
-# lower structure: lattice steel columns (two chords + X bracing) every ≈9 m on the V9 base ring + header beam; evidence: drone 3, 8, 72, 76 s and photo 5 (V/lattice legs under the skin)
-steel = bpy.data.materials.get('V10_dark_steel')
+# lower structure (R2): trestle frames every ≈9 m on the V9 base ring + continuous header beam under the skin. Evidence: photo 9 (drone, near long side: pairs of vertical legs with knee braces and raking struts,
+# light-grey steel, wide clear bays with the stair/ramp and concrete visible between them), drone 3, 8, 72, 76 s. Section sizes, spacing and brace angles are ESTIMATED.
+steel = bpy.data.materials.get('V10_steel_grey')
 if steel is None:
-    steel = bpy.data.materials.new('V10_dark_steel'); steel.use_nodes = True; b = steel.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.075, 0.082, 0.09, 1); b.inputs['Metallic'].default_value = 0.7; b.inputs['Roughness'].default_value = 0.45
+    steel = bpy.data.materials.new('V10_steel_grey'); steel.use_nodes = True; b = steel.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.30, 0.32, 0.34, 1); b.inputs['Metallic'].default_value = 0.55; b.inputs['Roughness'].default_value = 0.5
 cv, cf = [], []
 def tube(a, b, r, sides=6):
     a = Vector(a); b = Vector(b); d = (b - a); L = d.length
@@ -256,31 +277,47 @@ def tube(a, b, r, sides=6):
             t = math.tau*j/sides; cv.append(e + u*(r*math.cos(t)) + w*(r*math.sin(t)))
     for j in range(sides): cf.append((k + j, k + (j+1) % sides, k + sides + (j+1) % sides, k + sides + j))
     cf.append(tuple(reversed(range(k, k + sides)))); cf.append(tuple(range(k + sides, k + 2*sides)))
-ncols = 0; acc = 9.0; Z0, Z1 = 0.3, 12.3
+def box(c, t, n, sx, sn, z0, z1):                 # box section column: centre c (xy), tangent t, normal n, half-sizes along t / n
+    k = len(cv)
+    for dz in (z0, z1):
+        for a, bb in ((-1, -1), (1, -1), (1, 1), (-1, 1)): cv.append(Vector((c[0] + t[0]*sx*a + n[0]*sn*bb, c[1] + t[1]*sx*a + n[1]*sn*bb, dz)))
+    for q in ((0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7), (3, 2, 1, 0)): cf.append(tuple(k + x for x in reversed(q)))      # (t, n) is a left-handed plan frame: reverse so normals point out
+Z0, Z1 = 0.3, ZBOT - 0.65
+LEG = 0.9                                         # half spacing of the two legs of a trestle (ESTIMATED 1.8 m centre to centre)
+ncols = 0; acc = 9.0
 for i in range(N):
     acc += np.linalg.norm(BASE[i] - BASE[i-1])
     if acc >= 9.0:
         acc = 0.0; p, tn = cr_ring(BASE, i, 0.0); n = outward_n(tn); t = tn/np.linalg.norm(tn)
         c = lambda dn, dz, dt=0.0: Vector((p[0] + n[0]*dn + t[0]*dt, p[1] + n[1]*dn + t[1]*dt, dz))
-        tube(c(-0.40, Z0), c(-0.40, Z1), 0.11); tube(c(0.40, Z0), c(0.40, Z1), 0.11)             # two chords 0.8 m apart (ESTIMATED)
-        for z in (Z0, 4.3, 8.3):
-            tube(c(-0.40, z), c(0.40, z + 4.0), 0.05); tube(c(0.40, z), c(-0.40, z + 4.0), 0.05)  # X bracing
-        for z in (4.3, 8.3): tube(c(-0.40, z), c(0.40, z), 0.05)
+        for dt in (-LEG, LEG):
+            box(p + t*dt + n*0.15, t, n, 0.16, 0.16, Z0, Z1)                                          # legs 0.32 m box sections
+            tube(c(0.15, Z1 - 0.2, dt), c(-1.55, Z1 - 3.6, dt), 0.07)                                  # raking strut back to the rear wall (rear wall is 1.6 m behind the base ring)
+        tube(c(0.15, 0.55*Z1, -LEG), c(0.15, 0.55*Z1, LEG), 0.06)                                      # tie between the legs
+        tube(c(0.15, Z0 + 0.4, -LEG), c(0.15, 0.55*Z1, LEG), 0.045); tube(c(0.15, Z0 + 0.4, LEG), c(0.15, 0.55*Z1, -LEG), 0.045)   # X below the tie
+        tube(c(0.15, Z1 - 2.3, -LEG), c(0.15, Z1, -LEG - 1.5), 0.05); tube(c(0.15, Z1 - 2.3, LEG), c(0.15, Z1, LEG + 1.5), 0.05)  # knee braces to the header beam
         ncols += 1
-# header beam under the skin (continuous box 0.5 wide, 0.65 deep) following the base ring
+# header beam under the skin (continuous box 0.5 wide, 0.65 deep) following the base ring, 0.15 m outside it
 k = len(cv)
 for i in range(N):
     p, tn = cr_ring(BASE, i, 0.0); n = outward_n(tn)
-    for dz in (11.65, 12.3):
-        for dn in (-0.25, 0.25): cv.append(Vector((p[0] + n[0]*dn, p[1] + n[1]*dn, dz)))
+    for dz in (ZBOT - 0.65, ZBOT - 0.02):
+        for dn in (-0.10, 0.40): cv.append(Vector((p[0] + n[0]*dn, p[1] + n[1]*dn, dz)))
 for i in range(N):
     o0, o1 = k + i*4, k + ((i+1) % N)*4
     cf += [(o0, o1, o1 + 1, o0 + 1), (o0 + 2, o0 + 3, o1 + 3, o1 + 2), (o0 + 1, o1 + 1, o1 + 3, o0 + 3), (o0, o0 + 2, o1 + 2, o1)]
-make_object('STRUCT_V10_columns', cv, cf, piers, [steel], smooth=False)
+col_ob = make_object('STRUCT_V10_columns', cv, cf, piers, [steel], smooth=False)
+# baked vertex AO (R = AO; the viewer's vertex-ao.js uses it as an indirect-light lightmap for STRUCTURE objects): dark at the feet, dark under the skin overhang
+ao = col_ob.data.color_attributes.new('AO', 'FLOAT_COLOR', 'POINT')
+for vtx in col_ob.data.vertices:
+    z = vtx.co.z; foot = 0.55 + 0.45*min(1.0, z/3.5)**0.8; under = 1.0 - 0.45*max(0.0, min(1.0, (z - (ZBOT - 3.0))/2.6))
+    a_ = foot*under; ao.data[vtx.index].color = (a_, a_, a_, 1.0)
+col_ob.data.color_attributes.active_color = ao; col_ob.data.color_attributes.render_color_index = list(col_ob.data.color_attributes.keys()).index('AO')
 
 # remove the V9 objects this envelope replaces (whole objects)
 removed = {}
-for name in ('FACADE_V51_panels', 'ROOF_V51_panels', 'ROOF_V51_ribs', 'ROOF_outer_fascia', 'STRUCT_outer_piers', 'STRUCT_outer_lintel', 'FACADE_base_plinth', 'BASE_V51_frame'):
+# R2: LIGHT_facade_strip_00..09 are the LED strip of the removed plinth: at z≈9.7 they hung 2.5-2.9 m OUTSIDE the lowered skin (measured), floating in the air: removed with the plinth
+for name in ('FACADE_V51_panels', 'ROOF_V51_panels', 'ROOF_V51_ribs', 'ROOF_outer_fascia', 'STRUCT_outer_piers', 'STRUCT_outer_lintel', 'FACADE_base_plinth', 'BASE_V51_frame') + tuple('LIGHT_facade_strip_%02d' % k for k in range(10)):
     o = bpy.data.objects.get(name)
     if o is None: continue
     removed[name] = len(o.data.polygons); me = o.data; bpy.data.objects.remove(o, do_unlink=True)
@@ -288,10 +325,10 @@ for name in ('FACADE_V51_panels', 'ROOF_V51_panels', 'ROOF_V51_ribs', 'ROOF_oute
 # the plain grey rear wall of the stand body showed behind the columns (cycle 2: 'muro basso pieno'); in the photos the zone under the skin is a dark open void with steel: dark recess material
 rw = bpy.data.objects.get('STRUCT_rear_wall')
 if rw is not None:
-    dm = bpy.data.materials.get('V10_dark_recess')
+    dm = bpy.data.materials.get('V10_dark_recess_r2')
     if dm is None:
-        dm = bpy.data.materials.new('V10_dark_recess'); dm.use_nodes = True; bd = dm.node_tree.nodes['Principled BSDF']
-        bd.inputs['Base Color'].default_value = (0.035, 0.038, 0.042, 1); bd.inputs['Roughness'].default_value = 0.92; bd.inputs['Metallic'].default_value = 0.0
+        dm = bpy.data.materials.new('V10_dark_recess_r2'); dm.use_nodes = True; bd = dm.node_tree.nodes['Principled BSDF']
+        bd.inputs['Base Color'].default_value = (0.12, 0.13, 0.15, 1); bd.inputs['Roughness'].default_value = 0.92; bd.inputs['Metallic'].default_value = 0.0
     rw.data.materials.clear(); rw.data.materials.append(dm)
 bpy.ops.wm.save_as_mainfile(filepath=P)
 rep = {'removed_faces': removed, 'skin_tris': len(faces)*2, 'skin_verts': len(verts), 'roof_tris': len(rf)*2, 'columns': ncols, 'column_tris': len(cf)*2,

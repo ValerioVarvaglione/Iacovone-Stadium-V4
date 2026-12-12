@@ -25,7 +25,7 @@ def fbm(scale_m, octaves=3, persistence=0.5):
         im = Image.fromarray((g * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
         out += np.asarray(im, np.float32) / 255 * amp; total += amp; amp *= persistence
     return out / total - 0.5
-base_dark = np.array([84, 130, 50], np.float32); base_light = np.array([97, 148, 58], np.float32)       # contrast of the two mowing directions ≈ 60 % of V7 (video 13: stripes are soft)
+base_dark = np.array([80, 122, 47], np.float32); base_light = np.array([93, 140, 54], np.float32)       # contrast of the two mowing directions ≈ 60 % of V7 (video 13: stripes are soft)
 stripe_idx = np.clip(np.floor((X + 52.5) / 10.5), 0, 9)
 edge = np.abs(((X + 52.5) % 10.5) - 5.25); t = (stripe_idx % 2); t = np.where((X < -52.5) | (X > 52.5), 0.5, t)
 nx = np.clip((5.25 - edge) / 0.35, 0, 1); t = 0.5 + (t - 0.5) * smooth(nx)
@@ -49,4 +49,13 @@ def box_sd(cx, cy, hx, hy):
     return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0)
 out_of_pitch = np.clip(box_sd(0, 0, 52.5, 34.0) / 2.5, 0, 1); col *= (1 - 0.09 * out_of_pitch)[..., None]
 Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'pitch_color.jpg'), quality=90)
+# ---- roof underside: trapezoidal-sheet relief as a tangent-space normal map (R2): 4 ribs per tile across U, constant along V; 128x128, 8 bit (<= 6 KB)
+RS = 128; u = (np.arange(RS) + 0.5) / RS * 4.0; ph = u % 1.0
+h = np.clip(np.minimum(ph, 1 - ph) / 0.22, 0, 1); h = np.where(np.abs(ph - 0.5) < 0.5, h, 0)           # flat crest, sloped flanks
+dh = np.gradient(smooth(h)) * RS / 4.0 * 0.018                                                           # slope in tile units
+nrm = np.stack([-dh, np.zeros_like(dh), np.ones_like(dh)], -1)
+nrm = np.repeat(nrm[None, :, :], RS, axis=0); gr = np.random.default_rng(11)
+nrm[..., 0] += gr.normal(0, 0.012, (RS, RS)); nrm[..., 1] += gr.normal(0, 0.03, (RS, RS)) * (gr.random((RS, 1)) > 0.5)     # fine sheet grain (also keeps the file above the 1 KB 'flat placeholder' threshold of optimize-v4)
+nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True); tile = ((nrm * 0.5 + 0.5) * 255).astype(np.uint8)
+Image.fromarray(tile, 'RGB').save(os.path.join(OUT, 'roof_under_normal.png'), optimize=True)
 print('textures ok')

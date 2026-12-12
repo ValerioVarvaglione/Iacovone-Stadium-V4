@@ -1,0 +1,148 @@
+[
+ {
+  "name": "hero",
+  "hero": true
+ },
+ {
+  "name": "low-horizon-sun",
+  "position": [
+   -250,
+   4,
+   -150
+  ],
+  "target": [
+   -900,
+   30,
+   -600
+  ],
+  "fov": 50
+ },
+ {
+  "name": "high-horizon",
+  "position": [
+   -60,
+   120,
+   -60
+  ],
+  "target": [
+   700,
+   50,
+   500
+  ],
+  "fov": 55
+ },
+ {
+  "name": "facade-close",
+  "position": [
+   -125,
+   16,
+   -120
+  ],
+  "target": [
+   -86,
+   18,
+   -60
+  ],
+  "fov": 40
+ },
+ {
+  "name": "scoreboard-pitch-level",
+  "position": [
+   22,
+   1.7,
+   -14
+  ],
+  "target": [
+   38,
+   21,
+   62
+  ],
+  "fov": 50
+ },
+ {
+  "name": "scoreboard-oblique-rear",
+  "position": [
+   70,
+   22,
+   20
+  ],
+  "target": [
+   38,
+   21,
+   62
+  ],
+  "fov": 48
+ },
+ {
+  "name": "goal-net",
+  "position": [
+   40,
+   1.7,
+   8
+  ],
+  "target": [
+   52.5,
+   1.1,
+   0
+  ],
+  "fov": 45
+ },
+ {
+  "name": "bench-close",
+  "position": [
+   12,
+   2.2,
+   28
+  ],
+  "target": [
+   20,
+   1.4,
+   39
+  ],
+  "fov": 55
+ },
+ {
+  "name": "pitch-lines",
+  "position": [
+   -20,
+   1.7,
+   -22
+  ],
+  "target": [
+   0,
+   0.2,
+   0
+  ],
+  "fov": 60
+ },
+ {
+  "name": "roof-seat",
+  "position": [
+   -10.4,
+   7.2,
+   -52
+  ],
+  "target": [
+   -10.4,
+   26,
+   30
+  ],
+  "fov": 70
+ },
+ {
+  "name": "env-03-street-low",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(130.5,1.8,137.0);a.controls.target.set(105.6,5,121.1);a.camera.fov=52;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const q=getComputedStyle(e).position;if(q==='fixed'||q==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "env-05-veg-close",
+  "cmd": "(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(86,1.7,156);a.controls.target.set(82,8,130);a.camera.fov=45;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);const cv=document.querySelector('canvas');document.querySelectorAll('body *').forEach(e=>{if(e===cv||e.contains(cv)||cv.contains(e))return;const q=getComputedStyle(e).position;if(q==='fixed'||q==='absolute')e.style.visibility='hidden'});return true})()"
+ },
+ {
+  "name": "seat-view",
+  "cmd": "(()=>{const a=window.__iacovone; const S=a.seats(); const arr=Array.isArray(S)?S:(S.seats||[...S]); const l=arr.filter(x=>x.sector==='west'&&x.tier==='L'&&x.row===9); let best=null,bm=1e9; for(const x of l){const m=Math.abs(Math.abs(x.x)-10); if(m<bm){bm=m;best=x;}} a.seek('explore'); a.seek('seats',{sector:'west',view:'preview',seat:best});})()"
+ },
+ {
+  "name": "seat-east",
+  "cmd": "(()=>{const a=window.__iacovone; const S=a.seats(); const arr=Array.isArray(S)?S:(S.seats||[...S]); const l=arr.filter(x=>x.sector==='east'&&x.tier==='L'&&x.row===9); let best=null,bm=1e9; for(const x of l){const m=Math.abs(Math.abs(x.x)-10); if(m<bm){bm=m;best=x;}} a.seek('explore'); a.seek('seats',{sector:'east',view:'preview',seat:best});})()"
+ }
+]

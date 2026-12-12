@@ -1,0 +1,176 @@
+{
+ "schema": "iacovone-night-proto-cost/1",
+ "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0",
+ "date": "2026-12-12T00:26:32.488Z",
+ "machine": "Apple M1, headless Chrome, desktop 1440x900 DPR1 (not a phone)",
+ "res": {
+  "hero@tod0": {
+   "currentMs": 14.1,
+   "proposedMs": 14,
+   "current": [
+    14.1,
+    32.4,
+    12.7
+   ],
+   "proposed": [
+    14.2,
+    14,
+    13.9
+   ]
+  },
+  "hero@tod0.3": {
+   "currentMs": 14.9,
+   "proposedMs": 15.4,
+   "current": [
+    14.9,
+    29.5,
+    14.6
+   ],
+   "proposed": [
+    14.9,
+    15.4,
+    15.4
+   ]
+  },
+  "hero@tod1": {
+   "currentMs": 15.3,
+   "proposedMs": 15.4,
+   "current": [
+    15.3,
+    29.1,
+    14.5
+   ],
+   "proposed": [
+    15.6,
+    13.6,
+    15.4
+   ]
+  },
+  "sector@tod0": {
+   "currentMs": 10.3,
+   "proposedMs": 10.4,
+   "current": [
+    22.4,
+    10.3,
+    9.9
+   ],
+   "proposed": [
+    11.1,
+    9.9,
+    10.4
+   ]
+  },
+  "sector@tod0.3": {
+   "currentMs": 10.3,
+   "proposedMs": 10.2,
+   "current": [
+    10.4,
+    10.3,
+    10.2
+   ],
+   "proposed": [
+    10.1,
+    10.6,
+    10.2
+   ]
+  },
+  "sector@tod1": {
+   "currentMs": 12.1,
+   "proposedMs": 10.8,
+   "current": [
+    10,
+    12.1,
+    23
+   ],
+   "proposed": [
+    9.6,
+    10.8,
+    25.4
+   ]
+  },
+  "seat@tod0": {
+   "currentMs": 16.3,
+   "proposedMs": 21.7,
+   "current": [
+    26.5,
+    16.3,
+    16
+   ],
+   "proposed": [
+    18.2,
+    22.1,
+    21.7
+   ]
+  },
+  "seat@tod0.3": {
+   "currentMs": 19.8,
+   "proposedMs": 19.9,
+   "current": [
+    16.5,
+    22,
+    19.8
+   ],
+   "proposed": [
+    16.1,
+    19.9,
+    23.9
+   ]
+  },
+  "seat@tod1": {
+   "currentMs": 21.6,
+   "proposedMs": 27.8,
+   "current": [
+    21.6,
+    25,
+    21.2
+   ],
+   "proposed": [
+    28.2,
+    21.6,
+    27.8
+   ]
+  },
+  "horizon@tod0": {
+   "currentMs": 1.8,
+   "proposedMs": 2,
+   "current": [
+    1.8,
+    2,
+    1.7
+   ],
+   "proposed": [
+    2,
+    2.2,
+    1.8
+   ]
+  },
+  "horizon@tod0.3": {
+   "currentMs": 6.5,
+   "proposedMs": 6.5,
+   "current": [
+    6.5,
+    7.3,
+    5.4
+   ],
+   "proposed": [
+    5.3,
+    6.5,
+    7.3
+   ]
+  },
+  "horizon@tod1": {
+   "currentMs": 8.2,
+   "proposedMs": 8.5,
+   "current": [
+    8.2,
+    7.4,
+    11
+   ],
+   "proposed": [
+    8.3,
+    8.5,
+    10.6
+   ]
+  }
+ }
+}

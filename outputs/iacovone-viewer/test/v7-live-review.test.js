@@ -45,10 +45,9 @@ test('P1: hero cinematica e orbita limitata (fonte)', () => {
   assert.match(main, /heroDirection = \(\) => \(portrait\(\) \? V\(-95, 105, -210\) : V\(-120, 105, -215\)\)/);
 });
 
-test('anteprima dal posto: su LOW i posti vicini sono seggiolini veri e i posti scelti vicini hanno un anello basso (mai il fascio)', () => {
+test('anteprima dal posto: su LOW i posti vicini sono seggiolini veri e nessun anello/indicatore resta nella visuale', () => {
   const seats = src('seats.js');
   assert.match(seats, /NEAR_LOW/, 'su LOW entro NEAR_LOW m dal posto si usa il modello LOD1, non i quadrati piatti');
   assert.match(seats, /nearLow = profile === 'LOW' && lod === 'SEAT'/);
-  assert.match(seats, /SEAT_selection_eye/, 'anello basso per i posti scelti nella visuale dal posto');
-  assert.match(seats, /seat\.id !== eyeId/, 'il posto da cui si guarda non viene marcato');
+  assert.doesNotMatch(seats, /SEAT_selection_eye|ringMesh|depthTest: false/, 'V10: nessun anello/indicatore nella visuale dal posto');
 });

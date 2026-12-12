@@ -1,0 +1,125 @@
+{
+ "schema": "iacovone-recordings/1",
+ "url": "http://127.0.0.1:5199/?glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2&intro=0&quality=MEDIUM",
+ "quality": "MEDIUM",
+ "screencast": "jpeg q70, 1024x640, every 2nd compositor frame, encoded to 30 fps constant",
+ "date": "2026-12-12T08:36:29.720Z",
+ "machine": "Apple M1 8 GB, Chrome headless new, desktop 1280x800 DPR1 (NOT a phone)",
+ "clips": [
+  {
+   "name": "day-night",
+   "file": "day-night-r2all.mp4",
+   "sizeKB": 249,
+   "screencastFrames": 89,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 33.33,
+   "durationSec": 3.83,
+   "appFrameStats": {
+    "renders": 78,
+    "restingGapsOver250ms": 0,
+    "dtP50": 16.7,
+    "dtP95": 17.3,
+    "dtP99": 55.6,
+    "dtMax": 55.6,
+    "hitchOver25": 1,
+    "hitchOver33": 1,
+    "hitchOver50": 1,
+    "droppedFramesEstimate": 2,
+    "cpuRenderP50": 1.5,
+    "cpuRenderMax": 3.9,
+    "programsBefore": 111,
+    "programsDuring": [
+     111,
+     111
+    ]
+   }
+  },
+  {
+   "name": "night-day",
+   "file": "night-day-r2all.mp4",
+   "sizeKB": 267,
+   "screencastFrames": 91,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 33.33,
+   "durationSec": 3.85,
+   "appFrameStats": {
+    "renders": 80,
+    "restingGapsOver250ms": 0,
+    "dtP50": 16.6,
+    "dtP95": 17.6,
+    "dtP99": 17.7,
+    "dtMax": 17.7,
+    "hitchOver25": 0,
+    "hitchOver33": 0,
+    "hitchOver50": 0,
+    "droppedFramesEstimate": 0,
+    "cpuRenderP50": 1.4,
+    "cpuRenderMax": 4.9,
+    "programsBefore": 111,
+    "programsDuring": [
+     111,
+     111
+    ]
+   }
+  },
+  {
+   "name": "path-day",
+   "file": "path-day-r2all.mp4",
+   "sizeKB": 1128,
+   "screencastFrames": 154,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 50,
+   "durationSec": 6.98,
+   "appFrameStats": {
+    "renders": 187,
+    "restingGapsOver250ms": 4,
+    "dtP50": 16.7,
+    "dtP95": 26.4,
+    "dtP99": 92.8,
+    "dtMax": 195.6,
+    "hitchOver25": 14,
+    "hitchOver33": 3,
+    "hitchOver50": 3,
+    "droppedFramesEstimate": 30,
+    "cpuRenderP50": 1.3,
+    "cpuRenderMax": 659.1,
+    "programsBefore": 111,
+    "programsDuring": [
+     111,
+     115
+    ]
+   }
+  },
+  {
+   "name": "path-night",
+   "file": "path-night-r2all.mp4",
+   "sizeKB": 1293,
+   "screencastFrames": 186,
+   "screencastDtP50Ms": 33.33,
+   "screencastDtP95Ms": 33.33,
+   "durationSec": 7.17,
+   "appFrameStats": {
+    "renders": 212,
+    "restingGapsOver250ms": 4,
+    "dtP50": 16.7,
+    "dtP95": 24.7,
+    "dtP99": 27.5,
+    "dtMax": 30.5,
+    "hitchOver25": 10,
+    "hitchOver33": 0,
+    "hitchOver50": 0,
+    "droppedFramesEstimate": 10,
+    "cpuRenderP50": 1.4,
+    "cpuRenderMax": 4.6,
+    "programsBefore": 115,
+    "programsDuring": [
+     115,
+     115
+    ]
+   }
+  }
+ ],
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+ "href": "http://127.0.0.1:5199/?glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2&intro=0&quality=MEDIUM",
+ "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+}

@@ -1,0 +1,625 @@
+{
+ "schema": "iacovone-night-warmup/1",
+ "label": "published",
+ "url": "https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/?nc=1&intro=0",
+ "date": "2026-12-12T00:11:10.113Z",
+ "machine": "Apple M1 8 GB, headless Chrome, desktop 1440x900 DPR1 (NOT a phone)",
+ "runs": [
+  {
+   "warm": false,
+   "rep": 0,
+   "warmUpCostMs": null,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 76,
+     "dtP50": 16.7,
+     "dtMax": 65.1,
+     "hitchOver33": 1,
+     "cpuMax": 4.2,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 18.4,
+     "hitchOver33": 0,
+     "cpuMax": 3.8,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 18.6,
+     "hitchOver33": 0,
+     "cpuMax": 2.2,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 77,
+     "dtP50": 16.7,
+     "dtMax": 34,
+     "hitchOver33": 1,
+     "cpuMax": 3.9,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": true,
+   "rep": 0,
+   "warmUpCostMs": 16.9,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 3.5,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 23.9,
+     "hitchOver33": 0,
+     "cpuMax": 5.2,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.8,
+     "hitchOver33": 0,
+     "cpuMax": 1.9,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 1.9,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": false,
+   "rep": 1,
+   "warmUpCostMs": null,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 72,
+     "dtP50": 16.7,
+     "dtMax": 132.5,
+     "hitchOver33": 2,
+     "cpuMax": 4,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 1.7,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 3,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 18.2,
+     "hitchOver33": 0,
+     "cpuMax": 1.9,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": true,
+   "rep": 1,
+   "warmUpCostMs": 10.2,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 32,
+     "hitchOver33": 0,
+     "cpuMax": 8.4,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 4.7,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 20.5,
+     "hitchOver33": 0,
+     "cpuMax": 4.5,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 21.5,
+     "hitchOver33": 0,
+     "cpuMax": 5,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": false,
+   "rep": 2,
+   "warmUpCostMs": null,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 76,
+     "dtP50": 16.6,
+     "dtMax": 79.6,
+     "hitchOver33": 1,
+     "cpuMax": 3,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 33.1,
+     "hitchOver33": 0,
+     "cpuMax": 2.1,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 19.7,
+     "hitchOver33": 0,
+     "cpuMax": 2.2,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 29.3,
+     "hitchOver33": 0,
+     "cpuMax": 3.5,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": true,
+   "rep": 2,
+   "warmUpCostMs": 28.5,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.8,
+     "hitchOver33": 0,
+     "cpuMax": 3.6,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 6.3,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.6,
+     "hitchOver33": 0,
+     "cpuMax": 2.1,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 24.6,
+     "hitchOver33": 0,
+     "cpuMax": 5.5,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": false,
+   "rep": 3,
+   "warmUpCostMs": null,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 74,
+     "dtP50": 16.6,
+     "dtMax": 109.2,
+     "hitchOver33": 1,
+     "cpuMax": 4.9,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.6,
+     "hitchOver33": 0,
+     "cpuMax": 3.9,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 78,
+     "dtP50": 16.7,
+     "dtMax": 26.4,
+     "hitchOver33": 0,
+     "cpuMax": 2.6,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 79,
+     "dtP50": 16.7,
+     "dtMax": 17.7,
+     "hitchOver33": 0,
+     "cpuMax": 1.8,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    }
+   ]
+  },
+  {
+   "warm": true,
+   "rep": 3,
+   "warmUpCostMs": 19.7,
+   "transitions": [
+    {
+     "lab": "giorno->notte",
+     "first": true,
+     "frames": 71,
+     "dtP50": 16.8,
+     "dtMax": 30.2,
+     "hitchOver33": 0,
+     "cpuMax": 2.8,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 73,
+     "dtP50": 16.7,
+     "dtMax": 438.6,
+     "hitchOver33": 1,
+     "cpuMax": 3.8,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "giorno->notte",
+     "first": false,
+     "frames": 77,
+     "dtP50": 16.7,
+     "dtMax": 33.7,
+     "hitchOver33": 1,
+     "cpuMax": 3.3,
+     "programs": [
+      45,
+      45
+     ],
+     "profile": [
+      "MEDIUM",
+      "MEDIUM"
+     ]
+    },
+    {
+     "lab": "notte->giorno",
+     "first": false,
+     "frames": 54,
+     "dtP50": 22.9,
+     "dtMax": 6363.7,
+     "hitchOver33": 5,
+     "cpuMax": 6359.9,
+     "programs": [
+      45,
+      69
+     ],
+     "profile": [
+      "MEDIUM",
+      "LOW"
+     ]
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "firstDayNightMaxDt_control": [
+   65.1,
+   132.5,
+   79.6,
+   109.2
+  ],
+  "firstDayNightMaxDt_warm": [
+   17.7,
+   32,
+   17.8,
+   30.2
+  ],
+  "median_control": 109.2,
+  "median_warm": 30.2
+ }
+}

@@ -1,0 +1,2 @@
+[{"name":"seam","free":true,"position":[-450,40,-450],"target":[-1100,0,-1100],"fov":40},
+ {"name":"seam-edge","free":true,"position":[-850,25,-300],"target":[-1000,0,-100],"fov":50}]

@@ -6,6 +6,8 @@ Evidence classes (see docs/v10/exp/ENVIRONMENT.md for the per-element table):
   OBSERVED  p1/p3/p4/p6/p9/p11 + drone frames F_surroundings t044/t047/t069: dry ochre/straw ground, dark pine masses between blocks and stadium, low perimeter wall in front of the block,
             paved apron in front of the ground floor, rounded shrubs at the wall, cypress, light concrete around the stadium, dirt tracks on the dry fields.
   ESTIMATED positions/sizes/colours (no survey, no calibrated camera). No road markings, no parking, no entrances, no vehicles, no lamp posts, no fences are invented.
+R2 (2026-12-12): the VEGETATION is no longer baked in the GLB. This stage only decides WHERE it stands and writes src/vegetation-v10-sites.json (three coordinates); src/vegetation-v10.js draws it as InstancedMesh
+with alpha-tested cards, 3 LOD levels and impostors. Ground / apron / wall variation is extended here (vertex colours only, no new texture).
 Materials: only EXISTING materials are reused (URB_ground / URB_walk / URB_asphalt / URB_curb) so that the Material&Lighting grading (?env=v10, by material name) flows over the sample; one new
 untextured material V10U_foliage (vertex colours). All tonal variation, contact occlusion (AO), duff under trees, dust and wear are baked in vertex colours (COLOR_0, 8 bit after the optimiser)."""
 import bpy, bmesh, json, math, os, random, sys
@@ -43,6 +45,8 @@ def seg_dist(px, py, a, b):
     ax, ay = a; bx, by = b; dx, dy = bx - ax, by - ay; l2 = dx * dx + dy * dy
     t = clamp(((px - ax) * dx + (py - ay) * dy) / l2) if l2 else 0.0
     return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+ROAD = [tuple(q) for r in json.load(open(SRC + '/v9_data/ground_input.json'))['roads'] if r['id'] == '477069378' for q in r['pts']]
+def road_dist(x, y): return min(seg_dist(x, y, ROAD[i], ROAD[i + 1]) for i in range(len(ROAD) - 1))
 def ring_dist(px, py, ring):
     return min(seg_dist(px, py, ring[i], ring[(i + 1) % len(ring)]) for i in range(len(ring)))
 def inside(px, py, ring):
@@ -68,11 +72,6 @@ def terrain_col(x, y):
     return mix3(mix3(c[0], c[1], ty), mix3(c[2], c[3], ty), tx)
 
 mats = {n: bpy.data.materials[n] for n in ('URB_ground', 'URB_walk', 'URB_asphalt', 'URB_curb')}
-fol = bpy.data.materials.get('V10U_foliage') or bpy.data.materials.new('V10U_foliage')
-fol.use_nodes = True; nt = fol.node_tree; nt.nodes.clear()
-o_ = nt.nodes.new('ShaderNodeOutputMaterial'); b_ = nt.nodes.new('ShaderNodeBsdfPrincipled'); nt.links.new(b_.outputs['BSDF'], o_.inputs['Surface'])
-b_.inputs['Base Color'].default_value = (1, 1, 1, 1); b_.inputs['Roughness'].default_value = 0.93; b_.inputs['Specular IOR Level'].default_value = 0.15
-fol['v10u'] = 'vertex-colour foliage, no texture'
 coll = bpy.data.collections.get('V10U_ENV_SAMPLE') or bpy.data.collections.new('V10U_ENV_SAMPLE')
 if coll.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(coll)
 STATS = {}
@@ -109,14 +108,17 @@ def wdist(x, y): return min(x - W['x0'], W['x1'] - x, y - W['y0'], W['y1'] - y) 
 # ------------------------------------------------------------------ vegetation placement (needed first: ground colours depend on tree positions)
 rng = random.Random(21)
 TREES = []        # dict(kind, x, y, h, r)
-def add_tree(kind, u, v, h, r):
+def add_tree(kind, u, v, h, r, tint=None):
     x, y = xy(u, v)
     if dist_other_buildings(x, y) < 3.0 or ring_dist(x, y, RING) < r * 0.45 or wdist(x, y) < 6.0 or inside(x, y, RING): return
-    TREES.append(dict(kind=kind, x=x, y=y, h=h, r=r))
+    TREES.append(dict(kind=kind, x=x, y=y, h=h, r=r, tint=tint))
 # pines: dense dark crowns on the wing's south-west side (p1 centre, p3, p6) and in the courtyard of the L (p9)
 for (u, v, h, r) in [(9, -10.5, 13.0, 4.9), (17.5, -12.5, 12.0, 4.7), (25.5, -10.0, 11.0, 4.3), (3.5, -13.5, 9.5, 3.9), (31, -15.5, 9.0, 3.6),
                      (24.5, 21.0, 10.5, 4.4), (21.0, 37.0, 12.0, 4.9)]: add_tree('pine', u, v, h, r)
+# R2: three more pines in the courtyard clump (p1: a 5-7 tree dark group between the right-hand block and the stadium) - ESTIMATED positions, one rust-brown crown (p1 and p3 show a reddish-brown tree inside the clump)
+for (u, v, h, r, tint) in [(28.5, 30.0, 9.5, 3.9, 3), (15.0, 26.0, 10.0, 4.1, 0), (17.0, 45.0, 8.5, 3.6, 1)]: add_tree('pine', u, v, h, r, tint)
 for (u, v, h, r) in [(35.5, -11.0, 13.5, 1.7), (-4.5, -12.5, 14.0, 1.6)]: add_tree('cypress', u, v, h, r)
+# R2 note: no street-side trees: the V9 pavement of OSM 477069378 lies 2.5-2.9 m from the pilot block (no verge) and the opposite side is the pale forecourt; no photo shows trees there -> none invented
 SHRUBS = []
 for (u, v, r) in [(34.0, 2.0, 1.2), (36.5, 12.0, 1.4)]: SHRUBS.append(('shrub',) + xy(u, v) + (r,))
 # wall in front of the wing's end face P3-P4 (p1: low light-grey wall across the whole frontage, ~8 m in front of the garages)
@@ -138,6 +140,13 @@ def ground_color(x, y, z=0.0, nz=1.0):
     c = mix3(STRAW, OCHRE, sstep(0.40, 0.65, f1)); c = mix3(c, DUST, sstep(0.55, 0.75, f2) * 0.55)
     c = mix3(c, SCRUBC, sstep(0.60, 0.78, fbm(x, y, 17, 4)) * 0.55)
     c = mul3(c, 0.88 + 0.22 * f3)
+    # R2: dusty pale verge along the street, crushed-stone / gravel patches, darker compacted soil, long dry-grass streaks (p1 foreground, p9, t047)
+    rd = road_dist(x, y); c = mix3(c, DUST, sstep(15.0, 7.5, rd) * 0.42)
+    c = mix3(c, (0.80, 0.76, 0.68), sstep(0.63, 0.74, fbm(x, y, 7, 31)) * sstep(0.30, 0.52, fbm(x, y, 26, 32)) * 0.85)
+    c = mix3(c, (0.55, 0.38, 0.22), sstep(0.64, 0.78, fbm(x, y, 9, 33)) * 0.80)
+    c = mix3(c, (0.62, 0.42, 0.22), sstep(0.60, 0.72, fbm(x, y, 21, 35)) * 0.55)       # darker dry-grass / compacted soil drifts
+    c = mix3(c, (1.0, 0.93, 0.70), sstep(0.62, 0.74, fbm(x, y, 16, 36)) * 0.55)          # sun-bleached straw
+    streak = n2(x * 0.45 + y * 0.12, y * 1.6, 5.0, 34); c = mul3(c, 0.93 + 0.14 * sstep(0.35, 0.65, streak))
     # bare ground: along the track, near the building (no grass in the first metres), near the wall
     tdst = track_dist(x, y); c = mix3(c, EARTH, (sstep(2.4 + 0.8 * f2, 0.6, tdst) * 0.95) if tdst < 3.2 else 0.0)
     bd = ring_dist(x, y, RING); c = mix3(c, EARTH, sstep(7.0, 1.0, bd) * 0.65)
@@ -236,6 +245,8 @@ def apron_color(x, y, z=0, nz=1):
     f1, f3 = fbm(x, y, 7, 11), n2(x, y, 1.8, 12)
     c = mix3(APRON_C, (0.74, 0.72, 0.66), sstep(0.5, 0.8, f1) * 0.7); c = mul3(c, 0.92 + 0.14 * f3)
     if nz < 0.5: return mul3((0.80, 0.80, 0.78), 0.8 + 0.2 * f3)                 # kerb face: plain light concrete
+    c = mix3(c, (0.55, 0.55, 0.55), sstep(0.60, 0.68, n2(x * 0.5, y * 0.5, 1.0, 18)) * 0.55)    # R2: patched / resurfaced bays (darker repair slabs)
+    c = mul3(c, 1.0 - 0.14 * sstep(0.64, 0.72, n2(x * 0.9, y * 0.9, 1.0, 19)))                # oil / damp stains
     bd = ring_dist(x, y, RING); c = mul3(c, 1.0 - 0.45 * math.exp(-bd / 0.9))
     u, v = uv_of(x, y)
     if u > 32.55 and v > -3: c = mix3(c, (0.78, 0.74, 0.66), 0.35)
@@ -248,6 +259,10 @@ bm = bmesh.new(); WT, WH, ZB = 0.28, 1.10, -0.40
 def wall_color(x, y, z, nz):
     f = fbm(x, y, 5, 13) * 0.6 + n2(x * 0.6 + z, y * 0.6, 1.2, 14) * 0.4
     c = mul3((0.78, 0.74, 0.66), 0.86 + 0.26 * f)
+    # R2: repaired / re-plastered sections in a warmer lime-wash, a grey cement patch, rain streaks under the cap (p1: the long wall is not one flat grey)
+    k1 = sstep(0.56, 0.64, n2(x * 0.30, y * 0.30, 1.0, 15)); k2 = sstep(0.60, 0.68, n2(x * 0.22 + 4, y * 0.22, 1.0, 16))
+    c = mix3(c, (0.90, 0.80, 0.62), k1 * 0.75); c = mix3(c, (0.56, 0.55, 0.52), k2 * 0.7)
+    c = mul3(c, 1.0 - 0.18 * sstep(0.62, 0.70, n2(x * 2.6, y * 2.6, 1.0, 17)) * sstep(0.2, 1.0, z))
     c = mul3(c, 0.62 + 0.38 * sstep(-0.4, 0.8, z))                                # dirt near the ground
     if z > WH - 0.12: c = mul3(c, 1.08)                                           # cap
     if nz > 0.5: c = mul3(c, 1.04)
@@ -282,75 +297,35 @@ for k in range(int(L_w / 5.0) + 1):                                             
     c = Vector(WA) + dW * min(L_w, k * 5.0); wbox(bm, (c.x - dW.x * 0.21, c.y - dW.y * 0.21), (c.x + dW.x * 0.21, c.y + dW.y * 0.21), 0.42, ZB, WH + 0.35, 2)
 wall = finish(bm, 'wall_front', mats['URB_curb'], wall_color, props={'v10u_note': 'frontage wall 1.1 m, ESTIMATED position (p1: wall across the frontage ~8 m in front of the ground floor)'})
 
-# ------------------------------------------------------------------ 5. vegetation: ONE mesh, vertex colours, no texture (1 draw call)
-fb = bmesh.new(); FV = []                           # vertex colour list parallel to fb.verts
-def unit_ico(sub):
-    t = bmesh.new(); bmesh.ops.create_icosphere(t, subdivisions=sub, radius=1.0)
-    vs = [v.co.copy() for v in t.verts]; fs = [[v.index for v in f.verts] for f in t.faces]; t.free(); return vs, fs
-ICO = {s: unit_ico(s) for s in (1, 2, 3)}      # Blender icosphere subdivisions 1/2/3 = 20/80/320 triangles
-def lobe(cx, cy, cz, rx, ry, rz, sub, base, seed, dark=0.45, tint_noise=0.18, lump=0.28, flat_bottom=False):
-    vs, fs = ICO[sub + 1]; newv = []                 # sub 0/1/2 -> 20/80/320 triangles
-    for p in vs:
-        n = noise.noise(Vector((p.x * 1.7 + seed, p.y * 1.7, p.z * 1.7 + seed * 0.3)))
-        k = 1.0 + lump * n
-        co = Vector((cx + p.x * rx * k, cy + p.y * ry * k, cz + p.z * rz * k))
-        if flat_bottom and p.z < -0.2: co.z = cz + (-0.2 + (p.z + 0.2) * 0.35) * rz * k
-        v = fb.verts.new(co); newv.append(v)
-        up = clamp(p.z * 0.5 + 0.5); sh = dark + (1.0 - dark) * (up ** 0.8)
-        sh *= 1.0 + tint_noise * (noise.noise(Vector((p.x * 6.5 + seed * 2.0, p.y * 6.5, p.z * 6.5))) + 0.6 * noise.noise(Vector((p.x * 14.0, p.y * 14.0 + seed, p.z * 14.0))))
-        FV.append(mul3(base, clamp(sh, 0.05, 1.6)))
-    for f in fs:
-        try: fb.faces.new([newv[i] for i in f])
-        except ValueError: pass
-def trunk(x, y, h, r0, r1, base, seed, bend=0.5, sides=7):
-    zs = [0, 0.35, 0.7, 1.0]; rings = []
-    for z in zs:
-        c = (x + bend * z * z * math.cos(seed * 5), y + bend * z * z * math.sin(seed * 5)); r = lerp(r0, r1, z)
-        rings.append([fb.verts.new((c[0] + math.cos(a * math.tau / sides) * r, c[1] + math.sin(a * math.tau / sides) * r, -0.40 + z * h)) for a in range(sides)])
-        for a in range(sides): FV.append(mul3(base, 0.75 + 0.35 * z * 0.5 + 0.1 * rnd_hash(a, z + seed)))
-    for k in range(3):
-        for a in range(sides):
-            try: fb.faces.new((rings[k][a], rings[k][(a + 1) % sides], rings[k + 1][(a + 1) % sides], rings[k + 1][a]))
-            except ValueError: pass
-    return (x + bend * math.cos(seed * 5), y + bend * math.sin(seed * 5))
-PINE = [(0.058, 0.100, 0.032), (0.048, 0.088, 0.030), (0.066, 0.108, 0.034), (0.044, 0.080, 0.028)]
-BARK = (0.075, 0.035, 0.02)
-for ti, t in enumerate(TREES):
-    sd = ti * 3.1 + 1.0; rr = random.Random(100 + ti); r, h = t['r'], t['h']
-    if t['kind'] == 'pine':
-        rzc = 0.36 * h; zc = h - rzc - 0.15; th = zc - 0.2 * r
-        top = trunk(t['x'], t['y'], th + 0.4, 0.30 * r / 4.5 + 0.14, 0.17, BARK, sd, bend=rr.uniform(0.15, 0.6))
-        base = PINE[ti % 4]
-        lobe(top[0], top[1], zc, r * 0.85, r * 0.85, rzc, 2, base, sd, dark=0.30, lump=0.22, tint_noise=0.34, flat_bottom=True)
-        for k in range(11):
-            a = sd + k * 0.571 + rr.uniform(-0.2, 0.2); d = r * rr.uniform(0.50, 0.80); zz = zc + rzc * rr.uniform(-0.55, 0.55) - 0.25 * rzc * (d / r) ** 2
-            lobe(top[0] + math.cos(a) * d, top[1] + math.sin(a) * d, zz, r * rr.uniform(0.30, 0.42), r * rr.uniform(0.30, 0.42), rzc * rr.uniform(0.34, 0.48), 1,
-                 mix3(base, (0.095, 0.125, 0.04), rr.uniform(0, 0.6)), sd + k, dark=0.30, lump=0.24, tint_noise=0.34, flat_bottom=True)
-    else:                                            # cypress: slim dark column, stacked lobes
-        base = (0.022, 0.050, 0.020); n = 5
-        for k in range(n):
-            z = -0.2 + h * (0.14 + 0.80 * k / (n - 1)); rad = r * (1.0 - 0.55 * (k / (n - 1)) ** 1.6)
-            lobe(t['x'] + rr.uniform(-0.1, 0.1), t['y'] + rr.uniform(-0.1, 0.1), z + rad * 1.0, rad, rad, rad * 1.9, 1, base, sd + k, dark=0.36, lump=0.22)
-for s in SHRUBS:                                    # rounded shrubs at the wall (p1: two round green shrubs against the wall)
-    _, sx, sy, sr = s; sd = sx * 0.3
-    for k in range(3): lobe(sx + rnd_hash(k, sd) * sr * 0.8 - sr * 0.4, sy + rnd_hash(k + 3, sd) * sr * 0.8 - sr * 0.4, -0.2 + sr * 0.75, sr * 0.75, sr * 0.75, sr * 0.62, 1, (0.055, 0.090, 0.032), sd + k, dark=0.42, flat_bottom=True)
-hu = WALL_U - 1.5                                   # low hedge inside the wall (p1 left crop: continuous green strip along the base of the wall)
+# ------------------------------------------------------------------ 5. vegetation SITES (R2): written as JSON for src/vegetation-v10.js (three coords: x = bx, z = -by); nothing is baked in the GLB any more
+def in_tri(px, py, a, b, c):
+    d1 = (px - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (py - b[1]); d2 = (px - c[0]) * (b[1] - c[1]) - (b[0] - c[0]) * (py - c[1]); d3 = (px - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (py - a[1])
+    return not ((d1 < 0 or d2 < 0 or d3 < 0) and (d1 > 0 or d2 > 0 or d3 > 0))
+PADT = [[tuple(pad.data.vertices[i].co[:2]) for i in p.vertices] for p in pad.data.polygons]
+def in_pad(x, y): return any(in_tri(x, y, *t) for t in PADT if min(t[0][0], t[1][0], t[2][0]) - 0.1 <= x <= max(t[0][0], t[1][0], t[2][0]) + 0.1 and min(t[0][1], t[1][1], t[2][1]) - 0.1 <= y <= max(t[0][1], t[1][1], t[2][1]) + 0.1)
+tr = lambda x, y: (round(x, 2), round(-y, 2))                                   # Blender (bx, by) -> three (x, z)
+SITES = {'pine': [], 'cypress': [], 'shrub': [], 'tuft': []}
+for i, t in enumerate(TREES):
+    x, z = tr(t['x'], t['y'])
+    if t['kind'] in ('pine', 'street'): SITES['pine'].append([x, z, round(t['h'], 1), round(t['r'], 1), 11 + i * 7, t['tint'] if t.get('tint') is not None else i % 3, 1 if t['kind'] == 'street' else 0])
+    else: SITES['cypress'].append([x, z, round(t['h'], 1), round(t['r'], 1), 11 + i * 7])
+for k, sh in enumerate(SHRUBS): x, z = tr(sh[1], sh[2]); SITES['shrub'].append([x, z, 0.0, round(sh[3], 1), 301 + k])
+hu = WALL_U - 1.5                                                                # low hedge inside the wall (p1: continuous green strip along the base of the wall)
 for k in range(7):
     hx, hy = xy(hu, WALL_V0 + 1.5 + k * 1.7)
-    if dist_other_buildings(hx, hy) > 4: lobe(hx, hy, 0.45, 0.85, 0.95, 0.62, 1, (0.050, 0.085, 0.030), k * 2.3, dark=0.45, flat_bottom=True)
-for (sx, sy, sc) in SCRUB:                          # dry scrub tufts on the field (p1 foreground: sparse grey-green bushes)
-    sd = sx + sy; col = mix3((0.13, 0.12, 0.060), (0.26, 0.19, 0.095), rnd_hash(sx, sy))
-    for k in range(2):
-        lobe(sx + (k - 0.5) * sc * 0.7, sy + rnd_hash(k, sd) * sc * 0.5, -0.30 + sc * 0.22, sc * 0.55, sc * 0.55, sc * 0.32, 1, col, sd + k, dark=0.5, lump=0.4, flat_bottom=True)
-bmesh.ops.recalc_face_normals(fb, faces=fb.faces[:])
-fme = bpy.data.meshes.new('V10U_vegetation'); fb.to_mesh(fme); nfv = len(fb.verts); fb.free(); fme.materials.append(fol)
-fa = fme.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
-for i in range(nfv): c = FV[i]; fa.data[i].color = (c[0], c[1], c[2], 1.0)
-fme.color_attributes.active_color = fa; fme.color_attributes.render_color_index = 0
-for p in fme.polygons: p.use_smooth = True
-veg = bpy.data.objects.new('V10U_vegetation', fme); coll.objects.link(veg)
-veg['v6_group'] = 'urban'; veg['v7_layer'] = 'A'; veg['evidence'] = 'estimated'; veg['v10u_sample'] = 'env-sample-397712292'
-STATS[veg.name] = len(fme.polygons)
+    if dist_other_buildings(hx, hy) > 4: x, z = tr(hx, hy); SITES['shrub'].append([x, z, 0.0, 0.95, 320 + k])
+for (sx, sy, sc) in SCRUB: x, z = tr(sx, sy); SITES['shrub'].append([x, z, 1.0, round(sc, 2), 400 + int(sx * 3)])          # 1.0 flag = dry scrub bush (grey-green), not a trimmed shrub
+# dry-grass tufts: dense on the dry field, thinner along the track, none on pavements / apron / forecourt / road / wall / under the building
+rt = random.Random(77); tries = 0
+while len(SITES['tuft']) < 360 and tries < 20000:
+    tries += 1; x = rt.uniform(W['x0'] + 4, W['x1'] - 4); y = rt.uniform(W['y0'] + 4, W['y1'] - 4)
+    if inside(x, y, OUTER) or in_pad(x, y) or road_dist(x, y) < 6.8 or dist_other_buildings(x, y) < 1.8 or ring_dist(x, y, RING) < 2.0: continue
+    u, v = uv_of(x, y)
+    if abs(u - WALL_U) < 1.0 and WALL_V0 - 1 < v < WALL_V1 + 1: continue
+    dens = 0.25 + 0.75 * sstep(0.38, 0.70, fbm(x, y, 14, 21)) - 0.5 * (1.0 if track_dist(x, y) < 1.6 else 0.0)      # clumps, bare along the track
+    if rt.random() > dens or wdist(x, y) < 3: continue
+    px_, pz_ = tr(x, y); SITES['tuft'].append([px_, pz_, round(rt.uniform(0.55, 1.25), 2), rt.randint(1, 10 ** 6)])
+json.dump(SITES, open(ROOT + '/outputs/iacovone-viewer/src/vegetation-v10-sites.json', 'w'), separators=(',', ':'))
 
 # ------------------------------------------------------------------ save + report
 for o in coll.objects:
