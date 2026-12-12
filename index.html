@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="it">
-  <head><script>(function(){var q=location.search;if(/[?&](glb|clad|env|int|cam|lp|sb|sky|night)=/.test(q))return;
-history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=r2-all&clad=P&env=v10&lp=low&int=v10&cam=fast&sb=v10&sky=B&night=r2'+location.hash);})();</script>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#122f4e" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />   <!-- no /favicon.ico request (a 404 on every first visit) -->
     <title>Stadio Iacovone — Anteprima biglietti</title>
     <script>
       if (location.protocol === 'file:') {
@@ -15,7 +15,7 @@ history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=r2-all&clad=P&
         });
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-tDAzDDg1.js"></script>
+    <script type="module" crossorigin src="./assets/index-CV9JTMDQ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-KUXyzGmA.css">
   </head>
   <body>
@@ -225,5 +225,14 @@ history.replaceState(null,'',location.pathname+(q?q+'&':'?')+'glb=r2-all&clad=P&
 
       <aside id="debug-panel" hidden aria-hidden="true"><pre id="debug-metrics"></pre></aside>
     </main>
+    <script>
+      /* R3: if the application script never starts (a browser too old to parse the bundle, a blocked or stale file, an error while booting) say so instead of an endless loading screen. window.__r3 is set by main-premium.js. */
+      setTimeout(function () {
+        if (window.__r3) return;
+        var sub = document.querySelector('#intro .sub'), bar = document.querySelector('#intro .progress');
+        if (sub) sub.textContent = 'Il browser non riesce ad avviare l’applicazione. Aggiornalo, oppure apri il link con Safari o Chrome aggiornati.';
+        if (bar) bar.style.display = 'none';
+      }, 12000);
+    </script>
   </body>
 </html>
