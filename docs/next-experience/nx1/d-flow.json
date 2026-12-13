@@ -30,29 +30,29 @@
     },
     {
       "step": "zoom",
-      "seat": "L-10-0030",
+      "seat": "L-10-0041",
       "screen": {
-        "x": 720.0000000000005,
-        "y": 451.90998745545113,
+        "x": 720.0000000000003,
+        "y": 451.90998745545085,
         "z": 0.9801574079069522
       },
       "info": {
-        "draw": 230,
-        "tri": 1109713,
+        "draw": 222,
+        "tri": 1105797,
         "programs": 31,
-        "geometries": 446,
+        "geometries": 444,
         "textures": 73,
         "seats": {
           "chunks": 93,
           "visibleChunks": 16,
           "levelChunks": [
-            4,
-            12,
+            5,
+            11,
             0
           ],
           "instances": [
-            718,
-            1881,
+            800,
+            1718,
             0
           ]
         },
@@ -62,47 +62,49 @@
     },
     {
       "step": "hover",
-      "hover": 4478
+      "hover": 4489
     },
     {
       "step": "tap-select",
       "selection": [
-        "L-10-0030"
+        "L-10-0041"
       ],
-      "expectedIndex": 4478
+      "expectedIndex": 4489
     },
     {
       "step": "tap-adjacent",
       "selection": [
-        "L-10-0030"
+        "L-10-0041",
+        "L-10-0042"
       ]
     },
     {
       "step": "seat-view",
       "view": {
         "blocked": 0,
-        "of": 5,
+        "of": 15,
         "near": false,
-        "blocker": ""
+        "blocker": "",
+        "massHidden": false
       },
       "info": {
-        "draw": 337,
-        "tri": 1656272,
+        "draw": 329,
+        "tri": 1344698,
         "programs": 31,
-        "geometries": 496,
+        "geometries": 484,
         "textures": 73,
         "seats": {
           "chunks": 93,
-          "visibleChunks": 58,
+          "visibleChunks": 51,
           "levelChunks": [
-            7,
-            5,
-            46
+            6,
+            3,
+            42
           ],
           "instances": [
-            1249,
-            634,
-            8847
+            957,
+            450,
+            7951
           ]
         },
         "dpr": 1,
@@ -112,7 +114,7 @@
     {
       "step": "back",
       "mode": "explore",
-      "selection": 1
+      "selection": 2
     }
   ],
   "errors": []

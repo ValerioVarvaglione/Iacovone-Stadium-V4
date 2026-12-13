@@ -5,23 +5,23 @@
     {
       "step": "hero",
       "info": {
-        "draw": 423,
-        "tri": 358363,
+        "draw": 479,
+        "tri": 383132,
         "programs": 31,
-        "geometries": 378,
+        "geometries": 418,
         "textures": 60,
         "seats": {
           "chunks": 93,
-          "visibleChunks": 79,
+          "visibleChunks": 93,
           "levelChunks": [
             0,
             0,
-            79
+            93
           ],
           "instances": [
             0,
             0,
-            13557
+            15512
           ]
         },
         "dpr": 1.5,
@@ -30,30 +30,30 @@
     },
     {
       "step": "zoom",
-      "seat": "L-10-0030",
+      "seat": "L-10-0041",
       "screen": {
-        "x": 207.00000000000017,
-        "y": 449.17023172507226,
-        "z": 0.9834861013406239
+        "x": 207.00000000000028,
+        "y": 449.17023172507203,
+        "z": 0.983486101340624
       },
       "info": {
         "draw": 218,
-        "tri": 362861,
+        "tri": 276905,
         "programs": 31,
-        "geometries": 453,
+        "geometries": 477,
         "textures": 60,
         "seats": {
           "chunks": 93,
-          "visibleChunks": 13,
+          "visibleChunks": 14,
           "levelChunks": [
             0,
-            11,
-            2
+            10,
+            4
           ],
           "instances": [
             0,
-            1826,
-            118
+            1633,
+            429
           ]
         },
         "dpr": 1.5,
@@ -63,42 +63,44 @@
     {
       "step": "tap-select",
       "selection": [
-        "L-10-0030"
+        "L-10-0041"
       ],
-      "expectedIndex": 4478
+      "expectedIndex": 4489
     },
     {
       "step": "tap-adjacent",
       "selection": [
-        "L-10-0030"
+        "L-10-0041",
+        "L-10-0042"
       ]
     },
     {
       "step": "seat-view",
       "view": {
         "blocked": 0,
-        "of": 5,
+        "of": 15,
         "near": false,
-        "blocker": ""
+        "blocker": "",
+        "massHidden": false
       },
       "info": {
-        "draw": 245,
-        "tri": 1230129,
+        "draw": 236,
+        "tri": 868207,
         "programs": 31,
-        "geometries": 487,
+        "geometries": 491,
         "textures": 60,
         "seats": {
           "chunks": 93,
-          "visibleChunks": 31,
+          "visibleChunks": 27,
           "levelChunks": [
-            5,
-            1,
-            25
+            4,
+            0,
+            23
           ],
           "instances": [
-            881,
-            82,
-            4824
+            535,
+            0,
+            4451
           ]
         },
         "dpr": 1.5,
@@ -108,7 +110,7 @@
     {
       "step": "back",
       "mode": "explore",
-      "selection": 1
+      "selection": 2
     }
   ],
   "errors": []

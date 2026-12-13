@@ -32,7 +32,8 @@ Macchina: Apple M1 8 GB, Chrome headless su GPU reale (ANGLE/Metal), rAF non lim
 | DPR | 2 | 1,5 adattivo, senza MSAA |
 
 Dove è andato il guadagno (mappa dei costi NX, `nx4/cost-map-nx-desktop.json`): catena di post-processing (MSAA ×4 half-float + bloom + output) 7–8 ms su 1440×900 → MSAA solo sul frame fermo (due catene vive: scambiarle costa ~0, ricrearle bloccava ~300 ms); stalli di R3 (compilazione 113 programmi, popolamento LOD) eliminati da shader unico dei posti + chunk con buffer condivisi.
-Dove NX non migliora: orbita panoramica p95, triangoli in vista posto, FCP. Prossime leve misurate: bloom meno costoso (1,5–4 ms), fusione dei 316 mesh urbani per materiale (474 draw call nel panorama contro 151 di R3), LOD sedile più aggressivo, texture KTX2.
+**Confronto a pari qualità (correzione dopo QA):** il «costo in movimento» di NX è senza MSAA e a DPR adattivo, R3 usava antialias nativo; a riposo, con MSAA ×4 come R3, NX costa 17,2 / 11,8 / 14,5 / 12,4 ms (panorama / settore / vista posto / ritorno) contro 17,2 / 8,8 / 8,5 / 14,5 di R3: **pari sul panorama, peggio su settore e vista posto, meglio solo sul ritorno**. Su mobile emulato NX gira a DPR 1,5 senza MSAA, R3 a DPR 2: il vantaggio è in parte una scelta di qualità, non solo di motore.
+Dove NX non migliora: orbita panoramica p95, settore e vista posto a pari qualità, triangoli in vista posto, FCP. Prossime leve misurate: bloom meno costoso (1,5–4 ms), fusione dei 316 mesh urbani per materiale (474 draw call nel panorama contro 151 di R3), LOD sedile più aggressivo, texture KTX2.
 
 ## 2. Picking (nx2/stress-pick.json, Node/V8 su M1; funzione pura, nessuna lettura GPU)
 
@@ -57,8 +58,8 @@ Marquee 300×200 px e costruzione griglia nel JSON. **Il picking GPU a ID non è
 
 | Caso | Esito | Natura |
 |---|---|---|
-| Ultime due file dell'anello inferiore (file 15–16) in tutti i settori | **100 % dei posti con l'occhio dentro/dietro `STRUCT_lower_stand_body`** (ostacolo < 3 m) | **errore di modellazione** (massa di cemento Blender più alta del layout dei posti): causa geometrica confermata, NX non sposta l'occhio e segnala «visuale molto ostruita» |
-| Anello superiore, file 8–11 (SE/NE) | 3–12 posti per fila con ≥1 raggio su 5 coperto dalla struttura del tabellone (`V10SB_structure_*`) | **ostruzione reale stimata** dal modello (tabelloni negli angoli); 54 dei 78 posti sono vendibili → avviso «parte del campo coperta» |
+| Ultime due file dell'anello inferiore (file **16–17** nell'interfaccia = indici 15–16) negli estremi di tribuna (≈900 posti campionati) e, per la penultima, solo il 15 % (18/122) nei settori curvi | occhio dentro/dietro `STRUCT_lower_stand_body` (ostacolo < 3 m) | **errore di modellazione** (massa di cemento Blender più alta del layout dei posti): causa geometrica confermata. **Dopo il QA:** NX non sposta l'occhio, nasconde *solo per l'anteprima* la massa errata, mostra la vista ricostruita e dichiara «errore di modellazione, in correzione; la vista reale non è garantita» (prima: parete nera) |
+| Anello superiore, file 6–11 (SE/NE) | 163 posti campionati con ≥1 raggio su 15 coperto dalla struttura del tabellone (`V10SB_structure_*`); 111 vendibili | **ostruzione reale stimata** dal modello (tabelloni negli angoli); l'avviso ora riporta la percentuale di raggi coperti (15 raggi invece di 5; prima «1/5» sottostimava) |
 | 44 posti non vendibili dietro i tabelloni | `BLOCKED`, id invariati (SE 22 + NE 22) | **correzione: erano indicati 34** |
 | Segnaposti in vista posto | nessuno | NX non disegna marker in vista dal posto |
 
@@ -68,11 +69,20 @@ Da fare in Blender (non in questo checkpoint): abbassare/riprofilare `STRUCT_low
 
 Esposizione ACES 1,18, nebbia esponenziale, cupola con stelle, emisferica + luna + 4 fari senza ombre dinamiche, env PMREM procedurale, tetto/facciata metallici riflettenti (**correzione di un difetto R3**: i materiali omonimi venivano deduplicati per nome e uno dei due restava scuro), bloom selettivo a soglia 1,0, bake luce posti procedurale (sostituto del lightmap Blender). Limiti: nessun lightmap reale, tribuna con ombreggiatura piatta, parcheggi e urbano a colore uniforme, nessun giorno.
 
-## 6. Limiti dichiarati
+## 6. Correzioni dopo il QA indipendente (`NX_QA.md`)
+
+Vista nera file 16–17 (anteprima ricostruita + avviso onesto), zoom che finiva nell'abbaglio dei fari (zone di esclusione + attenuazione emissiva per distanza; truss nascosto nelle viste di avvicinamento), selezione ora persistente alla ricarica, numero posto unificato a R3 (`Posto = index`, 3D e 2D), maniglia/riepilogo mobile apribili (area 32 px + tocco sul riepilogo, elenco scorrevole con azioni sempre raggiungibili), legenda coerente (libero = colori sociali, abbonati, non vendibile; stati più distinguibili), tasto Indietro del browser, avviso ostruzione senza nomi interni. Verifica automatica: `scripts/next/regress-nx.mjs` (12 controlli).
+
+## 7. Limiti dichiarati
 
 1. Nessuna misura su telefono fisico; mobile = emulazione su M1.
 2. Orbita panoramica desktop p95 29 ms > obiettivo 16,7 ms; vista posto 1,66 M triangoli.
 3. Payload totale ancora 7,6 MB (il critico è 2,46 MB); KTX2/atlanti non applicati perché le texture pesano 0,20 MB: nessun guadagno misurabile.
 4. 400 posti = fetta dell'inventario reale (non un secondo dataset); i prezzi e gli stati sono quelli demo di R3.
 5. Fallback 2D: verificato in Chrome, non con VoiceOver né su iPhone reale; pinch non provato con due dita reali.
-6. I test automatici non provano la qualità percepita: serve il QA visivo indipendente (vedi `NX_QA.md`).
+6. Percorsi camera provati solo da L-10-0030: non coprono anello superiore e curve (il difetto del zoom nel U-08-0011 è emerso dal QA, non dai test).
+7. Il picking può restituire un posto nascosto dentro la massa errata del modello (file 16–17): da risolvere con la correzione Blender.
+8. «Byte prima della prima interazione»: mediana 2,46 MB, una sessione ha dato 0,25 MB (disallineamento fra `readyAt` e resource timing): metrica da rendere robusta.
+9. I test automatici non provano la qualità percepita: serve il QA visivo indipendente (vedi `NX_QA.md`).
+
+Nota: i benchmark di NX_RISULTATI.md sono stati eseguiti prima delle correzioni post-QA (attenuazione fari, truss nascosto, 15 raggi): non rimisurati.

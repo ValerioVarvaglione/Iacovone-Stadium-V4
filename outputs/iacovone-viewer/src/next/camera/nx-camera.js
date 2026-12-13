@@ -61,12 +61,14 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
     fly(pose, { duration: reducedMotion ? 0 : 1.15, via: i >= 0 ? [approachOf(i)] : [] });
   }
   /** progressive zoom: fly towards a world point, stopping at `stop` metres, keeping the current viewing direction (no re-orientation jump) */
+  const avoid = [];            // {x,y,z,r}: keep-out spheres (floodlights) for zoom destinations
   function zoomTo(point, { stop = 22, elevation = 0.5 } = {}) {
     const d0 = camera.position.distanceTo(point); if (d0 <= stop * 1.05) return false;
     // approach from the PITCH side of the target (seats face the pitch: their fronts read best, and the roof/outer ring is never between camera and seats), blended 25 % with the current bearing so the move stays natural
     const inward = V(-point.x, 0, -point.z); if (inward.lengthSq() < 1) inward.set(0, 0, 1); inward.normalize();
     const cur = V(camera.position.x - point.x, 0, camera.position.z - point.z).normalize(); const h = inward.multiplyScalar(0.75).addScaledVector(cur, 0.25).normalize();
     const p = V(point.x + h.x * Math.cos(elevation) * stop, point.y + Math.sin(elevation) * stop, point.z + h.z * Math.cos(elevation) * stop); p.y = Math.max(p.y, surfaceY(p.x, p.z) + 2.5);
+    for (const a of avoid) { const dx = p.x - a.x, dy = p.y - a.y, dz = p.z - a.z, d = Math.hypot(dx, dy, dz); if (d < a.r) { const k = a.r / Math.max(d, 0.01); p.set(a.x + dx * k, a.y + dy * k, a.z + dz * k); } }   // never end a zoom inside a floodlight's glare
     fly({ position: p, target: point.clone(), fov: Math.min(camera.fov, 50) }, { duration: dur(camera.position, p, 0.7, 0.0028, 1.4) }); return true;
   }
   function frame(indexes, { margin = 1.5 } = {}) {
@@ -95,7 +97,7 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
     }
     return flying;
   }
-  return { camera, controls, director: dir, update, fly, enterSeat, exitSeat, zoomTo, frame, setHome, goHome, look, zoomFov, seatPose, approachOf, eyeOf, surfaceY,
+  return { avoid, camera, controls, director: dir, update, fly, enterSeat, exitSeat, zoomTo, frame, setHome, goHome, look, zoomFov, seatPose, approachOf, eyeOf, surfaceY,
     get mode() { return mode; }, get seat() { return seatIndex; }, get flying() { return dir.active; }, get stackDepth() { return stack.length; },
     onMode: f => { listeners.mode.add(f); return () => listeners.mode.delete(f); },
     cancel() { dir.cancel(); controls.enabled = mode !== 'seat'; } };

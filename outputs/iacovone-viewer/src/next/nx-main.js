@@ -52,6 +52,7 @@ function applySize() {
 }
 const instances = createSeatInstances({ store, paint, look: look.seats, scene, lodRadii: [profile.lod0, profile.lod1] });
 instances.setBake(bakeSeatLight(store));
+selection.restore();                                                // selection persists across reloads (key = venue/event/seat count)
 for (const i of selection.list()) instances.setFlag(i, FLAG.SELECTED, true);
 
 /* ── camera ── */
@@ -83,13 +84,22 @@ const modelUrls = single ? `${base}${config.model.url}` : config.model.parts.map
 function onModelReady(m) {
   model = m; scene.add(m.root); const st = modelStats(m.root);
   lookState.dispose(); lookState = applyLook({ scene, renderer, model: m });                // re-apply with the model's materials (emissives)
-  refreshSets(); interaction = interaction ?? buildInteraction(); window.__nx.modelStats = st; shell.setLoading(1, 'Pronto'); shell.ready(); readyAt = performance.now() - T0; needs = true;
+  refreshSets(); setupLamps(); interaction = interaction ?? buildInteraction(); window.__nx.modelStats = st; shell.setLoading(1, 'Pronto'); shell.ready(); readyAt = performance.now() - T0; needs = true;
 }
+let lampMats = [], lampCenters = [];
+function setupLamps() {
+  const box = new THREE.Box3(), c = new THREE.Vector3(), mats = new Set(); lampCenters = [];
+  for (const o of model.sets.lamps) { box.setFromObject(o); box.getCenter(c); lampCenters.push(c.clone()); for (const m of [].concat(o.material)) mats.add(m); }
+  for (const [x, z] of look.spots.at) lampCenters.push(new THREE.Vector3(x, look.spots.y, z));
+  lampMats = [...mats].map(m => ({ m, base: m.emissiveIntensity })); nxCam.avoid.length = 0; for (const p of lampCenters) nxCam.avoid.push({ x: p.x, y: p.y, z: p.z, r: 38 });
+}
+/* lamp glare: emissive of lamps/projectors fades with proximity so the bloom never whites out the screen when the camera is close to a floodlight */
+function updateLamps() { if (!lampMats.length) return; let d = Infinity; for (const p of lampCenters) d = Math.min(d, camera.position.distanceTo(p)); const k = THREE.MathUtils.clamp((d - 14) / 46, 0.12, 1); for (const l of lampMats) l.m.emissiveIntensity = l.base * k; }
 function refreshSets() { occluders = model.sets.occluders.filter(o => !/truss|TRUSS/.test(o.name)); sight = model.sets.occluders.filter(o => !/truss|TRUSS|FACADE/.test(o.name)); }
 loadStadium(modelUrls, { onProgress: p => shell.setLoading(0.1 + p * 0.85, 'Carico lo stadio…') }).then(m => {
   onModelReady(m);
   // deferred parts (truss, urban context) stream in after the first useful frame; the look is re-applied once all are in
-  if (m.parts > 1) (window.requestIdleCallback ?? (f => setTimeout(f, 200)))(() => m.loadMore(() => { needs = true; }).then(() => { lookState.dispose(); lookState = applyLook({ scene, renderer, model: m }); refreshSets(); window.__nx.modelStats = modelStats(m.root); window.__nx.fullyLoadedAt = performance.now() - T0; needs = true; }).catch(err => console.warn('deferred model parts failed', err)));
+  if (m.parts > 1) (window.requestIdleCallback ?? (f => setTimeout(f, 200)))(() => m.loadMore(() => { needs = true; }).then(() => { lookState.dispose(); lookState = applyLook({ scene, renderer, model: m }); refreshSets(); setupLamps(); window.__nx.modelStats = modelStats(m.root); window.__nx.fullyLoadedAt = performance.now() - T0; needs = true; }).catch(err => console.warn('deferred model parts failed', err)));
 }).catch(err => { console.error(err); shell.flash('Il modello 3D non è disponibile: apro la pianta 2D.'); shell.ready(); openFallback(); });
 let readyAt = 0;
 function buildInteraction() {
@@ -119,16 +129,22 @@ function addAdjacent() {
 
 /* ── seat view (faithful: the eye stays at the real seat; obstructions are REPORTED, never worked around) ── */
 let viewSeat = -1; const ray = new THREE.Raycaster();
-const PITCH_POINTS = [[0, 1, 0], [34, 1, 0], [-34, 1, 0], [0, 1, 22], [0, 1, -22]];
+const PITCH_POINTS = []; for (const x of [-48, -24, 0, 24, 48]) for (const z of [-30, 0, 30]) PITCH_POINTS.push([x, 1, z]);   // 15 sight lines to the pitch
+const MODEL_MASS = /stand_body|mezzanine/;                           // concrete masses of the 3D model: when the eye is INSIDE one, that is a modelling mismatch, not a real obstruction
+const FRIENDLY = n => /V10SB/.test(n) ? 'il tabellone' : /ROOF|roof/.test(n) ? 'la copertura' : 'una struttura';
 function analyzeView(i) {
-  const eye = nxCam.eyeOf(i).position, hits = []; let near = false, blocker = '';
-  for (const [x, y, z] of PITCH_POINTS) { const to = new THREE.Vector3(x, y, z), d = eye.distanceTo(to); ray.set(eye, to.clone().sub(eye).normalize()); ray.near = 0.05; ray.far = d; const h = ray.intersectObjects(sight, false)[0]; if (h) { hits.push(h); if (h.distance < 3) near = true; blocker ||= h.object.name; } }
-  return { blocked: hits.length, of: PITCH_POINTS.length, near, blocker };
+  const eye = nxCam.eyeOf(i).position, hits = []; let near = false, blocker = '', mass = null;
+  for (const [x, y, z] of PITCH_POINTS) { const to = new THREE.Vector3(x, y, z), d = eye.distanceTo(to); ray.set(eye, to.clone().sub(eye).normalize()); ray.near = 0.05; ray.far = d; const h = ray.intersectObjects(sight, false)[0]; if (h) { hits.push(h); if (h.distance < 3) near = true; blocker ||= h.object.name; if (h.distance < 3 && MODEL_MASS.test(h.object.name)) mass ||= h.object; } }
+  return { blocked: hits.length, of: PITCH_POINTS.length, near, blocker, mass };
 }
-const noteFor = a => a.blocked === 0 ? '' : a.near ? `Visuale molto ostruita da una struttura vicina (${a.blocker}): stima dal modello 3D` : `Parte del campo è coperta da strutture (${a.blocked}/${a.of} punti, stima dal modello 3D)`;
-function enterSeat(i) { if (!(i >= 0 && i < store.count)) return; viewSeat = i; shell.hideHint(); const a = analyzeView(i); nxCam.enterSeat(i); shell.setSeatView(true, i, { note: noteFor(a) }); window.__nx.lastView = a; shell.say(`Vista dal posto: ${shell.label(i)}`); needs = true; }
-function exitSeat() { if (viewSeat < 0) return; viewSeat = -1; nxCam.exitSeat(); shell.setSeatView(false, -1); needs = true; }
+const noteFor = a => a.mass ? 'Anteprima ricostruita: nel modello 3D la massa della tribuna copre questo posto (errore di modellazione, in correzione). La vista reale non è garantita.' : a.blocked === 0 ? '' : a.near ? `Visuale molto limitata da ${FRIENDLY(a.blocker)} vicin${/V10SB/.test(a.blocker) ? 'o' : 'a'} (stima dal modello 3D)` : `Circa ${Math.round(a.blocked / a.of * 100)} % del campo è coperto da ${FRIENDLY(a.blocker)} (stima dal modello 3D)`;
+let hiddenMass = null;
+function applyMass(a) { if (hiddenMass) hiddenMass.visible = true; hiddenMass = a.mass ?? null; if (hiddenMass) hiddenMass.visible = false; }
+function enterSeat(i) { if (!(i >= 0 && i < store.count)) return; const wasIn = viewSeat >= 0; viewSeat = i; shell.hideHint(); if (hiddenMass) { hiddenMass.visible = true; hiddenMass = null; } const a = analyzeView(i); applyMass(a); if (!wasIn) history.pushState({ nx: 'seat' }, ''); nxCam.enterSeat(i); shell.setSeatView(true, i, { note: noteFor(a) }); window.__nx.lastView = { blocked: a.blocked, of: a.of, near: a.near, blocker: a.blocker, massHidden: !!a.mass }; shell.say(`Vista dal posto: ${shell.label(i)}`); needs = true; }
+function exitSeat(fromPop) { if (viewSeat < 0) return; viewSeat = -1; if (hiddenMass) { hiddenMass.visible = true; hiddenMass = null; } if (!fromPop && history.state?.nx === 'seat') history.back(); nxCam.exitSeat(); shell.setSeatView(false, -1); needs = true; }
 function seatStep(dRow, dSeat) { if (viewSeat < 0) return; const n = dRow ? store.nearInRow(viewSeat, dRow) : store.step(viewSeat, dSeat); if (n < 0 || (dSeat && !store.adjacent(viewSeat, n))) { shell.flash('Fine della fila'); return; } enterSeat(n); }
+
+addEventListener('popstate', () => { if (viewSeat >= 0) exitSeat(true); });
 
 /* ── keyboard: arrows move a seat cursor in explore mode; in seat view they change seat ── */
 let kb = -1;
@@ -160,13 +176,16 @@ let firstFrameAt = 0, directRender = false; const rec = { on: false, last: 0, fr
 const frames = []; let lastT = performance.now(), slow = 0, fast = 0;
 /* roof x-ray: when the camera is inside the stadium's neighbourhood the roof sheet fades out (trusses stay), so seats are never hidden behind a dark slab */
 const roofMats = new Set(); let roofOpacity = 1;
+let trussHidden = false;
+/* truss: in the explore/zoom views the camera ends up INSIDE the roof structure (clutter); hide it there, keep it for the hero and for the seat view where it is part of the real view */
+function updateTruss() { const d = Math.hypot(camera.position.x, camera.position.z), want = nxCam.mode !== 'seat' && camera.position.y < 80 && (trussHidden ? d < 160 : d < 140); if (want === trussHidden) return; trussHidden = want; for (const o of model.sets.occluders) if (/truss|TRUSS/.test(o.name)) o.visible = !trussHidden; }
 function updateRoof() {
-  if (!model) return; if (!roofMats.size) for (const o of model.sets.roof) for (const m of [].concat(o.material)) { m.transparent = true; roofMats.add(m); }
+  if (!model) return; updateTruss(); if (!roofMats.size) for (const o of model.sets.roof) for (const m of [].concat(o.material)) { m.transparent = true; roofMats.add(m); }
   const d = Math.hypot(camera.position.x, camera.position.z), f = 1 - THREE.MathUtils.smoothstep(d, 150, 215), target = 1 - f * 0.97; if (Math.abs(target - roofOpacity) < 0.004) return; roofOpacity = target;
   for (const m of roofMats) { m.opacity = roofOpacity; m.depthWrite = roofOpacity > 0.6; m.visible = roofOpacity > 0.02; }
 }
 function render() {
-  updateRoof(); renderer.info.reset();
+  updateRoof(); updateLamps(); renderer.info.reset();
   instances.update(camera, { lod0: nxCam.mode === 'seat' ? 22 : profile.lod0, lod1: nxCam.mode === 'seat' ? Math.min(profile.lod1, 46) : profile.lod1 });
   (composer && bloomPass && !directRender ? composer : { render: () => renderer.render(scene, camera) }).render();
 }
@@ -177,7 +196,7 @@ function setAA(n) { if (!composer || n === aaNow) return; aaNow = n; activatePos
 function loop(t) {
   requestAnimationFrame(loop);
   const moving = nxCam.update(t) || nxCam.flying;
-  if (moving) { needs = true; settleAt = t + 300; if (profile.msaa) setAA(0); }
+  if (moving) { needs = true; settleAt = t + 300; if (profile.msaa) setAA(0); if (nxCam.flying) shell.hideHint(); }
   else if (!needs && settleAt && t > settleAt && (dprNow !== dpr || aaNow !== profile.msaa)) needs = true;         // deliver the sharp settled frame
   if (!needs) return;
   const dt = t - lastT; lastT = t;

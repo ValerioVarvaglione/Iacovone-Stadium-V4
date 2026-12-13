@@ -17,7 +17,7 @@ node --test test/next/           # test NX (core + fallback 2D)
 | `src/next/render/` | `seat-instances` (chunk istanziati, LOD, flag per istanza), `stadium-scene` (GLB a parti), `night-look` (look notturno), `interaction` (hover/tap/marquee) |
 | `src/next/camera/` | `nx-camera` (voli interrompibili, pila di pose, ritorno inverso) sopra il `director` R3 |
 | `src/next/ui/` | `shell` (UI mobile-first), `fallback-2d` (pianta accessibile, caricata on demand) |
-| `scripts/next/` | misure: `baseline-r3`, `bench-nx`, `micro/`, `cost-map*`, `stress-pick`, `view-audit`, `camera-check`, `capture-nx`, `record-nx`, `glb-split-experiment` |
+| `scripts/next/` | misure: `baseline-r3`, `bench-nx`, `micro/`, `cost-map*`, `stress-pick`, `view-audit`, `camera-check`, `regress-nx`, `capture-nx`, `record-nx`, `glb-split-experiment` |
 | `docs/next-experience/nx0…nx5` | risultati grezzi (JSON), screenshot, video |
 
 ## Cosa è dato, cosa è runtime

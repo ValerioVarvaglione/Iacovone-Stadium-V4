@@ -7,7 +7,7 @@ import * as THREE from 'three';
 export const LOOKS = {
   night: { exposure: 1.18, bloom: { strength: 0.55, radius: 0.55, threshold: 1.0 }, fogColor: 0x0f1d33, fogDensity: 0.0011, sky: { top: 0x03060f, mid: 0x07101f, horizon: 0x16243d, glow: 0x3a2a3a, glowAmount: 0.22 },
     hemi: { sky: 0x3b5a8e, ground: 0x1b2230, intensity: 1.35 }, moon: { color: 0x8aa6ff, intensity: 0.85, dir: [90, 120, 60] }, spots: { color: 0xeaf1ff, intensity: 3600, angleDeg: 58, y: 27, at: [[62, 48], [-62, 48], [62, -48], [-62, -48]] }, env: 0.9, metalEnv: 2.4, roofEnv: 2.6, roofLift: 0.9, lamp: 5.5, display: 2.2,
-    seats: { sky: 0x4a6aa3, ground: 0x1a1d27, key: 0xdfe9ff, keyDir: [0.25, 0.85, 0.35], sold: 0x181b22, reserved: 0x2b2440, blocked: 0x0c0d10, held: 0x4b3b1d, selected: 0xffc24a, hover: 0xaee6ff, steel: 0x2a2f38, exposure: 1.15 } },
+    seats: { sky: 0x4a6aa3, ground: 0x1a1d27, key: 0xdfe9ff, keyDir: [0.25, 0.85, 0.35], sold: 0x2a2f3c, reserved: 0x5a43b0, blocked: 0x07080a, held: 0x4b3b1d, selected: 0xffc24a, hover: 0xaee6ff, steel: 0x2a2f38, exposure: 1.15 } },
 };
 
 export function skyDome(look) {
