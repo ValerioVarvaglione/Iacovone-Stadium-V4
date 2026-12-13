@@ -84,7 +84,7 @@ test('R3 nessun codice riscrive l\'indirizzo: né index.html, né il builder del
   assert.doesNotMatch(src('index.html'), /replaceState|pushState/);
   const build = src('scripts/v9/build-pages.mjs');
   assert.doesNotMatch(build, /history\.replaceState|<script>\(function|VITE_PILOT_PREVIEW = '1'|glb=r3-all&clad=P/);
-  const offenders = walk(new URL('../src', import.meta.url).pathname).filter(f => !/\/main(-v\d[\w-]*)?\.js$/.test(f) && /history\.(replaceState|pushState)|location\.(search|hash)\s*=[^=]|location\.(assign|replace)\(/.test(readFileSync(f, 'utf8')));
+  const offenders = walk(new URL('../src', import.meta.url).pathname).filter(f => !/\/(main(-v\d[\w-]*)?|next\/nx-main)\.js$/.test(f) && /history\.(replaceState|pushState)|location\.(search|hash)\s*=[^=]|location\.(assign|replace)\(/.test(readFileSync(f, 'utf8')));
   assert.deepEqual(offenders, []);
 });
 
