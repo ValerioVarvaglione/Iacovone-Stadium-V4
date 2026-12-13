@@ -40,7 +40,7 @@ Per identificare lo stack ho letto, in forma statica e minificata, parte del doc
 | 0 | Metro di confronto: registrazione Floodlit (§4), checklist visiva/UX e metriche | 0 |
 | 1 | **Nucleo definitivo** `src/next/`: archivio posti in array tipizzati (x,y,z,yaw,settore,fila,numero,stato,prezzo) dai dati reali; `InstancedMesh` a due LOD; picking spazio-schermo nel settore attivo + picking di settore dai contorni esistenti; macchina a tre stati di camera interrompibile (riuso `director.js`); carrello persistente; bottom sheet a 3 stati. Si sviluppa subito con **400 posti reali** e si collauda con **15.512 sintetici** per il budget prestazioni | 0 |
 | 2 | Look notte: tone mapping, bloom a mezza risoluzione, nebbia d'altezza, anello riflettori e luci puntiformi istanziate, grading; luce pre-calcolata del bacino con Cycles (pipeline `r2-bake` esistente) | 0 |
-| 3 | Asset AI finali (§6) integrati e ottimizzati (glTF-Transform/meshopt) | ≈33 pianificati |
+| 3 | Asset AI finali (§6) integrati e ottimizzati (glTF-Transform/meshopt) | ≈23–28 pianificati |
 | 4 | Scala a tutti i posti, LOD per settore, caricamento progressivo, soglie mobile, multi-selezione (tap cumulativo, lazo, «N posti vicini») | 0 |
 | 5 | Vista dal posto fedele (ostruzione dichiarata, non spostamento dell'occhio), fallback 2D accessibile (SVG + elenco tastiera, `prefers-reduced-motion`, no WebGL2), modalità demo commerciale (evento fittizio, prezzi, disponibilità simulati, testi IT, «Concept visivo non ufficiale») | 0 |
 | 6 | Collaudo: suite automatica, perf in emulazione, **test su telefoni fisici a cura del proprietario**, release candidate. Nessun deploy senza approvazione | 0 |
@@ -51,7 +51,7 @@ selezione 3D diretta di ogni seggiolino; zoom progressivo continuo; transizioni 
 parità percepita con il benchmark su uno stadio reale (geometria meno «scenografica»); luce pre-calcolata dell'intero bacino entro ≈10 MB complessivi; ≥30 fps su telefoni reali (oggi solo emulazione); qualità e coerenza di stile degli asset AI; prezzi reali e checkout (fuori ambito: demo simulata).
 
 ## 6. Generazioni pianificate (tutte finali e riutilizzabili; nessuna «di prova»)
-Totale pianificato ≈ **33 crediti di 90**, riserva ≈ 57 per 1–2 ripetizioni. Dettaglio e gate nel registro `CREDIT_LEDGER.md`.
+Totale pianificato ≈ **23–28 crediti di 90** (≤ 33 con una ripetizione delle texture), riserva ≥ 57 per ripetizioni. Dettaglio e gate nel registro `CREDIT_LEDGER.md`.
 - G1 panorama notturno 2:1 (cielo e bagliore della città) — Seedream 5 Lite 2K.
 - G2 asfalto/parcheggio dall'alto, ripetibile — Seedream 5 Lite 2K.
 - G3 cemento/acciaio ripetibile per gradinate e passerelle — Seedream 5 Lite 2K.
