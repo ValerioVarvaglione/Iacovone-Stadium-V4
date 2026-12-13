@@ -1,0 +1,49 @@
+{
+  "errors": [],
+  "checks": {
+    "phone-414x896 tap-at-fit zooms (no selection)": true,
+    "phone-414x896 canvas taps select seats": true,
+    "phone-414x896 keyboard/aria": {
+      "buttons": 144,
+      "minTarget": 52,
+      "roving": 1,
+      "afterArrow": true,
+      "refusal": "Posto non selezionabile: Tribuna Est, anello inferiore, fila 11, posto 36, venduto",
+      "soldDisabled": "true",
+      "pressedAfter": "true",
+      "focusKept": true,
+      "live": "Posto aggiunto: Tribuna Est, anello inferiore, fila 11, posto 11, libero, 40 euro, totale 3 posti, 120 euro ",
+      "totalText": "3 posti su 6 · totale 120 €"
+    },
+    "phone-414x896 limit": {
+      "limitSeats": 72,
+      "disabled": "true",
+      "label": "posto 11, libero, limite di posti raggiunto"
+    },
+    "phone-414x896 perf": {
+      "ms_per_frame_incl_rAF": 16.24000000009934
+    },
+    "desktop-1440x900 tap-at-fit zooms (no selection)": true,
+    "desktop-1440x900 canvas taps select seats": true,
+    "desktop-1440x900 keyboard/aria": {
+      "buttons": 144,
+      "minTarget": 52,
+      "roving": 1,
+      "afterArrow": true,
+      "refusal": "Posto non selezionabile: Tribuna Est, anello inferiore, fila 11, posto 36, venduto",
+      "soldDisabled": "true",
+      "pressedAfter": "true",
+      "focusKept": true,
+      "live": "Posto aggiunto: Tribuna Est, anello inferiore, fila 11, posto 11, libero, 40 euro, totale 3 posti, 120 euro ",
+      "totalText": "3 posti su 6 · totale 120 €"
+    },
+    "desktop-1440x900 limit": {
+      "limitSeats": 72,
+      "disabled": "true",
+      "label": "posto 11, libero, limite di posti raggiunto"
+    },
+    "desktop-1440x900 perf": {
+      "ms_per_frame_incl_rAF": 17.206666666517656
+    }
+  }
+}

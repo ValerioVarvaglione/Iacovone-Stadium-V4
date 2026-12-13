@@ -89,7 +89,7 @@ test('R3 nessun codice riscrive l\'indirizzo: né index.html, né il builder del
 });
 
 test('R3 le letture sparse di location.search sono sostituite dalla configurazione (solo release-config, diagnostics, theme, bench e il boot di main-premium per ?recovery)', () => {
-  const allowed = /\/(release-config|diagnostics|bench|main(-premium|-v\d[\w-]*)?|theme\/theme)\.js$/;
+  const allowed = /\/(release-config|diagnostics|bench|main(-premium|-v\d[\w-]*)?|theme\/theme|next\/nx-main)\.js$/;   // next/nx-main: entry of the separate Next Experience prototype (index-next.html), not part of the production bundle
   const offenders = walk(new URL('../src', import.meta.url).pathname).filter(f => !allowed.test(f) && /new URLSearchParams\(\s*(location\.search|search)/.test(readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')));
   assert.deepEqual(offenders.map(f => f.split('/src/')[1]), []);
   assert.doesNotMatch(src('src/scene-3d.js'), /new URLSearchParams\(location\.search\)/);

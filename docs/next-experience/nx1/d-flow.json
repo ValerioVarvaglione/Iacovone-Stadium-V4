@@ -1,0 +1,119 @@
+{
+  "ready": true,
+  "mobile": false,
+  "steps": [
+    {
+      "step": "hero",
+      "info": {
+        "draw": 424,
+        "tri": 388746,
+        "programs": 31,
+        "geometries": 393,
+        "textures": 60,
+        "seats": {
+          "chunks": 93,
+          "visibleChunks": 93,
+          "levelChunks": [
+            0,
+            0,
+            93
+          ],
+          "instances": [
+            0,
+            0,
+            15512
+          ]
+        },
+        "dpr": 1,
+        "mode": "explore"
+      }
+    },
+    {
+      "step": "zoom",
+      "seat": "L-10-0030",
+      "screen": {
+        "x": 720.0000000000005,
+        "y": 451.90998745545113,
+        "z": 0.9801574079069522
+      },
+      "info": {
+        "draw": 230,
+        "tri": 1109713,
+        "programs": 31,
+        "geometries": 446,
+        "textures": 73,
+        "seats": {
+          "chunks": 93,
+          "visibleChunks": 16,
+          "levelChunks": [
+            4,
+            12,
+            0
+          ],
+          "instances": [
+            718,
+            1881,
+            0
+          ]
+        },
+        "dpr": 1,
+        "mode": "explore"
+      }
+    },
+    {
+      "step": "hover",
+      "hover": 4478
+    },
+    {
+      "step": "tap-select",
+      "selection": [
+        "L-10-0030"
+      ],
+      "expectedIndex": 4478
+    },
+    {
+      "step": "tap-adjacent",
+      "selection": [
+        "L-10-0030"
+      ]
+    },
+    {
+      "step": "seat-view",
+      "view": {
+        "blocked": 0,
+        "of": 5,
+        "near": false,
+        "blocker": ""
+      },
+      "info": {
+        "draw": 337,
+        "tri": 1656272,
+        "programs": 31,
+        "geometries": 496,
+        "textures": 73,
+        "seats": {
+          "chunks": 93,
+          "visibleChunks": 58,
+          "levelChunks": [
+            7,
+            5,
+            46
+          ],
+          "instances": [
+            1249,
+            634,
+            8847
+          ]
+        },
+        "dpr": 1,
+        "mode": "seat"
+      }
+    },
+    {
+      "step": "back",
+      "mode": "explore",
+      "selection": 1
+    }
+  ],
+  "errors": []
+}

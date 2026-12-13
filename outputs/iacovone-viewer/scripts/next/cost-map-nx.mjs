@@ -1,0 +1,15 @@
+// Marginal sync cost (render + readPixels, median of 12) of the NX frame at three poses with one component switched off at a time. Node-side waits only.
+import { writeFile } from 'node:fs/promises'; import { openNx, settle } from './nx-lib.mjs'; import { sleep } from '../v9/cdp.mjs';
+const mobile = process.argv.includes('--mobile'); const outFile = process.argv[2];
+const { page, ready } = await openNx({ mobile, uncapped: true, query: '' }); if (!ready) throw new Error('not ready');
+const idx = await page.evaluate(`window.__nx.store.indexOf('L-10-0030')`);
+const cost = () => page.evaluate(`(() => { const nx = window.__nx, gl = nx.renderer.getContext(), px = new Uint8Array(4), t = []; for (let i = 0; i < 3; i++) nx.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); for (let i = 0; i < 12; i++) { const t0 = performance.now(); nx.render(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t.push(performance.now() - t0); } t.sort((a, b) => a - b); const i = nx.renderer.info; return { ms: +t[6].toFixed(2), draw: i.render.calls, tri: i.render.triangles }; })()`);
+const poses = { hero: `window.__nx.nxCam.goHome({ instant: true })`, sector: `window.__nx.focusSeat(${idx}, 30)`, seat_view: `window.__nx.enterSeat(${idx})` }; const res = {};
+const toggles = [['full', '0'], ['no_bloom', 'window.__nx.dbg.bloom.enabled = false'], ['no_msaa', 'window.__nx.dbg.setSamples(0)'], ['no_bloom_no_msaa', 'window.__nx.dbg.bloom.enabled = false; window.__nx.dbg.setSamples(0)'], ['direct_no_composer', 'window.__nx.dbg.setDirect(true)'], ['direct_no_seats', 'window.__nx.instances.group.visible = false'], ['direct_no_model', 'window.__nx.instances.group.visible = true; window.__nx.dbg.model.root.visible = false'], ['direct_seats_only_hero_lod2', '0']];
+for (const [pose, call] of Object.entries(poses)) { await page.evaluate(`${call}; 0`); await settle(page, 20000); res[pose] = {};
+  // reset + sequential toggles (cumulative where it makes sense; labelled)
+  await page.evaluate(`window.__nx.dbg.bloom.enabled = true; window.__nx.dbg.setSamples(${mobile ? 0 : 4}); window.__nx.dbg.setDirect(false); window.__nx.instances.group.visible = true; window.__nx.dbg.model.root.visible = true; 0`);
+  for (const [name, js] of toggles.slice(0, 7)) { await page.evaluate(`window.__nx.dbg.bloom.enabled = true; window.__nx.dbg.setSamples(${mobile ? 0 : 4}); window.__nx.dbg.setDirect(false); window.__nx.instances.group.visible = true; window.__nx.dbg.model.root.visible = true; ${js}; 0`); await sleep(300); res[pose][name] = await cost(); }
+  await page.evaluate(`window.__nx.dbg.bloom.enabled = true; window.__nx.dbg.setSamples(${mobile ? 0 : 4}); window.__nx.dbg.setDirect(false); window.__nx.instances.group.visible = true; window.__nx.dbg.model.root.visible = true; 0`);
+}
+const out = { mobile, date: new Date().toISOString(), note: 'direct_* variants render without the composer (no bloom, no MSAA RT) to isolate scene cost', res }; await writeFile(outFile, JSON.stringify(out, null, 1)); console.log(JSON.stringify(res)); await page.close();

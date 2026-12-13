@@ -8,7 +8,9 @@
     "build": "vite build --outDir dist-premium --emptyOutDir && node scripts/prune-premium.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "optimize:asset": "node scripts/optimize.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "dev:next": "vite --config vite.next.config.js",
+    "build:next": "vite build --config vite.next.config.js"
   },
   "dependencies": {
     "inter-ui": "^4.1.1",

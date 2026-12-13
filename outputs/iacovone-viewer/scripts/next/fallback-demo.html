@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NX · Fallback 2D (demo)</title>
+<link rel="stylesheet" href="../../src/theme/fonts.css">
+<link rel="stylesheet" href="../../src/next/ui/fallback-2d.css">
+<style>html,body{margin:0;height:100%;background:#09172a}#host{position:fixed;inset:0}</style>
+</head>
+<body>
+<div id="host"></div>
+<script type="module">
+// Demo harness: builds the real store (15,512 seats, demo inventory) and mounts the fallback. Query: ?select=a,b (ids) &sector= &zoom=1
+import { createSeatStore } from '../../src/next/core/seat-store.js';
+import { createSelectionStore } from '../../src/next/core/selection-store.js';
+import { IACOVONE, applyInventory } from '../../src/next/core/stadium-config.js';
+import { createFallback2D } from '../../src/next/ui/fallback-2d.js';
+const seats = IACOVONE.seats(), store = createSeatStore(seats, { sectors: IACOVONE.sectors, tiers: IACOVONE.tiers });
+applyInventory(store, IACOVONE, IACOVONE.statusProvider(seats));
+const selection = createSelectionStore(store, { max: IACOVONE.maxSeats });
+const log = []; const fb = createFallback2D({ root: document.getElementById('host'), store, selection, config: IACOVONE,
+  onSeatInfo: i => log.push(['info', store.ids[i]]), onSeatView: i => log.push(['view', store.ids[i]]) });
+fb.show();
+Object.assign(window, { fb, store, selection, log });
+</script>
+</body>
+</html>

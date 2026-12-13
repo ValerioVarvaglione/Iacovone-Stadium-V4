@@ -1,0 +1,118 @@
+{
+ "mobile": false,
+ "date": "2026-12-13T14:44:17.977Z",
+ "note": "direct_* variants render without the composer (no bloom, no MSAA RT) to isolate scene cost",
+ "res": {
+  "hero": {
+   "full": {
+    "ms": 17.6,
+    "draw": 424,
+    "tri": 388746
+   },
+   "no_bloom": {
+    "ms": 13.6,
+    "draw": 411,
+    "tri": 388733
+   },
+   "no_msaa": {
+    "ms": 11.2,
+    "draw": 424,
+    "tri": 388746
+   },
+   "no_bloom_no_msaa": {
+    "ms": 9.5,
+    "draw": 411,
+    "tri": 388733
+   },
+   "direct_no_composer": {
+    "ms": 9.4,
+    "draw": 410,
+    "tri": 388732
+   },
+   "direct_no_seats": {
+    "ms": 17.5,
+    "draw": 331,
+    "tri": 326698
+   },
+   "direct_no_model": {
+    "ms": 7.7,
+    "draw": 108,
+    "tri": 63022
+   }
+  },
+  "sector": {
+   "full": {
+    "ms": 13.2,
+    "draw": 230,
+    "tri": 1109713
+   },
+   "no_bloom": {
+    "ms": 8.5,
+    "draw": 217,
+    "tri": 1109700
+   },
+   "no_msaa": {
+    "ms": 8.5,
+    "draw": 230,
+    "tri": 1109713
+   },
+   "no_bloom_no_msaa": {
+    "ms": 8.2,
+    "draw": 217,
+    "tri": 1109700
+   },
+   "direct_no_composer": {
+    "ms": 5.8,
+    "draw": 216,
+    "tri": 1109699
+   },
+   "direct_no_seats": {
+    "ms": 11.6,
+    "draw": 214,
+    "tri": 301021
+   },
+   "direct_no_model": {
+    "ms": 9.7,
+    "draw": 31,
+    "tri": 809666
+   }
+  },
+  "seat_view": {
+   "full": {
+    "ms": 14.2,
+    "draw": 337,
+    "tri": 1694096
+   },
+   "no_bloom": {
+    "ms": 10,
+    "draw": 324,
+    "tri": 1694083
+   },
+   "no_msaa": {
+    "ms": 9,
+    "draw": 337,
+    "tri": 1694096
+   },
+   "no_bloom_no_msaa": {
+    "ms": 8.7,
+    "draw": 324,
+    "tri": 1694083
+   },
+   "direct_no_composer": {
+    "ms": 8.1,
+    "draw": 323,
+    "tri": 1694082
+   },
+   "direct_no_seats": {
+    "ms": 12.7,
+    "draw": 279,
+    "tri": 309092
+   },
+   "direct_no_model": {
+    "ms": 9.8,
+    "draw": 73,
+    "tri": 1385978
+   }
+  }
+ }
+}

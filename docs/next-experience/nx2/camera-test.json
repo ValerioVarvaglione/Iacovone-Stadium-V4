@@ -1,0 +1,122 @@
+{
+ "errors": [],
+ "results": [
+  {
+   "name": "hero → sector zoom",
+   "frames": 124,
+   "durationS": 2.07,
+   "maxStepM": 5.37,
+   "maxTargetStepM": 1.87,
+   "peakSpeedMs": 321.8,
+   "maxDeltaSpeedPerFrame": 12.3,
+   "nearSurfaceSamples": {
+    "samples": 124,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   }
+  },
+  {
+   "name": "sector → seat view",
+   "frames": 109,
+   "durationS": 1.87,
+   "maxStepM": 0.89,
+   "maxTargetStepM": 0.02,
+   "peakSpeedMs": 53.5,
+   "maxDeltaSpeedPerFrame": 3.8,
+   "nearSurfaceSamples": {
+    "samples": 109,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   }
+  },
+  {
+   "name": "seat → next seat",
+   "frames": 85,
+   "durationS": 1.43,
+   "maxStepM": 0.04,
+   "maxTargetStepM": 0.04,
+   "peakSpeedMs": 2.4,
+   "maxDeltaSpeedPerFrame": 0.3,
+   "nearSurfaceSamples": {
+    "samples": 85,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   }
+  },
+  {
+   "name": "seat view → exit (reverse path)",
+   "frames": 117,
+   "durationS": 1.93,
+   "maxStepM": 0.83,
+   "maxTargetStepM": 0.04,
+   "peakSpeedMs": 50.1,
+   "maxDeltaSpeedPerFrame": 2.2,
+   "nearSurfaceSamples": {
+    "samples": 117,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   }
+  },
+  {
+   "name": "home",
+   "frames": 115,
+   "durationS": 1.92,
+   "maxStepM": 6.03,
+   "maxTargetStepM": 2.1,
+   "peakSpeedMs": 361.2,
+   "maxDeltaSpeedPerFrame": 15.5,
+   "nearSurfaceSamples": {
+    "samples": 115,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   }
+  },
+  {
+   "name": "INTERRUPT: hero→sector, redirect to seat view at 0.5 s",
+   "frames": 172,
+   "durationS": 2.85,
+   "maxStepM": 4.48,
+   "maxTargetStepM": 1.66,
+   "peakSpeedMs": 268.2,
+   "maxDeltaSpeedPerFrame": 15.9,
+   "nearSurfaceSamples": {
+    "samples": 172,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   },
+   "interrupt": {
+    "atFrame": 30,
+    "speedBefore": 268.2,
+    "speedAfter": 251.7,
+    "speedAfter5": 248.7
+   }
+  },
+  {
+   "name": "INTERRUPT: seat view exit, redirect home at 0.4 s",
+   "frames": 139,
+   "durationS": 2.33,
+   "maxStepM": 4.58,
+   "maxTargetStepM": 1.38,
+   "peakSpeedMs": 274.4,
+   "maxDeltaSpeedPerFrame": 21.2,
+   "nearSurfaceSamples": {
+    "samples": 139,
+    "within35cm": 0,
+    "closest": null,
+    "firstFrame": -1
+   },
+   "interrupt": {
+    "atFrame": 22,
+    "speedBefore": 248.2,
+    "speedAfter": 228.5,
+    "speedAfter5": 236.2
+   }
+  }
+ ]
+}

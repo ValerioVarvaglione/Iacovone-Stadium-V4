@@ -21,3 +21,8 @@ docs/premium/brand-comparison/compare-*
 outputs/iacovone-viewer/public/v10/
 work/
 outputs/iacovone-viewer/dist-lan-v10/
+
+# Next Experience: build output, derived GLB parts and videos stay local (reproducible from scripts/next)
+outputs/iacovone-viewer/dist-next/
+outputs/iacovone-viewer/public/nx/
+docs/next-experience/nx5/*.mp4

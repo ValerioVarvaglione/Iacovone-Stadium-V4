@@ -1,0 +1,119 @@
+{
+  "N": 15512,
+  "trianglesPerSeat": 36,
+  "canvas": [
+    828,
+    1792
+  ],
+  "dpr": 2,
+  "mult": 1,
+  "frames": 40,
+  "results": {
+    "A": {
+      "hero": {
+        "msPerFrame": 1.64,
+        "msMin": 1.225,
+        "msMax": 2.11,
+        "cpuSubmitMs": 0.028,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      },
+      "sector": {
+        "msPerFrame": 0.872,
+        "msMin": 0.707,
+        "msMax": 0.96,
+        "cpuSubmitMs": 0.015,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      },
+      "seat": {
+        "msPerFrame": 0.69,
+        "msMin": 0.685,
+        "msMax": 0.835,
+        "cpuSubmitMs": 0.008,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      }
+    },
+    "B": {
+      "hero": {
+        "msPerFrame": 0.928,
+        "msMin": 0.912,
+        "msMax": 1.613,
+        "cpuSubmitMs": 0.003,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      },
+      "sector": {
+        "msPerFrame": 0.6,
+        "msMin": 0.592,
+        "msMax": 0.6,
+        "cpuSubmitMs": 0.003,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      },
+      "seat": {
+        "msPerFrame": 0.605,
+        "msMin": 0.602,
+        "msMax": 0.61,
+        "cpuSubmitMs": 0.003,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      }
+    },
+    "C": {
+      "hero": {
+        "msPerFrame": 1.485,
+        "msMin": 1.465,
+        "msMax": 1.51,
+        "cpuSubmitMs": 0.003,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      },
+      "sector": {
+        "msPerFrame": 0.908,
+        "msMin": 0.745,
+        "msMax": 0.945,
+        "cpuSubmitMs": 0.005,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      },
+      "seat": {
+        "msPerFrame": 0.688,
+        "msMin": 0.67,
+        "msMax": 0.728,
+        "cpuSubmitMs": 0.003,
+        "info": {
+          "calls": 1,
+          "tris": 558432,
+          "programs": 1
+        }
+      }
+    }
+  },
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)"
+}

@@ -19,3 +19,18 @@ Totale pianificato G1–G5: G1–G3 = 5,25 + G4 = 13,34 + G5 = 4,5–9 ⇒ **≈
 1. Riserva scesa sotto 15 crediti **e** almeno un asset G1–G5 ancora non utilizzabile; oppure
 2. Serve un asset non preventivabile con la riserva (es. un secondo prop 3D HD), con costo già quotato.
 Senza gate: nessun abbonamento. Nessun uso del website builder (addebito a consumo senza prezzo anticipato).
+
+
+## Valutazione di necessità al checkpoint NX (2026-12-13) — nessun credito speso, saldo 90,00
+
+Esito: **nessuna generazione è indispensabile per il primo checkpoint** (grafica notturna, selezione e prestazioni dipendono da dati, shader e geometria, non da texture AI). Righe ancora PLANNED restano senza approvazione, senza conferma privacy e senza preventivo fresco; nessun acquisto/abbonamento.
+
+| ID | Decisione | Obiettivo | Modello AI · costo preventivato | Alternativa gratuita | Miglioramento atteso | Formato export | Costo di integrazione | Riutilizzabilità |
+|---|---|---|---|---|---|---|---|---|
+| G1 panorama notte | **Non necessaria**: la cupola procedurale (gradiente + stelle) regge a colpo d'occhio e non costa un byte di payload | Sfondo | Seedream 5 Lite · 1,75 | Shader procedurale (già fatto) | Basso | JPG/WebP 2K, +150–300 KB | Basso | Alta |
+| G2 asfalto | **Opzionale, bassa priorità**: l'urbano è oggi colore piatto; una texture tileable darebbe realismo solo nelle viste basse | Parcheggi/viali | Seedream 5 Lite · 1,75 | Rumore procedurale in shader / texture da Blender (gratis) | Medio sul vicino, nullo sul panorama | PNG/WebP 1K tileable (≈100 KB) | Basso (UV planari) | Alta |
+| G3 cemento | **Opzionale**: gradinate e passerelle sono già leggibili; vale solo con foto di riferimento dei giunti | Gradinate | Seedream 5 Lite · 1,75 | Blender (bake da noise) | Basso–medio | WebP 1K tileable | Basso | Alta |
+| G4 auto | **Scartata**: un'auto low-poly si modella gratis in Blender e va istanziata (1 draw) | Parcheggi | Tripo H3.1 · 13,34 | Blender, 300–600 tri | Medio ma costoso rispetto all'alternativa | GLB Meshopt | Medio (cleanup) | Alta |
+| G5 sagome tifosi | **Rinviata**: miglior rapporto qualità/costo è un atlante procedurale/dipinto in Blender; da rivalutare dopo il QA visivo | Posti occupati | GPT Image 2.6 · 4,5–9 | Atlante sagome disegnato a mano / procedurale | Alto percepito (vita nello stadio) | PNG atlante 1K, ≈60 KB | Medio (shader dei posti già pronto: attributo per istanza) | Media |
+
+Quando ripensarci: solo dopo la revisione visiva indipendente, se il giudizio sul vicino (viste a livello posto, parcheggi) resta PARTIAL/FAIL per mancanza di dettaglio e l'alternativa gratuita non basta. Serviranno comunque: conferma privacy, preventivo fresco (scade in 30 min), approvazione riga per riga.

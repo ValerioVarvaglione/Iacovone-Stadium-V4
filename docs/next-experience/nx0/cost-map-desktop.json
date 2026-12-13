@@ -1,0 +1,377 @@
+{
+  "emulated": {
+    "w": 1440,
+    "h": 900,
+    "dpr": 1,
+    "mobile": false
+  },
+  "hero": {
+    "baseMs": 15.74,
+    "draw": 139,
+    "tri": 405564,
+    "noShadowMs": 14.55,
+    "halfPixelRatioMs": 7.53,
+    "pixelRatio": 1,
+    "objects": 67,
+    "top": [
+      {
+        "name": "Scene",
+        "type": "Group",
+        "children": 279,
+        "tris": 301438,
+        "ms": 4.59,
+        "deltaMs": 11.15
+      },
+      {
+        "name": "DirectionalLight",
+        "type": "DirectionalLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 11.96,
+        "deltaMs": 3.78
+      },
+      {
+        "name": "NIGHT_pitch_spot",
+        "type": "SpotLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 14.05,
+        "deltaMs": 1.69
+      },
+      {
+        "name": "DirectionalLight",
+        "type": "DirectionalLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 14.21,
+        "deltaMs": 1.53
+      },
+      {
+        "name": "SKY_dome",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 1520,
+        "ms": 14.38,
+        "deltaMs": 1.36
+      },
+      {
+        "name": "URBAN_BATCH_FIELD_1",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 624,
+        "ms": 14.69,
+        "deltaMs": 1.05
+      },
+      {
+        "name": "NIGHT_pitch_spot",
+        "type": "SpotLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 14.7,
+        "deltaMs": 1.04
+      },
+      {
+        "name": "URBAN_BATCH_MEDIUM_11",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 213,
+        "ms": 14.74,
+        "deltaMs": 1
+      },
+      {
+        "name": "SEATS_north-L_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 7000,
+        "ms": 14.79,
+        "deltaMs": 0.95
+      },
+      {
+        "name": "SEATS_east-U_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 8232,
+        "ms": 14.84,
+        "deltaMs": 0.9
+      },
+      {
+        "name": "NIGHT_pitch_spot",
+        "type": "SpotLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 14.88,
+        "deltaMs": 0.86
+      },
+      {
+        "name": "V10_VEGETATION_SAMPLE",
+        "type": "Group",
+        "children": 6,
+        "tris": 0,
+        "ms": 14.88,
+        "deltaMs": 0.86
+      },
+      {
+        "name": "URBAN_BATCH_NEAR_14",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 132,
+        "ms": 14.89,
+        "deltaMs": 0.85
+      },
+      {
+        "name": "URBAN_BATCH_MEDIUM_12",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 81,
+        "ms": 14.9,
+        "deltaMs": 0.84
+      }
+    ]
+  },
+  "sector": {
+    "baseMs": 11.11,
+    "draw": 66,
+    "tri": 357303,
+    "noShadowMs": 11.01,
+    "halfPixelRatioMs": 5.39,
+    "pixelRatio": 1,
+    "objects": 67,
+    "top": [
+      {
+        "name": "Scene",
+        "type": "Group",
+        "children": 279,
+        "tris": 139524,
+        "ms": 5.09,
+        "deltaMs": 6.02
+      },
+      {
+        "name": "DirectionalLight",
+        "type": "DirectionalLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 8.6,
+        "deltaMs": 2.51
+      },
+      {
+        "name": "TERRACES",
+        "type": "Group",
+        "children": 3,
+        "tris": 11120,
+        "ms": 9.53,
+        "deltaMs": 1.58
+      },
+      {
+        "name": "SEATS_west-U_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 8232,
+        "ms": 10.43,
+        "deltaMs": 0.68
+      },
+      {
+        "name": "NIGHT_pitch_spot",
+        "type": "SpotLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 10.48,
+        "deltaMs": 0.63
+      },
+      {
+        "name": "DirectionalLight",
+        "type": "DirectionalLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 10.49,
+        "deltaMs": 0.62
+      },
+      {
+        "name": "NIGHT_pitch_spot",
+        "type": "SpotLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 10.78,
+        "deltaMs": 0.33
+      },
+      {
+        "name": "SEATS_west-L_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 9368,
+        "ms": 10.79,
+        "deltaMs": 0.32
+      },
+      {
+        "name": "URBAN_BATCH_NEAR_14",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 132,
+        "ms": 10.81,
+        "deltaMs": 0.3
+      },
+      {
+        "name": "URBAN_BATCH_NEAR_15",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 298,
+        "ms": 10.85,
+        "deltaMs": 0.26
+      },
+      {
+        "name": "URBAN_BATCH_NEAR_9",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 40,
+        "ms": 10.88,
+        "deltaMs": 0.23
+      },
+      {
+        "name": "DETAIL_corner_flags",
+        "type": "Group",
+        "children": 4,
+        "tris": 132,
+        "ms": 10.9,
+        "deltaMs": 0.21
+      },
+      {
+        "name": "NIGHT_lamp_poles",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 2304,
+        "ms": 11.01,
+        "deltaMs": 0.1
+      },
+      {
+        "name": "SEATS_south-L_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 2240,
+        "ms": 11.14,
+        "deltaMs": -0.03
+      }
+    ]
+  },
+  "seat": {
+    "baseMs": 15.11,
+    "draw": 105,
+    "tri": 1004513,
+    "noShadowMs": 17.71,
+    "halfPixelRatioMs": 10.92,
+    "pixelRatio": 1,
+    "objects": 67,
+    "top": [
+      {
+        "name": "SEATS_west-L_LOD0",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 420024,
+        "ms": 9.2,
+        "deltaMs": 5.91
+      },
+      {
+        "name": "Scene",
+        "type": "Group",
+        "children": 279,
+        "tris": 237063,
+        "ms": 9.3,
+        "deltaMs": 5.81
+      },
+      {
+        "name": "DirectionalLight",
+        "type": "DirectionalLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 10.55,
+        "deltaMs": 4.56
+      },
+      {
+        "name": "SEATS_west-L_LOD1",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 64980,
+        "ms": 14.04,
+        "deltaMs": 1.07
+      },
+      {
+        "name": "SEATS_south-L_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 4948,
+        "ms": 14.32,
+        "deltaMs": 0.79
+      },
+      {
+        "name": "SEATS_east-U_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 8232,
+        "ms": 14.8,
+        "deltaMs": 0.31
+      },
+      {
+        "name": "NIGHT_pitch_spot",
+        "type": "SpotLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 14.86,
+        "deltaMs": 0.25
+      },
+      {
+        "name": "SEATS_west-U_LOD1",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 57528,
+        "ms": 14.96,
+        "deltaMs": 0.15
+      },
+      {
+        "name": "SKY_dome",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 1520,
+        "ms": 15.06,
+        "deltaMs": 0.05
+      },
+      {
+        "name": "SEATS_west-U_LOD0",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 120744,
+        "ms": 15.13,
+        "deltaMs": -0.02
+      },
+      {
+        "name": "SEATS_north-U_LOD2",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 6424,
+        "ms": 15.2,
+        "deltaMs": -0.09
+      },
+      {
+        "name": "Object3D",
+        "type": "Object3D",
+        "children": 0,
+        "tris": 0,
+        "ms": 15.42,
+        "deltaMs": -0.31
+      },
+      {
+        "name": "DirectionalLight",
+        "type": "DirectionalLight",
+        "children": 0,
+        "tris": 0,
+        "ms": 15.44,
+        "deltaMs": -0.33
+      },
+      {
+        "name": "SEATS_south-U_LOD1",
+        "type": "Mesh",
+        "children": 0,
+        "tris": 1440,
+        "ms": 15.48,
+        "deltaMs": -0.37
+      }
+    ]
+  }
+}

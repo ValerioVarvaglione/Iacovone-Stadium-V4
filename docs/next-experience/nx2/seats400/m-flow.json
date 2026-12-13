@@ -1,0 +1,116 @@
+{
+  "ready": true,
+  "mobile": true,
+  "steps": [
+    {
+      "step": "hero",
+      "info": {
+        "draw": 346,
+        "tri": 304839,
+        "programs": 32,
+        "geometries": 331,
+        "textures": 57,
+        "seats": {
+          "chunks": 2,
+          "visibleChunks": 2,
+          "levelChunks": [
+            0,
+            0,
+            2
+          ],
+          "instances": [
+            0,
+            0,
+            176
+          ]
+        },
+        "dpr": 1.5,
+        "mode": "explore"
+      }
+    },
+    {
+      "step": "zoom",
+      "seat": "L-09-0312",
+      "screen": {
+        "x": 207,
+        "y": 449.17023172507203,
+        "z": 0.983486101340624
+      },
+      "info": {
+        "draw": 208,
+        "tri": 297714,
+        "programs": 32,
+        "geometries": 335,
+        "textures": 57,
+        "seats": {
+          "chunks": 2,
+          "visibleChunks": 1,
+          "levelChunks": [
+            0,
+            1,
+            0
+          ],
+          "instances": [
+            0,
+            124,
+            0
+          ]
+        },
+        "dpr": 1.5,
+        "mode": "explore"
+      }
+    },
+    {
+      "step": "tap-select",
+      "selection": [
+        "L-09-0312"
+      ],
+      "expectedIndex": 90
+    },
+    {
+      "step": "tap-adjacent",
+      "selection": [
+        "L-09-0312",
+        "L-09-0313"
+      ]
+    },
+    {
+      "step": "seat-view",
+      "view": {
+        "blocked": 0,
+        "of": 5,
+        "near": false,
+        "blocker": ""
+      },
+      "info": {
+        "draw": 299,
+        "tri": 434287,
+        "programs": 32,
+        "geometries": 423,
+        "textures": 57,
+        "seats": {
+          "chunks": 2,
+          "visibleChunks": 1,
+          "levelChunks": [
+            1,
+            0,
+            0
+          ],
+          "instances": [
+            124,
+            0,
+            0
+          ]
+        },
+        "dpr": 1.5,
+        "mode": "seat"
+      }
+    },
+    {
+      "step": "back",
+      "mode": "explore",
+      "selection": 2
+    }
+  ],
+  "errors": []
+}

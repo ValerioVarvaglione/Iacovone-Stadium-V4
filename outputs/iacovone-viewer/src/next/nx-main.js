@@ -1,0 +1,199 @@
+// NX · Next Experience entry (dev/LAN prototype, separate from production index.html). Wires: core stores → seat instances → picking → camera engine → shell UI.
+import '../theme/fonts.css';
+import './ui/nx.css';
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { seatColorHex } from '../seat-paint.js';
+import { createSeatStore, Status } from './core/seat-store.js';
+import { createGrid } from './core/spatial-grid.js';
+import { createCpuPicker } from './core/pick-cpu.js';
+import { createSelectionStore } from './core/selection-store.js';
+import { IACOVONE, applyInventory } from './core/stadium-config.js';
+import { createSeatInstances, FLAG } from './render/seat-instances.js';
+import { loadStadium, modelStats } from './render/stadium-scene.js';
+import { applyLook, LOOKS, bakeSeatLight } from './render/night-look.js';
+import { createInteraction } from './render/interaction.js';
+import { createNxCamera } from './camera/nx-camera.js';
+import { createShell } from './ui/shell.js';
+
+const q = new URLSearchParams(location.search), config = IACOVONE, T0 = performance.now();
+const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 700, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || q.get('motion') === 'reduced';
+const limitSeats = Number(q.get('seats')) || 0;                    // ?seats=400 → prototype slice (first N seats of the real layout around the west stand); default = all 15,512
+const profile = { name: q.get('profile') || (coarse ? 'mobile' : 'desktop') };
+Object.assign(profile, profile.name === 'mobile' ? { dprMax: 1.5, maxPixels: 1.5e6, msaa: 0, bloom: 0.5, lod0: 9, lod1: 55 } : { dprMax: 2, maxPixels: 4.2e6, msaa: 4, bloom: 0.5, lod0: 16, lod1: 78 });
+const canvas = document.getElementById('nx-canvas'), ui = document.getElementById('nx-ui');
+
+/* ── data ── */
+const allSeats = config.seats(); let seats = allSeats;
+if (limitSeats > 0 && limitSeats < allSeats.length) { const west = allSeats.filter(s => s.sector === 'west' && s.tier === 'L' && s.row >= 6 && s.row <= 11 && Math.abs(s.x) < 14).slice(0, limitSeats); seats = west; }
+const store = createSeatStore(seats, { sectors: config.sectors, tiers: config.tiers });
+const provider = config.statusProvider(allSeats); applyInventory(store, config, provider);
+const paint = new Uint32Array(store.count); for (let i = 0; i < store.count; i++) paint[i] = seatColorHex(seats[i]);
+const selection = createSelectionStore(store, { max: config.maxSeats, storageKey: `nx:${config.id}:${config.event.id}:${store.count}` });
+const grid = createGrid(store.x, store.z, store.count, 6), picker = createCpuPicker(store, grid);
+
+/* ── renderer ── */
+const gl2 = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance', alpha: false, stencil: false });
+const renderer = new THREE.WebGLRenderer({ canvas, context: gl2 ?? undefined, antialias: false, powerPreference: 'high-performance' });
+renderer.info.autoReset = false;                                   // composer renders several passes per frame: accumulate over the WHOLE frame, reset once in render()
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.3, 4200);
+const shell = createShell({ root: ui, store, selection, config, actions: {
+  enterSeat: i => enterSeat(i), exitSeat: () => exitSeat(), remove: i => selection.remove(i), clear: () => selection.clear(), home: () => nxCam.goHome(), addAdjacent: () => addAdjacent(),
+  seatStep: (dRow, dSeat) => seatStep(dRow, dSeat), toggleCurrent: () => toggleSeat(viewSeat), openFallback: () => openFallback() } });
+shell.setLoading(0.05, 'Preparo i posti…');
+
+const posts = new Map(); const look = LOOKS.night; let dpr = Math.min(devicePixelRatio, profile.dprMax), dprNow = dpr, needs = true, settleAt = 0, composer = null, bloomPass = null;
+function applySize() {
+  const w = innerWidth, h = innerHeight; const cap = Math.sqrt(profile.maxPixels / (w * h)); dpr = Math.min(devicePixelRatio, profile.dprMax, cap); dprNow = Math.min(dprNow || dpr, dpr);
+  renderer.setPixelRatio(dprNow); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); composer?.setPixelRatio(dprNow); composer?.setSize(w, h); if (typeof markSized === 'function') markSized(); needs = true;
+}
+const instances = createSeatInstances({ store, paint, look: look.seats, scene, lodRadii: [profile.lod0, profile.lod1] });
+instances.setBake(bakeSeatLight(store));
+for (const i of selection.list()) instances.setFlag(i, FLAG.SELECTED, true);
+
+/* ── camera ── */
+const portrait = () => innerWidth / innerHeight < 0.9;
+const heroPose = () => { const target = new THREE.Vector3(0, 2, 0), p = portrait() ? new THREE.Vector3(-170, 330, 380) : new THREE.Vector3(-130, 128, 172); return { position: p, target, fov: portrait() ? 52 : 38 }; };
+const nxCam = createNxCamera({ camera, dom: canvas, store, reducedMotion: reduced, onChange: () => { needs = true; settleAt = performance.now() + 350; } });
+const hp = heroPose(); camera.position.copy(hp.position); nxCam.controls.target.copy(hp.target); camera.fov = hp.fov; camera.updateProjectionMatrix(); camera.lookAt(hp.target); nxCam.controls.update(); nxCam.setHome(hp);
+applySize(); addEventListener('resize', applySize);
+
+/* ── model + look (progressive: seats and sky are on screen before the 7 MB GLB arrives) ── */
+let model = null, lookState = null, occluders = [], sight = [], interaction = null;
+const seatKey = i => `${i}`;
+/* Two post chains kept alive (no multisampling / MSAA): switching render targets by dispose()+realloc stalled ~300 ms per switch (measured), swapping between two live chains costs nothing. */
+const sizeKey = () => `${dprNow.toFixed(3)}:${innerWidth}x${innerHeight}`;
+function makePost(samples) {
+  const rt = new THREE.WebGLRenderTarget(innerWidth * dprNow, innerHeight * dprNow, { type: THREE.HalfFloatType, samples });
+  const c = new EffectComposer(renderer, rt); c.setPixelRatio(dprNow); c.setSize(innerWidth, innerHeight);
+  c.addPass(new RenderPass(scene, camera)); const b = new UnrealBloomPass(new THREE.Vector2(innerWidth * profile.bloom, innerHeight * profile.bloom), look.bloom.strength, look.bloom.radius, look.bloom.threshold); c.addPass(b); c.addPass(new OutputPass());
+  return { composer: c, bloom: b, key: sizeKey() };
+}
+function activatePost(samples) {
+  let p = posts.get(samples); if (!p) { p = makePost(samples); posts.set(samples, p); }
+  if (p.key !== sizeKey()) { p.composer.setPixelRatio(dprNow); p.composer.setSize(innerWidth, innerHeight); p.key = sizeKey(); } composer = p.composer; bloomPass = p.bloom;
+}
+function initPost() { activatePost(profile.msaa); if (profile.msaa) { activatePost(0); activatePost(profile.msaa); } }
+lookState = applyLook({ scene, renderer, model: { materials: [] } }); initPost();
+const base = import.meta.env.BASE_URL, single = q.get('model') === 'single';
+const modelUrls = single ? `${base}${config.model.url}` : config.model.parts.map(u => `${base}${u}`);
+function onModelReady(m) {
+  model = m; scene.add(m.root); const st = modelStats(m.root);
+  lookState.dispose(); lookState = applyLook({ scene, renderer, model: m });                // re-apply with the model's materials (emissives)
+  refreshSets(); interaction = interaction ?? buildInteraction(); window.__nx.modelStats = st; shell.setLoading(1, 'Pronto'); shell.ready(); readyAt = performance.now() - T0; needs = true;
+}
+function refreshSets() { occluders = model.sets.occluders.filter(o => !/truss|TRUSS/.test(o.name)); sight = model.sets.occluders.filter(o => !/truss|TRUSS|FACADE/.test(o.name)); }
+loadStadium(modelUrls, { onProgress: p => shell.setLoading(0.1 + p * 0.85, 'Carico lo stadio…') }).then(m => {
+  onModelReady(m);
+  // deferred parts (truss, urban context) stream in after the first useful frame; the look is re-applied once all are in
+  if (m.parts > 1) (window.requestIdleCallback ?? (f => setTimeout(f, 200)))(() => m.loadMore(() => { needs = true; }).then(() => { lookState.dispose(); lookState = applyLook({ scene, renderer, model: m }); refreshSets(); window.__nx.modelStats = modelStats(m.root); window.__nx.fullyLoadedAt = performance.now() - T0; needs = true; }).catch(err => console.warn('deferred model parts failed', err)));
+}).catch(err => { console.error(err); shell.flash('Il modello 3D non è disponibile: apro la pianta 2D.'); shell.ready(); openFallback(); });
+let readyAt = 0;
+function buildInteraction() {
+  return createInteraction({ dom: canvas, camera, nxCam, picker, store, selection, instances, occluders: occluders, getViewport: () => [innerWidth, innerHeight],
+    onHover: (i, x, y) => { shell.setTip(i ?? -1, x, y); needs = true; }, onTapSeat: (i, e) => { if (e?.touch) shell.setTip(-1); tapSeat(i, e); }, onTapEmpty: () => { shell.setTip(-1); }, onZoomRequest: i => nxCam.zoomTo(new THREE.Vector3(store.x[i], store.floorY[i] + 0.5, store.z[i]), { stop: coarse ? 34 : 28 }),
+    onMarquee: ev => { if (!ev.live) { const idx = interaction.marqueeSeats(ev.x0, ev.y0, ev.x1, ev.y1); const n = selection.addMany(idx.slice(0, 200)); shell.flash(n ? `${n} posti aggiunti` : 'Nessun posto libero nell’area'); } } });
+}
+interaction = buildInteraction();
+
+/* ── selection ⇄ instances ── */
+let lastSel = new Set(selection.list());
+selection.subscribe(list => { const now = new Set(list); for (const i of lastSel) if (!now.has(i)) instances.setFlag(i, FLAG.SELECTED, false); for (const i of now) if (!lastSel.has(i)) instances.setFlag(i, FLAG.SELECTED, true); lastSel = now; if (viewSeat >= 0) shell.refreshSeatToggle(viewSeat); needs = true; });
+function tapSeat(i) {
+  shell.hideHint(); const st = store.status[i];
+  if (st !== Status.AVAILABLE) { shell.flash(`${shell.label(i)}: ${['libero', 'occupato', 'riservato agli abbonati', 'non vendibile', 'trattenuto'][st]}`); return; }
+  toggleSeat(i);
+}
+function toggleSeat(i) {
+  if (i < 0) return; const r = selection.toggle(i);
+  if (!r.ok) shell.flash(r.reason === 'limit' ? `Massimo ${selection.max} posti per ordine` : 'Questo posto non è disponibile');
+  else shell.say(`${r.selected ? 'Posto aggiunto' : 'Posto rimosso'}: ${shell.label(i)}. Totale ${selection.size} posti, ${selection.total()} euro.`);
+}
+function addAdjacent() {
+  const list = selection.list(); for (const s of [...list].reverse()) for (const d of [1, -1]) { let k = s; while ((k = store.step(k, d)) >= 0 && selection.has(k) && store.adjacent(k, store.step(k, -d))) { /* walk over the chosen block */ } if (k >= 0 && !selection.has(k) && store.status[k] === Status.AVAILABLE && store.adjacent(store.step(k, -d), k)) { if (selection.toggle(k).ok) { shell.flash(`Aggiunto ${shell.seatName(k).toLowerCase()}`); return; } } }
+  shell.flash('Nessun posto libero accanto');
+}
+
+/* ── seat view (faithful: the eye stays at the real seat; obstructions are REPORTED, never worked around) ── */
+let viewSeat = -1; const ray = new THREE.Raycaster();
+const PITCH_POINTS = [[0, 1, 0], [34, 1, 0], [-34, 1, 0], [0, 1, 22], [0, 1, -22]];
+function analyzeView(i) {
+  const eye = nxCam.eyeOf(i).position, hits = []; let near = false, blocker = '';
+  for (const [x, y, z] of PITCH_POINTS) { const to = new THREE.Vector3(x, y, z), d = eye.distanceTo(to); ray.set(eye, to.clone().sub(eye).normalize()); ray.near = 0.05; ray.far = d; const h = ray.intersectObjects(sight, false)[0]; if (h) { hits.push(h); if (h.distance < 3) near = true; blocker ||= h.object.name; } }
+  return { blocked: hits.length, of: PITCH_POINTS.length, near, blocker };
+}
+const noteFor = a => a.blocked === 0 ? '' : a.near ? `Visuale molto ostruita da una struttura vicina (${a.blocker}): stima dal modello 3D` : `Parte del campo è coperta da strutture (${a.blocked}/${a.of} punti, stima dal modello 3D)`;
+function enterSeat(i) { if (!(i >= 0 && i < store.count)) return; viewSeat = i; shell.hideHint(); const a = analyzeView(i); nxCam.enterSeat(i); shell.setSeatView(true, i, { note: noteFor(a) }); window.__nx.lastView = a; shell.say(`Vista dal posto: ${shell.label(i)}`); needs = true; }
+function exitSeat() { if (viewSeat < 0) return; viewSeat = -1; nxCam.exitSeat(); shell.setSeatView(false, -1); needs = true; }
+function seatStep(dRow, dSeat) { if (viewSeat < 0) return; const n = dRow ? store.nearInRow(viewSeat, dRow) : store.step(viewSeat, dSeat); if (n < 0 || (dSeat && !store.adjacent(viewSeat, n))) { shell.flash('Fine della fila'); return; } enterSeat(n); }
+
+/* ── keyboard: arrows move a seat cursor in explore mode; in seat view they change seat ── */
+let kb = -1;
+function setKb(i) { if (kb >= 0) instances.setFlag(kb, FLAG.HOVER, false); kb = i; if (i >= 0) { instances.setFlag(i, FLAG.HOVER, true); shell.setTip(i, innerWidth / 2, 90); shell.say(shell.label(i)); } needs = true; }
+addEventListener('keydown', e => {
+  if (e.target?.closest?.('.nx-modal, .nx-sheet, input, select, textarea')) return; const k = e.key;
+  if (viewSeat >= 0) { if (k === 'ArrowLeft') seatStep(0, -1); else if (k === 'ArrowRight') seatStep(0, 1); else if (k === 'ArrowUp') seatStep(1, 0); else if (k === 'ArrowDown') seatStep(-1, 0); else if (k === 'Enter' || k === ' ') toggleSeat(viewSeat); else if (k === 'Escape' || k === 'Backspace') exitSeat(); else return; e.preventDefault(); return; }
+  if (e.target !== canvas) return; let n = -1;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(k)) {
+    if (kb < 0) { const sel = selection.list(); const p = new THREE.Vector3(); const r = interaction.pick(innerWidth / 2, innerHeight / 2); n = r.index >= 0 ? r.index : sel[0] ?? store.indexOf('L-10-0030'); }
+    else n = k === 'ArrowLeft' ? store.step(kb, -1) : k === 'ArrowRight' ? store.step(kb, 1) : store.nearInRow(kb, k === 'ArrowUp' ? 1 : -1);
+    if (n >= 0) { setKb(n); const dist = camera.position.distanceTo(new THREE.Vector3(store.x[n], store.floorY[n], store.z[n])); if (dist > 90) nxCam.zoomTo(new THREE.Vector3(store.x[n], store.floorY[n] + 0.5, store.z[n]), { stop: 30 }); } e.preventDefault();
+  } else if (k === 'Enter' || k === ' ') { if (kb >= 0) { tapSeat(kb); e.preventDefault(); } }
+  else if (k === 'v' || k === 'V') { const i = kb >= 0 ? kb : selection.list().at(-1); if (i != null && i >= 0) enterSeat(i); }
+  else if (k === 'Escape') { setKb(-1); shell.setTip(-1); }
+});
+
+/* ── 2D accessible fallback (module loaded on demand) ── */
+let fallback = null;
+async function openFallback() {
+  if (!fallback) { try { const [mod] = await Promise.all([import('./ui/fallback-2d.js'), import('./ui/fallback-2d.css')]); const host = document.createElement('div'); host.className = 'nx2d-host'; host.style.cssText = 'position:absolute;inset:0;z-index:15'; document.getElementById('nx-app').append(host);
+      fallback = mod.createFallback2D({ root: host, store, selection, config, onSeatInfo: () => {}, onSeatView: i => { fallback.hide(); enterSeat(i); }, onClose: () => { fallback.hide(); needs = true; } }); } catch (err) { console.warn('fallback unavailable', err); shell.flash('Pianta 2D non ancora disponibile'); return; } }
+  fallback.show();
+}
+if (!gl2) { openFallback(); }
+
+/* ── render loop: on demand; adaptive resolution while moving, one sharp frame when settled ── */
+let firstFrameAt = 0, directRender = false; const rec = { on: false, last: 0, frames: [] };
+const frames = []; let lastT = performance.now(), slow = 0, fast = 0;
+/* roof x-ray: when the camera is inside the stadium's neighbourhood the roof sheet fades out (trusses stay), so seats are never hidden behind a dark slab */
+const roofMats = new Set(); let roofOpacity = 1;
+function updateRoof() {
+  if (!model) return; if (!roofMats.size) for (const o of model.sets.roof) for (const m of [].concat(o.material)) { m.transparent = true; roofMats.add(m); }
+  const d = Math.hypot(camera.position.x, camera.position.z), f = 1 - THREE.MathUtils.smoothstep(d, 150, 215), target = 1 - f * 0.97; if (Math.abs(target - roofOpacity) < 0.004) return; roofOpacity = target;
+  for (const m of roofMats) { m.opacity = roofOpacity; m.depthWrite = roofOpacity > 0.6; m.visible = roofOpacity > 0.02; }
+}
+function render() {
+  updateRoof(); renderer.info.reset();
+  instances.update(camera, { lod0: nxCam.mode === 'seat' ? 22 : profile.lod0, lod1: nxCam.mode === 'seat' ? Math.min(profile.lod1, 46) : profile.lod1 });
+  (composer && bloomPass && !directRender ? composer : { render: () => renderer.render(scene, camera) }).render();
+}
+/* MSAA only on the settled frame: during motion the render target has no multisampling (cost measured: MSAA×4 on the half-float target ≈ +3…7 ms/frame at 1440×900 on M1); one sharp frame follows 300 ms after the last movement. */
+let aaNow = profile.msaa;
+function markSized() { for (const p of posts.values()) if (p.composer === composer) p.key = sizeKey(); }
+function setAA(n) { if (!composer || n === aaNow) return; aaNow = n; activatePost(n); }
+function loop(t) {
+  requestAnimationFrame(loop);
+  const moving = nxCam.update(t) || nxCam.flying;
+  if (moving) { needs = true; settleAt = t + 300; if (profile.msaa) setAA(0); }
+  else if (!needs && settleAt && t > settleAt && (dprNow !== dpr || aaNow !== profile.msaa)) needs = true;         // deliver the sharp settled frame
+  if (!needs) return;
+  const dt = t - lastT; lastT = t;
+  if (moving && dt < 400) { frames.push(dt); if (frames.length > 240) frames.shift(); if (dt > 21) { slow++; fast = 0; } else if (dt < 12.5) { fast++; slow = 0; } else { slow = fast = 0; }
+    if (slow > 18 && dprNow > 0.65) { dprNow = Math.max(0.65, dprNow * 0.86); renderer.setPixelRatio(dprNow); composer?.setPixelRatio(dprNow); composer?.setSize(innerWidth, innerHeight); markSized(); slow = 0; }
+    else if (fast > 90 && dprNow < dpr) { dprNow = Math.min(dpr, dprNow * 1.12); renderer.setPixelRatio(dprNow); composer?.setPixelRatio(dprNow); composer?.setSize(innerWidth, innerHeight); markSized(); fast = 0; } }
+  else if (!moving && t > settleAt) { if (dprNow !== dpr) { dprNow = dpr; renderer.setPixelRatio(dprNow); composer?.setPixelRatio(dprNow); composer?.setSize(innerWidth, innerHeight); markSized(); } if (aaNow !== profile.msaa) setAA(profile.msaa); settleAt = 0; }
+  needs = moving; const c0 = performance.now(); render(); const c1 = performance.now(); if (!firstFrameAt) firstFrameAt = c1 - T0; if (rec.on) { rec.frames.push({ iv: rec.last ? c0 - rec.last : null, cpu: c1 - c0, settle: !moving && !rec.keepAll }); rec.last = c0; }
+}
+requestAnimationFrame(loop);
+setTimeout(() => shell.hideHint(), 9000);
+for (const ev of ['pointerdown', 'wheel']) canvas.addEventListener(ev, () => shell.hideHint(), { once: true, passive: true });
+
+/* ── test / benchmark hook (never required by the app) ── */
+window.__nx = { get sight() { return sight; }, get occluders() { return occluders; }, dbg: { get composer() { return composer; }, get bloom() { return bloomPass; }, get model() { return model; }, setSamples: n => { aaNow = n; activatePost(n); needs = true; }, setDirect: on => { directRender = on; needs = true; } }, rec, get firstFrameAt() { return firstFrameAt; }, focusSeat: (i, stop = 26) => i >= 0 && nxCam.zoomTo(new THREE.Vector3(store.x[i], store.floorY[i] + 0.5, store.z[i]), { stop }), store, selection, instances, nxCam, picker, grid, renderer, scene, camera, THREE, profile, get interaction() { return interaction; }, get model() { return model; }, get ready() { return model != null; }, get readyAt() { return readyAt; }, get dpr() { return dprNow; },
+  render: () => { render(); }, requestRender: () => { needs = true; }, enterSeat, exitSeat, tapSeat, toggleSeat, analyzeView, seatStep, frameStats: () => { const s = [...frames].sort((a, b) => a - b); return { n: s.length, p50: s[Math.floor(s.length * 0.5)], p95: s[Math.floor(s.length * 0.95)], p99: s[Math.floor(s.length * 0.99)], max: s.at(-1) }; },
+  info: () => ({ draw: renderer.info.render.calls, tri: renderer.info.render.triangles, programs: renderer.info.programs?.length, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, seats: instances.stats, dpr: dprNow, mode: nxCam.mode }),
+  project: i => { const v = new THREE.Vector3(store.x[i], store.floorY[i] + 0.45, store.z[i]).project(camera); return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (0.5 - v.y * 0.5) * innerHeight, z: v.z }; },
+  setBloom: s => { if (bloomPass) bloomPass.strength = s; needs = true; }, openFallback, shell };
