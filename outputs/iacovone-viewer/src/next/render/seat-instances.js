@@ -28,7 +28,7 @@ const FRAG = /* glsl */`
   void main() {
     vec3 n = normalize(vN); float st = vSeat.x + 0.5;
     vec3 base = vPaint;
-    if (st > 4.0) base = uHeld; else if (st > 3.0) base = uBlocked; else if (st > 2.0) base = uReserved; else if (st > 1.0) base = uSold;
+    if (st > 4.0) base = uHeld; else if (st > 3.0) base = uBlocked; else if (st > 2.0) base = mix(vPaint * 0.8, uReserved, 0.5); else if (st > 1.0) base = mix(vPaint * 0.18, uSold, 0.7);   // subscribers keep the seat artwork (TARANTO mosaic) under a violet tint; sold seats go dark
     base = mix(base, uSteel, vMetal);
     float sel = step(1.5, vSeat.y); float hov = mod(vSeat.y, 2.0);
     base = mix(base, uSelected, sel * (1.0 - vMetal));

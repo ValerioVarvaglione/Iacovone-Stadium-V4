@@ -10,8 +10,9 @@ export function createInteraction({ dom, camera, nxCam, picker, store, selection
   const rect = () => dom.getBoundingClientRect();
   /** is the straight line camera→seat blocked by structure? (only the best candidate is tested: a handful of rays per tap) */
   function occluded(i) {
-    if (!occluders.length) return false; tmp.set(store.x[i], store.floorY[i] + 0.6, store.z[i]); const d = camera.position.distanceTo(tmp); ray.set(camera.position, tmp.clone().sub(camera.position).normalize()); ray.near = 0.3; ray.far = d - 0.5;
-    return ray.intersectObjects(occluders, false).length > 0;
+    const occ = typeof occluders === 'function' ? occluders() : occluders;   // live list: the model streams in AFTER this module is created
+    if (!occ.length) return false; tmp.set(store.x[i], store.floorY[i] + 0.6, store.z[i]); const d = camera.position.distanceTo(tmp); ray.set(camera.position, tmp.clone().sub(camera.position).normalize()); ray.near = 0.3; ray.far = d - 0.5;
+    return ray.intersectObjects(occ, false).length > 0;
   }
   function pick(clientX, clientY, { finger = false } = {}) {
     const r = rect(), px = clientX - r.left, py = clientY - r.top, v = projectView(); let out = null;
@@ -45,6 +46,14 @@ export function createInteraction({ dom, camera, nxCam, picker, store, selection
   };
   dom.addEventListener('pointerup', finish, { passive: true }); dom.addEventListener('pointercancel', finish, { passive: true });
   /** screen rectangle → available seats (Shift+drag) */
-  function marqueeSeats(x0, y0, x1, y1) { const r = rect(), v = projectView(); return picker.inRect(v, r.width, r.height, Math.min(x0, x1) - r.left, Math.min(y0, y1) - r.top, Math.max(x0, x1) - r.left, Math.max(y0, y1) - r.top, []); }
+  function marqueeSeats(x0, y0, x1, y1, { max = 200, budget = 700 } = {}) {
+    const r = rect(), v = projectView(); const all = picker.inRect(v, r.width, r.height, Math.min(x0, x1) - r.left, Math.min(y0, y1) - r.top, Math.max(x0, x1) - r.left, Math.max(y0, y1) - r.top, []);
+    if (!all.length) return all;
+    // only seats the camera can actually SEE: nearest first, each tested against the structure (bounded work: `budget` rays)
+    const cp = camera.position, d2 = i => (store.x[i] - cp.x) ** 2 + (store.floorY[i] - cp.y) ** 2 + (store.z[i] - cp.z) ** 2;
+    const order = Array.from(all, i => i).sort((a, b) => d2(a) - d2(b)), out = []; let tested = 0;
+    for (const i of order) { if (out.length >= max || tested >= budget) break; if (!instances.visibleSeat(i)) continue; tested++; if (!occluded(i)) out.push(i); }
+    return out;
+  }
   return { pick, setHover, marqueeSeats, get hover() { return hover; }, projectView };
 }

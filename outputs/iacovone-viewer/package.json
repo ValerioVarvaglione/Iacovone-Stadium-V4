@@ -10,7 +10,8 @@
     "optimize:asset": "node scripts/optimize.mjs",
     "test": "node --test",
     "dev:next": "vite --config vite.next.config.js",
-    "build:next": "vite build --config vite.next.config.js"
+    "build:next": "vite build --config vite.next.config.js",
+    "preview:next-lan": "vite build --config vite.next.config.js && HOST=0.0.0.0 DEFAULT_PAGE=index-next.html node scripts/next/serve.mjs dist-next 5460"
   },
   "dependencies": {
     "inter-ui": "^4.1.1",

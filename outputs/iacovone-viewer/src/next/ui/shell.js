@@ -1,6 +1,6 @@
 // NX · UI shell: minimal chrome over a full-bleed canvas. No framework; one DOM tree built once, updated by small methods. Italian strings, venue words from config.
 import { Status, STATUS_NAME } from '../core/seat-store.js';
-const STATUS_LABEL = ['Libero', 'Occupato', 'Riservato abbonati', 'Non vendibile', 'Trattenuto'];
+const STATUS_LABEL = ['Libero', 'Venduto', 'Riservato abbonati', 'Non vendibile', 'Trattenuto'];
 const eur = n => `${n.toLocaleString('it-IT')} €`;
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
@@ -13,7 +13,7 @@ export function createShell({ root, store, selection, config, actions }) {
   const top = h('div', 'nx-top'); const brand = h('div', 'nx-brand', `<b>Iacovone</b><span>${config.event.title}</span>`);
   const tools = h('div', 'nx-tools'); const bHome = h('button', 'nx-btn', 'Vista iniziale'); bHome.type = 'button'; const b2d = h('button', 'nx-btn', 'Pianta 2D'); b2d.type = 'button'; b2d.setAttribute('aria-label', 'Apri la pianta 2D accessibile');
   tools.append(bHome, b2d); top.append(brand, tools);
-  const legend = h('div', 'nx-legend'); const legendBtn = h('button', 'nx-chip nx-legend-toggle', 'Legenda'); legendBtn.type = 'button'; legendBtn.setAttribute('aria-expanded', 'false'); const legendItems = h('div', 'nx-legend-items', `<span class="nx-chip"><i class="nx-dot free"></i>Libero (colori sociali)</span><span class="nx-chip"><i class="nx-dot sel"></i>Scelto</span><span class="nx-chip"><i class="nx-dot sold"></i>Occupato</span><span class="nx-chip"><i class="nx-dot res"></i>Abbonati</span><span class="nx-chip"><i class="nx-dot off"></i>Non vendibile</span>`); legend.append(legendBtn, legendItems); legendBtn.addEventListener('click', () => { const on = legend.classList.toggle('open'); legendBtn.setAttribute('aria-expanded', String(on)); });
+  const legend = h('div', 'nx-legend'); const legendBtn = h('button', 'nx-chip nx-legend-toggle', 'Legenda'); legendBtn.type = 'button'; legendBtn.setAttribute('aria-expanded', 'false'); const legendItems = h('div', 'nx-legend-items', `<span class="nx-chip"><i class="nx-dot free"></i>Libero (colori sociali)</span><span class="nx-chip"><i class="nx-dot sel"></i>Scelto</span><span class="nx-chip"><i class="nx-dot sold"></i>Venduto</span><span class="nx-chip"><i class="nx-dot res"></i>Abbonati</span><span class="nx-chip"><i class="nx-dot off"></i>Non vendibile</span><span class="nx-chip"><i class="nx-dot held"></i>Trattenuto</span>`); legend.append(legendBtn, legendItems); legendBtn.addEventListener('click', () => { const on = legend.classList.toggle('open'); legendBtn.setAttribute('aria-expanded', String(on)); });
   legend.setAttribute('role', 'group'); legend.setAttribute('aria-label', 'Legenda dei posti');
   const disclaimer = h('div', 'nx-disclaimer', `${config.disclaimer} · evento dimostrativo, nessun pagamento`);
   const hint = h('div', 'nx-hint', 'Trascina per esplorare · pizzica o ruota per avvicinarti · tocca un posto'); const tip = h('div', 'nx-tip'); tip.hidden = true;

@@ -98,7 +98,7 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
     return flying;
   }
   return { avoid, camera, controls, director: dir, update, fly, enterSeat, exitSeat, zoomTo, frame, setHome, goHome, look, zoomFov, seatPose, approachOf, eyeOf, surfaceY,
-    get mode() { return mode; }, get seat() { return seatIndex; }, get flying() { return dir.active; }, get stackDepth() { return stack.length; },
+    get baseFov() { return baseFov; }, get mode() { return mode; }, get seat() { return seatIndex; }, get flying() { return dir.active; }, get stackDepth() { return stack.length; },
     onMode: f => { listeners.mode.add(f); return () => listeners.mode.delete(f); },
     cancel() { dir.cancel(); controls.enabled = mode !== 'seat'; } };
 }

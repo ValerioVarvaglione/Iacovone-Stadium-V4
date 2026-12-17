@@ -25,6 +25,24 @@ function ledPatch(mat, u) {
   mat.customProgramCacheKey = () => 'nx-led'; mat.needsUpdate = true;
 }
 
+/** Soffit of the second ring / mezzanine: concrete ribs + a row of linear luminaires (seen from rows 15–17 of the lower ring, ~40 % of the frame). Pattern is in world space, only on faces seen from below. */
+function soffitPatch(mat) {
+  if (mat.userData.nxSoffit) return; mat.userData.nxSoffit = true;
+  mat.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { vec3 wn = normalize(cross(dFdx(vWP), dFdy(vWP)));  float under = step(vWP.y, cameraPosition.y + 40.0) * step(0.55, abs(wn.y)) * step(cameraPosition.y, vWP.y + 0.05);
+          float r = max(abs(vWP.x) / 1.45, abs(vWP.z)); float ang = atan(vWP.z, vWP.x);
+          float rib = abs(fract(ang * r / 0.62) - 0.5) * 2.0; rib = smoothstep(0.62, 0.82, rib);                       // radial concrete ribs every ~0.6 m (the soffit is seen from 2–3 m)
+          float ring = abs(fract(r / 1.9) - 0.5) * 2.0; float lum = smoothstep(0.90, 0.975, ring) * (0.5 + 0.5 * step(0.45, fract(ang * r / 3.1)));   // luminaire rows, dashed
+          float glow = exp(-max(vWP.y - 9.0, 0.0) / 6.0);                                                          // brighter near the lower edge (lit by the pitch)
+          diffuseColor.rgb *= (1.0 - 0.75 * rib * under) * (1.0 - 0.3 * under); totalEmissiveRadiance *= 1.0 - 0.8 * rib * under;
+          totalEmissiveRadiance += under * (vec3(0.52, 0.68, 1.0) * 0.17 * glow + vec3(0.82, 0.9, 1.0) * 0.85 * lum); }`);
+  };
+  mat.customProgramCacheKey = () => 'nx-soffit'; mat.needsUpdate = true;
+}
+
 export function enhanceCinematic({ scene, model, renderer, instances, p }) {
   for (const m of model.materials) {
     if (!m.isMeshStandardMaterial) continue;
@@ -35,6 +53,7 @@ export function enhanceCinematic({ scene, model, renderer, instances, p }) {
     else if (/V51_Roof_metal|SatinSilver/.test(m.name)) { m.emissive.set(0x3a4f7a); m.emissiveIntensity = p.silver; m.envMapIntensity = p.silverEnv; }
   }
   for (const o of model.sets.facade) for (const m of [].concat(o.material)) if (m.isMeshStandardMaterial && /Roof_metal/.test(m.name)) ledPatch(m, { intensity: p.led });
+  model.root.traverse(o => { if (o.isMesh && /^STRUCT_(mezzanine_slab|upper_stand_wedge)/.test(o.name) && !o.userData.nxSoffit) { o.userData.nxSoffit = true; o.material = [].concat(o.material).map(m => { const c = m.clone(); c.emissive.set(0x2a3650); c.emissiveIntensity = p.concrete; c.color.multiplyScalar(0.9); soffitPatch(c); return c; }); if (o.material.length === 1) o.material = o.material[0]; } });
   instances.setLook(p.seats);
 }
 export const CINEMATIC = {

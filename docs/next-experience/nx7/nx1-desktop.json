@@ -1,0 +1,1054 @@
+{
+  "schema": "iacovone-nx-bench/1",
+  "label": "NX-1 desktop",
+  "url": "http://127.0.0.1:5451/index-next.html",
+  "date": "2026-12-17T19:57:22.078Z",
+  "emulated": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "mobile": false
+  },
+  "uncappedRaf": true,
+  "honesty": "Headless Chrome on the real Apple M1 GPU (ANGLE/Metal). Mobile = emulated viewport/DPR/touch only; no physical phone measured. gpuEstimate is a model (STIMATO). Bytes: server mimics GitHub Pages (gzip for text only, max-age=600).",
+  "runs": [
+    {
+      "run": 1,
+      "loadavgBefore": [
+        2.25,
+        3.08,
+        3.37
+      ],
+      "cold": {
+        "ok": true,
+        "loaded": true,
+        "domContentLoadedMs": 1548,
+        "loadEventMs": 2369,
+        "fcpMs": 3408,
+        "firstDrawMs": 1406,
+        "sceneLoadedMs": 6471,
+        "firstFrameMs": 2356,
+        "nxReadyAtMs": 3331,
+        "nxFullyLoadedMs": 6613,
+        "nxFirstFrameAtMs": 2236,
+        "shaderLinkCalls": 37,
+        "shaderLinkSyncMs": 5.4,
+        "firstUseProgramCalls": 37,
+        "firstUseSyncMs": 0,
+        "longTasks": 6,
+        "longTaskMs": 6682,
+        "longTaskMax": 3044,
+        "criticalBytesBeforeReady": 2457382,
+        "net": {
+          "requests": 8,
+          "servedFromCache": 0,
+          "transferredBytes": 7602501,
+          "byType": {
+            "html": {
+              "n": 1,
+              "transferred": 846,
+              "fromCache": 0
+            },
+            "js": {
+              "n": 1,
+              "transferred": 243620,
+              "fromCache": 0
+            },
+            "css": {
+              "n": 1,
+              "transferred": 3169,
+              "fromCache": 0
+            },
+            "font": {
+              "n": 2,
+              "transferred": 122680,
+              "fromCache": 0
+            },
+            "glb": {
+              "n": 3,
+              "transferred": 7232186,
+              "fromCache": 0
+            }
+          }
+        },
+        "resourcesDecodedBytes": 8252898
+      },
+      "resources": [
+        {
+          "file": "nx/nx-urban.glb",
+          "type": "glb",
+          "enc": 4225020,
+          "dec": 4225020,
+          "startMs": 6495,
+          "endMs": 6516
+        },
+        {
+          "file": "nx/nx-core.glb",
+          "type": "glb",
+          "enc": 2089048,
+          "dec": 2089048,
+          "startMs": 2355,
+          "endMs": 2368
+        },
+        {
+          "file": "nx/nx-truss.glb",
+          "type": "glb",
+          "enc": 917336,
+          "dec": 917336,
+          "startMs": 6474,
+          "endMs": 6483
+        },
+        {
+          "file": "assets/index-next-BlW7UxD8.js",
+          "type": "js",
+          "enc": 243300,
+          "dec": 889684,
+          "startMs": 21,
+          "endMs": 65
+        },
+        {
+          "file": "assets/InterVariable-subset-BEj7YJOv.woff2",
+          "type": "font",
+          "enc": 99732,
+          "dec": 99732,
+          "startMs": 1550,
+          "endMs": 2354
+        },
+        {
+          "file": "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+          "type": "font",
+          "enc": 22444,
+          "dec": 22444,
+          "startMs": 1550,
+          "endMs": 2354
+        },
+        {
+          "file": "assets/index-next-G4d0o_Yx.css",
+          "type": "css",
+          "enc": 2858,
+          "dec": 9634,
+          "startMs": 21,
+          "endMs": 33
+        }
+      ],
+      "warm": {
+        "ok": true,
+        "loaded": true,
+        "domContentLoadedMs": 155,
+        "loadEventMs": 256,
+        "fcpMs": 264,
+        "firstDrawMs": 137,
+        "sceneLoadedMs": 600,
+        "firstFrameMs": 264,
+        "nxReadyAtMs": 290,
+        "nxFullyLoadedMs": 661,
+        "nxFirstFrameAtMs": 216,
+        "shaderLinkCalls": 37,
+        "shaderLinkSyncMs": 36.3,
+        "firstUseProgramCalls": 37,
+        "firstUseSyncMs": 0.1,
+        "longTasks": 4,
+        "longTaskMs": 557,
+        "longTaskMax": 273,
+        "criticalBytesBeforeReady": 2457382,
+        "net": {
+          "requests": 8,
+          "servedFromCache": 4,
+          "transferredBytes": 0,
+          "byType": {
+            "html": {
+              "n": 1,
+              "transferred": 0,
+              "fromCache": 1
+            },
+            "js": {
+              "n": 1,
+              "transferred": 0,
+              "fromCache": 0
+            },
+            "css": {
+              "n": 1,
+              "transferred": 0,
+              "fromCache": 0
+            },
+            "font": {
+              "n": 2,
+              "transferred": 0,
+              "fromCache": 0
+            },
+            "glb": {
+              "n": 3,
+              "transferred": 0,
+              "fromCache": 3
+            }
+          }
+        },
+        "resourcesDecodedBytes": 8252898
+      },
+      "idleFramesIn2_5s": 0,
+      "phases": {
+        "1_panorama_orbit": {
+          "motion": {
+            "frames": 217,
+            "p50": 13.6,
+            "p95": 26,
+            "p99": 30.7,
+            "max": 55.6,
+            "stall50": 1,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 13.4,
+            "cpuP95": 25.8,
+            "fpsMedian": 73.5,
+            "durationMs": 3000,
+            "longTasks": 1,
+            "longTaskMax": 55
+          },
+          "syncFrameMs": 10.2,
+          "syncFrameSettledMs": 17.9,
+          "draw": 476,
+          "tri": 395178,
+          "programs": 31,
+          "geometries": 495,
+          "textures": 60,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 93,
+            "levelChunks": [
+              0,
+              0,
+              93
+            ],
+            "instances": [
+              0,
+              0,
+              15512
+            ]
+          },
+          "heapMB": 40,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "2_zoom_sector": {
+          "motion": {
+            "frames": 258,
+            "p50": 5,
+            "p95": 13.2,
+            "p99": 13.6,
+            "max": 13.9,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.6,
+            "cpuP95": 12.5,
+            "fpsMedian": 200,
+            "durationMs": 1908,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 7.2,
+          "syncFrameSettledMs": 11.3,
+          "draw": 231,
+          "tri": 642235,
+          "programs": 31,
+          "geometries": 533,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 14,
+            "levelChunks": [
+              2,
+              12,
+              0
+            ],
+            "instances": [
+              350,
+              1726,
+              0
+            ]
+          },
+          "heapMB": 37.6,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "3_selection_seatmap": {
+          "motion": {
+            "frames": 1,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 2.2,
+            "cpuP95": 2.2,
+            "fpsMedian": null,
+            "durationMs": 404,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 5.9,
+          "syncFrameSettledMs": 9.8,
+          "draw": 231,
+          "tri": 642235,
+          "programs": 31,
+          "geometries": 533,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 14,
+            "levelChunks": [
+              2,
+              12,
+              0
+            ],
+            "instances": [
+              350,
+              1726,
+              0
+            ]
+          },
+          "heapMB": 31.8,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "4_seat_view": {
+          "motion": {
+            "frames": 211,
+            "p50": 4.8,
+            "p95": 10.2,
+            "p99": 13.3,
+            "max": 166.5,
+            "stall50": 1,
+            "stall100": 1,
+            "stall200": 0,
+            "cpuP50": 4.5,
+            "cpuP95": 9.8,
+            "fpsMedian": 208.3,
+            "durationMs": 1775,
+            "longTasks": 1,
+            "longTaskMax": 166
+          },
+          "syncFrameMs": 10.6,
+          "syncFrameSettledMs": 15.4,
+          "draw": 337,
+          "tri": 1664176,
+          "programs": 31,
+          "geometries": 581,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 58,
+            "levelChunks": [
+              7,
+              6,
+              45
+            ],
+            "instances": [
+              1249,
+              881,
+              8600
+            ]
+          },
+          "heapMB": 29.4,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "5_seat_change": {
+          "motion": {
+            "frames": 129,
+            "p50": 4.7,
+            "p95": 10.7,
+            "p99": 11.4,
+            "max": 11.5,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.4,
+            "cpuP95": 10.4,
+            "fpsMedian": 212.8,
+            "durationMs": 1353,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 10.4,
+          "syncFrameSettledMs": 15.7,
+          "draw": 337,
+          "tri": 1664176,
+          "programs": 31,
+          "geometries": 581,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 58,
+            "levelChunks": [
+              7,
+              6,
+              45
+            ],
+            "instances": [
+              1249,
+              881,
+              8600
+            ]
+          },
+          "heapMB": 36.8,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "6_return_panorama": {
+          "motion": {
+            "frames": 234,
+            "p50": 4.7,
+            "p95": 10.3,
+            "p99": 11.3,
+            "max": 12.1,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.2,
+            "cpuP95": 9.8,
+            "fpsMedian": 212.8,
+            "durationMs": 1783,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 6.6,
+          "syncFrameSettledMs": 10.9,
+          "draw": 231,
+          "tri": 642235,
+          "programs": 31,
+          "geometries": 583,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 14,
+            "levelChunks": [
+              2,
+              12,
+              0
+            ],
+            "instances": [
+              350,
+              1726,
+              0
+            ]
+          },
+          "heapMB": 33.1,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        }
+      },
+      "picking": {
+        "overview": {
+          "samples": 120,
+          "p50": 0.1,
+          "p95": 1.6,
+          "max": 3.8,
+          "kinds": {
+            "seat": 0,
+            "zoom": 37,
+            "none": 83
+          },
+          "note": "includes occlusion raycast of best candidate against STRUCT/ROOF meshes"
+        },
+        "sector_map": {
+          "samples": 120,
+          "p50": 0.2,
+          "p95": 0.5,
+          "max": 4.3,
+          "kinds": {
+            "seat": 57,
+            "zoom": 0,
+            "none": 63
+          },
+          "note": "includes occlusion raycast of best candidate against STRUCT/ROOF meshes"
+        },
+        "seat_view": {
+          "samples": 120,
+          "p50": 0.1,
+          "p95": 0.2,
+          "max": 0.2,
+          "kinds": {
+            "seat": 36,
+            "zoom": 16,
+            "none": 68
+          },
+          "note": "includes occlusion raycast of best candidate against STRUCT/ROOF meshes"
+        }
+      },
+      "loadavgAfter": [
+        3.08,
+        3.18,
+        3.39
+      ],
+      "environment": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 8,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1
+      }
+    },
+    {
+      "run": 2,
+      "loadavgBefore": [
+        2.99,
+        3.16,
+        3.38
+      ],
+      "cold": {
+        "ok": true,
+        "loaded": true,
+        "domContentLoadedMs": 222,
+        "loadEventMs": 317,
+        "fcpMs": 400,
+        "firstDrawMs": 198,
+        "sceneLoadedMs": 751,
+        "firstFrameMs": 313,
+        "nxReadyAtMs": 358,
+        "nxFullyLoadedMs": 794,
+        "nxFirstFrameAtMs": 192,
+        "shaderLinkCalls": 37,
+        "shaderLinkSyncMs": 24.7,
+        "firstUseProgramCalls": 37,
+        "firstUseSyncMs": 0.1,
+        "longTasks": 4,
+        "longTaskMs": 578,
+        "longTaskMax": 292,
+        "criticalBytesBeforeReady": 2457382,
+        "net": {
+          "requests": 8,
+          "servedFromCache": 0,
+          "transferredBytes": 7602501,
+          "byType": {
+            "html": {
+              "n": 1,
+              "transferred": 846,
+              "fromCache": 0
+            },
+            "js": {
+              "n": 1,
+              "transferred": 243620,
+              "fromCache": 0
+            },
+            "css": {
+              "n": 1,
+              "transferred": 3169,
+              "fromCache": 0
+            },
+            "font": {
+              "n": 2,
+              "transferred": 122680,
+              "fromCache": 0
+            },
+            "glb": {
+              "n": 3,
+              "transferred": 7232186,
+              "fromCache": 0
+            }
+          }
+        },
+        "resourcesDecodedBytes": 8252898
+      },
+      "resources": [
+        {
+          "file": "nx/nx-urban.glb",
+          "type": "glb",
+          "enc": 4225020,
+          "dec": 4225020,
+          "startMs": 778,
+          "endMs": 815
+        },
+        {
+          "file": "nx/nx-core.glb",
+          "type": "glb",
+          "enc": 2089048,
+          "dec": 2089048,
+          "startMs": 313,
+          "endMs": 333
+        },
+        {
+          "file": "nx/nx-truss.glb",
+          "type": "glb",
+          "enc": 917336,
+          "dec": 917336,
+          "startMs": 755,
+          "endMs": 765
+        },
+        {
+          "file": "assets/index-next-BlW7UxD8.js",
+          "type": "js",
+          "enc": 243300,
+          "dec": 889684,
+          "startMs": 31,
+          "endMs": 83
+        },
+        {
+          "file": "assets/InterVariable-subset-BEj7YJOv.woff2",
+          "type": "font",
+          "enc": 99732,
+          "dec": 99732,
+          "startMs": 223,
+          "endMs": 314
+        },
+        {
+          "file": "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+          "type": "font",
+          "enc": 22444,
+          "dec": 22444,
+          "startMs": 223,
+          "endMs": 314
+        },
+        {
+          "file": "assets/index-next-G4d0o_Yx.css",
+          "type": "css",
+          "enc": 2858,
+          "dec": 9634,
+          "startMs": 32,
+          "endMs": 38
+        }
+      ],
+      "warm": {
+        "ok": true,
+        "loaded": true,
+        "domContentLoadedMs": 157,
+        "loadEventMs": 256,
+        "fcpMs": 264,
+        "firstDrawMs": 139,
+        "sceneLoadedMs": 623,
+        "firstFrameMs": 264,
+        "nxReadyAtMs": 288,
+        "nxFullyLoadedMs": 706,
+        "nxFirstFrameAtMs": 216,
+        "shaderLinkCalls": 37,
+        "shaderLinkSyncMs": 34.4,
+        "firstUseProgramCalls": 37,
+        "firstUseSyncMs": 0.1,
+        "longTasks": 4,
+        "longTaskMs": 583,
+        "longTaskMax": 297,
+        "criticalBytesBeforeReady": 2457382,
+        "net": {
+          "requests": 8,
+          "servedFromCache": 4,
+          "transferredBytes": 0,
+          "byType": {
+            "html": {
+              "n": 1,
+              "transferred": 0,
+              "fromCache": 1
+            },
+            "js": {
+              "n": 1,
+              "transferred": 0,
+              "fromCache": 0
+            },
+            "css": {
+              "n": 1,
+              "transferred": 0,
+              "fromCache": 0
+            },
+            "font": {
+              "n": 2,
+              "transferred": 0,
+              "fromCache": 0
+            },
+            "glb": {
+              "n": 3,
+              "transferred": 0,
+              "fromCache": 3
+            }
+          }
+        },
+        "resourcesDecodedBytes": 8252898
+      },
+      "idleFramesIn2_5s": 0,
+      "phases": {
+        "1_panorama_orbit": {
+          "motion": {
+            "frames": 225,
+            "p50": 12.9,
+            "p95": 26.9,
+            "p99": 29.2,
+            "max": 32.9,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 12.8,
+            "cpuP95": 26.6,
+            "fpsMedian": 77.5,
+            "durationMs": 3000,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 11.6,
+          "syncFrameSettledMs": 18.4,
+          "draw": 474,
+          "tri": 395480,
+          "programs": 31,
+          "geometries": 498,
+          "textures": 60,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 93,
+            "levelChunks": [
+              0,
+              0,
+              93
+            ],
+            "instances": [
+              0,
+              0,
+              15512
+            ]
+          },
+          "heapMB": 41.6,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "2_zoom_sector": {
+          "motion": {
+            "frames": 265,
+            "p50": 4.7,
+            "p95": 12.8,
+            "p99": 13.2,
+            "max": 14.1,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.3,
+            "cpuP95": 12.3,
+            "fpsMedian": 212.8,
+            "durationMs": 1931,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 6.5,
+          "syncFrameSettledMs": 11.2,
+          "draw": 231,
+          "tri": 376303,
+          "programs": 31,
+          "geometries": 536,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 14,
+            "levelChunks": [
+              1,
+              13,
+              0
+            ],
+            "instances": [
+              83,
+              1993,
+              0
+            ]
+          },
+          "heapMB": 39,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "3_selection_seatmap": {
+          "motion": {
+            "frames": 1,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 2,
+            "cpuP95": 2,
+            "fpsMedian": null,
+            "durationMs": 403,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 6,
+          "syncFrameSettledMs": 10.8,
+          "draw": 231,
+          "tri": 376303,
+          "programs": 31,
+          "geometries": 536,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 14,
+            "levelChunks": [
+              1,
+              13,
+              0
+            ],
+            "instances": [
+              83,
+              1993,
+              0
+            ]
+          },
+          "heapMB": 27.9,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "4_seat_view": {
+          "motion": {
+            "frames": 221,
+            "p50": 5.1,
+            "p95": 10.2,
+            "p99": 10.6,
+            "max": 10.9,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.5,
+            "cpuP95": 9.8,
+            "fpsMedian": 196.1,
+            "durationMs": 1723,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 8.8,
+          "syncFrameSettledMs": 15.5,
+          "draw": 337,
+          "tri": 1664176,
+          "programs": 31,
+          "geometries": 585,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 58,
+            "levelChunks": [
+              7,
+              6,
+              45
+            ],
+            "instances": [
+              1249,
+              881,
+              8600
+            ]
+          },
+          "heapMB": 29.9,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "5_seat_change": {
+          "motion": {
+            "frames": 127,
+            "p50": 4.6,
+            "p95": 11,
+            "p99": 11.5,
+            "max": 11.6,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.4,
+            "cpuP95": 10.8,
+            "fpsMedian": 217.4,
+            "durationMs": 1232,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 8.7,
+          "syncFrameSettledMs": 13.2,
+          "draw": 337,
+          "tri": 1664176,
+          "programs": 31,
+          "geometries": 585,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 58,
+            "levelChunks": [
+              7,
+              6,
+              45
+            ],
+            "instances": [
+              1249,
+              881,
+              8600
+            ]
+          },
+          "heapMB": 28.7,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        },
+        "6_return_panorama": {
+          "motion": {
+            "frames": 251,
+            "p50": 4.8,
+            "p95": 9.3,
+            "p99": 9.6,
+            "max": 9.7,
+            "stall50": 0,
+            "stall100": 0,
+            "stall200": 0,
+            "cpuP50": 4.2,
+            "cpuP95": 8.8,
+            "fpsMedian": 208.3,
+            "durationMs": 1780,
+            "longTasks": 0,
+            "longTaskMax": 0
+          },
+          "syncFrameMs": 6.6,
+          "syncFrameSettledMs": 11.7,
+          "draw": 231,
+          "tri": 642235,
+          "programs": 31,
+          "geometries": 587,
+          "textures": 73,
+          "dpr": 1,
+          "profile": "desktop",
+          "canvas": [
+            1440,
+            900
+          ],
+          "seatChunks": {
+            "chunks": 93,
+            "visibleChunks": 14,
+            "levelChunks": [
+              2,
+              12,
+              0
+            ],
+            "instances": [
+              350,
+              1726,
+              0
+            ]
+          },
+          "heapMB": 30.4,
+          "gpuEstimateMB": 190.2,
+          "gpuEstimateNote": "textures+geometry+instances+colour/depth (single target); excludes MSAA/bloom targets"
+        }
+      },
+      "picking": {
+        "overview": {
+          "samples": 120,
+          "p50": 0.1,
+          "p95": 0.5,
+          "max": 4.1,
+          "kinds": {
+            "seat": 0,
+            "zoom": 37,
+            "none": 83
+          },
+          "note": "includes occlusion raycast of best candidate against STRUCT/ROOF meshes"
+        },
+        "sector_map": {
+          "samples": 120,
+          "p50": 0.2,
+          "p95": 0.4,
+          "max": 4.2,
+          "kinds": {
+            "seat": 57,
+            "zoom": 0,
+            "none": 63
+          },
+          "note": "includes occlusion raycast of best candidate against STRUCT/ROOF meshes"
+        },
+        "seat_view": {
+          "samples": 120,
+          "p50": 0.1,
+          "p95": 0.2,
+          "max": 0.4,
+          "kinds": {
+            "seat": 36,
+            "zoom": 16,
+            "none": 68
+          },
+          "note": "includes occlusion raycast of best candidate against STRUCT/ROOF meshes"
+        }
+      },
+      "loadavgAfter": [
+        2.8,
+        3.1,
+        3.35
+      ],
+      "environment": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "cores": 8,
+        "viewport": [
+          1440,
+          900
+        ],
+        "dpr": 1
+      }
+    }
+  ]
+}

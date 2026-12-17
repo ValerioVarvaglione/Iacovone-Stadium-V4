@@ -16,7 +16,6 @@ import { createSeatInstances, FLAG } from './render/seat-instances.js';
 import { loadStadium, modelStats } from './render/stadium-scene.js';
 import { applyLook, LOOKS, bakeSeatLight } from './render/night-look.js';
 import { enhanceCinematic, CINEMATIC } from './render/look-cinematic.js';
-import { applyBaked } from './render/look-baked.js';
 import { createInteraction } from './render/interaction.js';
 import { createNxCamera } from './camera/nx-camera.js';
 import { createShell } from './ui/shell.js';
@@ -34,7 +33,7 @@ const allSeats = config.seats(); let seats = allSeats;
 if (limitSeats > 0 && limitSeats < allSeats.length) { const west = allSeats.filter(s => s.sector === 'west' && s.tier === 'L' && s.row >= 6 && s.row <= 11 && Math.abs(s.x) < 14).slice(0, limitSeats); seats = west; }
 const store = createSeatStore(seats, { sectors: config.sectors, tiers: config.tiers });
 const provider = config.statusProvider(allSeats); applyInventory(store, config, provider);
-const paint = new Uint32Array(store.count); for (let i = 0; i < store.count; i++) { let c = seatColorHex(seats[i]); const r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255; if (r > 190 && g > 190 && b > 190) c = (Math.round(r * 0.66) << 16) | (Math.round(g * 0.68) << 8) | Math.round(b * 0.74);   /* white mosaic seats: below the bloom threshold under floodlight */ paint[i] = c; }
+const paint = new Uint32Array(store.count); for (let i = 0; i < store.count; i++) { let c = seatColorHex(seats[i]); const r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255; if (r > 190 && g > 190 && b > 190) c = (Math.round(r * 0.84) << 16) | (Math.round(g * 0.86) << 8) | Math.round(b * 0.92);   /* white mosaic seats: below the bloom threshold under floodlight */ paint[i] = c; }
 const selection = createSelectionStore(store, { max: config.maxSeats, storageKey: `nx:${config.id}:${config.event.id}:${store.count}` });
 const grid = createGrid(store.x, store.z, store.count, 6), picker = createCpuPicker(store, grid);
 
@@ -69,7 +68,7 @@ applySize(); addEventListener('resize', applySize);
 function onVariant({ scene: sc, renderer: rd, model: m, hemi, spots }) {
   const p = CINEMATIC; hemi.intensity = p.look.hemiIntensity; for (const sp of spots) sp.intensity = p.look.spotIntensity; rd.toneMappingExposure = p.look.exposure; sc.fog.density = p.look.fogDensity;
   if (m.sets) enhanceCinematic({ scene: sc, model: m, renderer: rd, instances, p });
-  if (LOOK_VARIANT === 'b' && m.root) { const r = applyBaked(m, { gain: Number(q.get('gain') ?? 2.2) }); window.__nx && (window.__nx.baked = r); } if (bloomPass) bloomPass.strength = p.look.bloom.strength;
+  if (bloomPass) bloomPass.strength = p.look.bloom.strength;
 }
 let model = null, lookState = null, occluders = [], sight = [], interaction = null;
 const seatKey = i => `${i}`;
@@ -88,7 +87,7 @@ function activatePost(samples) {
 function initPost() { activatePost(profile.msaa); if (profile.msaa) { activatePost(0); activatePost(profile.msaa); } }
 lookState = applyLook({ scene, renderer, model: { materials: [] }, variant: LOOK_VARIANT, onVariant }); initPost();
 const base = import.meta.env.BASE_URL, single = q.get('model') === 'single';
-const modelUrls = single ? `${base}${config.model.url}` : (q.get('model') === 'nx1' ? config.model.partsNx1 : LOOK_VARIANT === 'b' ? config.model.partsB : config.model.parts).map(u => `${base}${u}`);   // ?model=nx1 = R3 geometry (A/B), default = NX-2 corrected geometry
+const modelUrls = single ? `${base}${config.model.url}` : (q.get('model') === 'nx1' ? config.model.partsNx1 : config.model.parts).map(u => `${base}${u}`);   // ?model=nx1 = R3 geometry (A/B), default = NX-2 corrected geometry
 function onModelReady(m) {
   model = m; scene.add(m.root); const st = modelStats(m.root);
   lookState.dispose(); lookState = applyLook({ scene, renderer, model: m, variant: LOOK_VARIANT, onVariant });                // re-apply with the model's materials (emissives)
@@ -111,9 +110,9 @@ loadStadium(modelUrls, { onProgress: p => shell.setLoading(0.1 + p * 0.85, 'Cari
 }).catch(err => { console.error(err); shell.flash('Il modello 3D non è disponibile: apro la pianta 2D.'); shell.ready(); openFallback(); });
 let readyAt = 0;
 function buildInteraction() {
-  return createInteraction({ dom: canvas, camera, nxCam, picker, store, selection, instances, occluders: occluders, getViewport: () => [innerWidth, innerHeight],
+  return createInteraction({ dom: canvas, camera, nxCam, picker, store, selection, instances, occluders: () => occluders, getViewport: () => [innerWidth, innerHeight],
     onHover: (i, x, y) => { shell.setTip(i ?? -1, x, y); needs = true; }, onTapSeat: (i, e) => { if (e?.touch) shell.setTip(-1); tapSeat(i, e); }, onTapEmpty: () => { shell.setTip(-1); }, onZoomRequest: i => nxCam.zoomTo(new THREE.Vector3(store.x[i], store.floorY[i] + 0.5, store.z[i]), { stop: coarse ? 34 : 28 }),
-    onMarquee: ev => { if (!ev.live) { const idx = interaction.marqueeSeats(ev.x0, ev.y0, ev.x1, ev.y1); const n = selection.addMany(idx.slice(0, 200)); shell.flash(n ? `${n} posti aggiunti` : 'Nessun posto libero nell’area'); } } });
+    onMarquee: ev => { if (!ev.live) { const idx = interaction.marqueeSeats(ev.x0, ev.y0, ev.x1, ev.y1); const n = selection.addMany(idx); shell.flash(n ? `${n} posti aggiunti` : 'Nessun posto libero nell’area'); } } });
 }
 interaction = buildInteraction();
 
@@ -122,13 +121,14 @@ let lastSel = new Set(selection.list());
 selection.subscribe(list => { const now = new Set(list); for (const i of lastSel) if (!now.has(i)) instances.setFlag(i, FLAG.SELECTED, false); for (const i of now) if (!lastSel.has(i)) instances.setFlag(i, FLAG.SELECTED, true); lastSel = now; if (viewSeat >= 0) shell.refreshSeatToggle(viewSeat); needs = true; });
 function tapSeat(i) {
   shell.hideHint(); const st = store.status[i];
-  if (st !== Status.AVAILABLE) { shell.flash(`${shell.label(i)}: ${['libero', 'occupato', 'riservato agli abbonati', 'non vendibile', 'trattenuto'][st]}`); return; }
+  if (st !== Status.AVAILABLE) { shell.flash(`${shell.label(i)}: ${['libero', 'venduto', 'riservato agli abbonati', 'non vendibile', 'trattenuto'][st]}`); return; }
   toggleSeat(i);
 }
 function toggleSeat(i) {
   if (i < 0) return; const r = selection.toggle(i);
   if (!r.ok) shell.flash(r.reason === 'limit' ? `Massimo ${selection.max} posti per ordine` : 'Questo posto non è disponibile');
-  else shell.say(`${r.selected ? 'Posto aggiunto' : 'Posto rimosso'}: ${shell.label(i)}. Totale ${selection.size} posti, ${selection.total()} euro.`);
+  else if (r.selected && viewSeat < 0 && (c => c.cover >= 0.4 && !UNDER_DECK(c.blocker))(viewCover(i))) shell.flash('Visuale molto limitata (tabellone o struttura): controlla «Vedi dal posto» prima di confermare');
+  if (r.ok) shell.say(`${r.selected ? 'Posto aggiunto' : 'Posto rimosso'}: ${shell.label(i)}. Totale ${selection.size} posti, ${selection.total()} euro.`);
 }
 function addAdjacent() {
   const list = selection.list(); for (const s of [...list].reverse()) for (const d of [1, -1]) { let k = s; while ((k = store.step(k, d)) >= 0 && selection.has(k) && store.adjacent(k, store.step(k, -d))) { /* walk over the chosen block */ } if (k >= 0 && !selection.has(k) && store.status[k] === Status.AVAILABLE && store.adjacent(store.step(k, -d), k)) { if (selection.toggle(k).ok) { shell.flash(`Aggiunto ${shell.seatName(k).toLowerCase()}`); return; } } }
@@ -140,16 +140,46 @@ let viewSeat = -1; const ray = new THREE.Raycaster();
 const PITCH_POINTS = []; for (const x of [-48, -24, 0, 24, 48]) for (const z of [-30, 0, 30]) PITCH_POINTS.push([x, 1, z]);   // 15 sight lines to the pitch
 const MODEL_MASS = /stand_body|mezzanine/;                           // concrete masses of the 3D model: when the eye is INSIDE one, that is a modelling mismatch, not a real obstruction
 const FRIENDLY = n => /V10SB/.test(n) ? 'il tabellone' : /ROOF|roof/.test(n) ? 'la copertura' : 'una struttura';
+/** share of the seat-view FRAME covered by a scoreboard or by structure within 5 m (rays over the real frustum of the seat view, not just 15 pitch points) */
+const NEAR_OK = /rail|glass|bench|front_wall|apron|goal|aisle|step|sign|SIGN|lamp|projector|NX_SKY/;
+function viewCover(i) {
+  const pose = nxCam.seatPose(i, innerWidth / innerHeight), cam = new THREE.PerspectiveCamera(pose.fov, innerWidth / innerHeight, 0.1, 400); cam.position.copy(pose.position); cam.lookAt(pose.aim); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const GX = 15, GY = 9; let hit = 0, n = 0; const o = new THREE.Vector3(), name = {};
+  for (let gx = 0; gx < GX; gx++) for (let gy = 0; gy < GY; gy++) {
+    o.set((gx + .5) / GX * 2 - 1, (gy + .5) / GY * 2 - 1, 0.5).unproject(cam).sub(cam.position).normalize(); ray.set(cam.position, o); ray.near = 0.05; ray.far = 400; const h = ray.intersectObjects(sight, false)[0]; n++;
+    if (h && (/V10SB/.test(h.object.name) || (h.distance < 5 && h.point.y < pose.position.y + 1 && h.point.y > pose.position.y - 0.4 && !NEAR_OK.test(h.object.name)))) { hit++; name[h.object.name] = (name[h.object.name] ?? 0) + 1; }
+  }
+  const top = Object.entries(name).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
+  return { cover: hit / n, blocker: top };
+}
 function analyzeView(i) {
   const eye = nxCam.eyeOf(i).position, hits = []; let near = false, blocker = '', mass = null;
   for (const [x, y, z] of PITCH_POINTS) { const to = new THREE.Vector3(x, y, z), d = eye.distanceTo(to); ray.set(eye, to.clone().sub(eye).normalize()); ray.near = 0.05; ray.far = d; const h = ray.intersectObjects(sight, false)[0]; if (h) { hits.push(h); if (h.distance < 3) near = true; blocker ||= h.object.name; if (h.distance < 3 && MODEL_MASS.test(h.object.name)) mass ||= h.object; } }
-  return { blocked: hits.length, of: PITCH_POINTS.length, near, blocker, mass };
+  const vc = viewCover(i);
+  return { blocked: hits.length, of: PITCH_POINTS.length, near, blocker, mass, cover: vc.cover, coverBlocker: vc.blocker };
 }
-const noteFor = a => a.mass ? 'Visuale molto limitata da una struttura del modello 3D (stima): la vista reale non è garantita.' : a.blocked === 0 ? '' : a.near ? `Visuale molto limitata da ${FRIENDLY(a.blocker)} vicin${/V10SB/.test(a.blocker) ? 'o' : 'a'} (stima dal modello 3D)` : `Circa ${Math.round(a.blocked / a.of * 100)} % del campo è coperto da ${FRIENDLY(a.blocker)} (stima dal modello 3D)`;
-function enterSeat(i) { if (!(i >= 0 && i < store.count)) return; const wasIn = viewSeat >= 0; viewSeat = i; shell.hideHint(); const a = analyzeView(i); if (!wasIn) history.pushState({ nx: 'seat' }, ''); nxCam.enterSeat(i); shell.setSeatView(true, i, { note: noteFor(a) }); window.__nx.lastView = { blocked: a.blocked, of: a.of, near: a.near, blocker: a.blocker, massHidden: !!a.mass }; shell.say(`Vista dal posto: ${shell.label(i)}`); needs = true; }
+const FRIENDLY_DA = n => /V10SB/.test(n) ? 'dal tabellone' : /ROOF|roof/.test(n) ? 'dalla copertura' : 'da una struttura';
+const UNDER_DECK = n => /mezzanine|upper_stand|upper_rake|STRUCT_/.test(n);
+const noteFor = a => { if (a.mass) return 'Visuale molto limitata da una struttura del modello 3D (stima): la vista reale non è garantita.'; const pc = Math.round(a.cover * 100);
+  if (a.cover >= 0.12 && UNDER_DECK(a.coverBlocker) && a.blocked === 0) return `Posto sotto il secondo anello: la struttura sopra di te copre circa ${pc} % dell’inquadratura, il campo resta visibile (stima dal modello 3D)`;
+  if (a.cover >= 0.4) return `Visuale molto limitata: circa ${pc} % dell’inquadratura è coperto ${FRIENDLY_DA(a.coverBlocker || a.blocker)} (stima dal modello 3D)`;
+  if (a.cover >= 0.12) return `Visuale parzialmente coperta: circa ${pc} % dell’inquadratura è coperto ${FRIENDLY_DA(a.coverBlocker || a.blocker)} (stima dal modello 3D)`;
+  if (a.blocked === 0) return ''; return a.near ? `Visuale molto limitata ${FRIENDLY_DA(a.blocker)} vicin${/V10SB/.test(a.blocker) ? 'o' : 'a'} (stima dal modello 3D)` : `Parte del campo è coperta ${FRIENDLY_DA(a.blocker)} (stima dal modello 3D)`; };
+function enterSeat(i) { if (!(i >= 0 && i < store.count)) return; const wasIn = viewSeat >= 0; viewSeat = i; shell.hideHint(); const a = analyzeView(i); if (!wasIn) history.pushState({ nx: 'seat' }, ''); nxCam.enterSeat(i); shell.setSeatView(true, i, { note: noteFor(a) }); window.__nx.lastView = { blocked: a.blocked, of: a.of, near: a.near, blocker: a.blocker, massHidden: !!a.mass, cover: a.cover }; shell.say(`Vista dal posto: ${shell.label(i)}`); needs = true; }
 function exitSeat(fromPop) { if (viewSeat < 0) return; viewSeat = -1; if (!fromPop && history.state?.nx === 'seat') history.back(); nxCam.exitSeat(); shell.setSeatView(false, -1); needs = true; }
 function seatStep(dRow, dSeat) { if (viewSeat < 0) return; const n = dRow ? store.nearInRow(viewSeat, dRow) : store.step(viewSeat, dSeat); if (n < 0 || (dSeat && !store.adjacent(viewSeat, n))) { shell.flash('Fine della fila'); return; } enterSeat(n); }
 
+
+/* seat view: drag = look around, pinch/wheel = field of view (position never changes) */
+{ const ptr = new Map(); let pinch0 = 0, fov0 = 1, last = null;
+  const dist = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  canvas.addEventListener('pointerdown', e => { if (nxCam.mode !== 'seat') return; ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptr.size === 2) { pinch0 = dist(); fov0 = camera.fov; } last = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  canvas.addEventListener('pointermove', e => { if (nxCam.mode !== 'seat' || !ptr.has(e.pointerId)) return; const p = ptr.get(e.pointerId); const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptr.size === 2) { const d = dist(); if (pinch0 > 0) { nxCam.zoomFov((fov0 * pinch0 / d) / nxCam.baseFov); } needs = true; } else { nxCam.look(dx, dy); needs = true; } }, { passive: true });
+  const up = e => { ptr.delete(e.pointerId); };
+  canvas.addEventListener('pointerup', up, { passive: true }); canvas.addEventListener('pointercancel', up, { passive: true }); canvas.addEventListener('pointerleave', up, { passive: true });
+  canvas.addEventListener('wheel', e => { if (nxCam.mode !== 'seat') return; nxCam.zoomFov(camera.fov / nxCam.baseFov * (1 + Math.sign(e.deltaY) * 0.08)); needs = true; e.preventDefault(); }, { passive: false });
+}
 addEventListener('popstate', () => { if (viewSeat >= 0) exitSeat(true); });
 
 /* ── keyboard: arrows move a seat cursor in explore mode; in seat view they change seat ── */

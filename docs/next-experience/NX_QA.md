@@ -30,3 +30,23 @@ Revisore: agente `iacovone-visual-qa-reviewer` (indipendente, sola lettura), sul
 | Grafica: facciata senza pannelli/LED, intradosso scuro | **non risolto** in questo checkpoint (richiede materiale/texture e illuminazione dedicata) | dichiarato |
 
 Non rivalutato dal revisore dopo le correzioni: serve una seconda passata prima di considerare il checkpoint approvato.
+
+
+## Secondo QA NX-2 (2026-12-17) — revisore indipendente `iacovone-visual-qa-reviewer`
+
+**Verdetto: RESPINGO.** Metodo: viewer funzionante in Chrome headless (GPU M1 reale), input reale via CDP (mouse; touch emulato 414×896@2), confronto con `?look=nx1`, `?model=nx1` e R3. Telefono fisico non testato. Materiale: screenshot e JSON del revisore in `/private/tmp/claude-501/qa2/` (non versionati).
+
+| Categoria | Esito | Evidenza |
+|---|---|---|
+| Difetto file 16–17 | PARTIAL | 21/21 posti: occhio a +1,18 m, 0/15 raggi bloccati, nessun muro nero (con `?model=nx1` il muro c'è ancora). Resta sottotetto piatto sopra le file 16–17 |
+| Picking | **FAIL** | posti nascosti selezionabili (desktop 15/15, mobile 15/15, 13/13, 12/12); marquee dall'hero +6 posti invisibili. Causa: `occluders` vuoto |
+| Flusso acquisto | PARTIAL | tutto funziona; nella vista dal posto non si poteva guardare intorno; toast sul foglio mobile |
+| Qualità visiva | PARTIAL | A migliore di NX-1 e R3 su traliccio/facciata; mosaico TARANTO non leggibile; look B slavato (+536 k tri) |
+| UX/UI | PARTIAL | maniglia 32 px, chip legenda 25 px, disclaimer 10,5 px; «Occupato/Venduto» incoerente; «trattenuti» non in legenda |
+| Prestazioni | PASS (desktop) | orbita hero p50/p95 8,0/14,5 ms; vista dal posto 3,5/8,0 ms; 0 frame a riposo; mobile solo emulato |
+| Regressioni | PASS script | regress 10/10, ma non coprivano i difetti trovati |
+| Onestà contenuti | **FAIL** | «il test di occlusione scarta i posti» era falso; avviso tabelloni «7 %» contro ~59 % reale |
+
+Difetti: P0-1 tabelloni/avviso, P0-2 posti nascosti, P1 sguardo libero, mosaico, sottotetto; P2 geometria LOD0/1 (schienale staccato), campiture nelle curve, look B, legenda/dimensioni, toast, rotella senza smorzamento, intoppo di rientro all'hero.
+
+**Risposta (stesso giorno):** corretti P0-1, P0-2, i tre P1 e i P2 su legenda, dimensioni, toast, look B (rimosso); `pick-audit.mjs` aggiunto come prova di regressione. **Non corretti, dichiarati:** geometria dei LOD0/LOD1 del sedile, campiture rossastre nelle curve, rotella senza smorzamento, intoppo di 196 ms al rientro all'hero, prova di persistenza debole in `regress-nx`. Terzo QA da eseguire.
