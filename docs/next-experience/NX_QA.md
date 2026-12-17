@@ -50,3 +50,25 @@ Non rivalutato dal revisore dopo le correzioni: serve una seconda passata prima 
 Difetti: P0-1 tabelloni/avviso, P0-2 posti nascosti, P1 sguardo libero, mosaico, sottotetto; P2 geometria LOD0/1 (schienale staccato), campiture nelle curve, look B, legenda/dimensioni, toast, rotella senza smorzamento, intoppo di rientro all'hero.
 
 **Risposta (stesso giorno):** corretti P0-1, P0-2, i tre P1 e i P2 su legenda, dimensioni, toast, look B (rimosso); `pick-audit.mjs` aggiunto come prova di regressione. **Non corretti, dichiarati:** geometria dei LOD0/LOD1 del sedile, campiture rossastre nelle curve, rotella senza smorzamento, intoppo di 196 ms al rientro all'hero, prova di persistenza debole in `regress-nx`. Terzo QA da eseguire.
+
+
+## Terzo QA NX-2 (2026-12-18, commit 90636f0) — revisore indipendente `iacovone-visual-qa-reviewer`
+
+**Verdetto: RESPINGO.** Telefono fisico non testato (mobile = 414×896@2 emulato). Materiale del revisore in `/private/tmp/claude-501/qa3/` (non versionato); i suoi script sono in `outputs/iacovone-viewer/scripts/next/qa3-checks/`.
+
+| Categoria | Esito del QA3 | Risposta (commit `d3f2651`) |
+|---|---|---|
+| Posti nascosti selezionabili | **PASS** (0 nascosti selezionati su 10 viste desktop e 6 touch; visibili 1.647/1.647 e 487/487) | invariato; riverificato con `pick3.mjs`: 0 nascosti, nessuna regressione |
+| Avviso tabelloni (P0-1) | **FAIL**: `sight` senza `V10SB_display/cabinet`; mostrava 1–35 % contro 13–100 % reale; nessun avviso alla selezione | pannelli aggiunti; scarto mediano 3 punti (max 12) sui 24 campioni; avviso alla selezione 5/5 sui liberi ≥45 %, 0 falsi allarmi su 40 posti buoni |
+| Prestazioni dei raggi (P0-2) | **FAIL**: 0,5–0,9 s di blocco a ogni selezione/ingresso/cambio posto; `pick()` 8–58 ms | BVH: ingresso 8–23 ms, selezione ≤16 ms, `pick()` 0,2 ms |
+| Marquee (P0-3) | **FAIL**: 8 s dall'hero e 0 posti selezionati | tetto 120 ms invece del budget fisso; dall'hero 125 ms e 200 visibili; messaggio dedicato se l'area è troppo grande |
+| Sguardo libero | PASS con riserve (troppo sensibile da desktop, FOV 100° deformato) | sensibilità legata a FOV/altezza schermo (circa 1,6× lo spostamento sullo schermo), FOV massimo 88° |
+| Mosaico TARANTO | PARTIAL + regressione: sedili bianchi con bloom | spalla morbida nello shader: i sedili non selezionati restano sotto la soglia del bloom (verificato nelle viste di settore) |
+| Soffitto file 16–17 | PARTIAL (credibilità bassa, «tenda a righe») | cassettoni con travi radiali ogni ~1,8 m, anelli ogni ~3,6 m e un apparecchio luminoso ogni due cassettoni; **schematico**, non una ricostruzione misurata (ESTIMATED) |
+| UI P2 | PASS con difetti nuovi | avviso/disclaimer non si sovrappongono più (0 px²) e il disclaimer resta nello schermo mobile; chip «dove sono» corretto (usa il posto più vicino al centro senza occlusione, si nasconde se non c'è) |
+| Regressioni funzionali | PASS | `regress-nx` 10/10, `pick-audit` PASS desktop/mobile, `npm test` 232/233 (1 saltato), flusso completo OK |
+| Prestazioni di rendering | FAIL solo per i blocchi sincroni | benchmark rifatti sul codice finale (`nx7/nx2c-*.json`); stalli >50 ms nelle fasi: 0 |
+| Onestà dei documenti | FAIL | corretti: affermazione sui tabelloni, benchmark segnati come precedenti alle correzioni, «≥125 fps» (lo zoom di settore è a 13,3 ms p95), `?look=b` |
+
+**Non corretti, dichiarati (P2):** geometria LOD0/LOD1 del sedile (schienale staccato), campiture rossastre nelle curve, rotella senza smorzamento (zoom di settore con stallo fino a ~0,5 s nel mio test sul dev server), intoppo al rientro all'hero, prova di persistenza debole, «posto 0» (la numerazione dei posti parte da 0 nel layout e viene mostrata così, già in R3).
+Estensione a tutto lo stadio: **non decisa**; il QA indica di attendere la chiusura dei P0 e un test su iPhone reale. **Un quarto QA non è stato eseguito.**

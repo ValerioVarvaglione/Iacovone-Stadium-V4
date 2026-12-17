@@ -1,21 +1,25 @@
 {
  "sampled": 6150,
- "seconds": 367.673,
- "anyBlocked": 163,
- "nearBlocked": 15,
+ "seconds": 16.13,
+ "anyBlocked": 208,
+ "nearBlocked": 20,
  "blockerNames": {
-  "V10SB_structure_NE": 82,
-  "V10SB_structure_SE": 81
+  "V10SB_cabinet_NE": 85,
+  "V10SB_cabinet_SE": 80,
+  "V10SB_structure_NE": 19,
+  "V10SB_structure_SE": 24
  },
  "scoreboardBlocked": {
-  "total": 163,
+  "total": 208,
   "byStatus": {
-   "0": 111,
-   "1": 18,
-   "2": 32,
+   "0": 130,
+   "1": 25,
+   "2": 51,
    "3": 2
   },
   "sampleIds": [
+   "U-05-0012",
+   "U-05-0188",
    "U-06-0008",
    "U-06-0016",
    "U-06-0184",
@@ -23,11 +27,9 @@
    "U-07-0008",
    "U-07-0016",
    "U-07-0024",
+   "U-07-0184",
    "U-07-0192",
-   "U-07-0200",
-   "U-08-0006",
-   "U-08-0007",
-   "U-08-0008"
+   "U-07-0200"
   ]
  },
  "perSectorTierRow": {
@@ -480,45 +482,45 @@
    },
    "5": {
     "n": 16,
-    "anyBlocked": 0,
-    "near": 0,
-    "avgBlockedOf5": 0
+    "anyBlocked": 1,
+    "near": 1,
+    "avgBlockedOf5": 0.94
    },
    "6": {
     "n": 17,
     "anyBlocked": 1,
     "near": 1,
-    "avgBlockedOf5": 0.18
+    "avgBlockedOf5": 0.29
    },
    "7": {
     "n": 17,
     "anyBlocked": 1,
     "near": 0,
-    "avgBlockedOf5": 0.24
+    "avgBlockedOf5": 0.47
    },
    "8": {
     "n": 140,
-    "anyBlocked": 9,
+    "anyBlocked": 10,
     "near": 0,
-    "avgBlockedOf5": 0.1
+    "avgBlockedOf5": 0.78
    },
    "9": {
     "n": 142,
-    "anyBlocked": 9,
+    "anyBlocked": 11,
     "near": 0,
-    "avgBlockedOf5": 0.08
+    "avgBlockedOf5": 0.78
    },
    "10": {
     "n": 146,
-    "anyBlocked": 11,
+    "anyBlocked": 12,
     "near": 0,
-    "avgBlockedOf5": 0.12
+    "avgBlockedOf5": 0.8
    },
    "11": {
     "n": 148,
-    "anyBlocked": 10,
+    "anyBlocked": 13,
     "near": 0,
-    "avgBlockedOf5": 0.11
+    "avgBlockedOf5": 0.8
    }
   },
   "1|1": {
@@ -562,37 +564,37 @@
     "n": 22,
     "anyBlocked": 2,
     "near": 2,
-    "avgBlockedOf5": 0.18
+    "avgBlockedOf5": 1.36
    },
    "7": {
     "n": 22,
-    "anyBlocked": 2,
-    "near": 1,
-    "avgBlockedOf5": 0.14
+    "anyBlocked": 3,
+    "near": 2,
+    "avgBlockedOf5": 2.05
    },
    "8": {
     "n": 180,
-    "anyBlocked": 16,
-    "near": 6,
-    "avgBlockedOf5": 0.12
+    "anyBlocked": 24,
+    "near": 8,
+    "avgBlockedOf5": 1.71
    },
    "9": {
     "n": 180,
-    "anyBlocked": 18,
+    "anyBlocked": 26,
     "near": 4,
-    "avgBlockedOf5": 0.22
+    "avgBlockedOf5": 1.69
    },
    "10": {
     "n": 184,
     "anyBlocked": 26,
     "near": 0,
-    "avgBlockedOf5": 0.27
+    "avgBlockedOf5": 1.63
    },
    "11": {
     "n": 186,
-    "anyBlocked": 16,
+    "anyBlocked": 28,
     "near": 0,
-    "avgBlockedOf5": 0.12
+    "avgBlockedOf5": 1.55
    }
   },
   "3|1": {
@@ -628,45 +630,45 @@
    },
    "5": {
     "n": 17,
-    "anyBlocked": 0,
-    "near": 0,
-    "avgBlockedOf5": 0
+    "anyBlocked": 1,
+    "near": 1,
+    "avgBlockedOf5": 0.88
    },
    "6": {
     "n": 17,
     "anyBlocked": 1,
     "near": 1,
-    "avgBlockedOf5": 0.06
+    "avgBlockedOf5": 0.88
    },
    "7": {
     "n": 18,
     "anyBlocked": 2,
     "near": 0,
-    "avgBlockedOf5": 0.28
+    "avgBlockedOf5": 0.94
    },
    "8": {
     "n": 140,
-    "anyBlocked": 9,
+    "anyBlocked": 10,
     "near": 0,
-    "avgBlockedOf5": 0.1
+    "avgBlockedOf5": 0.78
    },
    "9": {
     "n": 142,
-    "anyBlocked": 9,
+    "anyBlocked": 11,
     "near": 0,
-    "avgBlockedOf5": 0.08
+    "avgBlockedOf5": 0.78
    },
    "10": {
     "n": 146,
-    "anyBlocked": 11,
+    "anyBlocked": 12,
     "near": 0,
-    "avgBlockedOf5": 0.12
+    "avgBlockedOf5": 0.8
    },
    "11": {
     "n": 148,
-    "anyBlocked": 10,
+    "anyBlocked": 13,
     "near": 0,
-    "avgBlockedOf5": 0.11
+    "avgBlockedOf5": 0.8
    }
   },
   "0|1": {
