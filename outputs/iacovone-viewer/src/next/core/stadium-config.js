@@ -11,7 +11,7 @@ export const IACOVONE = {
   event: { id: 'demo-2026', title: 'Anteprima biglietti', subtitle: 'Evento dimostrativo' },
   axes: 'north=+x east=+z',                                                // documented, never inverted
   sectors: ['west', 'east', 'north', 'south'], tiers: ['L', 'U'], sectorLabel: SECTOR_LABEL, tierLabel: TIER_LABEL,
-  model: { url: 'v10/r3-all-web.glb', parts: ['nx/nx-core.glb', 'nx/nx-truss.glb', 'nx/nx-urban.glb'], note: 'R3 geometry, unchanged; parts = same nodes split semantically (scripts/next/glb-split-experiment.mjs)' },
+  model: { url: 'v10/r3-all-web.glb', parts: ['nx2/nx-core.glb', 'nx2/nx-truss.glb', 'nx2/nx-urban.glb'], partsB: ['nx2b/nx-core.glb', 'nx2b/nx-truss.glb', 'nx2b/nx-urban.glb'], partsNx1: ['nx/nx-core.glb', 'nx/nx-truss.glb', 'nx/nx-urban.glb'], note: 'R3 geometry, unchanged; parts = same nodes split semantically (scripts/next/glb-split-experiment.mjs)' },
   maxSeats: 6, currency: 'EUR',
   price: (sector, tier, row) => Math.round(PRICE[tier][sector] + (tier === 'L' ? (16 - row) * 0.4 : (11 - row) * 0.3)),
   seats: () => createSeatLayout(),                                           // 15,512 seats, ids unchanged

@@ -24,7 +24,7 @@ export function skyDome(look) {
 }
 
 /** Applies the look to an existing scene/model. Returns { lights, dome, dispose, setExposure }. */
-export function applyLook({ scene, renderer, model, name = 'night', pmremSource = null }) {
+export function applyLook({ scene, renderer, model, name = 'night', pmremSource = null, variant = 'nx1', onVariant = null }) {
   const L = LOOKS[name]; const objs = [];
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = L.exposure;
   scene.fog = new THREE.FogExp2(L.fogColor, L.fogDensity); scene.background = new THREE.Color(L.sky.horizon);
@@ -45,6 +45,7 @@ export function applyLook({ scene, renderer, model, name = 'night', pmremSource 
     if (m.isMeshStandardMaterial && /Roof_metal|SatinSilver/.test(m.name)) { m.envMap = scene.environment; m.envMapIntensity = L.roofEnv; m.emissive = new THREE.Color(0x1a2640); m.emissiveIntensity = L.roofLift; m.roughness = Math.max(m.roughness, 0.55); m.metalness = Math.max(m.metalness, 0.35); }
     if (m.isMeshStandardMaterial && /pitch/.test(m.name)) { m.emissive = new THREE.Color(0x0e2a12); m.emissiveIntensity = 0.5; }
   }
+  if (variant !== 'nx1' && onVariant) onVariant({ scene, renderer, model, hemi, spots: lights.filter(l => l.isSpotLight) });
   const apply = n => { const l = LOOKS[n]; renderer.toneMappingExposure = l.exposure; };
   return { look: L, lights, dome, setExposure: v => { renderer.toneMappingExposure = v; }, apply, dispose() { objs.forEach(o => o.removeFromParent()); lights.forEach(l => l.removeFromParent()); rt.dispose(); } };
 }

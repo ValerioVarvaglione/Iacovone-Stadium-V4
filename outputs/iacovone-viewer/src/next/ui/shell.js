@@ -13,10 +13,11 @@ export function createShell({ root, store, selection, config, actions }) {
   const top = h('div', 'nx-top'); const brand = h('div', 'nx-brand', `<b>Iacovone</b><span>${config.event.title}</span>`);
   const tools = h('div', 'nx-tools'); const bHome = h('button', 'nx-btn', 'Vista iniziale'); bHome.type = 'button'; const b2d = h('button', 'nx-btn', 'Pianta 2D'); b2d.type = 'button'; b2d.setAttribute('aria-label', 'Apri la pianta 2D accessibile');
   tools.append(bHome, b2d); top.append(brand, tools);
-  const legend = h('div', 'nx-legend', `<span class="nx-chip"><i class="nx-dot free"></i>Libero (colori sociali)</span><span class="nx-chip"><i class="nx-dot sel"></i>Scelto</span><span class="nx-chip"><i class="nx-dot sold"></i>Occupato</span><span class="nx-chip"><i class="nx-dot res"></i>Abbonati</span><span class="nx-chip"><i class="nx-dot off"></i>Non vendibile</span>`);
+  const legend = h('div', 'nx-legend'); const legendBtn = h('button', 'nx-chip nx-legend-toggle', 'Legenda'); legendBtn.type = 'button'; legendBtn.setAttribute('aria-expanded', 'false'); const legendItems = h('div', 'nx-legend-items', `<span class="nx-chip"><i class="nx-dot free"></i>Libero (colori sociali)</span><span class="nx-chip"><i class="nx-dot sel"></i>Scelto</span><span class="nx-chip"><i class="nx-dot sold"></i>Occupato</span><span class="nx-chip"><i class="nx-dot res"></i>Abbonati</span><span class="nx-chip"><i class="nx-dot off"></i>Non vendibile</span>`); legend.append(legendBtn, legendItems); legendBtn.addEventListener('click', () => { const on = legend.classList.toggle('open'); legendBtn.setAttribute('aria-expanded', String(on)); });
   legend.setAttribute('role', 'group'); legend.setAttribute('aria-label', 'Legenda dei posti');
   const disclaimer = h('div', 'nx-disclaimer', `${config.disclaimer} · evento dimostrativo, nessun pagamento`);
   const hint = h('div', 'nx-hint', 'Trascina per esplorare · pizzica o ruota per avvicinarti · tocca un posto'); const tip = h('div', 'nx-tip'); tip.hidden = true;
+  const whereChip = h('div', 'nx-where'); whereChip.hidden = true; whereChip.setAttribute('aria-live', 'off');
   const seatHud = h('div', 'nx-seathud'); const hudChip = h('span', 'nx-chip'); const hudNote = h('div', 'nx-note'); hudNote.hidden = true; seatHud.append(hudChip, hudNote);
   const seatBar = h('div', 'nx-seatbar'); const mk = (t, aria) => { const b = h('button', 'nx-btn', t); b.type = 'button'; if (aria) b.setAttribute('aria-label', aria); return b; };
   const bPrev = mk('‹', 'Posto precedente'), bNext = mk('›', 'Posto successivo'), bBehind = mk('▲', 'Una fila più indietro'), bAhead = mk('▼', 'Una fila più avanti'), bToggle = mk('Scegli posto'), bExit = mk('Esci');
@@ -28,7 +29,7 @@ export function createShell({ root, store, selection, config, actions }) {
   sheet.append(grab, sum, acts, more); sum.addEventListener('click', () => toggleSheet());
   const toast = h('div', 'nx-toast'); toast.setAttribute('role', 'status'); const live = h('div', 'nx-sr'); live.setAttribute('aria-live', 'polite');
   const modal = h('div', 'nx-modal'); modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Riepilogo biglietti');
-  root.append(top, legend, disclaimer, hint, tip, seatHud, seatBar, sheet, toast, live, load, modal);
+  root.append(top, whereChip, legend, disclaimer, hint, tip, seatHud, seatBar, sheet, toast, live, load, modal);
 
   let toastTimer = 0, openSheet = false;
   const say = msg => { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 30); };
@@ -56,6 +57,7 @@ export function createShell({ root, store, selection, config, actions }) {
     setLoading(p, text) { load.querySelector('i').style.width = `${Math.round(p * 100)}%`; if (text) load.querySelector('p').textContent = text; },
     ready() { load.classList.add('gone'); setTimeout(() => load.remove(), 900); },
     hideHint() { hint.classList.add('gone'); },
+    setWhere(t) { if (!t) { whereChip.hidden = true; return; } whereChip.hidden = false; if (whereChip.textContent !== t) whereChip.textContent = t; },
     setTip(i, x, y) { if (i < 0 || i == null) { tip.hidden = true; return; } const st = store.status[i]; tip.innerHTML = `<b>${config.sectorLabel[store.sectorName(i)]}</b><em>${config.tierLabel[store.tierName(i)]} · ${seatName(i)}</em><br><span class="st ${st === Status.AVAILABLE ? 'ok' : 'no'}">${STATUS_LABEL[st]}</span>${st === Status.AVAILABLE ? ` · ${eur(store.price[i])}` : ''}`; tip.hidden = false; tip.style.left = `${Math.min(x, innerWidth - 190)}px`; tip.style.top = `${Math.min(y, innerHeight - 110)}px`; },
     setSeatView(on, i, { note = '' } = {}) {
       root.classList.toggle('seatmode', on); seatHud.classList.toggle('on', on); seatBar.classList.toggle('on', on); tip.hidden = true; sheet.style.display = on ? 'none' : ''; legend.style.display = on ? 'none' : ''; top.style.display = on ? 'none' : '';

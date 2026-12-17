@@ -1,0 +1,216 @@
+{
+ "hero": {
+  "cat": {
+   "sedute": {
+    "tris": 62048,
+    "meshes": 46,
+    "draws": 46
+   },
+   "gradinate": {
+    "tris": 30512,
+    "meshes": 12,
+    "draws": 12
+   },
+   "ambiente urbano": {
+    "tris": 96232,
+    "meshes": 136,
+    "draws": 136
+   },
+   "altri": {
+    "tris": 27136,
+    "meshes": 151,
+    "draws": 151
+   },
+   "copertura": {
+    "tris": 14760,
+    "meshes": 3,
+    "draws": 3
+   },
+   "facciata": {
+    "tris": 59072,
+    "meshes": 3,
+    "draws": 3
+   },
+   "campo": {
+    "tris": 556,
+    "meshes": 3,
+    "draws": 3
+   },
+   "reticolari": {
+    "tris": 78688,
+    "meshes": 4,
+    "draws": 4
+   }
+  },
+  "top": [
+   "SIGN_IACOVONE_STADIUM:10904",
+   "V10I_aisle_steps:1856",
+   "V10I_lip_projectors_1:1782",
+   "V10I_glass_rail_2:1728",
+   "V10I_bench_3:1632",
+   "NX_SKY:960",
+   "V10I_front_wall:864",
+   "V10I_goal_frames:584"
+  ],
+  "rendererTris": 383930,
+  "draws": 377
+ },
+ "settore": {
+  "cat": {
+   "gradinate": {
+    "tris": 30512,
+    "meshes": 12,
+    "draws": 12
+   },
+   "ambiente urbano": {
+    "tris": 84025,
+    "meshes": 37,
+    "draws": 37
+   },
+   "altri": {
+    "tris": 13462,
+    "meshes": 135,
+    "draws": 135
+   },
+   "copertura": {
+    "tris": 14760,
+    "meshes": 3,
+    "draws": 3
+   },
+   "facciata": {
+    "tris": 59072,
+    "meshes": 3,
+    "draws": 3
+   },
+   "campo": {
+    "tris": 554,
+    "meshes": 2,
+    "draws": 2
+   }
+  },
+  "top": [
+   "V10I_aisle_steps:1856",
+   "V10I_lip_projectors_1:1782",
+   "V10I_glass_rail_2:1728",
+   "NX_SKY:960",
+   "V10I_front_wall:864",
+   "V10I_goal_frames:584",
+   "BASE_V51_recesses:512",
+   "V10I_apron:464"
+  ],
+  "rendererTris": 308679,
+  "draws": 265
+ },
+ "vista_posto": {
+  "cat": {
+   "sedute": {
+    "tris": 290952,
+    "meshes": 220,
+    "draws": 220
+   },
+   "gradinate": {
+    "tris": 30512,
+    "meshes": 12,
+    "draws": 12
+   },
+   "ambiente urbano": {
+    "tris": 356,
+    "meshes": 1,
+    "draws": 1
+   },
+   "altri": {
+    "tris": 15332,
+    "meshes": 144,
+    "draws": 144
+   },
+   "copertura": {
+    "tris": 14760,
+    "meshes": 3,
+    "draws": 3
+   },
+   "facciata": {
+    "tris": 352,
+    "meshes": 1,
+    "draws": 1
+   },
+   "campo": {
+    "tris": 554,
+    "meshes": 2,
+    "draws": 2
+   },
+   "reticolari": {
+    "tris": 78688,
+    "meshes": 4,
+    "draws": 4
+   }
+  },
+  "top": [
+   "V10I_aisle_steps:1856",
+   "V10I_lip_projectors_1:1782",
+   "V10I_glass_rail_2:1728",
+   "V10I_bench_3:1632",
+   "NX_SKY:960",
+   "V10I_front_wall:864",
+   "V10I_goal_frames:584",
+   "BASE_V51_recesses:512"
+  ],
+  "rendererTris": 446432,
+  "draws": 406
+ },
+ "vista_posto_alta": {
+  "cat": {
+   "sedute": {
+    "tris": 322580,
+    "meshes": 237,
+    "draws": 237
+   },
+   "gradinate": {
+    "tris": 30512,
+    "meshes": 12,
+    "draws": 12
+   },
+   "ambiente urbano": {
+    "tris": 356,
+    "meshes": 1,
+    "draws": 1
+   },
+   "altri": {
+    "tris": 15332,
+    "meshes": 144,
+    "draws": 144
+   },
+   "copertura": {
+    "tris": 14760,
+    "meshes": 3,
+    "draws": 3
+   },
+   "facciata": {
+    "tris": 352,
+    "meshes": 1,
+    "draws": 1
+   },
+   "campo": {
+    "tris": 554,
+    "meshes": 2,
+    "draws": 2
+   },
+   "reticolari": {
+    "tris": 78688,
+    "meshes": 4,
+    "draws": 4
+   }
+  },
+  "top": [
+   "V10I_aisle_steps:1856",
+   "V10I_lip_projectors_1:1782",
+   "V10I_glass_rail_2:1728",
+   "V10I_bench_3:1632",
+   "NX_SKY:960",
+   "V10I_front_wall:864",
+   "V10I_goal_frames:584",
+   "BASE_V51_recesses:512"
+  ],
+  "rendererTris": 478060,
+  "draws": 423
+ }
+}

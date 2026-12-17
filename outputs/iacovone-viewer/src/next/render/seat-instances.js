@@ -4,7 +4,7 @@
 // - State (available/sold/reserved/blocked/held), hover, selection and a baked light factor live in ONE per-instance attribute aSeat = (state, flags, bake): changing a seat touches 3 floats.
 // - Shading is a deliberately small custom shader (hemisphere + one key light × baked light + fog): see docs NX0 micro-benchmark (specialised material ≈ 25 % cheaper than stock PBR, same quality target for seats).
 import * as THREE from 'three';
-import { buildSeatLOD0, buildSeatLOD1, buildSeatLOD2 } from '../../seat-geometry.js';
+import { buildSeatLOD0, buildSeatLOD1, buildSeatLOD2 } from './seat-geometry-nx.js';
 import { createGrid } from '../core/spatial-grid.js';
 
 export const FLAG = Object.freeze({ HOVER: 1, SELECTED: 2 });
@@ -51,61 +51,72 @@ export function createSeatMaterial(look) {
 }
 
 /** @param opts { store, paint: Uint32Array|null, look, scene, chunkCell, lodRadii: [r0, r1] } */
-export function createSeatInstances({ store, paint = null, look, scene, chunkCell = 20, lodRadii = [16, 78], hysteresis = 0.08 }) {
+export function createSeatInstances({ store, paint = null, look, scene, chunkCell = 8, lodRadii = [7, 24, 78], hysteresis = 0.08 }) {
   const n = store.count, material = createSeatMaterial(look);
-  const geos = [buildSeatLOD0(), buildSeatLOD1(), buildSeatLOD2()];
+  const geos = [buildSeatLOD0('full'), buildSeatLOD0('mid'), buildSeatLOD1(), buildSeatLOD2()];   // 0 hero (~1000 tris) · 1 mid (~300) · 2 lite (36) · 3 quad (4)
   // share GPU vertex buffers between chunks: every chunk geometry references the SAME attribute objects, only the instance buffers differ
-  const grid = createGrid(store.x, store.z, n, chunkCell), byKey = new Map(), chunkOf = new Int32Array(n), localOf = new Int32Array(n);
-  for (let i = 0; i < n; i++) { const key = grid.cellOf[i] * 4 + store.tier[i]; let a = byKey.get(key); if (!a) byKey.set(key, a = []); a.push(i); }
   const group = new THREE.Group(); group.name = 'NX_SEATS'; scene.add(group);
-  const tint = new THREE.Color(), chunks = [];
-  for (const items of byKey.values()) {
-    const m = items.length, matrices = new Float32Array(m * 16), colors = new Float32Array(m * 3), seat = new Float32Array(m * 3);
-    let cx = 0, cy = 0, cz = 0; for (const i of items) { cx += store.x[i]; cy += store.y[i]; cz += store.z[i]; } cx /= m; cy /= m; cz /= m; let rad = 0;
-    items.forEach((i, k) => {
-      const c = Math.cos(store.yaw[i]), s = Math.sin(store.yaw[i]), o = k * 16;
-      matrices[o] = c; matrices[o + 2] = -s; matrices[o + 5] = 1; matrices[o + 8] = s; matrices[o + 10] = c; matrices[o + 12] = store.x[i]; matrices[o + 13] = store.floorY[i]; matrices[o + 14] = store.z[i]; matrices[o + 15] = 1;
-      tint.setHex(paint ? paint[i] : 0xdddddd); colors[k * 3] = tint.r; colors[k * 3 + 1] = tint.g; colors[k * 3 + 2] = tint.b;
-      seat[k * 3] = store.status[i]; seat[k * 3 + 1] = 0; seat[k * 3 + 2] = 1;
-      chunkOf[i] = chunks.length; localOf[i] = k; rad = Math.max(rad, Math.hypot(store.x[i] - cx, store.y[i] - cy, store.z[i] - cz));
-    });
-    const matAttr = new THREE.InstancedBufferAttribute(matrices, 16), colAttr = new THREE.InstancedBufferAttribute(colors, 3), seatAttr = new THREE.InstancedBufferAttribute(seat, 3);
-    seatAttr.setUsage(THREE.DynamicDrawUsage);
-    const meshes = geos.map((base, level) => {
-      const g = new THREE.BufferGeometry(); g.index = base.index; for (const [name, attr] of Object.entries(base.attributes)) g.setAttribute(name, attr); g.setAttribute('aSeat', seatAttr);
-      const mesh = new THREE.InstancedMesh(g, material, m); mesh.instanceMatrix = matAttr; mesh.instanceColor = colAttr; mesh.count = m; mesh.frustumCulled = true; mesh.visible = false; mesh.name = `NX_SEATS_c${chunks.length}_L${level}`;
-      mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad + 2); mesh.matrixAutoUpdate = false; group.add(mesh); return mesh;
-    });
-    chunks.push({ items, center: new THREE.Vector3(cx, cy, cz), radius: rad + 1.5, meshes, seatAttr, level: -1, dirty: false });
+  const tint = new THREE.Color();
+  // Two chunkings of the SAME seats: fine (LOD by distance, tight frustum culling near the camera) and coarse (one cheap quad level, ~25 draw calls) used when the whole bowl is far (hero / panorama).
+  function buildSet(cell, levels, tag) {
+    const grid = createGrid(store.x, store.z, n, cell), byKey = new Map(), chunkOf = new Int32Array(n), localOf = new Int32Array(n), chunks = [];
+    for (let i = 0; i < n; i++) { const key = grid.cellOf[i] * 4 + store.tier[i]; let a = byKey.get(key); if (!a) byKey.set(key, a = []); a.push(i); }
+    for (const items of byKey.values()) {
+      const m = items.length, matrices = new Float32Array(m * 16), colors = new Float32Array(m * 3), seat = new Float32Array(m * 3);
+      let cx = 0, cy = 0, cz = 0; for (const i of items) { cx += store.x[i]; cy += store.y[i]; cz += store.z[i]; } cx /= m; cy /= m; cz /= m; let rad = 0;
+      items.forEach((i, k) => {
+        const c = Math.cos(store.yaw[i]), s = Math.sin(store.yaw[i]), o = k * 16;
+        matrices[o] = c; matrices[o + 2] = -s; matrices[o + 5] = 1; matrices[o + 8] = s; matrices[o + 10] = c; matrices[o + 12] = store.x[i]; matrices[o + 13] = store.floorY[i]; matrices[o + 14] = store.z[i]; matrices[o + 15] = 1;
+        tint.setHex(paint ? paint[i] : 0xdddddd); colors[k * 3] = tint.r; colors[k * 3 + 1] = tint.g; colors[k * 3 + 2] = tint.b;
+        seat[k * 3] = store.status[i]; seat[k * 3 + 1] = 0; seat[k * 3 + 2] = 1;
+        chunkOf[i] = chunks.length; localOf[i] = k; rad = Math.max(rad, Math.hypot(store.x[i] - cx, store.y[i] - cy, store.z[i] - cz));
+      });
+      const matAttr = new THREE.InstancedBufferAttribute(matrices, 16), colAttr = new THREE.InstancedBufferAttribute(colors, 3), seatAttr = new THREE.InstancedBufferAttribute(seat, 3);
+      seatAttr.setUsage(THREE.DynamicDrawUsage);
+      const meshes = levels.map(level => {
+        const base = geos[level], g = new THREE.BufferGeometry(); g.index = base.index; for (const [name, attr] of Object.entries(base.attributes)) g.setAttribute(name, attr); g.setAttribute('aSeat', seatAttr);
+        const mesh = new THREE.InstancedMesh(g, material, m); mesh.instanceMatrix = matAttr; mesh.instanceColor = colAttr; mesh.count = m; mesh.frustumCulled = true; mesh.visible = false; mesh.name = `NX_SEATS_${tag}${chunks.length}_L${level}`;
+        mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad + 2); mesh.matrixAutoUpdate = false; group.add(mesh); return mesh;
+      });
+      chunks.push({ items, center: new THREE.Vector3(cx, cy, cz), radius: rad + 1.5, meshes, seatAttr, level: -1, dirty: false });
+    }
+    return { chunks, chunkOf, localOf };
   }
+  const fine = buildSet(chunkCell, [0, 1, 2, 3], 'f'), coarse = buildSet(chunkCell * 4, [3], 'c'), sets = [fine, coarse];
+  const chunks = fine.chunks, chunkOf = fine.chunkOf, localOf = fine.localOf;
   /** per-frame: choose each chunk's level by distance (with hysteresis). Returns counts for diagnostics. */
-  const stats = { chunks: chunks.length, visibleChunks: 0, levelChunks: [0, 0, 0], instances: [0, 0, 0] };
+  const stats = { chunks: chunks.length, coarseChunks: coarse.chunks.length, coarse: false, visibleChunks: 0, levelChunks: [0, 0, 0, 0], instances: [0, 0, 0, 0] };
   const frustum = new THREE.Frustum(), pv = new THREE.Matrix4(), sphere = new THREE.Sphere();
-  function update(camera, { lod0 = lodRadii[0], lod1 = lodRadii[1], hide = false } = {}) {
+  let useCoarse = false; const bowlCentre = new THREE.Vector3(0, 8, 0), COARSE_FROM = 100 + 12;      // bowl radius ~100 m: beyond COARSE_FROM + lod2 every seat is a quad anyway
+  function update(camera, { lod0 = lodRadii[0], lod1 = lodRadii[1], lod2 = lodRadii[2], hide = false } = {}) {
     camera.updateMatrixWorld(); pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pv);
     stats.visibleChunks = 0; stats.levelChunks.fill(0); stats.instances.fill(0);
-    for (const ch of chunks) {
+    const dc = camera.position.distanceTo(bowlCentre), want = dc > COARSE_FROM + lod2 * (useCoarse ? 0.95 : 1.05); useCoarse = want; stats.coarse = want;
+    const active = want ? coarse.chunks : chunks, idle = want ? chunks : coarse.chunks;
+    for (const ch of idle) if (ch.level !== -1) { ch.meshes.forEach(m => { m.visible = false; }); ch.level = -1; }
+    for (const ch of active) {
       sphere.center.copy(ch.center); sphere.radius = ch.radius; const seen = !hide && frustum.intersectsSphere(sphere);
       let level = -1;
       if (seen) {
-        const d = camera.position.distanceTo(ch.center) - ch.radius, h = ch.level === -1 ? 0 : hysteresis;
-        const e0 = ch.level === 0 ? lod0 * (1 + h) : lod0 * (1 - h), e1 = ch.level <= 1 && ch.level >= 0 ? lod1 * (1 + h) : lod1 * (1 - h);
-        level = d < e0 ? 0 : d < e1 ? 1 : 2;
+        if (want) level = 0;
+        else { const d = camera.position.distanceTo(ch.center) - ch.radius, h = ch.level === -1 ? 0 : hysteresis;
+          const lim = [lod0, lod1, lod2]; level = 3; for (let k = 0; k < 3; k++) { const e = ch.level >= 0 && ch.level <= k ? lim[k] * (1 + h) : lim[k] * (1 - h); if (d < e) { level = k; break; } } }
       }
       if (level !== ch.level) { ch.meshes.forEach((m, k) => { m.visible = k === level; }); ch.level = level; }
-      if (level >= 0) { stats.visibleChunks++; stats.levelChunks[level]++; stats.instances[level] += ch.items.length; }
-      if (ch.dirty) { ch.seatAttr.needsUpdate = true; ch.dirty = false; }
+      if (level >= 0) { stats.visibleChunks++; const L = want ? 3 : level; stats.levelChunks[L]++; stats.instances[L] += ch.items.length; }
     }
+    for (const set of sets) for (const ch of set.chunks) if (ch.dirty) { ch.seatAttr.needsUpdate = true; ch.dirty = false; }
     return stats;
   }
-  const a = (i) => chunks[chunkOf[i]].seatAttr.array;
-  return { group, material, chunks, chunkOf, localOf, stats, update,
-    setFlag(i, bit, on) { const arr = a(i), o = localOf[i] * 3 + 1; arr[o] = on ? (arr[o] | bit) : (arr[o] & ~bit); chunks[chunkOf[i]].dirty = true; },
-    flagsOf(i) { return a(i)[localOf[i] * 3 + 1]; },
-    setState(i) { a(i)[localOf[i] * 3] = store.status[i]; chunks[chunkOf[i]].dirty = true; },
-    refreshStates() { for (let i = 0; i < n; i++) a(i)[localOf[i] * 3] = store.status[i]; chunks.forEach(c => { c.dirty = true; }); },
-    setBake(values) { for (let i = 0; i < n; i++) a(i)[localOf[i] * 3 + 2] = values[i]; chunks.forEach(c => { c.dirty = true; }); },
+  const each = (i, fn) => { for (const set of sets) { const c = set.chunks[set.chunkOf[i]]; fn(c.seatAttr.array, set.localOf[i] * 3); c.dirty = true; } };
+  const visibleSeat = i => { const set = useCoarse ? coarse : fine; return set.chunks[set.chunkOf[i]].level >= 0; };
+  return { group, material, chunks, chunkOf, localOf, stats, update, visibleSeat,
+    setFlag(i, bit, on) { each(i, (arr, o) => { arr[o + 1] = on ? (arr[o + 1] | bit) : (arr[o + 1] & ~bit); }); },
+    flagsOf(i) { const c = chunks[chunkOf[i]]; return c.seatAttr.array[localOf[i] * 3 + 1]; },
+    setState(i) { each(i, (arr, o) => { arr[o] = store.status[i]; }); },
+    refreshStates() { for (let i = 0; i < n; i++) each(i, (arr, o) => { arr[o] = store.status[i]; }); },
+    setBake(values) { for (let i = 0; i < n; i++) each(i, (arr, o) => { arr[o + 2] = values[i]; }); },
     setLook(l) { const u = material.uniforms; for (const [k, v] of Object.entries(l)) { const U = u['u' + k[0].toUpperCase() + k.slice(1)]; if (!U) continue; if (U.value.isColor) U.value.set(v); else if (U.value.isVector3) U.value.set(...v); else U.value = v; } },
-    triangles() { let t = 0; for (const c of chunks) { const k = c.level; if (k >= 0) t += (geos[k].index ? geos[k].index.count : geos[k].attributes.position.count) / 3 * c.items.length; } return t; },
+    triangles() { let t = 0; for (const set of sets) for (const c of set.chunks) { if (c.level < 0) continue; const g = geos[set === coarse ? 3 : c.level]; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * c.items.length; } return t; },
     dispose() { geos.forEach(g => g.dispose()); material.dispose(); group.removeFromParent(); } };
 }

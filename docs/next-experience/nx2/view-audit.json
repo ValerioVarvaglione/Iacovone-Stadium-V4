@@ -1,10 +1,9 @@
 {
  "sampled": 6150,
- "seconds": 378.633,
- "anyBlocked": 1075,
- "nearBlocked": 927,
+ "seconds": 367.673,
+ "anyBlocked": 163,
+ "nearBlocked": 15,
  "blockerNames": {
-  "STRUCT_lower_stand_body": 912,
   "V10SB_structure_NE": 82,
   "V10SB_structure_SE": 81
  },
@@ -125,15 +124,15 @@
    },
    "15": {
     "n": 122,
-    "anyBlocked": 18,
-    "near": 18,
-    "avgBlockedOf5": 2.21
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    },
    "16": {
     "n": 124,
-    "anyBlocked": 124,
-    "near": 124,
-    "avgBlockedOf5": 15
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    }
   },
   "1|0": {
@@ -229,15 +228,15 @@
    },
    "15": {
     "n": 154,
-    "anyBlocked": 154,
-    "near": 154,
-    "avgBlockedOf5": 15
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    },
    "16": {
     "n": 160,
-    "anyBlocked": 160,
-    "near": 160,
-    "avgBlockedOf5": 15
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    }
   },
   "3|0": {
@@ -333,15 +332,15 @@
    },
    "15": {
     "n": 122,
-    "anyBlocked": 18,
-    "near": 18,
-    "avgBlockedOf5": 2.21
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    },
    "16": {
     "n": 124,
-    "anyBlocked": 124,
-    "near": 124,
-    "avgBlockedOf5": 15
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    }
   },
   "0|0": {
@@ -437,15 +436,15 @@
    },
    "15": {
     "n": 154,
-    "anyBlocked": 154,
-    "near": 154,
-    "avgBlockedOf5": 15
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    },
    "16": {
     "n": 160,
-    "anyBlocked": 160,
-    "near": 160,
-    "avgBlockedOf5": 15
+    "anyBlocked": 0,
+    "near": 0,
+    "avgBlockedOf5": 0
    }
   },
   "2|1": {

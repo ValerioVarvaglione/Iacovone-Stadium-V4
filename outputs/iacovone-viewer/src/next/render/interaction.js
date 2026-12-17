@@ -16,7 +16,7 @@ export function createInteraction({ dom, camera, nxCam, picker, store, selection
   function pick(clientX, clientY, { finger = false } = {}) {
     const r = rect(), px = clientX - r.left, py = clientY - r.top, v = projectView(); let out = null;
     const tol = finger ? 26 : 16; const skip = new Set();
-    const chunkVisible = i => (instances.chunks[instances.chunkOf[i]].level >= 0) && !skip.has(i);
+    const chunkVisible = i => instances.visibleSeat(i) && !skip.has(i);
     for (let k = 0; k < 4; k++) {
       out = picker.pickGrid(v, r.width, r.height, px, py, { tolPx: tol, minHitPx: finger ? 4 : 3, filter: chunkVisible, out: {} });
       if (out.index < 0 || out.kind === 'zoom') break;                 // zoom targets are far: no occlusion test (the camera will get closer first)

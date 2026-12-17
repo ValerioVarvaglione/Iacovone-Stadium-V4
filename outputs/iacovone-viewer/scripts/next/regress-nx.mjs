@@ -13,12 +13,11 @@ await page.send('Page.reload'); const t0 = Date.now(); while (Date.now() - t0 < 
 const after = await ev(`window.__nx.selection.size`); ok('selection persists after reload', before > 0 && after === before, `${before} -> ${after}`);
 const flagged = await ev(`(() => { const nx = window.__nx; return nx.selection.list().every(k => (nx.instances.flagsOf(k) & 2); })()`); ok('restored seats are highlighted in 3D', flagged);
 await ev(`window.__nx.selection.clear(); 0`);
-// 3. last rows: eye NOT moved, mass hidden only for the preview, honest note
+// 3. last rows (corrected Blender geometry): eye not moved, no mass flagged, no blocked sight lines
 const L16 = await ev(`window.__nx.store.indexOf('L-16-0030')`); const eyeY = await ev(`window.__nx.nxCam.eyeOf(${L16}).position.y`); const floor = await ev(`window.__nx.store.floorY[${L16}]`);
 await ev(`window.__nx.enterSeat(${L16}); 0`); await settle(page, 15000); const lv = await ev(`window.__nx.lastView`); const cam = await ev(`window.__nx.camera.position.y`);
-ok('L-16-0030: eye stays at floor + 1.18 m (not moved forward)', Math.abs(eyeY - floor - 1.18) < 0.02 && Math.abs(cam - eyeY) < 0.05, `eye ${eyeY.toFixed(2)} floor ${floor.toFixed(2)} cam ${cam.toFixed(2)}`);
-ok('L-16-0030: model mass flagged and hidden for preview only', lv.massHidden === true); const note = await ev(`document.querySelector('.nx-note')?.textContent ?? ''`); ok('note is honest and has no internal mesh name', /errore di modellazione/.test(note) && !/STRUCT_/.test(note), note.slice(0, 80));
-await page.shot('/private/tmp/claude-501/pg/regress-l16.jpg'); await ev(`window.__nx.exitSeat(); 0`); await settle(page, 15000); const vis = await ev(`window.__nx.sight.filter(o => /stand_body/.test(o.name)).every(o => o.visible)`); ok('mass visible again after exit', vis);
+ok('L-16-0030: eye stays at floor + 1.18 m (not moved)', Math.abs(eyeY - floor - 1.18) < 0.02 && Math.abs(cam - eyeY) < 0.05, `eye ${eyeY.toFixed(2)} floor ${floor.toFixed(2)} cam ${cam.toFixed(2)}`);
+ok('L-16-0030: no blocked sight lines after the Blender fix', lv.blocked === 0 && !lv.near, JSON.stringify(lv)); await page.shot('/private/tmp/claude-501/pg/regress-l16.jpg'); await ev(`window.__nx.exitSeat(); 0`); await settle(page, 15000);
 // 4. back button leaves seat view
 await ev(`window.__nx.enterSeat(${i}); 0`); await settle(page, 15000); await page.send('Runtime.evaluate', { expression: 'history.back()' }); await sleep(600); ok('browser Back exits the seat view', (await ev(`window.__nx.nxCam.mode`)) !== 'seat');
 // 5. zoom near scoreboard floodlights does not white out

@@ -53,3 +53,10 @@ html, body { margin: 0; height: 100%; background: var(--nx-bg); color: var(--nx-
 .nx-seatbar { flex-wrap: wrap; padding: 0 12px; gap: 8px; } .nx-seatbar .nx-btn { padding: 0 14px; }
 @media (max-width: 520px) { .nx-seatbar { gap: 6px; } .nx-seatbar .nx-btn:nth-child(-n+4) { min-width: 46px; padding: 0 10px; } .nx-seatbar .primary { order: 5; } .nx-seatbar > :nth-child(6) { order: 6; } }
 .nx-dot.sold { background: #2a2f3c; box-shadow: 0 0 0 1px #5b6478 inset; } .nx-dot.off { background: #07080a; box-shadow: 0 0 0 1px #3a3f4a inset; }
+
+/* NX-2 UX: legend collapses to one chip on phones; where-am-I chip; calmer bottom area */
+.nx-legend { flex-direction: column; align-items: flex-start; gap: 6px; } .nx-legend-items { display: flex; gap: 6px; flex-wrap: wrap; } .nx-legend-toggle { cursor: pointer; display: none; }
+@media (max-width: 899px) { .nx-legend-toggle { display: inline-flex; } .nx-legend:not(.open) .nx-legend-items { display: none; } .nx-legend.open .nx-legend-toggle { border-color: rgba(160, 190, 255, .5); } }
+.nx-where { position: absolute; left: 50%; top: calc(var(--nx-safe-t) + 66px); transform: translateX(-50%); max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 600 12px/1 var(--nx-font); letter-spacing: .02em; padding: 8px 14px; border-radius: 999px; background: var(--nx-panel); border: 1px solid var(--nx-line); color: var(--nx-text); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); pointer-events: none; }
+@media (min-width: 900px) { .nx-where { top: calc(var(--nx-safe-t) + 22px); } }
+.nx-hint.gone { opacity: 0; transition: opacity .6s; pointer-events: none; }

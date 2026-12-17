@@ -1,0 +1,129 @@
+{
+  "ready": true,
+  "mobile": true,
+  "steps": [
+    {
+      "step": "hero",
+      "info": {
+        "draw": 377,
+        "tri": 391427,
+        "programs": 32,
+        "geometries": 342,
+        "textures": 58,
+        "seats": {
+          "chunks": 420,
+          "coarseChunks": 46,
+          "coarse": true,
+          "visibleChunks": 46,
+          "levelChunks": [
+            0,
+            0,
+            0,
+            46
+          ],
+          "instances": [
+            0,
+            0,
+            0,
+            15512
+          ]
+        },
+        "dpr": 1.5,
+        "mode": "explore"
+      }
+    },
+    {
+      "step": "zoom",
+      "seat": "L-10-0041",
+      "screen": {
+        "x": 206.9999999999997,
+        "y": 449.3616421532937,
+        "z": 0.9833154902965077
+      },
+      "info": {
+        "draw": 234,
+        "tri": 247339,
+        "programs": 32,
+        "geometries": 521,
+        "textures": 59,
+        "seats": {
+          "chunks": 420,
+          "coarseChunks": 46,
+          "coarse": false,
+          "visibleChunks": 36,
+          "levelChunks": [
+            0,
+            0,
+            27,
+            9
+          ],
+          "instances": [
+            0,
+            0,
+            972,
+            250
+          ]
+        },
+        "dpr": 1.5,
+        "mode": "explore"
+      }
+    },
+    {
+      "step": "tap-select",
+      "selection": [
+        "L-10-0041"
+      ],
+      "expectedIndex": 4489
+    },
+    {
+      "step": "tap-adjacent",
+      "selection": [
+        "L-10-0041",
+        "L-10-0042"
+      ]
+    },
+    {
+      "step": "seat-view",
+      "view": {
+        "blocked": 0,
+        "of": 15,
+        "near": false,
+        "blocker": "",
+        "massHidden": false
+      },
+      "info": {
+        "draw": 283,
+        "tri": 328108,
+        "programs": 32,
+        "geometries": 756,
+        "textures": 59,
+        "seats": {
+          "chunks": 420,
+          "coarseChunks": 46,
+          "coarse": false,
+          "visibleChunks": 105,
+          "levelChunks": [
+            3,
+            4,
+            0,
+            98
+          ],
+          "instances": [
+            140,
+            138,
+            0,
+            3761
+          ]
+        },
+        "dpr": 1.5,
+        "mode": "seat"
+      }
+    },
+    {
+      "step": "back",
+      "mode": "explore",
+      "selection": 2
+    }
+  ],
+  "errors": []
+}
