@@ -2,6 +2,7 @@
 import '../theme/fonts.css';
 import './ui/nx.css';
 import * as THREE from 'three';
+import { computeBoundsTree, disposeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -20,6 +21,7 @@ import { createInteraction } from './render/interaction.js';
 import { createNxCamera } from './camera/nx-camera.js';
 import { createShell } from './ui/shell.js';
 
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree; THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;   // CPU ray tests (selection, seat-view cover) go through a BVH: microseconds per ray instead of a scan of every triangle
 const q = new URLSearchParams(location.search), config = IACOVONE, T0 = performance.now();
 const LOOK_VARIANT = q.get('look') ?? 'a';   // nx1 = checkpoint-1 look · a = NX-2 cinematic (dynamic) · b = NX-2 baked terraces (+a)
 const coarse = matchMedia('(pointer: coarse)').matches || innerWidth < 700, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || q.get('motion') === 'reduced';
@@ -102,7 +104,14 @@ function setupLamps() {
 }
 /* lamp glare: emissive of lamps/projectors fades with proximity so the bloom never whites out the screen when the camera is close to a floodlight */
 function updateLamps() { if (!lampMats.length) return; let d = Infinity; for (const p of lampCenters) d = Math.min(d, camera.position.distanceTo(p)); const k = THREE.MathUtils.clamp((d - 14) / 46, 0.12, 1); for (const l of lampMats) l.m.emissiveIntensity = l.base * k; }
-function refreshSets() { occluders = model.sets.occluders.filter(o => !/truss|TRUSS/.test(o.name)); sight = model.sets.occluders.filter(o => !/truss|TRUSS|FACADE/.test(o.name)); }
+function refreshSets() { occluders = model.sets.occluders.filter(o => !/truss|TRUSS/.test(o.name)); sight = model.sets.occluders.filter(o => !/truss|TRUSS|FACADE/.test(o.name)); buildBvh(occluders); }
+/** BVH per occluder mesh (indirect: the render index buffer is never touched), built in idle slices so loading never stalls */
+let bvhStats = { meshes: 0, tris: 0, ms: 0, done: false };
+function buildBvh(list) {
+  const todo = list.filter(o => !o.geometry.boundsTree); const idle = window.requestIdleCallback ?? (f => setTimeout(f, 16)); bvhStats.done = false;
+  const step = () => { const t0 = performance.now(); while (todo.length && performance.now() - t0 < 12) { const o = todo.shift(); const g = o.geometry; g.computeBoundsTree({ indirect: true, maxLeafSize: 16 }); o.raycast = acceleratedRaycast;   /* only the occluders: every other object keeps the stock raycast */ bvhStats.meshes++; bvhStats.tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } bvhStats.ms += performance.now() - t0; if (todo.length) idle(step); else { bvhStats.done = true; needs = true; } };
+  idle(step);
+}
 loadStadium(modelUrls, { onProgress: p => shell.setLoading(0.1 + p * 0.85, 'Carico lo stadio…') }).then(m => {
   onModelReady(m);
   // deferred parts (truss, urban context) stream in after the first useful frame; the look is re-applied once all are in
@@ -112,7 +121,7 @@ let readyAt = 0;
 function buildInteraction() {
   return createInteraction({ dom: canvas, camera, nxCam, picker, store, selection, instances, occluders: () => occluders, getViewport: () => [innerWidth, innerHeight],
     onHover: (i, x, y) => { shell.setTip(i ?? -1, x, y); needs = true; }, onTapSeat: (i, e) => { if (e?.touch) shell.setTip(-1); tapSeat(i, e); }, onTapEmpty: () => { shell.setTip(-1); }, onZoomRequest: i => nxCam.zoomTo(new THREE.Vector3(store.x[i], store.floorY[i] + 0.5, store.z[i]), { stop: coarse ? 34 : 28 }),
-    onMarquee: ev => { if (!ev.live) { const idx = interaction.marqueeSeats(ev.x0, ev.y0, ev.x1, ev.y1); const n = selection.addMany(idx); shell.flash(n ? `${n} posti aggiunti` : 'Nessun posto libero nell’area'); } } });
+    onMarquee: ev => { if (!ev.live) { const idx = interaction.marqueeSeats(ev.x0, ev.y0, ev.x1, ev.y1); const n = selection.addMany(idx); shell.flash(n ? `${n} posti aggiunti` : idx.truncated ? 'Area troppo grande: riduci il riquadro' : 'Nessun posto libero nell’area'); } } });
 }
 interaction = buildInteraction();
 
@@ -127,7 +136,7 @@ function tapSeat(i) {
 function toggleSeat(i) {
   if (i < 0) return; const r = selection.toggle(i);
   if (!r.ok) shell.flash(r.reason === 'limit' ? `Massimo ${selection.max} posti per ordine` : 'Questo posto non è disponibile');
-  else if (r.selected && viewSeat < 0 && (c => c.cover >= 0.4 && !UNDER_DECK(c.blocker))(viewCover(i))) shell.flash('Visuale molto limitata (tabellone o struttura): controlla «Vedi dal posto» prima di confermare');
+  else if (r.selected && viewSeat < 0) { const c = viewCover(i); if (c.cover >= 0.25 && !UNDER_DECK(c.blocker)) shell.flash(`${c.cover >= 0.4 ? 'Visuale molto limitata' : 'Visuale parzialmente coperta'}: circa ${Math.round(c.cover * 100)} % dell’inquadratura è coperto ${FRIENDLY_DA(c.blocker)}. Controlla «Vedi dal posto» prima di confermare`); }
   if (r.ok) shell.say(`${r.selected ? 'Posto aggiunto' : 'Posto rimosso'}: ${shell.label(i)}. Totale ${selection.size} posti, ${selection.total()} euro.`);
 }
 function addAdjacent() {
@@ -136,7 +145,7 @@ function addAdjacent() {
 }
 
 /* ── seat view (faithful: the eye stays at the real seat; obstructions are REPORTED, never worked around) ── */
-let viewSeat = -1; const ray = new THREE.Raycaster();
+let viewSeat = -1; const ray = new THREE.Raycaster(); ray.firstHitOnly = true;
 const PITCH_POINTS = []; for (const x of [-48, -24, 0, 24, 48]) for (const z of [-30, 0, 30]) PITCH_POINTS.push([x, 1, z]);   // 15 sight lines to the pitch
 const MODEL_MASS = /stand_body|mezzanine/;                           // concrete masses of the 3D model: when the eye is INSIDE one, that is a modelling mismatch, not a real obstruction
 const FRIENDLY = n => /V10SB/.test(n) ? 'il tabellone' : /ROOF|roof/.test(n) ? 'la copertura' : 'una struttura';
@@ -228,7 +237,8 @@ let whereT = 0, whereKey = '';
 function updateWhere(t) {
   if (t - whereT < 280) return; whereT = t; const d = camera.position.distanceTo(nxCam.controls.target);
   if (nxCam.mode === 'seat' || d > 95 || !interaction) { if (whereKey) { whereKey = ''; shell.setWhere(''); } return; }
-  const r = interaction.pick(innerWidth / 2, innerHeight / 2); if (!r || r.index == null || r.index < 0) return; const key = shell.where(r.index);
+  const r = picker.pickGrid(interaction.projectView(), innerWidth, innerHeight, innerWidth / 2, innerHeight / 2, { tolPx: 90, minHitPx: 2, filter: i => instances.visibleSeat(i), out: {} });   // orientation label only: no occlusion test, wide tolerance
+  if (!r || r.index == null || r.index < 0 || r.kind === 'zoom') { if (whereKey) { whereKey = ''; shell.setWhere(''); } return; } const key = shell.where(r.index);
   if (key !== whereKey) { whereKey = key; shell.setWhere(key); }
 }
 function render() {
@@ -258,7 +268,7 @@ setTimeout(() => shell.hideHint(), 9000);
 for (const ev of ['pointerdown', 'wheel']) canvas.addEventListener(ev, () => shell.hideHint(), { once: true, passive: true });
 
 /* ── test / benchmark hook (never required by the app) ── */
-window.__nx = { get scene() { return scene; }, get sight() { return sight; }, get occluders() { return occluders; }, dbg: { get composer() { return composer; }, get bloom() { return bloomPass; }, get model() { return model; }, setSamples: n => { aaNow = n; activatePost(n); needs = true; }, setDirect: on => { directRender = on; needs = true; } }, rec, get firstFrameAt() { return firstFrameAt; }, focusSeat: (i, stop = 26) => i >= 0 && nxCam.zoomTo(new THREE.Vector3(store.x[i], store.floorY[i] + 0.5, store.z[i]), { stop }), store, selection, instances, nxCam, picker, grid, renderer, scene, camera, THREE, profile, get interaction() { return interaction; }, get model() { return model; }, get ready() { return model != null; }, get readyAt() { return readyAt; }, get dpr() { return dprNow; },
+window.__nx = { get scene() { return scene; }, get sight() { return sight; }, get bvh() { return bvhStats; }, get occluders() { return occluders; }, dbg: { get composer() { return composer; }, get bloom() { return bloomPass; }, get model() { return model; }, setSamples: n => { aaNow = n; activatePost(n); needs = true; }, setDirect: on => { directRender = on; needs = true; } }, rec, get firstFrameAt() { return firstFrameAt; }, focusSeat: (i, stop = 26) => i >= 0 && nxCam.zoomTo(new THREE.Vector3(store.x[i], store.floorY[i] + 0.5, store.z[i]), { stop }), store, selection, instances, nxCam, picker, grid, renderer, scene, camera, THREE, profile, get interaction() { return interaction; }, get model() { return model; }, get ready() { return model != null; }, get readyAt() { return readyAt; }, get dpr() { return dprNow; },
   render: () => { render(); }, requestRender: () => { needs = true; }, enterSeat, exitSeat, tapSeat, toggleSeat, analyzeView, seatStep, frameStats: () => { const s = [...frames].sort((a, b) => a - b); return { n: s.length, p50: s[Math.floor(s.length * 0.5)], p95: s[Math.floor(s.length * 0.95)], p99: s[Math.floor(s.length * 0.99)], max: s.at(-1) }; },
   info: () => ({ draw: renderer.info.render.calls, tri: renderer.info.render.triangles, programs: renderer.info.programs?.length, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, seats: instances.stats, dpr: dprNow, mode: nxCam.mode }),
   project: i => { const v = new THREE.Vector3(store.x[i], store.floorY[i] + 0.45, store.z[i]).project(camera); return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (0.5 - v.y * 0.5) * innerHeight, z: v.z }; },

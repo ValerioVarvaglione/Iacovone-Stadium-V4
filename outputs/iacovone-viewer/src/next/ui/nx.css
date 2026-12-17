@@ -49,7 +49,7 @@ html, body { margin: 0; height: 100%; background: var(--nx-bg); color: var(--nx-
 @media (min-width: 900px) { .nx-legend { bottom: 40px; } .nx-sheet { margin: 0 24px 24px auto; border-radius: 22px; border-bottom: 1px solid var(--nx-line); max-width: 380px; left: auto; } .nx-top { padding: calc(var(--nx-safe-t) + 18px) 24px 0; } .nx-legend, .nx-disclaimer { left: 24px; } }
 @media (prefers-reduced-motion: reduce) { .nx-sheet, .nx-toast, .nx-hint, .nx-load { transition: none; } }
 
-.seatmode .nx-disclaimer { bottom: auto; top: calc(var(--nx-safe-t) + 116px); left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.seatmode .nx-disclaimer { bottom: calc(var(--nx-safe-b) + 68px); top: auto; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 28px); text-align: center; white-space: normal; text-shadow: 0 1px 3px rgba(0, 0, 0, .7); }
 .nx-seatbar { flex-wrap: wrap; padding: 0 12px; gap: 8px; } .nx-seatbar .nx-btn { padding: 0 14px; }
 @media (max-width: 520px) { .nx-seatbar { gap: 6px; } .nx-seatbar .nx-btn:nth-child(-n+4) { min-width: 46px; padding: 0 10px; } .nx-seatbar .primary { order: 5; } .nx-seatbar > :nth-child(6) { order: 6; } }
 .nx-dot.sold { background: #2a2f3c; box-shadow: 0 0 0 1px #5b6478 inset; } .nx-dot.off { background: #07080a; box-shadow: 0 0 0 1px #3a3f4a inset; }

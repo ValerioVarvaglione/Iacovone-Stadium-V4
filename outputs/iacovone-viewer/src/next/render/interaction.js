@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Status } from '../core/seat-store.js';
 
 export function createInteraction({ dom, camera, nxCam, picker, store, selection, instances, occluders = [], onHover, onTapSeat, onTapEmpty, onZoomRequest, onMarquee, getViewport }) {
-  const vp = new THREE.Matrix4(), ray = new THREE.Raycaster(), tmp = new THREE.Vector3(); let hover = -1, down = null, maxPointers = 0, active = 0, flightWasActive = false, lastHoverAt = 0;
+  const vp = new THREE.Matrix4(), ray = new THREE.Raycaster(), tmp = new THREE.Vector3(); ray.firstHitOnly = true; let hover = -1, down = null, maxPointers = 0, active = 0, flightWasActive = false, lastHoverAt = 0;
   const projectView = () => { camera.updateMatrixWorld(); vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); return vp.elements; };
   const rect = () => dom.getBoundingClientRect();
   /** is the straight line camera→seat blocked by structure? (only the best candidate is tested: a handful of rays per tap) */
@@ -46,13 +46,13 @@ export function createInteraction({ dom, camera, nxCam, picker, store, selection
   };
   dom.addEventListener('pointerup', finish, { passive: true }); dom.addEventListener('pointercancel', finish, { passive: true });
   /** screen rectangle → available seats (Shift+drag) */
-  function marqueeSeats(x0, y0, x1, y1, { max = 200, budget = 700 } = {}) {
+  function marqueeSeats(x0, y0, x1, y1, { max = 200, ms = 120 } = {}) {
     const r = rect(), v = projectView(); const all = picker.inRect(v, r.width, r.height, Math.min(x0, x1) - r.left, Math.min(y0, y1) - r.top, Math.max(x0, x1) - r.left, Math.max(y0, y1) - r.top, []);
     if (!all.length) return all;
-    // only seats the camera can actually SEE: nearest first, each tested against the structure (bounded work: `budget` rays)
+    // only seats the camera can actually SEE: nearest first, each tested against the structure (bounded work: `ms` time budget)
     const cp = camera.position, d2 = i => (store.x[i] - cp.x) ** 2 + (store.floorY[i] - cp.y) ** 2 + (store.z[i] - cp.z) ** 2;
-    const order = Array.from(all, i => i).sort((a, b) => d2(a) - d2(b)), out = []; let tested = 0;
-    for (const i of order) { if (out.length >= max || tested >= budget) break; if (!instances.visibleSeat(i)) continue; tested++; if (!occluded(i)) out.push(i); }
+    const order = Array.from(all, i => i).sort((a, b) => d2(a) - d2(b)), out = []; const t0 = performance.now(); let n = 0;
+    for (const i of order) { if (out.length >= max) break; if ((++n & 31) === 0 && performance.now() - t0 > ms) { out.truncated = true; break; } if (!instances.visibleSeat(i)) continue; if (!occluded(i)) out.push(i); }
     return out;
   }
   return { pick, setHover, marqueeSeats, get hover() { return hover; }, projectView };

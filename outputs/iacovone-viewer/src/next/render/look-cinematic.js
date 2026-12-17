@@ -34,11 +34,13 @@ function soffitPatch(mat) {
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         { vec3 wn = normalize(cross(dFdx(vWP), dFdy(vWP)));  float under = step(vWP.y, cameraPosition.y + 40.0) * step(0.55, abs(wn.y)) * step(cameraPosition.y, vWP.y + 0.05);
           float r = max(abs(vWP.x) / 1.45, abs(vWP.z)); float ang = atan(vWP.z, vWP.x);
-          float rib = abs(fract(ang * r / 0.62) - 0.5) * 2.0; rib = smoothstep(0.62, 0.82, rib);                       // radial concrete ribs every ~0.6 m (the soffit is seen from 2–3 m)
-          float ring = abs(fract(r / 1.9) - 0.5) * 2.0; float lum = smoothstep(0.90, 0.975, ring) * (0.5 + 0.5 * step(0.45, fract(ang * r / 3.1)));   // luminaire rows, dashed
+          float arc = ang * r;                                                                                    // ≈ arc length along the ring (m)
+          float bayA = abs(fract(arc / 1.8) - 0.5) * 2.0, bayR = abs(fract(r / 3.6) - 0.5) * 2.0;                  // radial beams every ~1.8 m, ring beams every ~3.6 m → concrete coffers
+          float beam = max(smoothstep(0.74, 0.80, bayA), smoothstep(0.80, 0.86, bayR));
+          float lamp = (1.0 - smoothstep(0.10, 0.22, bayR)) * (1.0 - smoothstep(0.35, 0.5, bayA)) * (1.0 - mod(floor(arc / 1.8), 2.0));   // one short luminaire at the centre of every other coffer, not a continuous stripe
           float glow = exp(-max(vWP.y - 9.0, 0.0) / 6.0);                                                          // brighter near the lower edge (lit by the pitch)
-          diffuseColor.rgb *= (1.0 - 0.75 * rib * under) * (1.0 - 0.3 * under); totalEmissiveRadiance *= 1.0 - 0.8 * rib * under;
-          totalEmissiveRadiance += under * (vec3(0.52, 0.68, 1.0) * 0.17 * glow + vec3(0.82, 0.9, 1.0) * 0.85 * lum); }`);
+          diffuseColor.rgb *= (1.0 - 0.6 * beam * under) * (1.0 - 0.4 * under); totalEmissiveRadiance *= 1.0 - 0.7 * beam * under;
+          totalEmissiveRadiance += under * (vec3(0.52, 0.68, 1.0) * 0.12 * glow + vec3(0.82, 0.9, 1.0) * 0.9 * lamp); }`);
   };
   mat.customProgramCacheKey = () => 'nx-soffit'; mat.needsUpdate = true;
 }

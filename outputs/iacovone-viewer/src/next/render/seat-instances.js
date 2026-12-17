@@ -35,6 +35,7 @@ const FRAG = /* glsl */`
     vec3 hemi = mix(uGround, uSky, n.y * 0.5 + 0.5);
     float key = max(dot(n, normalize(uKeyDir)), 0.0);
     vec3 lit = base * (hemi * vAO + uKey * key * vSeat.z) * uExposure * uDim;
+    float lm = max(lit.r, max(lit.g, lit.b)); if (lm > 0.8) lit *= (0.8 + 0.15 * (1.0 - exp(-(lm - 0.8) * 3.0))) / lm;         // soft shoulder: white seats stay below the bloom threshold (only selected / hovered seats glow)
     lit += uSelected * sel * (1.0 - vMetal) * 0.9 + uHover * hov * 0.55 * (1.0 - vMetal);       // selected / hovered seats glow (picked up by the bloom threshold)
     gl_FragColor = vec4(lit, 1.0);
     #include <tonemapping_fragment>

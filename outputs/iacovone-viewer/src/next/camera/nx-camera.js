@@ -80,10 +80,10 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
   function setHome(pose) { home = { position: pose.position.clone(), target: pose.target.clone(), fov: pose.fov }; }
   function goHome({ instant = false } = {}) { if (mode === 'seat') { stack.length = 0; stack.push(home); return exitSeat(); } fly({ ...home, aim: home.target }, { duration: instant || reducedMotion ? 0 : 1.2 }); }
   /** seat-view free look: drag = yaw/pitch (clamped), wheel/pinch = fov. Position never changes. */
-  function look(dx, dy) { if (mode !== 'seat' || dir.active) return; lookYaw = THREE.MathUtils.clamp(lookYaw - dx * 0.0038 * (camera.fov / 64), -1.9, 1.9); lookPitch = THREE.MathUtils.clamp(lookPitch - dy * 0.0038 * (camera.fov / 64), -0.7, 0.55); applyLook(); }
+  function look(dx, dy) { if (mode !== 'seat' || dir.active) return; const K = 1.6 * THREE.MathUtils.degToRad(camera.fov) / Math.max(innerHeight, 400);   /* ≈ 1.6× the finger/mouse travel on screen, at any screen size and zoom */ lookYaw = THREE.MathUtils.clamp(lookYaw - dx * K, -1.9, 1.9); lookPitch = THREE.MathUtils.clamp(lookPitch - dy * K, -0.7, 0.55); applyLook(); }
   const base = new THREE.Quaternion(), qy = new THREE.Quaternion(), qp = new THREE.Quaternion(); let baseSet = false;
   function applyLook() { if (!baseSet) return; qy.setFromAxisAngle(V(0, 1, 0), lookYaw); qp.setFromAxisAngle(V(1, 0, 0), lookPitch); camera.quaternion.copy(base).premultiply(qy).multiply(qp); controls.target.copy(camera.position).add(V(0, 0, -0.3).applyQuaternion(camera.quaternion)); onChange(); }
-  function zoomFov(f) { if (mode !== 'seat') return; camera.fov = THREE.MathUtils.clamp(baseFov * f, 28, 100); camera.updateProjectionMatrix(); onChange(); }
+  function zoomFov(f) { if (mode !== 'seat') return; camera.fov = THREE.MathUtils.clamp(baseFov * f, 28, 88); camera.updateProjectionMatrix(); onChange(); }
   function update(now = performance.now()) {
     const flying = dir.update(now);
     if (mode === 'seat' && !flying) { if (!baseSet) { base.copy(camera.quaternion); baseSet = true; lookYaw = lookPitch = 0; } return false; }
