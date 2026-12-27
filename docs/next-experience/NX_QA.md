@@ -72,3 +72,19 @@ Difetti: P0-1 tabelloni/avviso, P0-2 posti nascosti, P1 sguardo libero, mosaico,
 
 **Non corretti, dichiarati (P2):** geometria LOD0/LOD1 del sedile (schienale staccato), campiture rossastre nelle curve, rotella senza smorzamento (zoom di settore con stallo fino a ~0,5 s nel mio test sul dev server), intoppo al rientro all'hero, prova di persistenza debole, «posto 0» (la numerazione dei posti parte da 0 nel layout e viene mostrata così, già in R3).
 Estensione a tutto lo stadio: **non decisa**; il QA indica di attendere la chiusura dei P0 e un test su iPhone reale. **Un quarto QA non è stato eseguito.**
+
+## Quarto QA NX-2 (2026-12-27, commit 1e7eae7) — revisore indipendente `iacovone-visual-qa-reviewer`
+
+**Verdetto: RESPINGO. Non estendere a tutto lo stadio.** Autorizzato dall'utente. GPU M1 headless, mobile solo emulato, nessun telefono fisico. Materiale in `/private/tmp/claude-501/qa4/` (non versionato). **Nessuna correzione ancora applicata a questo verdetto.**
+
+Confermate le correzioni dei tre P0 del QA3 a BVH costruito (avviso tabelloni: scarto dai pixel mediana 5,3 / p95 18,5 / max 21,8 punti su 338 posti; ingresso mediana 2,7 ms; marquee dall'hero 77–121 ms); regressioni PASS.
+
+| Priorità | Difetto |
+|---|---|
+| P0-1 | Piloni (`V10I_truss_masts`) e tunnel fuori dai raggi: posti vendibili col campo coperto e nessun avviso |
+| P0-2 | Selezione 3D bloccata fino alla ricarica dopo un rilascio del mouse fuori dal canvas (`pointerup` solo sul canvas, senza pointer capture) |
+| P0-3 | Volo verso il posto interrotto da clic/rotella/tasto: l'interfaccia dice «Vista dal posto» ma la camera è a oltre 200 m |
+| P1 | Posti visibili attraverso il tetto trasparente non selezionabili; posti nascosti selezionabili in fila 12 superiore (`V10I_back_screen` non occlude); messaggi marquee falsi e dipendenti dalla velocità del dispositivo; avviso alla selezione visibile ~2 s e non ripetuto alla conferma; blocco di 0,6 s (oltre 2 s con CPU ×4) prima che il BVH sia pronto |
+| P2 | BVH costruito due volte; disclaimer/«Legenda» sovrapposti su mobile; marquee senza rettangolo; Indietro non chiude la pianta 2D; tolleranza di selezione desktop; hover poco distinto dai sedili bianchi; soffitto schematico; «posto 0» |
+
+Prestazioni: orbita hero p50/p95 nel benchmark a rAF libero 15,7/28,9 e 23,2/46,5 ms (7 frame >50 ms nella seconda sessione, carico macchina ~5), 17,6 ms p95 a 60 Hz: i numeri `nx2c` non sono stati riprodotti sul panorama.
