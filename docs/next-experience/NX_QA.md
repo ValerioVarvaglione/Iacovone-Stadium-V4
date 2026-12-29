@@ -75,7 +75,7 @@ Estensione a tutto lo stadio: **non decisa**; il QA indica di attendere la chius
 
 ## Quarto QA NX-2 (2026-12-27, commit 1e7eae7) — revisore indipendente `iacovone-visual-qa-reviewer`
 
-**Verdetto: RESPINGO. Non estendere a tutto lo stadio.** Autorizzato dall'utente. GPU M1 headless, mobile solo emulato, nessun telefono fisico. Materiale in `/private/tmp/claude-501/qa4/` (non versionato). **Nessuna correzione ancora applicata a questo verdetto.**
+**Verdetto: RESPINGO. Non estendere a tutto lo stadio.** Autorizzato dall'utente. GPU M1 headless, mobile solo emulato, nessun telefono fisico. Materiale in `/private/tmp/claude-501/qa4/` (non versionato). Le correzioni successive sono descritte in fondo a questa sezione.
 
 Confermate le correzioni dei tre P0 del QA3 a BVH costruito (avviso tabelloni: scarto dai pixel mediana 5,3 / p95 18,5 / max 21,8 punti su 338 posti; ingresso mediana 2,7 ms; marquee dall'hero 77–121 ms); regressioni PASS.
 
@@ -88,3 +88,17 @@ Confermate le correzioni dei tre P0 del QA3 a BVH costruito (avviso tabelloni: s
 | P2 | BVH costruito due volte; disclaimer/«Legenda» sovrapposti su mobile; marquee senza rettangolo; Indietro non chiude la pianta 2D; tolleranza di selezione desktop; hover poco distinto dai sedili bianchi; soffitto schematico; «posto 0» |
 
 Prestazioni: orbita hero p50/p95 nel benchmark a rAF libero 15,7/28,9 e 23,2/46,5 ms (7 frame >50 ms nella seconda sessione, carico macchina ~5), 17,6 ms p95 a 60 Hz: i numeri `nx2c` non sono stati riprodotti sul panorama.
+
+### Correzioni dopo il quarto QA (2026-12-29) — NON riverificate da un QA indipendente
+
+| Rilievo | Correzione | Prova |
+|---|---|---|
+| P0-1 piloni e tunnel senza avviso | `render/sight.js`: travature, tunnel e fondale nei raggi; 63 punti su tutto il campo + 576 raggi sull’inquadratura | `warn-truth.mjs` desktop, 15.512 posti: 0 liberi muti fra i 388 con ≥20 % |
+| P0-2 selezione bloccata | `setPointerCapture` + azzeramento del gesto a ogni nuovo puntatore primario e a `blur` | `regress-nx.mjs` (rilascio su pulsante e sul riepilogo) |
+| P0-3 «Vista dal posto» con camera fuori | un input durante l’ingresso completa il volo | `regress-nx.mjs` (clic, rotella, tasto: distanza 0,00 m) |
+| P1 posti visibili attraverso il tetto non selezionabili; posti nascosti selezionabili in fila 12 | l’occlusione del tocco segue ciò che è disegnato e opaco in quel momento; fondale incluso | `regress-nx.mjs`, `pick-audit.mjs` desktop e mobile PASS |
+| P1 messaggi della selezione ad area | limite detto prima; cerca solo i posti che mancano; se i vicini sono nascosti sonda tutto il riquadro | CPU×4: 6 posti trovati dove prima 0 |
+| P1 avviso che sparisce | riga fissa nel riepilogo e nella conferma | `regress-nx.mjs` |
+| P1 blocco prima del BVH | la coda BVH si completa al primo raggio necessario | CPU×4: prima selezione 250 ms |
+
+Controlli: `npm test` 242 (241 pass, 1 skip), `regress-nx` 28/28, `seat-integrity` 0 posti sepolti, console senza errori. Benchmark `nx9/nx2d-*.json` (stesso metodo, 2 sessioni): fotogrammi invariati rispetto a `nx7` (vista dal posto p95 7,8 ms desktop, 5,3 mobile emulato; orbita panorama p95 25,6 / 9,7). Costo dell’analisi di un posto ≈13 ms (p95 18) su M1, ≈50 ms con CPU×4. Su mobile emulato (7.756 posti) restano 2 posti di prima fila segnati «muti» dalla verifica per un artefatto (podio complanare al prato; vista libera, controllata a occhio). **Non fatto:** test su iPhone reale, i P2 del quarto QA, estensione a tutto lo stadio.

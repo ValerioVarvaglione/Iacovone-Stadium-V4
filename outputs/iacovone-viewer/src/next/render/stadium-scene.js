@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 export const IACOVONE_GROUPS = {
-  occluders: /^(STRUCT_|ARCH_|FOUND_|V10I_truss|V10I_roof|ROOF_V10|FACADE_V10|TRUSS_V51|V10SB_|V10I_front|V10I_aisle|V10I_lip)/,   // blocks sight lines (seat view obstruction test)
+  occluders: /^(STRUCT_|ARCH_|FOUND_|V10I_truss|V10I_roof|ROOF_V10|FACADE_V10|TRUSS_V51|V10SB_|V10I_front|V10I_aisle|V10I_lip|V10I_back|DETAIL_player_tunnel)/,   // blocks sight lines (tap occlusion and seat view test)
   roof: /^(ROOF_V10|V10I_roof)/, facade: /^(FACADE_V10|FACADE_dark)/, urban: /^(URB_|V10U_)/, pitch: /^(V10I_pitch|V7_pitch)/,
   lamps: /^(V4_floodlight|LIGHT_V4|V10I_projector)/, scoreboard: /^V10SB_/, sign: /^SIGN_/,
 };

@@ -33,12 +33,14 @@ export function createShell({ root, store, selection, config, actions }) {
 
   let toastTimer = 0, openSheet = false;
   const say = msg => { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 30); };
-  function flash(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2200); say(msg); }
+  function flash(msg, ms = 2200) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), ms); say(msg); }
+  const warnLine = i => { const w = actions.warnOf?.(i); return w ? `<small class="nx-warn">⚠ ${w}</small>` : ''; };   // stays on the chosen seat until confirmation
   function renderSheet() {
     const ids = selection.list(), n = ids.length; sheet.classList.toggle('on', n > 0); legend.style.bottom = n > 0 ? `calc(var(--nx-safe-b) + ${openSheet ? 340 : 168}px)` : ''; if (n === 0) { openSheet = false; sheet.classList.remove('open'); }
     sumT.textContent = `${n} ${n === 1 ? 'posto' : 'posti'} · ${eur(selection.total())}`;
     sumS.textContent = n === 1 ? where(ids[0]) + ` · ${seatName(ids[0])}` : n > 1 ? `${[...new Set(ids.map(i => config.sectorLabel[store.sectorName(i)]))].join(', ')} · massimo ${selection.max}` : '';
-    list.innerHTML = ''; for (const i of ids) { const r = h('div', 'nx-seat-row', `<div>${seatName(i)}<small>${where(i)}</small></div><span>${eur(store.price[i])}</span>`); const v = mk('Vedi'); v.setAttribute('aria-label', `Vedi dal posto: ${label(i)}`); v.onclick = () => actions.enterSeat(i); const x = mk('✕'); x.setAttribute('aria-label', `Rimuovi: ${label(i)}`); x.onclick = () => actions.remove(i); r.append(v, x); r.style.gridTemplateColumns = '1fr auto auto auto'; list.append(r); }
+    const limited = ids.filter(i => actions.warnOf?.(i)).length; if (limited) sumS.append(h('span', 'nx-warn', `⚠ ${n === 1 ? actions.warnOf(ids[0]) : `${limited} con visuale limitata`}`));
+    list.innerHTML = ''; for (const i of ids) { const r = h('div', 'nx-seat-row', `<div>${seatName(i)}<small>${where(i)}</small>${warnLine(i)}</div><span>${eur(store.price[i])}</span>`); const v = mk('Vedi'); v.setAttribute('aria-label', `Vedi dal posto: ${label(i)}`); v.onclick = () => actions.enterSeat(i); const x = mk('✕'); x.setAttribute('aria-label', `Rimuovi: ${label(i)}`); x.onclick = () => actions.remove(i); r.append(v, x); r.style.gridTemplateColumns = '1fr auto auto auto'; list.append(r); }
     bSeeV.disabled = n === 0; bAdj.disabled = n === 0 || n >= selection.max;
   }
   selection.subscribe(() => renderSheet()); renderSheet();
@@ -48,7 +50,7 @@ export function createShell({ root, store, selection, config, actions }) {
   bAdj.onclick = () => actions.addAdjacent(); bClear.onclick = () => actions.clear(); bHome.onclick = () => actions.home(); b2d.onclick = () => actions.openFallback();
   bPrev.onclick = () => actions.seatStep(0, -1); bNext.onclick = () => actions.seatStep(0, 1); bBehind.onclick = () => actions.seatStep(1, 0); bAhead.onclick = () => actions.seatStep(-1, 0); bExit.onclick = () => actions.exitSeat(); bToggle.onclick = () => actions.toggleCurrent();
   bConfirm.onclick = () => { const ids = selection.list(); modal.innerHTML = ''; const c = h('div', 'nx-card', `<h2>Riepilogo biglietti</h2><p>Anteprima dimostrativa: nessun pagamento viene effettuato. ${config.event.subtitle}.</p>`);
-    const ul = h('ul'); for (const i of ids) ul.append(h('li', null, `<span>${label(i)}</span><b>${eur(store.price[i])}</b>`)); c.append(ul, h('div', 'tot', `<span>Totale</span><span>${eur(selection.total())}</span>`));
+    const ul = h('ul'); for (const i of ids) ul.append(h('li', null, `<span>${label(i)}${warnLine(i)}</span><b>${eur(store.price[i])}</b>`)); c.append(ul, h('div', 'tot', `<span>Totale</span><span>${eur(selection.total())}</span>`));
     const row = h('div', 'nx-acts'); const back = mk('Modifica'), ok = mk('Procedi (demo)'); ok.classList.add('primary'); back.onclick = () => modal.classList.remove('on'); ok.onclick = () => { modal.classList.remove('on'); flash('Demo: il pagamento non è collegato.'); }; row.append(back, ok); c.append(row); modal.append(c); modal.classList.add('on'); ok.focus(); };
   modal.onclick = e => { if (e.target === modal) modal.classList.remove('on'); };
   addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('on'); });
@@ -63,6 +65,8 @@ export function createShell({ root, store, selection, config, actions }) {
       root.classList.toggle('seatmode', on); seatHud.classList.toggle('on', on); seatBar.classList.toggle('on', on); tip.hidden = true; sheet.style.display = on ? 'none' : ''; legend.style.display = on ? 'none' : ''; top.style.display = on ? 'none' : '';
       if (on) { hudChip.textContent = `Vista dal posto · ${where(i)} · ${seatName(i)}`; hudNote.hidden = !note; hudNote.textContent = note; const sel = selection.has(i); bToggle.textContent = sel ? 'Togli posto' : 'Scegli posto'; bToggle.disabled = !sel && store.status[i] !== Status.AVAILABLE; if (bToggle.disabled) bToggle.textContent = ['', 'Occupato', 'Riservato abbonati', 'Non vendibile', 'Trattenuto'][store.status[i]] ?? 'Non disponibile'; bToggle.classList.toggle('primary', !sel); }
     },
+    hideToast() { clearTimeout(toastTimer); toast.classList.remove('on'); },
+    setSeatNote(note) { hudNote.hidden = !note; hudNote.textContent = note; },
     refreshSeatToggle(i) { bToggle.textContent = selection.has(i) ? 'Togli posto' : 'Scegli posto'; bToggle.classList.toggle('primary', !selection.has(i)); },
     renderSheet,
   };

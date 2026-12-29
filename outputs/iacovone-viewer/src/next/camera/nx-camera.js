@@ -23,7 +23,9 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
   const surfaceY = (x, z) => { let best = 0; const cx = Math.floor((x - hg.minX) / hg.cell), cz = Math.floor((z - hg.minZ) / hg.cell); for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) { const X = cx + dx, Z = cz + dz; if (X < 0 || Z < 0 || X >= hg.nx || Z >= hg.nz) continue; best = Math.max(best, top[Z * hg.nx + X]); } return best; };
   let mode = 'explore', seatIndex = -1, home = null; const stack = []; let lookYaw = 0, lookPitch = 0, baseFov = camera.fov;
   const listeners = { mode: new Set() }; const setMode = m => { if (m !== mode) { mode = m; listeners.mode.forEach(f => f(m, seatIndex)); } };
-  const wake = () => { if (dir.active) { dir.cancel(); controls.enabled = mode !== 'seat'; } onChange(); };
+  /* any input stops a flight. In the seat view the flight is COMPLETED at once: the camera must never stay outside while the UI says "Vista dal posto" */
+  const stop = () => { if (!dir.active) return; dir.cancel(); if (mode === 'seat') snapToSeat(); else controls.enabled = true; };
+  const wake = () => { stop(); onChange(); };
   for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown']) (type === 'keydown' ? window : dom).addEventListener(type, wake, { capture: true, passive: true });
   controls.addEventListener('change', onChange);
 
@@ -53,6 +55,9 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
     if (!fromExplore && camera.position.distanceTo(pose.position) < 45) via.length = 0;       // seat → neighbouring seat: a short glide, no detour
     controls.minDistance = 0.05; controls.maxDistance = 0.6; setMode('seat'); lookYaw = lookPitch = 0; baseFov = pose.fov;
     fly(pose, { duration: reducedMotion ? 0 : via.length ? Math.min(2.0, 1.0 + camera.position.distanceTo(pose.position) * 0.0035) : 0.7, via, onDone: () => { controls.enabled = false; } });
+  }
+  function snapToSeat() {
+    const pose = seatPose(seatIndex); camera.position.copy(pose.position); camera.fov = pose.fov; camera.updateProjectionMatrix(); camera.lookAt(pose.aim); controls.target.copy(pose.target); controls.enabled = false; baseSet = false;
   }
   function exitSeat() {
     if (mode !== 'seat') return; const back = stack.pop() ?? home; const i = seatIndex; controls.minDistance = 3.5; controls.maxDistance = 560;
@@ -100,5 +105,5 @@ export function createNxCamera({ camera, dom, store, pitchCenter = V(0, 1.2, 0),
   return { avoid, camera, controls, director: dir, update, fly, enterSeat, exitSeat, zoomTo, frame, setHome, goHome, look, zoomFov, seatPose, approachOf, eyeOf, surfaceY,
     get baseFov() { return baseFov; }, get mode() { return mode; }, get seat() { return seatIndex; }, get flying() { return dir.active; }, get stackDepth() { return stack.length; },
     onMode: f => { listeners.mode.add(f); return () => listeners.mode.delete(f); },
-    cancel() { dir.cancel(); controls.enabled = mode !== 'seat'; } };
+    cancel() { stop(); controls.enabled = mode !== 'seat'; } };
 }

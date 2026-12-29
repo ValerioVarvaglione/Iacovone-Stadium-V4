@@ -8,8 +8,9 @@ const mouse = (type, x, y, extra = {}) => page.send('Input.dispatchMouseEvent', 
 const touch = (type, pts) => page.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], id) => ({ x, y, id })) });
 const tap = async (x, y) => { if (mobile) { await touch('touchStart', [[x, y]]); await sleep(60); await touch('touchEnd', []); } else { await mouse('mouseMoved', x, y); await mouse('mousePressed', x, y); await sleep(40); await mouse('mouseReleased', x, y); } await sleep(250); };
 const sel = () => ev(`window.__nx.selection.list()`);
-// structural occlusion truth: ray from camera to seat (floor+0.6) against nx.sight
-const HID = `(i) => { const nx = window.__nx, T = nx.THREE, s = nx.store; const p = new T.Vector3(s.x[i], s.floorY[i] + 0.6, s.z[i]); const c = nx.camera.position; const d = c.distanceTo(p); const rc = new T.Raycaster(c.clone(), p.clone().sub(c).normalize(), 0.3, d - 0.5); return rc.intersectObjects(nx.sight, false).length > 0; }`;
+// occlusion truth, independent from the app's own list: every model mesh that is DRAWN and opaque right now (seats, ground and thin rails/nets excluded)
+const HID = `(() => { const nx = window.__nx, T = nx.THREE, s = nx.store, meshes = []; nx.model.root.traverse(o => { if (!o.isMesh || /^(Lower_ROW|Upper_ROW|URB_|ENV_|PITCH_)|glass|rail|goal|corner|_lines|LIGHT_V4|apron/i.test(o.name)) return; const m = [].concat(o.material)[0]; if (!m.visible || (m.transparent && m.opacity < 0.4)) return; for (let p = o; p; p = p.parent) if (!p.visible) return; meshes.push(o); });
+  return i => { const p = new T.Vector3(s.x[i], s.floorY[i] + 0.6, s.z[i]); const c = nx.camera.position; const d = c.distanceTo(p); const rc = new T.Raycaster(c.clone(), p.clone().sub(c).normalize(), 0.3, d - 0.5); rc.firstHitOnly = true; return rc.intersectObjects(meshes, false).length > 0; }; })()`;
 // 1. hero tap = zoom (not select)
 await ev(`window.__nx.nxCam.goHome({ instant: true }); 0`); await settle(page); await sleep(500);
 const heroCand = await ev(`(() => { const nx = window.__nx, s = nx.store, hid = ${HID}; for (let i = 0; i < s.count; i += 97) { const p = nx.project(i); if (p.z < 1 && p.x > 100 && p.x < innerWidth - 100 && p.y > 150 && p.y < innerHeight - 200 && s.status[i] === 0 && !hid(i)) return { i, p }; } return null; })()`);
