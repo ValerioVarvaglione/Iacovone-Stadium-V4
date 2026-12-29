@@ -1,0 +1,10 @@
+{
+  "commit": "b43ca5f",
+  "date": "2026-12-29T20:07:49.954Z",
+  "parts": {
+    "nx2/nx-core.glb": "ebf4b5f9c9",
+    "nx2/nx-truss.glb": "dd71669883",
+    "nx2/nx-urban.glb": "a41b5880a1",
+    "textures/seat_plastic_normal.jpg": "02c2880859"
+  }
+}
