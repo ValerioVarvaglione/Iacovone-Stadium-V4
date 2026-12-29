@@ -39,6 +39,7 @@ Percorso: V2–V6 modello, contorno e copertura; V7–V9 resa, prestazioni e com
 4. Sostegni del tetto spostati dietro l'ultima fila: nelle reference reali non ce n'è nessuno fra i posti. Posti con almeno il 20 % di campo coperto: **684 → 312** (254 per i tabelloni, 58 per il tunnel).
 
 ## Cosa resta aperto
+- **Manca la modalità giorno.** La versione online si apre di giorno e passa alla notte con un pulsante; NX ha solo l'aspetto notturno (`render/night-look.js` è predisposto per aggiungerne uno diurno in `LOOKS`).
 - L'anello superiore del modello è troppo profondo: sui lati lunghi la rete di fondo passa davanti all'ultima fila.
 - Negli angoli l'anello superiore reale sembra interrotto, il modello lo fa continuo. Secondo tabellone e posizione del tunnel da verificare.
 - Nella vista dal posto la copertura è quasi trasparente (3 %).

@@ -68,3 +68,5 @@ html, body { margin: 0; height: 100%; background: var(--nx-bg); color: var(--nx-
 /* toast at the top (never over the legend or the sheet); in the seat view above the seat bar (the note sits at the top) */
 .nx-toast { bottom: auto; top: calc(var(--nx-safe-t) + 112px); width: max-content; max-width: min(88vw, 560px); transform: translate(-50%, -12px); } .nx-toast.on { transform: translate(-50%, 0); } .seatmode .nx-toast { top: auto; bottom: calc(var(--nx-safe-b) + 118px); }
 .nx-disclaimer a { color: inherit; pointer-events: auto; }
+/* phones: the disclaimer carries the map credit and wraps, so the legend and the hint sit higher */
+@media (max-width: 520px) { .nx-disclaimer { font-size: 11px; right: 10px; } .nx-legend { bottom: calc(var(--nx-safe-b) + 52px); } .nx-hint { bottom: calc(var(--nx-safe-b) + 104px); } }
