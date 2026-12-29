@@ -102,3 +102,6 @@ Prestazioni: orbita hero p50/p95 nel benchmark a rAF libero 15,7/28,9 e 23,2/46,
 | P1 blocco prima del BVH | la coda BVH si completa al primo raggio necessario | CPU×4: prima selezione 250 ms |
 
 Controlli: `npm test` 242 (241 pass, 1 skip), `regress-nx` 28/28, `seat-integrity` 0 posti sepolti, console senza errori. Benchmark `nx9/nx2d-*.json` (stesso metodo, 2 sessioni): fotogrammi invariati rispetto a `nx7` (vista dal posto p95 7,8 ms desktop, 5,3 mobile emulato; orbita panorama p95 25,6 / 9,7). Costo dell’analisi di un posto ≈13 ms (p95 18) su M1, ≈50 ms con CPU×4. Su mobile emulato (7.756 posti) restano 2 posti di prima fila segnati «muti» dalla verifica per un artefatto (podio complanare al prato; vista libera, controllata a occhio). **Non fatto:** test su iPhone reale, i P2 del quarto QA, estensione a tutto lo stadio.
+
+## Sostegni del tetto spostati (2026-12-29) — NON riverificato da un QA indipendente
+Dopo lo spostamento: `warn-truth.mjs` desktop 312 posti con ≥ 20 % coperto (nessuno da un pilone), 0 senza avviso; `seat-integrity` 0 sepolti; `regress-nx` 29/29 (il caso «pilone» U-11-0240 ora verifica che il campo sia libero; il caso di avviso usa il tabellone); `pick-audit` PASS desktop e mobile emulato; `npm test` 242 (241 pass, 1 skip). `warn-truth` mobile e benchmark non rieseguiti.

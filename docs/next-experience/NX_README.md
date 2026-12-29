@@ -29,3 +29,6 @@ node --test test/next/           # test NX (core + fallback 2D)
 ## Hook di test
 
 `window.__nx` (solo per script e benchmark; l'app non lo richiede): `store`, `selection`, `nxCam`, `enterSeat`, `exitSeat`, `seatStep`, `tapSeat`, `focusSeat`, `project(i)`, `info()`, `analyzeView(i)`, `frameStats()`, `rec` (registratore frame), `dbg`.
+
+## Sostegni del tetto (NX-2)
+`public/nx2` è locale (non in git). Dopo ogni rigenerazione delle parti eseguire `node scripts/next/move-masts.mjs` (vedi `NX_REFERENZE_COPERTURA.md`).

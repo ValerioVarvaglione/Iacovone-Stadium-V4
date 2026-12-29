@@ -36,8 +36,13 @@ const center = sel => ev(`(() => { const r = [...document.querySelectorAll(${JSO
 const home = async () => { await ev(`if (window.__nx.nxCam.mode === 'seat') window.__nx.exitSeat(); 0`); await settle(page, 15000); await ev(`window.__nx.selection.clear(); window.__nx.nxCam.goHome({ instant: true }); 0`); await settle(page); };
 const t1 = Date.now(); while (Date.now() - t1 < 60000) { if (await ev('window.__nx.partsDone && window.__nx.bvh.done')) break; await sleep(250); }
 await home();
-// 7-8. obstructions the old measure missed: roof mast and player tunnel, with a warning that stays until confirmation
-for (const [id, word] of [['U-11-0240', 'pilone'], ['L-01-0072', 'tunnel']]) {
+// roof supports moved behind the last row (scripts/next/move-masts.mjs): the seat that had one right in front of it sees the pitch
+await ev(`window.__nx.selection.clear(); window.__nx.tapSeat(window.__nx.store.indexOf('U-11-0240')); 0`); await sleep(3000);
+const clear = await ev(`JSON.stringify(window.__nx.analyzeView(window.__nx.store.indexOf('U-11-0240')))`).then(JSON.parse);
+ok('U-11-0240: no roof support in the way, no warning', clear.pitch < 0.05 && !/truss_masts/.test(`${clear.blocker} ${clear.pitchBlocker} ${clear.coverBlocker}`) && !/⚠/.test(await ev(`document.querySelector('.nx-sheet').textContent`)), JSON.stringify(clear));
+await home();
+// 7-8. obstructions the old measure missed: scoreboard and player tunnel, with a warning that stays until confirmation
+for (const [id, word] of [['U-05-0011', 'tabellone'], ['L-01-0072', 'tunnel']]) {
   await ev(`window.__nx.selection.clear(); window.__nx.tapSeat(window.__nx.store.indexOf('${id}')); 0`); await sleep(7000);
   const sheet = await ev(`document.querySelector('.nx-sheet').textContent`); ok(`${id}: warning (${word}) still in the order sheet after 7 s`, new RegExp(`⚠ Campo coperto ~\\d+ % \\(${word}\\)`).test(sheet), sheet.slice(0, 110));
   await ev(`[...document.querySelectorAll('.nx-sheet button')].find(b => b.textContent === 'Conferma').click(); 0`); await sleep(300);
