@@ -7,7 +7,7 @@ Viewer web 3D dello stadio Erasmo Iacovone di Taranto con scelta del posto e ant
 | Linea | Dove | Stato |
 |---|---|---|
 | Versione online (V10 R3) | ramo `milestone/v10-photographic-commercial-showcase`, sito servito da `gh-pages` | pubblicata, non toccata da questo ramo |
-| «Next Experience» (NX-2) | ramo `milestone/next-experience`, ingresso `index-next.html`, codice in `src/next/` | prototipo, **non pubblicato** |
+| «Next Experience» (NX-2) | ramo `milestone/next-experience`, ingresso `index-next.html`, codice in `src/next/` | prototipo, anteprima pubblicata in https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/next/ (cartella `next/` di `gh-pages`; la radice del sito resta la V10 R3) |
 
 Percorso: V2–V6 modello, contorno e copertura; V7–V9 resa, prestazioni e compatibilità; V10 fedeltà alle reference, camera e telefono; NX riscrittura del motore dei posti, dell'interazione e dell'interfaccia.
 
@@ -57,7 +57,15 @@ npm test            # su una copia pulita: 242 test, 239 superati, 3 saltati
 npm run build:next
 ```
 
-**Limite importante:** i file del modello usati da NX (`public/v10/`, `public/nx/`, `public/nx2/`) **non sono nel repository**. Si può rivedere il codice, ma non avviare la scena 3D attuale né rieseguire le misure nel browser. Le reference reali non sono pubblicate.
+**File del modello:** `public/nx2/` non è nel ramo sorgente, ma le tre parti pubblicate sono nel ramo `gh-pages`. Per avviare la scena 3D in locale:
+
+```bash
+git fetch origin gh-pages
+mkdir -p public/nx2 && for p in core truss urban; do git show origin/gh-pages:next/nx2/nx-$p.glb > public/nx2/nx-$p.glb; done
+npm run dev:next    # http://127.0.0.1:5440/index-next.html
+```
+
+Restano fuori dal repository il modello unico R3 usato da `?model=single`, i sorgenti Blender intermedi e le reference reali (private). L'anteprima online si ricostruisce con `scripts/next/build-pages-next.mjs`.
 
 Punti da guardare per primi: `src/next/nx-main.js`, `src/next/render/sight.js`, `src/next/render/interaction.js`, `src/next/camera/nx-camera.js`, `src/next/render/seat-instances.js`, `scripts/next/move-masts.mjs`.
 

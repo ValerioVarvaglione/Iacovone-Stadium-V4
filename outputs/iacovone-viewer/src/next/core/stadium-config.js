@@ -8,6 +8,7 @@ import { Status } from './seat-store.js';
 const PRICE = { L: { west: 55, east: 38, north: 28, south: 24 }, U: { west: 40, east: 30, north: 22, south: 18 } };      // demo prices (EUR), no commercial meaning
 export const IACOVONE = {
   id: 'iacovone', name: 'Stadio Erasmo Iacovone', city: 'Taranto', disclaimer: 'Concept visivo non ufficiale',
+  credits: { text: '© OpenStreetMap (ODbL)', url: 'https://www.openstreetmap.org/copyright' },   // surroundings come from OSM data
   event: { id: 'demo-2026', title: 'Anteprima biglietti', subtitle: 'Evento dimostrativo' },
   axes: 'north=+x east=+z',                                                // documented, never inverted
   sectors: ['west', 'east', 'north', 'south'], tiers: ['L', 'U'], sectorLabel: SECTOR_LABEL, tierLabel: TIER_LABEL,

@@ -67,3 +67,4 @@ html, body { margin: 0; height: 100%; background: var(--nx-bg); color: var(--nx-
 .nx-chip { font-size: 12px; } .nx-legend-items .nx-chip { min-height: 28px; }
 /* toast at the top (never over the legend or the sheet); in the seat view above the seat bar (the note sits at the top) */
 .nx-toast { bottom: auto; top: calc(var(--nx-safe-t) + 112px); width: max-content; max-width: min(88vw, 560px); transform: translate(-50%, -12px); } .nx-toast.on { transform: translate(-50%, 0); } .seatmode .nx-toast { top: auto; bottom: calc(var(--nx-safe-b) + 118px); }
+.nx-disclaimer a { color: inherit; pointer-events: auto; }

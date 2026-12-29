@@ -1,6 +1,6 @@
 // Shared helpers for NX captures/benchmarks (headless Chrome over CDP on the real M1 GPU).
 import { launch, sleep } from '../v9/cdp.mjs';
-export const NX_URL = 'http://127.0.0.1:5440/index-next.html';
+export const NX_URL = process.env.NX_URL ?? 'http://127.0.0.1:5440/index-next.html';
 export async function openNx({ mobile = false, query = '', uncapped = true, width, height, dpr } = {}) {
   const [w, h, d] = mobile ? [414, 896, 2] : [1440, 900, 1];
   const page = await launch({ width: width ?? w, height: height ?? h, dpr: dpr ?? d, mobile, extraFlags: uncapped ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [] });
