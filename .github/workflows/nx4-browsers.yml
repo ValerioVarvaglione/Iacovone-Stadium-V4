@@ -23,8 +23,9 @@ jobs:
   motori:
     name: ${{ matrix.engine }} · ${{ matrix.lane.name }}
     needs: build
-    runs-on: macos-15
-    timeout-minutes: 30
+    # Macs are few and the queue is long: only what needs one (WebKit, Safari, iPhone) waits for a Mac
+    runs-on: ${{ matrix.engine == 'webkit' && 'macos-15' || 'ubuntu-latest' }}
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -40,7 +41,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
-      - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install ${{ matrix.engine }}
+      - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install ${{ matrix.engine != 'webkit' && '--with-deps' || '' }} ${{ matrix.engine }}
       - run: work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
       - uses: actions/upload-artifact@v4
         if: always()
