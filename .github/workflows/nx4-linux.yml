@@ -1,0 +1,74 @@
+# NX-4.1.1 · The same permanent checks on Linux: Chromium, Firefox and Chrome on an emulated Android phone. WebKit, Safari and iPhone need a Mac: nx4-browsers.yml. Runs by itself at every push of a release branch, or by hand. It only reads the code: it publishes nothing.
+name: NX-4 browser Linux
+on:
+  push: { branches: ['release/nx4-*'], paths: ['outputs/iacovone-viewer/**', '.github/workflows/nx4-linux.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'nx4-linux-${{ github.ref }}', cancel-in-progress: true }
+defaults: { run: { working-directory: outputs/iacovone-viewer, shell: bash } }
+jobs:
+  build:
+    name: build e prove unitarie
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20.19.4 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:nx4
+      - run: node --test --test-reporter=spec test/
+      - uses: actions/upload-artifact@v4
+        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4, retention-days: 14 }
+  motori:
+    name: ${{ matrix.engine }} · ${{ matrix.lane.name }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox]
+        lane:
+          - { name: 'avvio luci acquisto', groups: print start lights buy diag }
+          - { name: 'errori e recupero', groups: faults line recover }
+          - { name: 'schermi e durata', groups: sizes notice plan life }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20.19.4 }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
+  android:
+    name: Chrome su Android emulato
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20.19.4 }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - name: accendere un telefono Android
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          S=$ANDROID_HOME; echo "$S/platform-tools" >> "$GITHUB_PATH"; export PATH=$S/platform-tools:$PATH ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; I='system-images;android-35;google_apis;x86_64'
+          (yes || true) | $S/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true; $S/cmdline-tools/latest/bin/sdkmanager emulator platform-tools "$I" > /dev/null
+          echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "$I" -d pixel_6 --force; mkdir -p work/device
+          nohup $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > work/device/emulatore.log 2>&1 &
+          timeout 240 adb wait-for-device || { cat work/device/emulatore.log; exit 1; }; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
+          adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
+      - run: node scripts/nx4/device.mjs --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell settings put system user_rotation 1" --unturn="adb shell settings put system user_rotation 0"
+      - run: adb exec-out screencap -p > work/device/schermo.png || true
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: chrome-android, path: outputs/iacovone-viewer/work/device, retention-days: 30 }

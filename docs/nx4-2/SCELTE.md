@@ -39,3 +39,23 @@ Mediana di tre prove in serie su MacBook Air M1, linea 4G simulata. Telefono emu
 | 4.1.1, telefono | 3,7 s | 2,7 MB | 9,5 ms | 60 | 52 | 461.333 | 64 MB |
 | 4.2, telefono | 3,9 s | 2,8 MB | 10,7 ms | 60 | 58 | 610.373 | 68 MB |
 | 4.2, leggero | 3,8 s | 2,8 MB | 9,2 ms | 60 | 56 | 490.785 | 68 MB |
+
+## Cinema
+
+Resta solo lo stadio, con il credito a OpenStreetMap. I comandi compaiono al tocco, al movimento del mouse o con un tasto, e spariscono dopo circa tre secondi: giro lento, vista intera, zoom, luce, «Torna ai biglietti».
+Il giro lento fa circa 2 gradi al secondo, si ferma mentre si trascina e non compare a chi chiede meno movimento. Uscendo, il pannello di acquisto torna subito e la camera rientra dove si stava scegliendo.
+
+## Caratteri dei titoli
+
+| Proposta | Carattere | Peso | Indirizzo |
+|---|---|---|---|
+| A, predefinita | Archivo Condensed | 640 | `?type=t1` |
+| B | Barlow Condensed | 700 | `?type=t0` |
+| C | Saira Condensed | 600 | `?type=t4` |
+| D | Oswald | 500 | `?type=t5` |
+
+Testi, prezzi negli elenchi e comandi restano in Inter.
+
+## Pubblicazione e ritorno
+
+NX-4.2 sta solo nella sottocartella `/nx4-2/`; la radice del sito resta NX-4.1.1. Per toglierla basta un commit su `gh-pages` che elimina `nx4-2/`: le altre versioni non dipendono da quella cartella.
