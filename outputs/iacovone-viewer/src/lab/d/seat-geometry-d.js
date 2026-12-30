@@ -1,0 +1,18 @@
+// NX-3.3 · Seat of variant D: one-piece plastic shell as seen in the pitch-side video (separate shells, rounded top, narrower at the bottom, gap between neighbours) on a steel bracket. Same frame and attributes as src/next/render/seat-geometry-nx.js.
+// Exact model and maker are not documented: size ESTIMATED from the video, 0.44 m shell on the 0.50 m pitch.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { buildSeatLOD2 } from '../../next/render/seat-geometry-nx.js';
+const PROFILE = [[-0.235, 0.418, 0.36], [-0.225, 0.440, 0.41], [-0.12, 0.437, 0.435], [0.02, 0.424, 0.44], [0.13, 0.425, 0.43], [0.185, 0.445, 0.415], [0.212, 0.49, 0.41], [0.232, 0.58, 0.425], [0.256, 0.69, 0.435], [0.280, 0.785, 0.42], [0.292, 0.825, 0.36], [0.294, 0.838, 0.27]];   // z, y, width
+const tag = (g, metal, ao) => { const n = g.attributes.position.count; g.deleteAttribute('uv'); g.setAttribute('aMetal', new THREE.Float32BufferAttribute(new Float32Array(n).fill(metal), 1)); if (ao !== null) g.setAttribute('aAO', new THREE.Float32BufferAttribute(new Float32Array(n).fill(ao), 1)); return g.index ? g.toNonIndexed() : g; };
+function shell(cols, rows) { const P = [], A = [], I = [], n = cols + 1, T = 0.014, at = t => { const f = t * (PROFILE.length - 1), i = Math.min(PROFILE.length - 2, Math.floor(f)), u = f - i; return PROFILE[i].map((a, k) => a + (PROFILE[i + 1][k] - a) * u); };
+  const pick = Array.from({ length: rows + 1 }, (_, r) => r / rows); for (const side of [0, 1]) for (const t of pick) { const [z, y, w] = at(t), [z0, y0] = at(Math.max(0, t - 0.02)), [z1, y1] = at(Math.min(1, t + 0.02)), l = Math.hypot(z1 - z0, y1 - y0) || 1, nz = -(y1 - y0) / l, ny = (z1 - z0) / l; for (let c = 0; c <= cols; c++) { const u = c / cols * 2 - 1, x = u * w / 2, curl = 0.030 * u ** 4 + 0.012 * u * u, o = curl - side * T; P.push(x * (side ? 0.985 : 1), y + ny * o, z + nz * o); A.push(side ? 0.55 : 0.80 + 0.20 * Math.min(1, Math.abs(t - 0.45) * 3)); } }
+  const m = n * (rows + 1); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const a = r * n + c, b = a + n; I.push(a, a + 1, b, a + 1, b + 1, b, m + a, m + b, m + a + 1, m + a + 1, m + b, m + b + 1); }
+  const rim = (a, b) => I.push(a, m + a, b, b, m + a, m + b); for (let c = 0; c < cols; c++) { rim(c + 1, c); rim(rows * n + c, rows * n + c + 1); } for (let r = 0; r < rows; r++) { rim(r * n, (r + 1) * n); rim((r + 1) * n + cols, r * n + cols); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aAO', new THREE.Float32BufferAttribute(A, 1)); g.setIndex(I); g.computeVertexNormals(); g.setAttribute('aMetal', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3), 1)); return g.toNonIndexed(); }
+const box = (w, h, d, x, y, z, rx = 0) => { const g = new THREE.BoxGeometry(w, h, d); if (rx) g.rotateX(rx); g.translate(x, y, z); return tag(g, 1, 0.7); };
+const join = list => { const g = mergeGeometries(list, false); g.computeBoundingSphere(); return g; };
+export const seatGeometriesD = () => [
+  join([shell(8, 15), box(0.40, 0.035, 0.05, 0, 0.385, 0.05), box(0.40, 0.035, 0.05, 0, 0.385, -0.10), ...[-1, 1].flatMap(s => [box(0.035, 0.37, 0.05, s * 0.15, 0.19, 0.12, -0.12), box(0.035, 0.03, 0.30, s * 0.15, 0.365, -0.01), box(0.08, 0.012, 0.13, s * 0.15, 0.006, 0.13), box(0.018, 0.014, 0.018, s * 0.15, 0.018, 0.17), box(0.018, 0.014, 0.018, s * 0.15, 0.018, 0.09)])]),
+  join([shell(4, 7), box(0.38, 0.04, 0.22, 0, 0.375, 0.0), box(0.30, 0.36, 0.045, 0, 0.19, 0.12)]),
+  join([shell(2, 4), box(0.28, 0.38, 0.05, 0, 0.20, 0.12)]), buildSeatLOD2() ];
