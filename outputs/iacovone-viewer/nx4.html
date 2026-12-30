@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="it" data-ui="b" data-stage="idle" data-v="event">
+<html lang="it" data-ui="c1" data-stage="idle" data-v="event" data-show="ui">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<script>/* first picture: chosen and asked for before anything else. Same list as src/nx4/stage/opening.js and core/events.js, kept equal by test/nx4/opening.test.js */
+(function(w,d){var h=d.documentElement,q=new URLSearchParams(location.search),r=location.hash.split('/'),L={campionato:'day',coppa:'night',amichevole:'golden'}[r[1]]||{a:'day',b:'golden',c:'night'}[q.get('apertura')]||'day',seen=0;try{seen=localStorage.getItem('iacovone-nx4-intro')}catch(e){}
+var O=w.__open={light:L,t0:performance.now(),film:q.get('3d')!=='0'&&q.get('intro')!=='0'&&r.length<3&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData)&&(q.get('intro')==='1'||!seen),comp:function(){var a=innerWidth/innerHeight;return a>=2&&innerHeight>520?'ultra':a>=1.5?innerHeight<=520?'steso':'largo':a>=1?'tavola':a>=.62?'tavola-v':'telefono'},file:function(){return'nx4/poster-'+O.comp()+'-'+O.light}};
+/* the stadium's files leave all together as soon as the picture AND the shop have arrived: on a slow line buying comes first (src/nx4/stage/stage.js takes them from here). PRE and KB are written by the build */
+var F={},P=/*PRE*/[],K=/*KB*/{},Z=0,G=0,S3=q.get('q')==='mobile'||(q.get('q')!=='high'&&((matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900)||(navigator.deviceMemory||8)<=3)),X=S3?'-m':'';O.small=S3;O.plan=q.get('3d')==='0'||!!(navigator.connection&&navigator.connection.saveData);
+/* what one sees while the stadium arrives, over the photograph: a = the sign lights up · b = a thread of light along the real edge of the roof, as long as what has really arrived · c = the photograph is already the shot (the one in use, chosen by the client). ART = src/nx4/loader-art.json */
+var A=/*ART*/{};O.loader=matchMedia('(prefers-reduced-motion: reduce)').matches?'':(q.get('loader')==='no'?'':{a:'a',b:'b'}[q.get('loader')]||'c');O.built=0;O.step=function(){var e=d.getElementById('wait');if(e)e.style.setProperty('--p',Math.min(1,.05+.6*O.share()+.35*O.built).toFixed(3))};
+O.dress=function(e){var a=A[O.comp()],s;if(!a||!O.loader||O.plan)return;h.dataset.loader=O.loader;s='<svg viewBox="0 0 '+a.size+'" preserveAspectRatio="xMidYMid slice">';e.innerHTML=O.loader==='c'?'':'<div class="sweep"><div>'+s+(O.loader==='a'?'<image x="'+a.sign[0]+'" y="'+a.sign[1]+'" width="'+a.sign[2]+'" height="'+a.sign[3]+'"/>':'<path d="'+a.roof+'"/><path d="'+a.roof+'"/>')+'</svg></div></div>';if(O.loader==='a'){var i=new Image;i.fetchPriority='high';i.onload=function(){var m=e.querySelector('image');if(m)m.setAttribute('href',i.src);e.className='on';O.lamp=performance.now()};O.sign=function(){O.sign=0;i.src='nx4/sign-'+O.comp()+'-'+L+'.webp'};if(O.gone)O.sign()}else e.className='on';O.step()};
+O.take=function(n){var p=F[n];delete F[n];return p};O.share=function(){return Z?G/Z:0};O.left=function(){return Z-G};
+O.go=function(avif){if(avif!=null){O.avif=avif;O.pic=1}if(O.gone||!O.pic||!O.live)return;O.gone=1;if(O.next)setTimeout(O.next,0);if(O.plan)return;if(O.sign)O.sign();avif=O.avif;P.forEach(function(u){var l=d.createElement('link');l.rel=/stage-/.test(u)?'modulepreload':'prefetch';l.href=u;d.head.appendChild(l)});var N=['light.json','site.json'].concat(w.DecompressionStream?['light-'+L+'.z']:[],L==='night'?[]:['sky-'+L+'.webp'],['horizon-'+L+X+'.webp','ground-'+L+X+'.webp',avif?'site-mask.avif':'site-mask.webp','ground-albedo.webp','facades'+X+'.webp','far-albedo'+X+'.webp','far-light.webp','ground-normal.webp','veg-m.webp','veg-n.webp']);
+N.forEach(function(n){Z+=K[n]||60});N.forEach(function(n){F[n]=fetch('nx4/'+n,{priority:'low'}).then(function(r){if(!r.ok)throw new Error(n);return r.blob()}).then(function(b){G+=K[n]||60;O.step();return b});F[n].catch(function(){})})};
+h.dataset.show=O.film?'film':'ui';h.dataset.tone=L;var p=d.createElement('link');p.rel='preload';p.as='image';p.type='image/avif';p.fetchPriority='high';p.href=O.file()+'.avif';d.head.appendChild(p);
+/* a touch on the stadium counts as «skip», also before the program is there */d.addEventListener('pointerdown',function(e){if(O.film&&!O.live&&e.target.closest&&e.target.closest('#stage'))O.tap=O.tap||'skipIntro'},{passive:true});
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#open [data-do]');if(b&&!O.live){O.tap=b.dataset.do;b.setAttribute('aria-busy','true')}})})(window,document)</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iacovone Stadium</title>
 <meta name="description" content="Dimostrazione non ufficiale: scegli i posti allo stadio Iacovone di Taranto e guarda la vista da ogni posto. Nessuna vendita reale.">
 <meta name="theme-color" content="#0a1a4d"><meta name="color-scheme" content="light">
@@ -12,11 +26,14 @@
 <header id="top"></header>
 <main id="app">
   <section id="stage" aria-label="Stadio">
+    <div id="poster"><picture></picture><div id="wait" aria-hidden="true"></div></div>
+    <script>(function(O,p){O.paint=function(){var f=O.file();if(O.at===f)return;O.at=f;p.firstChild.innerHTML='<source type="image/avif" srcset="'+f+'.avif"><img src="'+f+'.webp" alt="" fetchpriority="high" decoding="sync">';var i=p.firstChild.lastChild;i.onload=function(){O.seen=O.seen||performance.now();O.dress(p.lastChild);O.go(/\.avif/.test(i.currentSrc))};i.onerror=function(){O.go(false)}};O.paint();addEventListener('resize',O.paint)})(__open,document.getElementById('poster'))</script>
     <div id="flat"></div>
     <canvas id="gl" tabindex="0" aria-label="Stadio in 3D. Con un posto aperto, le frecce girano lo sguardo."></canvas>
-    <div id="pins"></div><div id="tip" aria-hidden="true"></div><div id="cap"></div><div id="tools"></div><div id="skip"></div><div id="load" role="status"></div><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Dintorni © OpenStreetMap contributors</a>
+    <div id="pins"></div><div id="tip" aria-hidden="true"></div><div id="cap"></div><div id="tools"></div><div id="skip"></div><div id="hold"></div><div id="reopen"></div><div id="load" role="status"></div><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Dintorni © OpenStreetMap contributors</a>
   </section>
   <section id="panel" aria-label="Scelta dei posti"><button id="grab" type="button" aria-expanded="true" aria-label="Ingrandisci il pannello"></button><div id="panel-s"><div id="view"><p class="boot">Carico i posti…</p></div></div><div id="dock"></div></section>
+  <div id="open"><p>Concept visivo non ufficiale, insegna di progetto</p><button class="btn main" type="button" data-do="buy">Scegli i biglietti</button><button class="btn glass" type="button" data-do="skipIntro">Salta intro</button></div>
 </main>
 <div id="toast" aria-hidden="true"></div><div id="live" class="sr" aria-live="polite"></div><dialog id="dlg" aria-label="Strumenti della demo"></dialog>
 <noscript><p class="boot">Questa dimostrazione ha bisogno di JavaScript.</p></noscript>

@@ -1,0 +1,233 @@
+{
+ "what": "load",
+ "who": "c1",
+ "phone": false,
+ "date": "2026-12-30T14:45:26.235Z",
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+ "firstTap": {
+  "ms": 25,
+  "events": [
+   48,
+   40,
+   40
+  ]
+ },
+ "cold": {
+  "ui": 131,
+  "fcp": 80,
+  "stadium": 2954,
+  "longest": 647,
+  "mb": 3.4,
+  "jsMB": 0.27,
+  "runs": [
+   {
+    "ui": 131,
+    "stadium": 3175,
+    "fcp": 60,
+    "longest": 682,
+    "long": [
+     [
+      54,
+      85
+     ],
+     [
+      234,
+      67
+     ],
+     [
+      398,
+      432
+     ],
+     [
+      2496,
+      682
+     ]
+    ],
+    "marks": {
+     "seats": 44,
+     "sky": 641,
+     "textures": 689,
+     "geometry": 689,
+     "scene": 711,
+     "compiled": 2187,
+     "ready": 2985
+    },
+    "mb": 3.4,
+    "jsMB": 0.27
+   },
+   {
+    "ui": 130,
+    "stadium": 2914,
+    "fcp": 92,
+    "longest": 636,
+    "long": [
+     [
+      40,
+      98
+     ],
+     [
+      218,
+      68
+     ],
+     [
+      344,
+      427
+     ],
+     [
+      2279,
+      636
+     ]
+    ],
+    "marks": {
+     "seats": 43,
+     "sky": 597,
+     "textures": 628,
+     "geometry": 628,
+     "scene": 647,
+     "compiled": 2008,
+     "ready": 2739
+    },
+    "mb": 3.4,
+    "jsMB": 0.27
+   },
+   {
+    "ui": 134,
+    "stadium": 2954,
+    "fcp": 80,
+    "longest": 647,
+    "long": [
+     [
+      41,
+      101
+     ],
+     [
+      220,
+      70
+     ],
+     [
+      346,
+      422
+     ],
+     [
+      2308,
+      647
+     ]
+    ],
+    "marks": {
+     "seats": 42,
+     "sky": 591,
+     "textures": 622,
+     "geometry": 622,
+     "scene": 639,
+     "compiled": 2034,
+     "ready": 2777
+    },
+    "mb": 3.4,
+    "jsMB": 0.27
+   }
+  ]
+ },
+ "warm": {
+  "ui": 101,
+  "fcp": 136,
+  "stadium": 719,
+  "longest": 75,
+  "mb": 0,
+  "jsMB": 0,
+  "runs": [
+   {
+    "ui": 92,
+    "stadium": 719,
+    "fcp": 124,
+    "longest": 71,
+    "long": [
+     [
+      21,
+      71
+     ],
+     [
+      170,
+      63
+     ],
+     [
+      469,
+      68
+     ]
+    ],
+    "marks": {
+     "seats": 41,
+     "sky": 181,
+     "textures": 220,
+     "geometry": 330,
+     "scene": 340,
+     "compiled": 460,
+     "ready": 591
+    },
+    "mb": 0,
+    "jsMB": 0
+   },
+   {
+    "ui": 101,
+    "stadium": 706,
+    "fcp": 136,
+    "longest": 75,
+    "long": [
+     [
+      26,
+      75
+     ],
+     [
+      156,
+      62
+     ],
+     [
+      434,
+      69
+     ]
+    ],
+    "marks": {
+     "seats": 42,
+     "sky": 182,
+     "textures": 217,
+     "geometry": 310,
+     "scene": 321,
+     "compiled": 440,
+     "ready": 592
+    },
+    "mb": 0,
+    "jsMB": 0
+   },
+   {
+    "ui": 104,
+    "stadium": 738,
+    "fcp": 136,
+    "longest": 79,
+    "long": [
+     [
+      25,
+      79
+     ],
+     [
+      165,
+      65
+     ],
+     [
+      473,
+      68
+     ]
+    ],
+    "marks": {
+     "seats": 45,
+     "sky": 202,
+     "textures": 242,
+     "geometry": 343,
+     "scene": 353,
+     "compiled": 473,
+     "ready": 619
+    },
+    "mb": 0,
+    "jsMB": 0
+   }
+  ]
+ }
+}

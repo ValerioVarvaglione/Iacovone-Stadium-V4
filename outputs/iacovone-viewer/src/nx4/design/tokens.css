@@ -1,8 +1,13 @@
-/* NX-4 · Neutral tokens of the product. Names say what a value is FOR. The colours of a venue are in venue/<name>.css, which only fills the --brand-* values. */
+/* NX-4.1 · Neutral tokens of the product. Names say what a value is FOR. A venue fills --brand-* (venue/<name>.css); the immersive interface turns the surfaces dark (shells.css). */
 :root {
-  --brand-deep: #14213d; --brand: #1d4ed8; --brand-press: #1a3fa8; --brand-soft: #e8eefc; --brand-accent: #b91c1c;
-  --ink: #0d1530; --ink-2: #465070; --ink-3: #5d6685; --paper: #fff; --ground: #f3f5fa; --line: #d8deeb; --line-2: #8d97b3;
-  --free: #1f66d6; --mine: #ffb11f; --mine-ink: #3a2400; --sold: #c3cad9; --subs: #7463b8; --held: #96845a; --ok: #0f7a4d; --warn: #8a4b00; --warn-bg: #fff4de; --bad: #a3182f;
-  --text: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --sign: 'Barlow Condensed', 'Arial Narrow', 'Inter Variable', sans-serif;
-  --r-s: 8px; --r-m: 12px; --r-l: 18px; --lift: 0 1px 2px rgb(13 21 48 / .08), 0 8px 28px rgb(13 21 48 / .14); --out: cubic-bezier(.22, 1, .36, 1); --top: 64px; --touch: 44px;
+  --brand-deep: #14213d; --brand: #1d4ed8; --brand-press: #1a3fa8; --brand-soft: #eef2fb; --brand-accent: #b91c1c;
+  --ink: #0f1830; --ink-2: #47516c; --ink-3: #5f6881; --title: var(--brand-deep); --paper: #fff; --sunk: #f2f4f9; --line: #e2e6ef; --line-2: #8b95ae; --act: var(--brand); --act-press: var(--brand-press); --act-ink: #fff; --link: var(--brand); --soft: var(--brand-soft);
+  --free: #1a68e0; --mine: #ffb11f; --mine-ink: #3a2400; --sold: #a7a9ac; --subs: #5b2f73; --held: #96845a; --ok: #0f7a4d; --warn: #8a4b00; --warn-bg: #fff4de; --warn-ink: #4d2b00; --bad: #a3182f;
+  --text: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --sign: 'Archivo Condensed', 'Arial Narrow', sans-serif; --sw: 600; --sk: 1; --strack: -.005em; --swd: 100%;
+  --r-s: 8px; --r-m: 12px; --r-l: 20px; --lift: 0 1px 2px rgb(8 14 32 / .10), 0 12px 32px rgb(8 14 32 / .16); --out: cubic-bezier(.22, 1, .36, 1); --move: .46s; --touch: 44px; --pad: 24px;
 }
+/* title faces: weight, size and tracking tuned one by one, so that the same words take about the same room */
+html[data-type='t0'] { --sign: 'Barlow Condensed', 'Arial Narrow', sans-serif; --sw: 800; --sk: 1.06; --strack: 0; }
+html[data-type='t1'] { --sign: 'Archivo Condensed', 'Arial Narrow', sans-serif; --sw: 600; --sk: 1; --strack: -.005em; }
+html[data-type='t2'] { --sign: 'Instrument Sans', 'Arial Narrow', sans-serif; --sw: 600; --sk: .95; --strack: -.015em; --swd: 75%; }
+html[data-type='t3'] { --sign: 'Inter Variable', system-ui, sans-serif; --sw: 620; --sk: .86; --strack: -.022em; }

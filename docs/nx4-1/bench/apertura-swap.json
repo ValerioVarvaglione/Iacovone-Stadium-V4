@@ -1,0 +1,126 @@
+{
+ "what": "swap",
+ "phone": false,
+ "date": "2026-12-30T16:27:10.116Z",
+ "sizes": [
+  {
+   "size": "1440×900@2",
+   "name": "poster-largo-day.avif",
+   "media": 1.45,
+   "luce": [
+    -0.27,
+    -0.2,
+    -0.41
+   ],
+   "p99": 16,
+   "visibile_p99": 7,
+   "visibile_max": 11,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "1440×900@2",
+   "name": "poster-largo-golden.avif",
+   "media": 1.27,
+   "luce": [
+    -0.29,
+    -0.13,
+    -0.4
+   ],
+   "p99": 15,
+   "visibile_p99": 7,
+   "visibile_max": 12,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "1440×900@2",
+   "name": "poster-largo-night.avif",
+   "media": 1.27,
+   "luce": [
+    -0.23,
+    -0.07,
+    -0.37
+   ],
+   "p99": 15,
+   "visibile_p99": 9,
+   "visibile_max": 24,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "1920×1080@1",
+   "name": "poster-largo-day.avif",
+   "media": 1.43,
+   "luce": [
+    0.15,
+    0.24,
+    0.06
+   ],
+   "p99": 15,
+   "visibile_p99": 9,
+   "visibile_max": 18,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "2560×1080@1",
+   "name": "poster-ultra-day.avif",
+   "media": 2.48,
+   "luce": [
+    -0.06,
+    0,
+    -0.21
+   ],
+   "p99": 31,
+   "visibile_p99": 3,
+   "visibile_max": 7,
+   "spostamento_px": [
+    0,
+    -1
+   ]
+  },
+  {
+   "size": "1180×820@2",
+   "name": "poster-tavola-day.avif",
+   "media": 2.24,
+   "luce": [
+    -0.11,
+    -0.05,
+    -0.32
+   ],
+   "p99": 37,
+   "visibile_p99": 6,
+   "visibile_max": 14,
+   "spostamento_px": [
+    0,
+    -1
+   ]
+  },
+  {
+   "size": "1280×720@1",
+   "name": "poster-largo-day.avif",
+   "media": 1.43,
+   "luce": [
+    0.25,
+    0.29,
+    0.23
+   ],
+   "p99": 16,
+   "visibile_p99": 9,
+   "visibile_max": 21,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  }
+ ]
+}

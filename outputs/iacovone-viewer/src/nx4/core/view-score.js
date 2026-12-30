@@ -8,7 +8,7 @@ export function readView(bytes, i) { if (!bytes) return null; const o = i * BYTE
 export function rate(m, i, bytes = null) {
   const x = m.x[i], y = m.y[i] + 1.2, z = m.z[i], ew = m.sector[i] < 2, v = readView(bytes, i), dist = Math.hypot(Math.max(0, Math.abs(x) - 52.5), Math.max(0, Math.abs(z) - 34)), centre = Math.hypot(x, z), side = ew ? clamp(Math.abs(x) / 60) : clamp(Math.abs(z) / 42);
   const rise = Math.atan2(y, Math.max(1, dist)) * 57.3, high = clamp(rise / 22) * (1 - 0.35 * clamp((rise - 34) / 20)), near = 1 - clamp((centre - 38) / 75), broad = ew ? 1 - 0.55 * side * side : 0.52 - 0.14 * side, free = v ? 1 - clamp(v.hidden * 2.2) - 0.35 * clamp(v.cover * 1.2) : 1;
-  const score = Math.round(100 * clamp((0.44 * broad + 0.24 * high + 0.32 * near) * clamp(free) + 0.08)); return { score, dist, centre, height: y, side, view: v, grade: v && (v.hidden >= 0.1 || v.cover >= 0.25) ? 0 : score >= 78 ? 3 : score >= 62 ? 2 : 1 };
+  const score = Math.round(100 * clamp((0.44 * broad + 0.24 * high + 0.32 * near) * clamp(free) + 0.08)); const partial = !!v && (v.hidden >= 0.1 || v.cover >= 0.25); return { score, dist, centre, height: y, side, view: v, partial, grade: v && (v.hidden >= 0.1 || v.cover >= 0.25) ? 0 : score >= 78 ? 3 : score >= 62 ? 2 : 1 };
 }
 export const GRADE = ['Visuale parziale', 'Visuale discreta', 'Visuale buona', 'Visuale ottima'];
 /** plain words for a person: what you see and what is in the way */

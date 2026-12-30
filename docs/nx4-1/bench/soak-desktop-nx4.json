@@ -1,0 +1,27 @@
+{
+ "what": "soak",
+ "who": "nx4",
+ "phone": false,
+ "date": "2026-12-30T12:28:12.124Z",
+ "before": {
+  "heapMB": 40,
+  "geometries": 54,
+  "textures": 28,
+  "programs": 20,
+  "nodes": 300
+ },
+ "middle": {
+  "heapMB": 40.8,
+  "geometries": 281,
+  "textures": 28,
+  "programs": 20,
+  "nodes": 300
+ },
+ "after": {
+  "heapMB": 41,
+  "geometries": 281,
+  "textures": 28,
+  "programs": 20,
+  "nodes": 300
+ }
+}

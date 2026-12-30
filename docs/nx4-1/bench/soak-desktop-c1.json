@@ -1,0 +1,27 @@
+{
+ "what": "soak",
+ "who": "c1",
+ "phone": false,
+ "date": "2026-12-30T12:28:49.085Z",
+ "before": {
+  "heapMB": 40.4,
+  "geometries": 56,
+  "textures": 25,
+  "programs": 22,
+  "nodes": 230
+ },
+ "middle": {
+  "heapMB": 41.1,
+  "geometries": 286,
+  "textures": 25,
+  "programs": 22,
+  "nodes": 230
+ },
+ "after": {
+  "heapMB": 41.1,
+  "geometries": 286,
+  "textures": 25,
+  "programs": 22,
+  "nodes": 230
+ }
+}

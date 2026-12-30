@@ -21,7 +21,7 @@ export function createSeatModel() {
   for (let k = 0; k < places.length; k++) { const i = m.seatOfPlace[k]; if (i < 0) continue; m.order[i] = k; const end = gapAfter(k), start = k === 0 || gapAfter(k - 1); if (end || start) m.aisle[i] = 1; if (end) continue; const j = m.seatOfPlace[k + 1]; if (j >= 0 && m.sector[j] === m.sector[i] && m.row[j] === m.row[i]) { m.next[i] = j; m.prev[j] = i; } }
   for (const id of scoreboardBaySeats(seats).keys()) m.structural[byId.get(id)] = 1;       // decision kept from V10 R3: seats of the scoreboard bays are not sold
   for (let i = 0; i < n; i++) if (m.place[i] >= 0 && places[m.place[i]].vip) m.structural[i] = 2;
-  Object.assign(m, deriveBlocks(m));
+  Object.assign(m, deriveBlocks(m)); m.blockOfPlace = placeBlocks(m);
   /* DEMO accessibility attribute, independent from availability: first physical row next to an aisle, at the ends of the straight stands. No document says where the real spaces are */
   for (const b of m.blocks) if (b.tier === 0) { const l = b.seats.filter(i => m.physicalRow[i] === 0 && m.aisle[i]); for (const i of l.slice(0, 2)) m.access[i] = 1; }
   return m;
@@ -31,3 +31,11 @@ export const seatAt = (m, i) => ({ i, id: m.ids[i], sector: SECTORS[m.sector[i]]
 export const areTogether = (m, list) => { const s = [...list].sort((a, b) => m.order[a] - m.order[b]); for (let k = 0; k + 1 < s.length; k++) if (m.next[s[k]] !== s[k + 1]) return false; return s.length > 0; };
 /** longest runs of neighbours; used by the finder and by the inventory report */
 export function runs(m) { const out = []; for (let i = 0; i < m.n; i++) { if (m.place[i] < 0 || m.prev[i] >= 0) continue; const r = [i]; for (let j = m.next[i]; j >= 0; j = m.next[j]) r.push(j); out.push(r); } return out; }
+
+/** NX-4.1 · the block of EVERY physical place, also of those without an id: the area a person points at has no holes. It says where a place is, never that it is on sale.
+    An unbroken run goes whole to the block most of it already belongs to; a run without ids goes to the block of the nearest seat of the same stand and ring */
+export function placeBlocks(m) { const P = m.places, out = new Int16Array(P.length).fill(-1); for (let i = 0; i < m.n; i++) if (m.place[i] >= 0) out[m.place[i]] = m.block[i];
+  for (const [a, b] of placeRuns(P)) { const v = new Map(); for (let k = a; k <= b; k++) if (out[k] >= 0) v.set(out[k], (v.get(out[k]) ?? 0) + 1); let id = -1; if (v.size) id = [...v].sort((x, y) => y[1] - x[1])[0][0]; else { const c = P[(a + b) >> 1], s = SECTORS.indexOf(c.sector), t = TIERS.indexOf(c.tier); let d = 1e9; for (const B of m.blocks) if (B.sector === s && B.tier === t) for (let q = 0; q < B.seats.length; q += 3) { const i = B.seats[q], e = Math.hypot(m.x[i] - c.x, m.z[i] - c.z); if (e < d) { d = e; id = B.id; } } } for (let k = a; k <= b; k++) if (out[k] < 0) out[k] = id; }
+  return out; }
+/** [first, last] of every unbroken run of physical places: a stair, an aisle or an opening ends it */
+export function placeRuns(P) { const out = []; let a = 0; for (let k = 0; k < P.length; k++) { const p = P[k], q = P[k + 1]; if (!q || q.tier !== p.tier || q.row !== p.row || q.sector !== p.sector || Math.hypot(q.x - p.x, q.z - p.z) > NEIGHBOUR_MAX) { out.push([a, k]); a = k + 1; } } return out; }

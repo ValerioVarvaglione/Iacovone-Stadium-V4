@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { LIGHT, U, shader } from '../../lab/e/glsl.js';
 export const F = { HOVER: 1, SELECTED: 2, FOCUS: 4 };
-export const COLOURS = { free: 0x3f9dff, sold: 0x59616e, subs: 0x6a5f8e, closed: 0x3d434d, held: 0x8d7f5c, chosen: 0xffb11f };
+export const COLOURS = { free: 0x2482ff, sold: 0xa7a9ac, subs: 0x5b2f73, closed: 0xc9c5ba, held: 0x6f7278, chosen: 0xffb11f };   // what can be bought is the only strong colour; what cannot goes back towards the concrete
 export function applySeatLook(instances, bytes, n) {
   const c = h => ({ value: new THREE.Color(h) }), m = instances.material, focus = { value: 0 }; setBake(instances, bytes, n); m.fog = false; Object.assign(m.uniforms, U, { uFocus: focus, uFree: c(COLOURS.free), uSoldC: c(COLOURS.sold), uSubs: c(COLOURS.subs), uClosed: c(COLOURS.closed), uHeldC: c(COLOURS.held), uChosen: c(COLOURS.chosen) }); m.defines = { ...shader.defines }; m.toneMapped = false;
   m.vertexShader = 'attribute vec3 aSeat; attribute float aAO, aMetal; varying vec3 vP; centroid varying vec3 vN; flat varying vec3 vC; centroid varying vec2 vK; flat varying vec4 vS; flat varying vec2 vL; flat varying float vR; void main(){ vec4 wp = instanceMatrix * vec4(position, 1.0); float f = aSeat.y, foc = step(3.5, f); f -= foc * 4.0; float sel = step(1.5, f); vS = vec4(aSeat.x, sel, f - sel * 2.0, foc); vP = wp.xyz; vN = mat3(instanceMatrix) * normal; vC = instanceColor; float b = floor(aSeat.z / 256.0), nn = aSeat.z - b * 256.0; vL = vec2(b, nn) / 255.0; vL *= vL; vK = vec2(aAO, aMetal); vR = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9, 78.2))) * 43758.5); gl_Position = projectionMatrix * viewMatrix * wp; }';

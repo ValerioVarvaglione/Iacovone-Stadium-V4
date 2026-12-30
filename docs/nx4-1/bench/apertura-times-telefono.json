@@ -1,0 +1,127 @@
+{
+ "what": "times",
+ "phone": true,
+ "date": "2026-12-30T16:30:06.693Z",
+ "net": {
+  "rete veloce": {
+   "foto": 39,
+   "pulsanti": 142,
+   "tre_d_pronto": 686,
+   "film": 686,
+   "negozio": 4119,
+   "interattivo": 5722,
+   "in_ritardo": false,
+   "t3d": 594,
+   "MB": 2.82,
+   "acquisto_subito": 187,
+   "prove": [
+    {
+     "foto": 129,
+     "pulsanti": 223,
+     "tre_d_pronto": 1865,
+     "film": 1865,
+     "negozio": 5297,
+     "interattivo": 6899,
+     "in_ritardo": false,
+     "t3d": 1688,
+     "MB": 2.82
+    },
+    {
+     "foto": 39,
+     "pulsanti": 142,
+     "tre_d_pronto": 686,
+     "film": 686,
+     "negozio": 4119,
+     "interattivo": 5722,
+     "in_ritardo": false,
+     "t3d": 594,
+     "MB": 2.82
+    },
+    {
+     "foto": 23,
+     "pulsanti": 132,
+     "tre_d_pronto": 652,
+     "film": 652,
+     "negozio": 4083,
+     "interattivo": 5713,
+     "in_ritardo": false,
+     "t3d": 580,
+     "MB": 2.82
+    }
+   ]
+  },
+  "4G": {
+   "foto": 504,
+   "pulsanti": 504,
+   "tre_d_pronto": 3456,
+   "film": 3456,
+   "negozio": 6889,
+   "interattivo": 8498,
+   "in_ritardo": false,
+   "t3d": 2907,
+   "MB": 2.82,
+   "acquisto_subito": 647,
+   "prove": [
+    {
+     "foto": 504,
+     "pulsanti": 504,
+     "tre_d_pronto": 3372,
+     "film": 3372,
+     "negozio": 6805,
+     "interattivo": 8426,
+     "in_ritardo": false,
+     "t3d": 2907,
+     "MB": 2.82
+    },
+    {
+     "foto": 453,
+     "pulsanti": 455,
+     "tre_d_pronto": 3456,
+     "film": 3456,
+     "negozio": 6889,
+     "interattivo": 8498,
+     "in_ritardo": false,
+     "t3d": 2846,
+     "MB": 2.82
+    }
+   ]
+  },
+  "3G buona": {
+   "foto": 1444,
+   "pulsanti": 1456,
+   "tre_d_pronto": 16043,
+   "film": null,
+   "negozio": 3598,
+   "interattivo": 16043,
+   "in_ritardo": true,
+   "t3d": 13600,
+   "MB": 2.73,
+   "acquisto_subito": 2477,
+   "prove": [
+    {
+     "foto": 1387,
+     "pulsanti": 1399,
+     "tre_d_pronto": 15981,
+     "film": null,
+     "negozio": 3590,
+     "interattivo": 15981,
+     "in_ritardo": true,
+     "t3d": 13600,
+     "MB": 2.73
+    },
+    {
+     "foto": 1444,
+     "pulsanti": 1456,
+     "tre_d_pronto": 16043,
+     "film": null,
+     "negozio": 3598,
+     "interattivo": 16043,
+     "in_ritardo": true,
+     "t3d": 13562,
+     "MB": 2.73
+    }
+   ]
+  }
+ },
+ "line": "rallentata nel server, per tutti i file"
+}

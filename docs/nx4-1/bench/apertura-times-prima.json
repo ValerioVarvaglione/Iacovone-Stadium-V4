@@ -1,0 +1,81 @@
+{
+ "versione": "247ac79, prima di questa ottimizzazione, stessa prova",
+ "net": {
+  "Computer": {
+   "rete veloce": {
+    "foto": 51,
+    "pulsanti": 75,
+    "tre_d_pronto": 968,
+    "film": 1169,
+    "negozio": 5201,
+    "interattivo": 6203,
+    "in_ritardo": false,
+    "t3d": 835,
+    "MB": 5.55,
+    "acquisto_subito": 498
+   },
+   "4G": {
+    "foto": 684,
+    "pulsanti": 688,
+    "tre_d_pronto": 6902,
+    "film": null,
+    "negozio": 4564,
+    "interattivo": 6902,
+    "in_ritardo": true,
+    "t3d": 6154,
+    "MB": 5.55,
+    "acquisto_subito": 815
+   },
+   "3G buona": {
+    "foto": 2773,
+    "pulsanti": 2777,
+    "tre_d_pronto": 33553,
+    "film": null,
+    "negozio": 4550,
+    "interattivo": 33553,
+    "in_ritardo": true,
+    "t3d": 30673,
+    "MB": 5.55,
+    "acquisto_subito": 2494
+   }
+  },
+  "Telefono imitato": {
+   "rete veloce": {
+    "foto": 53,
+    "pulsanti": 203,
+    "tre_d_pronto": 832,
+    "film": 1040,
+    "negozio": 4465,
+    "interattivo": 6077,
+    "in_ritardo": false,
+    "t3d": 689,
+    "MB": 4.53,
+    "acquisto_subito": 192
+   },
+   "4G": {
+    "foto": 506,
+    "pulsanti": 502,
+    "tre_d_pronto": 5556,
+    "film": null,
+    "negozio": 4606,
+    "interattivo": 5556,
+    "in_ritardo": true,
+    "t3d": 5131,
+    "MB": 4.53,
+    "acquisto_subito": 658
+   },
+   "3G buona": {
+    "foto": 1635,
+    "pulsanti": 1643,
+    "tre_d_pronto": 26541,
+    "film": null,
+    "negozio": 4625,
+    "interattivo": 26541,
+    "in_ritardo": true,
+    "t3d": 23998,
+    "MB": 4.53,
+    "acquisto_subito": 2631
+   }
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "what": "frames",
+ "who": "c1",
+ "phone": false,
+ "date": "2026-12-30T14:47:27.257Z",
+ "day": {
+  "panoramica": {
+   "calls": 55,
+   "triangles": 475707,
+   "textureMB": 137.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 6.1,
+    "p95": 8.1,
+    "p99": 9,
+    "max": 9
+   }
+  },
+  "tribuna": {
+   "calls": 112,
+   "triangles": 424055,
+   "textureMB": 137.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 5.6,
+    "p95": 8,
+    "p99": 9.6,
+    "max": 9.6
+   }
+  },
+  "blocco": {
+   "calls": 46,
+   "triangles": 548617,
+   "textureMB": 137.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 4.8,
+    "p95": 5.8,
+    "p99": 6.3,
+    "max": 6.3
+   }
+  },
+  "posto": {
+   "calls": 115,
+   "triangles": 607281,
+   "textureMB": 137.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 5.4,
+    "p95": 7,
+    "p99": 7.7,
+    "max": 7.7
+   }
+  }
+ },
+ "golden": {
+  "panoramica": {
+   "calls": 55,
+   "triangles": 475707,
+   "textureMB": 134.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 6.7,
+    "p95": 8.1,
+    "p99": 8.5,
+    "max": 8.5
+   }
+  },
+  "tribuna": {
+   "calls": 112,
+   "triangles": 424055,
+   "textureMB": 134.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 7.2,
+    "p95": 8.4,
+    "p99": 9.2,
+    "max": 9.2
+   }
+  },
+  "blocco": {
+   "calls": 46,
+   "triangles": 548617,
+   "textureMB": 134.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 4.9,
+    "p95": 6.9,
+    "p99": 7.9,
+    "max": 7.9
+   }
+  },
+  "posto": {
+   "calls": 115,
+   "triangles": 607281,
+   "textureMB": 134.3,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 8,
+    "p95": 10.6,
+    "p99": 13,
+    "max": 13
+   }
+  }
+ },
+ "night": {
+  "panoramica": {
+   "calls": 62,
+   "triangles": 475714,
+   "textureMB": 134.8,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 9.1,
+    "p95": 11.3,
+    "p99": 13.4,
+    "max": 13.4
+   }
+  },
+  "tribuna": {
+   "calls": 119,
+   "triangles": 424062,
+   "textureMB": 134.8,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 8.3,
+    "p95": 10.9,
+    "p99": 12.5,
+    "max": 12.5
+   }
+  },
+  "blocco": {
+   "calls": 53,
+   "triangles": 548624,
+   "textureMB": 134.8,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 6,
+    "p95": 8.1,
+    "p99": 9.8,
+    "max": 9.8
+   }
+  },
+  "posto": {
+   "calls": 122,
+   "triangles": 607290,
+   "textureMB": 134.8,
+   "targetsMB": 47.8,
+   "dpr": 1,
+   "px": [
+    1440,
+    900
+   ],
+   "frame": {
+    "p50": 7.2,
+    "p95": 8.2,
+    "p99": 10.2,
+    "max": 10.2
+   }
+  }
+ },
+ "flights": {
+  "p50": 33.3,
+  "p95": 33.4,
+  "p99": 33.4,
+  "max": 50,
+  "frames": 345,
+  "long": []
+ }
+}

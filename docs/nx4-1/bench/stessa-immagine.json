@@ -1,0 +1,92 @@
+{
+ "day posto U-02-0207": {
+  "media": 0.001,
+  "diversi": 0,
+  "luce": 93.5
+ },
+ "day posto L-01-0050": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 124.2
+ },
+ "day posto U-01-0500": {
+  "media": 0.001,
+  "diversi": 0,
+  "luce": 82.2
+ },
+ "day esterno": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 80.8
+ },
+ "day insegna": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 120.8
+ },
+ "day interno": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 78.9
+ },
+ "golden posto U-02-0207": {
+  "media": 0.001,
+  "diversi": 0,
+  "luce": 91.3
+ },
+ "golden posto L-01-0050": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 96.8
+ },
+ "golden posto U-01-0500": {
+  "media": 0.001,
+  "diversi": 0,
+  "luce": 77.6
+ },
+ "golden esterno": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 48.9
+ },
+ "golden insegna": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 128.7
+ },
+ "golden interno": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 69.6
+ },
+ "night posto U-02-0207": {
+  "media": 0.001,
+  "diversi": 0,
+  "luce": 80.6
+ },
+ "night posto L-01-0050": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 86.8
+ },
+ "night posto U-01-0500": {
+  "media": 0.001,
+  "diversi": 0,
+  "luce": 65.1
+ },
+ "night esterno": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 10
+ },
+ "night insegna": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 20.1
+ },
+ "night interno": {
+  "media": 0,
+  "diversi": 0,
+  "luce": 9.5
+ }
+}
