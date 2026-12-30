@@ -1,0 +1,92 @@
+[
+ {
+  "group": "faults",
+  "name": "posto comprato da altri: esce dal riepilogo, l’altro resta",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "avviso con un’alternativa vicina",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "l’alternativa si prende con un tocco",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "altra partita: riepilogo separato",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "tornando alla prima i posti ci sono",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "senza connessione il riepilogo resta",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "tempo scaduto: posti liberati e avviso",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "contesto WebGL perso: il 3D riparte, il posto resta",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "indirizzi inventati: nessun errore",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "memoria del browser vietata: funziona lo stesso",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "file del 3D non scaricati: resta la pianta, archivio rovinato ignorato",
+  "pass": true,
+  "detail": "{\"v\":\"event\",\"cart\":[],\"stage\":\"failed\",\"seat\":-1,\"event\":null,\"hash\":\"\",\"plan\":false}"
+ },
+ {
+  "group": "faults",
+  "name": "la griglia ferma non si ridisegna da sola",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "group": "faults",
+  "name": "… e il posto si sceglie",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "faults",
+  "name": "nessun file mancante (404)",
+  "pass": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "asseCampo_gradi": -10,
+ "campoB_OSM": {
+  "est_m": 122,
+  "nord_m": -17,
+  "direzione": 98
+ },
+ "campoB_modello_direzione": 98,
+ "tribune_OSM_direzione": {
+  "Curva Nord": 324,
+  "Curva Sud": 194,
+  "Gradinata Est": 79,
+  "Tribuna": 286
+ },
+ "insegna_precedente": {
+  "facciata": "Ovest",
+  "direzione": 260
+ },
+ "insegna_nuova": {
+  "facciata": "Est, verso il Campo B",
+  "direzione": 80
+ }
+}

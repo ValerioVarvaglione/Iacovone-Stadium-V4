@@ -1,0 +1,104 @@
+[
+ {
+  "group": "phone",
+  "name": "partita: nessuno scorrimento orizzontale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "partita: bersagli da almeno 44 px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "settori: nessuno scorrimento orizzontale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "settori: bersagli da almeno 44 px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "tribuna: nessuno scorrimento orizzontale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "tribuna: bersagli da almeno 44 px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "blocco: nessuno scorrimento orizzontale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "blocco: bersagli da almeno 44 px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "vista: nessuno scorrimento orizzontale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "vista: bersagli da almeno 44 px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "riepilogo: nessuno scorrimento orizzontale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "riepilogo: bersagli da almeno 44 px",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "la maniglia allarga e riduce il pannello",
+  "pass": true,
+  "detail": "546 712"
+ },
+ {
+  "group": "phone",
+  "name": "posti visibili sopra il pannello",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "tocco sul 3D: avvicina oppure sceglie",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "phone",
+  "name": "nessun file mancante (404)",
+  "pass": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "group": "a11y",
+  "name": "UI B partita: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI B settori: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI B tribuna: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI B blocco: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI B posto: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI B riepilogo: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI B checkout: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A partita: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A settori: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A tribuna: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A blocco: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A posto: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A riepilogo: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "UI A checkout: contrasto AA, nomi, titoli",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "fuoco visibile",
+  "pass": true,
+  "detail": "event:coppa*"
+ },
+ {
+  "group": "a11y",
+  "name": "il fuoco passa al titolo del nuovo passo",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "frecce fra i posti",
+  "pass": true,
+  "detail": "seat:7911* seat:7912*"
+ },
+ {
+  "group": "a11y",
+  "name": "Invio sceglie il posto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "annuncio per lettori di schermo",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "acquisto dimostrativo solo da tastiera",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "movimento ridotto: nessuna apertura animata",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "prima visita: apertura con «Salta intro»",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "«Salta intro» immediato",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "seconda visita: nessuna apertura",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "a11y",
+  "name": "nessun file mancante (404)",
+  "pass": true,
+  "detail": ""
+ }
+]

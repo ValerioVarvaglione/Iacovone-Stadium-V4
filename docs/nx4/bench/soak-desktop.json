@@ -1,0 +1,26 @@
+{
+ "what": "soak",
+ "phone": false,
+ "date": "2026-12-30T11:04:49.909Z",
+ "before": {
+  "heapMB": 40,
+  "geometries": 54,
+  "textures": 28,
+  "programs": 20,
+  "nodes": 300
+ },
+ "middle": {
+  "heapMB": 40.9,
+  "geometries": 281,
+  "textures": 28,
+  "programs": 20,
+  "nodes": 300
+ },
+ "after": {
+  "heapMB": 41.1,
+  "geometries": 281,
+  "textures": 28,
+  "programs": 20,
+  "nodes": 300
+ }
+}

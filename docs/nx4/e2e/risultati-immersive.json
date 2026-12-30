@@ -1,0 +1,92 @@
+[
+ {
+  "group": "immersive",
+  "name": "desktop: prezzi sulle quattro tribune",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "desktop: etichette dei blocchi senza sovrapposizioni",
+  "pass": true,
+  "detail": "13/0"
+ },
+ {
+  "group": "immersive",
+  "name": "desktop: blocco aperto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "desktop: posto scelto toccandolo in 3D",
+  "pass": true,
+  "detail": "1704 atteso 1704"
+ },
+ {
+  "group": "immersive",
+  "name": "desktop: vista dal posto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "desktop: riepilogo",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "desktop: nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: prezzi sulle quattro tribune",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: etichette dei blocchi senza sovrapposizioni",
+  "pass": true,
+  "detail": "13/0"
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: blocco aperto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: posto scelto toccandolo in 3D",
+  "pass": true,
+  "detail": "1279 atteso 1279"
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: vista dal posto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: riepilogo",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "telefono: nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "immersive",
+  "name": "nessun file mancante (404)",
+  "pass": true,
+  "detail": ""
+ }
+]

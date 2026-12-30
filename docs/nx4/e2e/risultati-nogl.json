@@ -1,0 +1,56 @@
+[
+ {
+  "group": "nogl",
+  "name": "UI B senza WebGL: pianta → blocco → posto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI B senza WebGL: scheda del posto con distanza e visuale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI B senza WebGL: fino alla conferma",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI B: nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI A senza WebGL: pianta → blocco → posto",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI A senza WebGL: scheda del posto con distanza e visuale",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI A senza WebGL: fino alla conferma",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "UI A: nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "nogl",
+  "name": "nessun file mancante (404)",
+  "pass": true,
+  "detail": ""
+ }
+]
