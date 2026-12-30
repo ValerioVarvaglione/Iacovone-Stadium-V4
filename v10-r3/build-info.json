@@ -1,0 +1,26 @@
+{
+  "id": "e0ba197.12664e241f",
+  "commit": "e0ba197",
+  "date": "2026-12-12T13:35:52.859Z",
+  "model": "r3-all",
+  "modelFile": "v10/r3-all-web.12664e241f.glb",
+  "modelSha256_10": "12664e241f",
+  "modelBytes": 7450496,
+  "assetRev": "052e87dcab",
+  "defaults": {
+    "model": "r3-all",
+    "clad": "P",
+    "env": "v10",
+    "lp": "low",
+    "int": "v10",
+    "cam": "fast",
+    "sb": "v10",
+    "sky": "B",
+    "night": "r2",
+    "veg": "on",
+    "led": "soft",
+    "pcss": "on",
+    "motion": "smooth"
+  },
+  "note": "The address is never rewritten: these are the DEFAULTS of this build (src/release-config.js)."
+}
