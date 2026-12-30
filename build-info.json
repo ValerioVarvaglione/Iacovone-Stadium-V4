@@ -1,6 +1,6 @@
 {
-  "version": "nx4-v1.0.0",
-  "commit": "e282ce1",
+  "version": "nx4.1-v1.0.0",
+  "commit": "a9a21b0",
   "date": "2026-12-30",
-  "note": "Unofficial demo, no real sale. Previous versions: v10-r3/, next/. Rollback: tag pages-before-nx4."
+  "note": "Unofficial demo, no real sale. Previous versions: nx4-v1/, v10-r3/, next/. Rollback: tag pages-before-nx4-1 (commit fe179a7)."
 }
