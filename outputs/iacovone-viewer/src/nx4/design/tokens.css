@@ -1,0 +1,8 @@
+/* NX-4 · Neutral tokens of the product. Names say what a value is FOR. The colours of a venue are in venue/<name>.css, which only fills the --brand-* values. */
+:root {
+  --brand-deep: #14213d; --brand: #1d4ed8; --brand-press: #1a3fa8; --brand-soft: #e8eefc; --brand-accent: #b91c1c;
+  --ink: #0d1530; --ink-2: #465070; --ink-3: #5d6685; --paper: #fff; --ground: #f3f5fa; --line: #d8deeb; --line-2: #8d97b3;
+  --free: #1f66d6; --mine: #ffb11f; --mine-ink: #3a2400; --sold: #c3cad9; --subs: #7463b8; --held: #96845a; --ok: #0f7a4d; --warn: #8a4b00; --warn-bg: #fff4de; --bad: #a3182f;
+  --text: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif; --sign: 'Barlow Condensed', 'Arial Narrow', 'Inter Variable', sans-serif;
+  --r-s: 8px; --r-m: 12px; --r-l: 18px; --lift: 0 1px 2px rgb(13 21 48 / .08), 0 8px 28px rgb(13 21 48 / .14); --out: cubic-bezier(.22, 1, .36, 1); --top: 64px; --touch: 44px;
+}

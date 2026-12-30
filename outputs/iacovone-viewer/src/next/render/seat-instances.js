@@ -23,7 +23,7 @@ const FRAG = /* glsl */`
   #include <common>
   #include <fog_pars_fragment>
   uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uKeyDir; uniform vec3 uKey; uniform float uExposure;
-  uniform vec3 uSold; uniform vec3 uReserved; uniform vec3 uBlocked; uniform vec3 uHeld; uniform vec3 uSelected; uniform vec3 uHover; uniform vec3 uSteel; uniform float uDim;
+  uniform vec3 uSold; uniform vec3 uReserved; uniform vec3 uBlocked; uniform vec3 uHeld; uniform vec3 uSelected; uniform vec3 uHover; uniform vec3 uSteel; uniform float uDim; uniform float uGlow;
   varying vec3 vN; varying vec3 vPaint; varying vec3 vSeat; varying float vAO; varying float vMetal; varying vec3 vWorld;
   void main() {
     vec3 n = normalize(vN); float st = vSeat.x + 0.5;
@@ -36,7 +36,7 @@ const FRAG = /* glsl */`
     float key = max(dot(n, normalize(uKeyDir)), 0.0);
     vec3 lit = base * (hemi * vAO + uKey * key * vSeat.z) * uExposure * uDim;
     float lm = max(lit.r, max(lit.g, lit.b)); if (lm > 0.8) lit *= (0.8 + 0.15 * (1.0 - exp(-(lm - 0.8) * 3.0))) / lm;         // soft shoulder: white seats stay below the bloom threshold (only selected / hovered seats glow)
-    lit += uSelected * sel * (1.0 - vMetal) * 0.9 + uHover * hov * 0.55 * (1.0 - vMetal);       // selected / hovered seats glow (picked up by the bloom threshold)
+    lit += uSelected * sel * (1.0 - vMetal) * uGlow + uHover * hov * 0.55 * (1.0 - vMetal);       // selected / hovered seats glow (picked up by the bloom threshold)
     gl_FragColor = vec4(lit, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -46,15 +46,15 @@ const FRAG = /* glsl */`
 export function createSeatMaterial(look) {
   const c = hex => new THREE.Color(hex);
   const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-    uSky: { value: c(look.sky) }, uGround: { value: c(look.ground) }, uKeyDir: { value: new THREE.Vector3(...look.keyDir) }, uKey: { value: c(look.key) }, uExposure: { value: look.exposure ?? 1 }, uDim: { value: 1 },
+    uSky: { value: c(look.sky) }, uGround: { value: c(look.ground) }, uKeyDir: { value: new THREE.Vector3(...look.keyDir) }, uKey: { value: c(look.key) }, uExposure: { value: look.exposure ?? 1 }, uDim: { value: 1 }, uGlow: { value: look.glow ?? 0.9 },
     uSold: { value: c(look.sold) }, uReserved: { value: c(look.reserved) }, uBlocked: { value: c(look.blocked) }, uHeld: { value: c(look.held) }, uSelected: { value: c(look.selected) }, uHover: { value: c(look.hover) }, uSteel: { value: c(look.steel) } }]);
   return new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, fog: true });
 }
 
 /** @param opts { store, paint: Uint32Array|null, look, scene, chunkCell, lodRadii: [r0, r1] } */
-export function createSeatInstances({ store, paint = null, look, scene, chunkCell = 8, lodRadii = [7, 24, 78], hysteresis = 0.08 }) {
+export function createSeatInstances({ store, paint = null, look, scene, chunkCell = 8, lodRadii = [7, 24, 78], hysteresis = 0.08, geometries = null }) {
   const n = store.count, material = createSeatMaterial(look);
-  const geos = [buildSeatLOD0('full'), buildSeatLOD0('mid'), buildSeatLOD1(), buildSeatLOD2()];   // 0 hero (~1000 tris) · 1 mid (~300) · 2 lite (36) · 3 quad (4)
+  const geos = geometries ?? [buildSeatLOD0('full'), buildSeatLOD0('mid'), buildSeatLOD1(), buildSeatLOD2()];   // 0 hero (~1000 tris) · 1 mid (~300) · 2 lite (36) · 3 quad (4)
   // share GPU vertex buffers between chunks: every chunk geometry references the SAME attribute objects, only the instance buffers differ
   const group = new THREE.Group(); group.name = 'NX_SEATS'; scene.add(group);
   const tint = new THREE.Color();

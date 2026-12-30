@@ -11,6 +11,8 @@
     "test": "node --test",
     "dev:next": "vite --config vite.next.config.js",
     "build:next": "vite build --config vite.next.config.js",
+    "dev:nx4": "vite --config vite.nx4.config.js",
+    "build:nx4": "vite build --config vite.nx4.config.js",
     "preview:next-lan": "vite build --config vite.next.config.js && HOST=0.0.0.0 DEFAULT_PAGE=index-next.html node scripts/next/serve.mjs dist-next 5460"
   },
   "dependencies": {

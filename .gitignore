@@ -30,3 +30,6 @@ outputs/iacovone-viewer/public/nx2/
 work/nx2/
 outputs/iacovone-viewer/public/nx2b/
 docs/next-experience/nx8/*.mp4
+
+# NX-4 build output
+outputs/iacovone-viewer/dist-nx4/

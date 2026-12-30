@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it" data-ui="b" data-stage="idle" data-v="event">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iacovone Stadium</title>
+<meta name="description" content="Dimostrazione non ufficiale: scegli i posti allo stadio Iacovone di Taranto e guarda la vista da ogni posto. Nessuna vendita reale.">
+<meta name="theme-color" content="#0a1a4d"><meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M2 3h36v22c0 9-8 15-18 19C10 40 2 34 2 25z' fill='%2312348f'/%3E%3Cpath d='M2 3h18v41C10 40 2 34 2 25z' fill='%23c21d38'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#panel">Vai alla scelta dei posti</a>
+<header id="top"></header>
+<main id="app">
+  <section id="stage" aria-label="Stadio">
+    <div id="flat"></div>
+    <canvas id="gl" tabindex="0" aria-label="Stadio in 3D. Con un posto aperto, le frecce girano lo sguardo."></canvas>
+    <div id="pins"></div><div id="tip" aria-hidden="true"></div><div id="cap"></div><div id="tools"></div><div id="skip"></div><div id="load" role="status"></div><a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Dintorni © OpenStreetMap contributors</a>
+  </section>
+  <section id="panel" aria-label="Scelta dei posti"><button id="grab" type="button" aria-expanded="true" aria-label="Ingrandisci il pannello"></button><div id="panel-s"><div id="view"><p class="boot">Carico i posti…</p></div></div><div id="dock"></div></section>
+</main>
+<div id="toast" aria-hidden="true"></div><div id="live" class="sr" aria-live="polite"></div><dialog id="dlg" aria-label="Strumenti della demo"></dialog>
+<noscript><p class="boot">Questa dimostrazione ha bisogno di JavaScript.</p></noscript>
+<script type="module" src="/src/nx4/app.js"></script>
+</body>
+</html>
