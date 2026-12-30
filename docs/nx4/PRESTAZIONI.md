@@ -45,5 +45,16 @@ Telefono emulato: p95 peggiore 11,7 ms, texture 72,7–81,7 MB.
 
 Un giro è tribuna, blocco, scelta, vista, rimozione e cambio luce. Le geometrie crescono la prima volta che una zona viene vista, poi restano ferme.
 
+## Rete lenta
+Prova `e2e.mjs slow`: 1,6 Mbit/s, 150 ms di latenza, memoria vuota, formato telefono emulato, file non compressi.
+
+| | |
+|---|---|
+| Prima immagine a schermo | circa 0,7 s |
+| Interfaccia utilizzabile | circa 3,4 s |
+| Stadio 3D | circa 18 s |
+
+L'obiettivo di 1 s vale quindi in locale, **non** su rete lenta. Si possono scegliere due posti e arrivare al riepilogo prima che il 3D sia arrivato, e il riepilogo resta intatto quando arriva.
+
 ## Adattamento
 Risoluzione dinamica, profilo ridotto su telefono, 3D in pausa a pagina nascosta, riavvio se la scheda grafica si interrompe, pianta 2D se il 3D manca.

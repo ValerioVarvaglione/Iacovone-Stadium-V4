@@ -1,0 +1,38 @@
+[
+ {
+  "group": "slow",
+  "name": "interfaccia pronta in 3388 ms",
+  "pass": true,
+  "detail": "3388"
+ },
+ {
+  "group": "slow",
+  "name": "il 3D sta ancora arrivando",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "slow",
+  "name": "due posti nel riepilogo prima che arrivi il 3D",
+  "pass": true,
+  "detail": "{\"v\":\"cart\",\"cart\":[0,1],\"stage\":\"loading\",\"seat\":-1,\"event\":\"campionato\",\"hash\":\"#/campionato/riepilogo\",\"plan\":false}"
+ },
+ {
+  "group": "slow",
+  "name": "il 3D arriva dopo 18.6 s e il riepilogo resta",
+  "pass": true,
+  "detail": "{\"v\":\"cart\",\"cart\":[0,1],\"stage\":\"ready\",\"seat\":-1,\"event\":\"campionato\",\"hash\":\"#/campionato/riepilogo\",\"plan\":false}"
+ },
+ {
+  "group": "slow",
+  "name": "nessun errore in console",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "group": "slow",
+  "name": "nessun file mancante (404)",
+  "pass": true,
+  "detail": ""
+ }
+]

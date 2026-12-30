@@ -13,7 +13,7 @@ Da `outputs/iacovone-viewer`:
     npm run build:nx4    # dist-nx4/
     node --test test/nx4/
 
-Prove nel browser, sulla build: `node --experimental-websocket scripts/nx4/e2e.mjs [guided phone immersive faults nogl a11y]`.
+Prove nel browser, sulla build: `node --experimental-websocket scripts/nx4/e2e.mjs [guided phone immersive faults nogl a11y slow]`.
 
 ## Opzioni nell'indirizzo
 | Opzione | Valori |
