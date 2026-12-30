@@ -1,5 +1,6 @@
 // NX-3.3 · Variant D geometry. The corrected building of NX-3.2 (src/lab/stadium-real.js, used by A, B and C) is reused as it is; here only: parts replaced, parts added. Seats, steps, roof line and openings do not move.
 // Evidence of every added part: docs/nx3-3/GEOMETRIA_D.md
+import { EXACT as Math } from '../../exact.js';
 import * as THREE from 'three';
 import { buildStadiumReal, REAL, STATIONS, ring, strip, Mesh3, Tubes, OPENINGS } from '../stadium-real.js';
 const { halfX: HX, halfZ: HZ, lower: L, upper: U } = REAL, F = L.front, FZ = HZ - F, FX = HX - F, { VIP } = OPENINGS;

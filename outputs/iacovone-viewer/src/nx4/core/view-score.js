@@ -1,5 +1,6 @@
 // NX-4 · How good the view of a seat is: a GEOMETRIC ESTIMATE from the 3D model, never a certificate. Obstacles come from public/nx4/views.bin (rays traced in advance on the real geometry of variant E: scripts/nx4/views.mjs), 6 bytes per seat:
 //   0 share of the pitch hidden, half percent · 1 share of the view taken by something near, half percent · 2 what hides it · 3 visible share of the north goal (x > 0) · 4 of the south goal · 5 height of what stands in front, reserved
+import { EXACT as Math } from '../../exact.js';
 export const BLOCKERS = ['', 'dal parapetto', 'da un sostegno della copertura', 'dall’anello superiore', 'da una scala o un accesso', 'dal tabellone', 'dalle panchine o dal tunnel', 'da una struttura', 'dalla porta'];
 export const BYTES = 6;
 const clamp = v => Math.max(0, Math.min(1, v));

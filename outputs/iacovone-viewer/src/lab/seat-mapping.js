@@ -1,6 +1,7 @@
 // NX-3.2 · Layer 4 of 4: which physical place each inventory seat WOULD take in the corrected bowl. A proposal to study, never saved and never applied to the product.
 // Rules: sector and tier never change · rows keep their order (17 rows onto 17, one to one; 12 onto 11, filled in order) · the order inside a row is kept · one seat, one place ·
 // seats sold side by side stay side by side whenever the real aisles allow it. Inventory objects are only read.
+import { EXACT as Math } from '../exact.js';
 const angleKey = { west: s => s.x, east: s => -s.x, north: s => Math.atan2(s.z, s.x), south: s => -Math.atan2(s.z, -s.x) };   // increases in one direction along the whole sector, corners included
 const GAP = 1.35;                                                               // metres: same rule as core/seat-store.js — farther than this there is an aisle between two seats
 

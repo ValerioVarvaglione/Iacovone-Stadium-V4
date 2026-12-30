@@ -1,4 +1,5 @@
 // NX-3.4 · Variant E geometry: the building of variant D as it is (same roof, cladding, stands, seats) + details of the ground level, plus surfaces re-assigned. Evidence of each part: docs/nx3-4/INGRESSI.md
+import { EXACT as Math } from '../../exact.js';
 import * as THREE from 'three';
 import { buildStadiumD } from '../d/stadium-d.js';
 import { REAL, ring, Mesh3, Tubes } from '../stadium-real.js';

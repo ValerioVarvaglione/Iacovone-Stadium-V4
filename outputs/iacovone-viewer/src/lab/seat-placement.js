@@ -3,6 +3,7 @@
 //   2 architecture src/lab/stadium-real.js — steps, openings, roof. Knows nothing about seats on sale.
 //   3 placement   this file — physical places on those steps. Names start with PLACE-: they are positions, not products.
 //   4 mapping     src/lab/seat-mapping.js — which place an inventory seat would take. A proposal, reversible, never saved.
+import { EXACT as Math } from '../exact.js';
 import { REAL, ring, OPENINGS } from './stadium-real.js';
 const { LV, UV, hasUpper, VIP, along, near, stations: N, lerp } = OPENINGS;
 

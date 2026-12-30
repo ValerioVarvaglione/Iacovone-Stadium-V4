@@ -1,4 +1,5 @@
 // NX-4 · Best seats. Candidates are windows of REAL neighbours (model.next), so a group never spans a stair, an aisle, a block boundary or a missing seat. Score = view estimate + wishes of the visitor − small costs (price, seats left alone).
+import { EXACT as Math } from '../../exact.js';
 import { ST } from './status.js';
 import { rate } from './view-score.js';
 export const BANDS = [{ id: 'all', label: 'Qualsiasi', max: Infinity }];

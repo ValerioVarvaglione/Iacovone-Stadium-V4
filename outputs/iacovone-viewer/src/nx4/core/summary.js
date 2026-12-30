@@ -1,4 +1,5 @@
 // NX-4 · Counts and prices of areas and blocks for one event, in one pass over the seats (≈ 1 ms). Rows of a block as a flat plan: columns follow the real distance between the seats, seen from the pitch.
+import { EXACT as Math } from '../../exact.js';
 import { ST } from './status.js'; import { FEE } from './pricing.js';
 const blank = () => ({ free: 0, all: 0, min: Infinity, max: 0, closed: 0 });
 export function summarise(m, status, price) { const areas = Array.from({ length: 8 }, blank), blocks = m.blocks.map(blank), stands = Array.from({ length: 4 }, blank); for (let i = 0; i < m.n; i++) { if (m.place[i] < 0) continue; const s = status[i], p = price[i]; for (const o of [areas[m.sector[i] * 2 + m.tier[i]], blocks[m.block[i]], stands[m.sector[i]]]) { o.all++; if (s === ST.FREE) { o.free++; if (p < o.min) o.min = p; if (p > o.max) o.max = p; } else if (s === ST.CLOSED) o.closed++; } } return { areas, blocks, stands }; }

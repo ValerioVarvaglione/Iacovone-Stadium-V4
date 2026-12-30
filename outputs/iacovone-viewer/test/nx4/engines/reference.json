@@ -1,0 +1,687 @@
+{
+ "exact": {
+  "posti": "186145:a61ea8f1",
+  "posti sector": "31023:d0e6f75b",
+  "posti tier": "31023:910c46eb",
+  "posti row": "37219:fd1540a3",
+  "posti number": "58915:35742bb6",
+  "posti place": "85355:51eb93fc",
+  "posti seatOfPlace": "98761:2767c193",
+  "posti next": "78996:3014354e",
+  "posti prev": "78996:ca98c368",
+  "posti aisle": "31023:a111cbf8",
+  "posti physicalRow": "35472:16949971",
+  "posti block": "42969:5640b694",
+  "posti access": "31023:1271fae3",
+  "posti structural": "31023:5c95309b",
+  "posti blockOfPlace": "59732:a05b5fdd",
+  "posti unplaced": "2123:f7452141",
+  "posti order": "85001:6f7f19d4",
+  "luoghi": "343162:b66fed7f",
+  "blocchi": "557:7ea8bea7",
+  "pianta dei blocchi": "290796:42824a24",
+  "indirizzi": "364881:28ecc697",
+  "voto della visuale": "60749:97f60c3f",
+  "parole sulla visuale": "845299:d1ab9ce5",
+  "stati campionato": "31023:1357eff4",
+  "prezzi campionato": "46535:a9e77285",
+  "riepilogo campionato": "3576:ce3c9c93",
+  "posti migliori campionato": "1719:8e9da86a",
+  "alternative campionato": "46:bf01c6ef",
+  "stati coppa": "31023:2ccb6104",
+  "prezzi coppa": "46535:58c0f777",
+  "riepilogo coppa": "3594:3221c11d",
+  "posti migliori coppa": "1728:73519676",
+  "alternative coppa": "46:3f88432b",
+  "stati amichevole": "31023:74a9ebdc",
+  "prezzi amichevole": "46241:a9422c4f",
+  "riepilogo amichevole": "3621:c02c33f6",
+  "posti migliori amichevole": "1626:bf4a95de",
+  "alternative amichevole": "42:f4704fc",
+  "ordine dei solidi": "727:ec6d73de",
+  "forma V10I_front_wall": "5744 punti, 8616 indici 41414:5471ad22",
+  "forma ARCH_lower_rake": "45040 punti, 67560 indici 388694:78a4c6e3",
+  "forma ARCH_lower_portals": "4320 punti, 6480 indici 30734:d173fb47",
+  "forma LAB_lower_portal_dark": "360 punti, 540 indici 1994:26541bf5",
+  "forma ARCH_mid_concourse": "1344 punti, 2016 indici 8414:faef2a6",
+  "forma LAB_concourse_back": "1440 punti, 2160 indici 9134:d8c20191",
+  "forma LAB_hospitality_glass": "24 punti, 36 indici 92:cc11679e",
+  "forma LAB_hospitality_frame": "384 punti, 576 indici 2138:d6e1e1e2",
+  "forma LAB_upper_rail": "7584 punti, 22752 indici 110429:af9617bb",
+  "forma ARCH_upper_rake": "26096 punti, 39144 indici 218198:14dfb0d0",
+  "forma STRUCT_upper_back_wall": "10688 punti, 16032 indici 79526:412285d7",
+  "forma STRUCT_upper_soffit": "2976 punti, 4464 indici 20654:226da2c",
+  "forma ROOF_V10_membrane": "2166 punti, 10800 indici 48768:b3e11eed",
+  "forma FACADE_V10_skin": "5054 punti, 28080 indici 135168:beb23512",
+  "forma V10I_truss_main": "52464 punti, 157392 indici 911021:b28362a3",
+  "forma STRUCT_V10_columns": "41664 punti, 124992 indici 716621:6415a3ab",
+  "forma LAB_footings": "6144 punti, 9216 indici 44414:b3e0a886",
+  "forma STRUCT_rear_wall": "3312 punti, 4968 indici 23174:38df5e95",
+  "forma LAB_stairs": "15120 punti, 22680 indici 119414:df6ba3db",
+  "forma V10I_lip_projectors": "2400 punti, 3600 indici 16334:383df393",
+  "forma V10I_lip_lenses": "2400 punti, 3600 indici 16334:383df393",
+  "forma LAB_roof_joints": "1536 punti, 2304 indici 9854:7f7bf102",
+  "forma V10I_roof_underside": "7581 punti, 43200 indici 210768:7ae42c24",
+  "forma D_tunnel_walls": "120 punti, 180 indici 554:dc9f8571",
+  "forma D_tunnel_inner": "96 punti, 144 indici 416:10ff0a20",
+  "forma D_tunnel_floor": "24 punti, 36 indici 92:cc11679e",
+  "forma D_purlins": "14400 punti, 43200 indici 225869:8d1f97eb",
+  "forma LAB_front_rail": "11940 punti, 35820 indici 181589:b82ddeb",
+  "forma D_glass": "336 punti, 504 indici 1850:65d70ff2",
+  "forma ARCH_aisle_steps": "6720 punti, 10080 indici 48734:1817af",
+  "forma D_bench_base": "48 punti, 72 indici 200:b027f449",
+  "forma D_bench_black": "3456 punti, 5184 indici 24254:98d021bc",
+  "forma D_bench_red": "1776 punti, 2664 indici 11654:d0194928",
+  "forma D_bench_canopy": "64 punti, 96 indici 272:5af14d86",
+  "forma D_bench_steel": "1056 punti, 3168 indici 12509:7c5b6f1d",
+  "forma V10SB_cabinet": "240 punti, 360 indici 1274:7d071bd1",
+  "forma V10SB_brackets": "128 punti, 384 indici 1205:7a211cb3",
+  "forma V10SB_display": "8 punti, 12 indici 23:71e86bab",
+  "forma E_stair_rails": "11376 punti, 34128 indici 171437:654fccd3",
+  "forma E_fittings": "2640 punti, 3960 indici 18134:d5131b25",
+  "forma E_access_band": "432 punti, 648 indici 2426:14e94221",
+  "forma E_doors": "720 punti, 1080 indici 4154:b2d998a9",
+  "forma E_door_frames": "1248 punti, 1872 indici 7694:949175af",
+  "forma E_precinct": "3144 punti, 4716 indici 21914:62c0d010",
+  "forma E_panels": "2760 punti, 4140 indici 19034:f11212eb",
+  "forma E_gate_bands": "216 punti, 324 indici 1130:35bb7a4e",
+  "forma E_booth_glass": "144 punti, 216 indici 698:adf41836",
+  "forma E_metal": "2832 punti, 4248 indici 19574:8f0d5d63",
+  "forma E_turnstile_bars": "4360 punti, 13080 indici 62069:19b3c443",
+  "forma E_site_rails": "300 punti, 900 indici 3269:67e8e407",
+  "forma E_gate_frames": "120 punti, 180 indici 554:dc9f8571",
+  "forma D_fence_posts": "2472 punti, 7416 indici 33749:fe6a9f63",
+  "forma D_goals": "720 punti, 2160 indici 8309:b2fa1d25",
+  "forma reti": "360 punti, 540 indici 1994:26541bf5",
+  "forma edifici": "43284 punti, 61740 indici 353906:62024fa4",
+  "punti per edificio": "849:52a06ade",
+  "forma suolo": "2160 punti, 10800 indici 48749:23d03bed",
+  "forma segnaletica": "3528 punti, 5292 indici 24794:a692a397",
+  "forma lampioni": "70 punti, 138 indici 383:9be65f98",
+  "forma auto hatch 0": "1262 punti, 3534 indici 13934:eaf0d01f",
+  "forma auto hatch 1": "453 punti, 1122 indici 3979:fd2d817e",
+  "forma auto saloon 0": "1262 punti, 3534 indici 13934:eaf0d01f",
+  "forma auto saloon 1": "453 punti, 1122 indici 3979:fd2d817e",
+  "forma auto van 0": "1247 punti, 3450 indici 13571:c54b1686",
+  "forma auto van 1": "453 punti, 1122 indici 3979:fd2d817e",
+  "cespugli 900": "5650:abb92a5c",
+  "cespugli 2200": "14750:c12d24be"
+ },
+ "near": {
+  "posti x": [
+   15512,
+   7884.474478758872,
+   212803.3362473324
+  ],
+  "posti y": [
+   15512,
+   123173.47975349426,
+   6057736.930067062
+  ],
+  "posti z": [
+   15512,
+   -48253.97812317242,
+   -2444454.6750389873
+  ],
+  "posti yaw": [
+   15512,
+   12912.800410211086,
+   634240.5802995563
+  ],
+  "forma V10I_front_wall": [
+   17232,
+   -7858.400619655848,
+   -422469.10544956103
+  ],
+  "disegno V10I_front_wall": [
+   11488,
+   1308142.4817557335,
+   64050742.86152843
+  ],
+  "forma ARCH_lower_rake": [
+   135120,
+   158311.42544829845,
+   7753103.371509366
+  ],
+  "disegno ARCH_lower_rake": [
+   90080,
+   11144303.750315309,
+   546160339.1270366
+  ],
+  "forma ARCH_lower_portals": [
+   12960,
+   1785.0004694759846,
+   72106.72345532477
+  ],
+  "disegno ARCH_lower_portals": [
+   8640,
+   6510.000075995922,
+   319442.2436906472
+  ],
+  "forma LAB_lower_portal_dark": [
+   1080,
+   330.6000051498413,
+   -14891.829334974289
+  ],
+  "disegno LAB_lower_portal_dark": [
+   720,
+   1076.4000150561333,
+   49324.30071350932
+  ],
+  "forma ARCH_mid_concourse": [
+   4032,
+   12189.397886067629,
+   545515.2222931609
+  ],
+  "disegno ARCH_mid_concourse": [
+   2688,
+   358069.6528468132,
+   17506194.22271061
+  ],
+  "forma LAB_concourse_back": [
+   4320,
+   7788.677452504635,
+   327587.5270725861
+  ],
+  "disegno LAB_concourse_back": [
+   2880,
+   405034.90929555893,
+   19788327.151879787
+  ],
+  "forma LAB_hospitality_glass": [
+   72,
+   -1119.9599990844727,
+   -43040.70001602173
+  ],
+  "disegno LAB_hospitality_glass": [
+   48,
+   322.80000001192093,
+   7664.800000399351
+  ],
+  "forma LAB_hospitality_frame": [
+   1152,
+   -18133.080625534058,
+   -883683.6256363392
+  ],
+  "disegno LAB_hospitality_frame": [
+   768,
+   1440.5599924325943,
+   74279.109636724
+  ],
+  "forma LAB_upper_rail": [
+   22752,
+   8263.78175163269,
+   346805.94200855494
+  ],
+  "forma ARCH_upper_rake": [
+   78288,
+   21277.796043515205,
+   1093423.8367610127
+  ],
+  "disegno ARCH_upper_rake": [
+   52192,
+   7192409.892121494,
+   352838044.029335
+  ],
+  "forma STRUCT_upper_back_wall": [
+   32064,
+   40653.623282432556,
+   1994036.0142415166
+  ],
+  "disegno STRUCT_upper_back_wall": [
+   21376,
+   1377226.731763959,
+   67602457.61614665
+  ],
+  "forma STRUCT_upper_soffit": [
+   8928,
+   4910.8896761238575,
+   174197.74491161108
+  ],
+  "disegno STRUCT_upper_soffit": [
+   5952,
+   710581.1243276596,
+   34822128.57312107
+  ],
+  "forma ROOF_V10_membrane": [
+   6498,
+   41647.561184450984,
+   2041116.4930036515
+  ],
+  "disegno ROOF_V10_membrane": [
+   4332,
+   679341.409207195,
+   33084722.335710168
+  ],
+  "forma FACADE_V10_skin": [
+   15162,
+   56118.88057768345,
+   2709347.2116040587
+  ],
+  "disegno FACADE_V10_skin": [
+   10108,
+   1554036.64586699,
+   76020947.1070044
+  ],
+  "forma V10I_truss_main": [
+   157392,
+   1169524.135382533,
+   57331416.59235853
+  ],
+  "forma STRUCT_V10_columns": [
+   124992,
+   455234.0054265857,
+   22212905.110263523
+  ],
+  "forma LAB_footings": [
+   18432,
+   12989.546905517578,
+   619224.6142163277
+  ],
+  "disegno LAB_footings": [
+   12288,
+   3768.320037841797,
+   184790.00186537206
+  ],
+  "forma STRUCT_rear_wall": [
+   9936,
+   8154.695091038942,
+   386252.6626529917
+  ],
+  "disegno STRUCT_rear_wall": [
+   6624,
+   791173.648142457,
+   38633401.829371884
+  ],
+  "forma LAB_stairs": [
+   45360,
+   -40415.03918945789,
+   -1975570.4156393707
+  ],
+  "disegno LAB_stairs": [
+   30240,
+   13577.759850740433,
+   667402.5026046894
+  ],
+  "forma V10I_lip_projectors": [
+   7200,
+   60408,
+   2984554.654407501
+  ],
+  "disegno V10I_lip_projectors": [
+   4800,
+   1359.9999904632568,
+   66249.59954094887
+  ],
+  "forma V10I_lip_lenses": [
+   7200,
+   60288.485595703125,
+   2978587.457722664
+  ],
+  "disegno V10I_lip_lenses": [
+   4800,
+   944.0000027418137,
+   45945.36013327539
+  ],
+  "forma LAB_roof_joints": [
+   4608,
+   24889.14383339882,
+   1186933.7715586424
+  ],
+  "disegno LAB_roof_joints": [
+   3072,
+   1536,
+   74728
+  ],
+  "forma V10I_roof_underside": [
+   22743,
+   142063.2507365495,
+   6910203.80036822
+  ],
+  "disegno V10I_roof_underside": [
+   15162,
+   2168716.8762681484,
+   106183135.04241109
+  ],
+  "forma D_tunnel_walls": [
+   360,
+   -5339.999948501587,
+   -251302.59740877151
+  ],
+  "disegno D_tunnel_walls": [
+   240,
+   276.7999986410141,
+   10236.159894883633
+  ],
+  "forma D_tunnel_inner": [
+   288,
+   -4825.200050354004,
+   -235784.062204957
+  ],
+  "disegno D_tunnel_inner": [
+   192,
+   263.04000067710876,
+   12923.520035117865
+  ],
+  "forma D_tunnel_floor": [
+   72,
+   -1149.0000274926424,
+   -43434.3010103479
+  ],
+  "disegno D_tunnel_floor": [
+   48,
+   115.68000075221062,
+   3670.7200326025486
+  ],
+  "forma D_purlins": [
+   43200,
+   269372.82474696636,
+   13146404.780010223
+  ],
+  "forma LAB_front_rail": [
+   35820,
+   142248.4440203905,
+   6937903.565073982
+  ],
+  "forma D_glass": [
+   1008,
+   -13456.799723625183,
+   -634388.0826188326
+  ],
+  "disegno D_glass": [
+   672,
+   336,
+   16303
+  ],
+  "forma ARCH_aisle_steps": [
+   20160,
+   35619.775804042816,
+   1712303.5595089197
+  ],
+  "disegno ARCH_aisle_steps": [
+   13440,
+   4426.919821500778,
+   216482.13377174735
+  ],
+  "forma D_bench_base": [
+   144,
+   -1954.559963464737,
+   -83499.51855313778
+  ],
+  "disegno D_bench_base": [
+   96,
+   225.9200005531311,
+   11135.360026836395
+  ],
+  "forma D_bench_black": [
+   10368,
+   -139717.44197702408,
+   -6844239.056723148
+  ],
+  "disegno D_bench_black": [
+   6912,
+   875.5200190544128,
+   42611.560912661254
+  ],
+  "forma D_bench_red": [
+   5328,
+   -71776.84827232361,
+   -3520079.209555626
+  ],
+  "disegno D_bench_red": [
+   3552,
+   871.3600077629089,
+   43231.16047158837
+  ],
+  "forma D_bench_canopy": [
+   192,
+   -2466.63481092453,
+   -119657.91165733337
+  ],
+  "disegno D_bench_canopy": [
+   128,
+   64,
+   2640
+  ],
+  "forma D_bench_steel": [
+   3168,
+   -40829.8208232522,
+   -1993356.6986891776
+  ],
+  "forma V10SB_cabinet": [
+   720,
+   14780.585289001465,
+   670537.7543067932
+  ],
+  "disegno V10SB_cabinet": [
+   480,
+   1236.8000221252441,
+   57254.50108128786
+  ],
+  "forma V10SB_brackets": [
+   384,
+   7999.643951416016,
+   382011.5540962219
+  ],
+  "forma V10SB_display": [
+   24,
+   492.5373344421387,
+   3154.0644245147705
+  ],
+  "disegno V10SB_display": [
+   16,
+   8,
+   76
+  ],
+  "forma E_stair_rails": [
+   34128,
+   -2165.9225536882877,
+   -10955.79506053403
+  ],
+  "forma E_fittings": [
+   7920,
+   2277.120014190674,
+   248135.6569457054
+  ],
+  "disegno E_fittings": [
+   5280,
+   1110.5599724054337,
+   54852.34863690287
+  ],
+  "forma E_access_band": [
+   1296,
+   66.24001693725586,
+   5460.989334106445
+  ],
+  "disegno E_access_band": [
+   864,
+   731.5199841856956,
+   36591.51921418309
+  ],
+  "forma E_doors": [
+   2160,
+   1356.000005722046,
+   44999.99023735523
+  ],
+  "disegno E_doors": [
+   1440,
+   1031.9999831914902,
+   47383.09924708307
+  ],
+  "forma E_door_frames": [
+   3744,
+   5474.399980545044,
+   101355.474994421
+  ],
+  "disegno E_door_frames": [
+   2496,
+   979.9999680221081,
+   48165.3984734416
+  ],
+  "forma E_precinct": [
+   9432,
+   -217055.88002702594,
+   -10595361.239658251
+  ],
+  "disegno E_precinct": [
+   6288,
+   7317.313094317913,
+   366791.9926381111
+  ],
+  "forma E_panels": [
+   8280,
+   -259416.95920032263,
+   -12660089.281844504
+  ],
+  "disegno E_panels": [
+   5520,
+   3309.175320595503,
+   160811.60510008782
+  ],
+  "forma E_gate_bands": [
+   648,
+   -11655.360096931458,
+   -551240.7584352493
+  ],
+  "disegno E_gate_bands": [
+   432,
+   148.70400443673134,
+   6760.784200653434
+  ],
+  "forma E_booth_glass": [
+   432,
+   -7872.9597816467285,
+   -344161.03849458694
+  ],
+  "disegno E_booth_glass": [
+   288,
+   130.56000125408173,
+   6251.36004447937
+  ],
+  "forma E_metal": [
+   8496,
+   -231117.83989186585,
+   -11295663.934726827
+  ],
+  "disegno E_metal": [
+   5664,
+   2584.1599676311016,
+   123769.33856641501
+  ],
+  "forma E_turnstile_bars": [
+   13080,
+   -231892.59899036586,
+   -11352325.697684325
+  ],
+  "forma E_site_rails": [
+   900,
+   -37351.20012485981,
+   -1796426.9423792958
+  ],
+  "forma E_gate_frames": [
+   360,
+   -15209.279949188232,
+   -701024.1287457943
+  ],
+  "disegno E_gate_frames": [
+   240,
+   133.28000044822693,
+   4940.720035970211
+  ],
+  "forma D_fence_posts": [
+   7416,
+   68991.2802014947,
+   3345490.046193503
+  ],
+  "forma D_goals": [
+   2160,
+   25937.60001680255,
+   1237497.8993546292
+  ],
+  "forma reti": [
+   1080,
+   11148.07632214576,
+   501558.49194921926
+  ],
+  "disegno reti": [
+   720,
+   2671.6297402381897,
+   120100.19724315405
+  ],
+  "forma edifici": [
+   129852,
+   -1100341.8581564538,
+   -52881993.6189096
+  ],
+  "disegno edifici": [
+   86568,
+   -112921.50198440254,
+   -7540920.857341841
+  ],
+  "forma suolo": [
+   6480,
+   -26147.34086716175,
+   -1142192.3437780738
+  ],
+  "forma segnaletica": [
+   10584,
+   -296892.154377144,
+   -13829498.05984411
+  ],
+  "disegno segnaletica": [
+   7056,
+   5325.141741394997,
+   261005.2760654688
+  ],
+  "forma lampioni": [
+   210,
+   145.01300090178847,
+   7239.082836430665
+  ],
+  "forma auto hatch 0": [
+   3786,
+   630.9699401915075,
+   31034.643475355024
+  ],
+  "forma auto hatch 1": [
+   1359,
+   286.11158794760706,
+   15792.720998221635
+  ],
+  "forma auto saloon 0": [
+   3786,
+   649.4016874039172,
+   31961.032485761643
+  ],
+  "forma auto saloon 1": [
+   1359,
+   297.0304420495032,
+   16544.423380657136
+  ],
+  "forma auto van 0": [
+   3741,
+   575.6151190674304,
+   32345.805762969474
+  ],
+  "forma auto van 1": [
+   1359,
+   304.68694844603544,
+   16945.528731604812
+  ],
+  "cespugli 900": [
+   2700,
+   -237677.58285056832,
+   -11550252.787500361
+  ],
+  "cespugli 2200": [
+   6600,
+   -570750.1788319058,
+   -28000804.018760312
+  ],
+  "inquadrature": [
+   3024,
+   26698.924803092792,
+   1331391.7046605793
+  ]
+ }
+}

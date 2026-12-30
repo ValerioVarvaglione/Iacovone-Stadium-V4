@@ -1,5 +1,6 @@
 // NX-4 · The seats on sale, seen as physical places. Joins layer 1 (inventory, 15,512 historic ids) with layer 3 (places of the corrected bowl) through layer 4 (mapping). Read only: no id, coordinate or relation is changed here.
 // Two seats are neighbours only when their PLACES are: same physical row, nothing between them, less than 75 cm apart. Seat numbers are never used for that.
+import { EXACT as Math } from '../../exact.js';
 import { createSeatLayout } from '../../seat-layout.js';
 import { placedSeats } from '../../lab/seat-placement.js';
 import { mapInventory, ROWS } from '../../lab/seat-mapping.js';

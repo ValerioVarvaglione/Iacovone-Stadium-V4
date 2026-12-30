@@ -1,4 +1,5 @@
 // Seat colours for the corrected layout: red / blue mix on every side, TARANTO in the lower east tier with the width measured on photo B16 (x from +38.5 to −42.3 m). Uses the product's own mosaic drawing.
+import { EXACT as Math } from '../exact.js';
 import { seatColorHex, mosaicWidth } from '../seat-paint.js';
 const W = 80.8, C = -1.9, hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 export function realSeatColor(s) {

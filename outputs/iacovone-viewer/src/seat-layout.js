@@ -1,5 +1,6 @@
 // Indicative positions derived from the editable stadium parameters. These are
 // stable viewer IDs, not official ticket or seat numbers.
+import { EXACT as Math } from './exact.js';
 export const TIERS=[
   {code:'L',rows:17,length:119,width:81,radius:12,rise:.39,startY:1.7,step:1.32},
   {code:'U',rows:12,length:158,width:118,radius:18,rise:.52,startY:11.8,step:1.30},

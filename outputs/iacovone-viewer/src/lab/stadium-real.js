@@ -3,6 +3,7 @@
 // D01 = seating plan, plus three calibrated photo cameras (photo 9, drone 18 s and 22 s) that agree with the drawings within about one metre.
 // One rule builds everything: d = distance inward from the outer structural axis (metres). The same section runs along all four sides; corners differ: west convex, east re-entrant.
 // Axes: north = +x, east = +z, y up from the pitch. Units: metres.
+import { EXACT as Math } from '../exact.js';
 import * as THREE from 'three';
 
 export const REAL = Object.freeze({

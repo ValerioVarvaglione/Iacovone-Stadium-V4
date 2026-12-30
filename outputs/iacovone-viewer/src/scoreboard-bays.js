@@ -2,6 +2,7 @@
    The seat ids are never removed or renamed: the demo inventory marks them BLOCKED («Non vendibile», the NON_SELLABLE of the brief) with the reason below.
    Geometry (three coordinates) mirrors outputs/v10-experiment/stages/stage22_scoreboard_v10.py: centres x = ±78 m, display plane z = 62 m, facing the pitch centre, 15 m wide + frame + the steel lattice behind
    (posts at ±(7.5 + 0.9) m, 0.35 m cabinet + 0.25 m behind), bottom edge 10.7 m, height 8.44 m. All dimensions ESTIMATED (docs/v10/r3/TABELLONE_EVIDENZA.md): change them together with the stage. */
+import { EXACT as Math } from './exact.js';
 export const SCOREBOARD_BAYS = Object.freeze({ SE: { x: -78, z: 62 }, NE: { x: 78, z: 62 } });
 export const SCOREBOARD_VOLUME = Object.freeze({ halfWidth: 8.7, behind: 1.3, front: 0.6, bottom: 10.4, top: 19.2, seatEye: 0.9 });
 export const NON_SELLABLE_REASON = 'Posto nel vano del tabellone: nella realtà questa sezione dell’anello superiore non esiste (reference 13 e foto 8).';

@@ -1,0 +1,3 @@
+// writes reference.json, the fingerprint every browser must give: node test/nx4/engines/reference.mjs. To be run ONLY when seats or shapes change on purpose, together with a new bake
+import { readFileSync, writeFileSync } from 'node:fs'; import { print } from './print.js'; const R = p => readFileSync(new URL(`../../../public/${p}`, import.meta.url));
+const r = await print({ site: JSON.parse(R('lab-e/site.json')), views: new Uint8Array(R('nx4/views.bin')) }); writeFileSync(new URL('./reference.json', import.meta.url), `${JSON.stringify(r, null, 1)}\n`); console.log(Object.keys(r.exact).length, Object.keys(r.near).length);

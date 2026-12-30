@@ -1,12 +1,13 @@
 // NX-3.4 · Surroundings of variant E, built from data (public/lab-e/site.json, scripts/lab-e/build_site.py). Same code for the page and for the Blender bake, so it must not touch the DOM.
 // What is measured, what comes from OpenStreetMap and what is typical: docs/nx3-4/AMBIENTE.md
+import { EXACT as Math } from '../../exact.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Mesh3, Tubes, ring } from '../stadium-real.js';
 
 export const CAMPO_B = { x: -38, z: 117, hx: 52.9, hz: 33.5 };                    // OSM way 85729793, checked on photos 9 and 11
-/** length, the same to the last digit in every browser. Math.hypot is not: a side of exactly 52 m made 7 pieces in Chrome and 6 in Safari, the baked light no longer matched and the 3D never started on iPhones. These are the steps of the engine that baked the light, with operations that the standard fixes everywhere (test/nx4/engines.test.js) */
-export const span = (x, z) => { const m = Math.max(Math.abs(x), Math.abs(z)); if (!m) return 0; let s = 0, c = 0; for (const v of [x, z]) { const n = v / m, a = n * n - c, t = s + a; c = (t - s) - a; s = t; } return Math.sqrt(s) * m; };
+/** length of a side: a side of exactly 52 m made 7 pieces in Chrome and 6 in Safari, the baked light no longer matched and the 3D never started on iPhones. Same digits everywhere now: src/exact.js */
+export const span = (x, z) => Math.hypot(x, z);
 const hash = n => { const s = Math.sin(n * 12.9898 + 4.137) * 43758.5453; return s - Math.floor(s); };
 /** the only rule that keeps things on the ground: everything with a volume (buildings, trees, cars, lamps) stands inside `solid`; the 3D ground is opaque up to there, melts into the horizon picture between `solid` and `end`, and the mesh reaches `end`. Checked by test/next/lab-e.test.js and scripts/lab-e/orbit-check.mjs */
 export const GROUND = { solid: 1290, end: 1400, map: 1400 };
