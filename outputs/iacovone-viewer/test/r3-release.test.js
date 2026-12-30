@@ -84,12 +84,15 @@ test('R3 nessun codice riscrive l\'indirizzo: né index.html, né il builder del
   assert.doesNotMatch(src('index.html'), /replaceState|pushState/);
   const build = src('scripts/v9/build-pages.mjs');
   assert.doesNotMatch(build, /history\.replaceState|<script>\(function|VITE_PILOT_PREVIEW = '1'|glb=r3-all&clad=P/);
-  const offenders = walk(new URL('../src', import.meta.url).pathname).filter(f => !/\/(main(-v\d[\w-]*)?|next\/nx-main)\.js$/.test(f) && /history\.(replaceState|pushState)|location\.(search|hash)\s*=[^=]|location\.(assign|replace)\(/.test(readFileSync(f, 'utf8')));
+  const offenders = walk(new URL('../src', import.meta.url).pathname).filter(f => !/\/(main(-v\d[\w-]*)?|next\/(nx-main|scene3d)|nx4\/app)\.js$/.test(f) && /history\.(replaceState|pushState)|location\.(search|hash)\s*=[^=]|location\.(assign|replace)\(/.test(readFileSync(f, 'utf8')));
   assert.deepEqual(offenders, []);
 });
 
 test('R3 le letture sparse di location.search sono sostituite dalla configurazione (solo release-config, diagnostics, theme, bench e il boot di main-premium per ?recovery)', () => {
-  const allowed = /\/(release-config|diagnostics|bench|main(-premium|-v\d[\w-]*)?|theme\/theme|next\/nx-main)\.js$/;   // next/nx-main: entry of the separate Next Experience prototype (index-next.html), not part of the production bundle
+  const allowed = /\/(release-config|diagnostics|bench|main(-premium|-v\d[\w-]*)?|theme\/theme|next\/(nx-main|scene3d)|nx4\/app|lab\/lab-config)\.js$/;   // next/nx-main: entry of the separate Next Experience prototype (index-next.html), not part of the production bundle; lab/lab-config: local lab pages, the next assertion keeps them out of every product file
+  assert.deepEqual(walk(new URL('../src', import.meta.url).pathname).filter(f => !f.includes('/src/lab/') && !f.includes('/src/nx4/') && /from\s+['"][^'"]*\/lab\/|import\(\s*['"][^'"]*\/lab\//.test(readFileSync(f, 'utf8'))).map(f => f.split('/src/')[1]), []);
+  // NX-4 (nx4.html) is a separate page with its own build: it may use the corrected geometry, but no file outside src/nx4 may import it
+  assert.deepEqual(walk(new URL('../src', import.meta.url).pathname).filter(f => !f.includes('/src/nx4/') && /(from\s+|import\(\s*)['"][^'"]*\/nx4\//.test(readFileSync(f, 'utf8'))), []);
   const offenders = walk(new URL('../src', import.meta.url).pathname).filter(f => !allowed.test(f) && /new URLSearchParams\(\s*(location\.search|search)/.test(readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')));
   assert.deepEqual(offenders.map(f => f.split('/src/')[1]), []);
   assert.doesNotMatch(src('src/scene-3d.js'), /new URLSearchParams\(location\.search\)/);

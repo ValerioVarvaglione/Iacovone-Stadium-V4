@@ -42,7 +42,7 @@ test('V9 isolamento: il bundle di produzione non importa WebGPU, Babylon, KTX2 e
   const offenders = [];
   const files = walk(new URL('../src', import.meta.url).pathname);
   // src/bench.js is the dev-only V2 benchmark entry (bench.html): it may import three/webgpu, but nothing in the production graph may import it
-  for (const file of files.filter(f => !f.endsWith('/bench.js'))) {
+  for (const file of files.filter(f => !f.endsWith('/bench.js') && !f.includes('/src/nx4/'))) {   // src/nx4 is a separate page: r3-release.test.js checks that nothing else imports it
     const text = readFileSync(file, 'utf8');
     if (/from\s+['"](three\/webgpu|three\/tsl|@babylonjs\/|ktx2-encoder|gltf-validator)|from\s+['"][./]*lab\//.test(text) || /import\(\s*['"](three\/webgpu|@babylonjs)/.test(text)) offenders.push(file);
   }
