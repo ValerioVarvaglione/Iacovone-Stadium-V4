@@ -1,5 +1,8 @@
 /* NX-4.1 · Inter for everything that is read or pressed; one display face for titles only, chosen with data-type. All SIL OFL 1.1, self-hosted, licences next to the files. Only the chosen face is downloaded. */
 @font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('../../../node_modules/inter-ui/variable-latin/InterVariable-subset.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url('../../assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-display: swap; src: url('../../assets/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Saira Condensed'; font-weight: 600; font-display: swap; src: url('../../assets/fonts/saira-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Oswald'; font-weight: 200 700; font-display: swap; src: url('../../assets/fonts/oswald-latin-var.woff2') format('woff2'); }
 @font-face { font-family: 'Archivo Condensed'; font-weight: 100 900; font-display: swap; src: url('../../assets/fonts/archivo-condensed-var.woff2') format('woff2'); }
 @font-face { font-family: 'Instrument Sans'; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; src: url('../../assets/fonts/instrument-sans-var.woff2') format('woff2'); }

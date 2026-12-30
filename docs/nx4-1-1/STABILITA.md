@@ -20,6 +20,8 @@ I difetti da 2 a 10 sono stati riprodotti sulla versione online v1.0.1 e poi pro
 | 10 | File della luce tagliato accettato in silenzio; shader rifiutato: stadio bucato | controllo del peso e degli shader, poi pianta |
 | 11 | Safari e Firefox ricordano come mancante un programma non arrivato, Safari anche riaprendo la pagina | due nuovi tentativi con un indirizzo diverso |
 | 12 | `nx4/*` senza versione: pagina e dati di due versioni potevano incontrarsi | cartella con l'impronta del contenuto, `nx4/<impronta>/` |
+| 13 | Tramonto chiesto su linea lenta o assente: una copia ferma copriva lo stadio per tutta l'attesa. Trovato da Firefox su GitHub Actions | la copia compare solo quando i file sono arrivati |
+| 14 | Scheda grafica bloccata: pianta e «Riprova il 3D» aspettavano il fotogramma successivo. Trovato da Firefox su GitHub Actions | l'interfaccia si aggiorna comunque entro un quinto di secondo |
 
 Carrello, partita e passo non dipendono dal 3D e restano in tutti questi casi.
 
