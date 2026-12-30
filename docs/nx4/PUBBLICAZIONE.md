@@ -21,3 +21,16 @@ Il tag `pages-before-nx4` indica il sito com'era. Il ritorno è un commit nuovo,
     git push origin gh-pages
 
 La pagina si aggiorna in uno o due minuti.
+
+## Verifica dopo la pubblicazione, 30/12/2026
+| Controllo | Esito |
+|---|---|
+| File online uguali alla build | tutti |
+| Percorsi completi sul sito: guidata 24, telefono 17, immersiva 15, senza WebGL 9, accessibilità 25, rete lenta 6 | 96 su 96 |
+| Errori in console, file mancanti | nessuno |
+| V10 R3 in `v10-r3/` e NX-2 in `next/` | si aprono, nessun errore |
+| Cartelle private o di lavoro | non raggiungibili (404) |
+| Rete lenta, 1,6 Mbit/s | interfaccia in 2,2 s, 3D in 13,6 s |
+
+Il gruppo `faults` (posto perso, scadenza, WebGL interrotto) è stato provato solo in locale: 15 su 15. Richiede un server che simuli i guasti.
+**Non verificato:** iPhone, Android e Safari veri. «Telefono» qui è Chrome su Mac in formato telefono.

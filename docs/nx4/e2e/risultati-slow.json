@@ -1,9 +1,9 @@
 [
  {
   "group": "slow",
-  "name": "interfaccia pronta in 3388 ms",
+  "name": "interfaccia pronta in 2204 ms",
   "pass": true,
-  "detail": "3388"
+  "detail": "2204"
  },
  {
   "group": "slow",
@@ -19,7 +19,7 @@
  },
  {
   "group": "slow",
-  "name": "il 3D arriva dopo 18.6 s e il riepilogo resta",
+  "name": "il 3D arriva dopo 13.6 s e il riepilogo resta",
   "pass": true,
   "detail": "{\"v\":\"cart\",\"cart\":[0,1],\"stage\":\"ready\",\"seat\":-1,\"event\":\"campionato\",\"hash\":\"#/campionato/riepilogo\",\"plan\":false}"
  },
