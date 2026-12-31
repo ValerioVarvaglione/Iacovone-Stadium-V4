@@ -15,6 +15,8 @@ La pagina principale resta la NX-4.1.1; la NX-4.2 resta in `/nx4-2/`.
 | Vegetazione | alberi senza contatto a terra, incolto uniforme | impronta scura a terra, pini, olivi, cipressi e arbusti secchi a densità variabile |
 | Stadio | vetrate nere, fessure bianche sotto le tribune, ombre troppo blu, giunti del tetto a puntini | vetrate che riflettono, pavimento sotto le tribune, ombre neutre, giunti continui, muri gettati, sedili e pannelli rifiniti |
 
+Sulle macchine lente le immagini ordinate alla scheda grafica si accumulavano: ora ne restano in attesa al massimo tre.
+
 Trovati dalle prove di questa versione e corretti: 1.636 alberi lontani dentro le case; tende su pareti senza finestre (78 facce di tende nella prova).
 
 ## Vetro, tribuna per tribuna
@@ -60,7 +62,9 @@ Camera sempre in movimento, millisecondi. I tre numeri sono metà delle immagini
 | 4.2, leggero | 0,6 / 1,0 / 1,4 | 6,3 / 7,2 / 7,8 | 16,7 / 16,7 / 16,8 |
 | 4.3, leggero | 0,6 / 1,1 / 1,3 | 6,2 / 7,5 / 8,7 | 16,7 / 16,7 / 16,8 |
 
-Rispetto alla 4.2: avvio più lento di 0,10-0,16 s, memoria grafica circa 15 MB in più sul computer (11 di texture, 4,6 di forme) e 3 MB di texture in più sul telefono. Durante il trascinamento la risoluzione non viene mai abbassata.
+Rispetto alla 4.2: avvio più lento di 0,10-0,16 s, memoria grafica circa 15 MB in più sul computer (11 di texture, 4,6 di forme) e 3 MB di texture in più sul telefono. A 60 immagini al secondo la risoluzione non viene abbassata durante il trascinamento.
+
+**Con il Mac a batteria scarica** (16-20%) il browser ha disegnato a 30 immagini al secondo in ogni livello, nella 4.2 come nella 4.3. In quel caso il sito abbassa la risoluzione mentre si muove la camera, fino al 60%, e la ripristina da ferma. Il comportamento è identico nella 4.2. Le tabelle qui sopra sono state misurate prima, a 60; dopo l'ultima modifica, il limite di tre immagini in attesa, a 60 è stato rimisurato solo il livello computer (16,7 / 16,8 / 16,8).
 
 Senza scheda grafica, cioè con il disegno fatto dal processore, un'immagine costa circa il 22% in più della 4.2. È il caso delle macchine di prova, non di un telefono, ma ha fatto alleggerire la terra lontana nei livelli telefono e leggero.
 
