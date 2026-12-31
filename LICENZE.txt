@@ -1,8 +1,8 @@
-IACOVONE STADIUM - NX-4.1. Concept visivo non ufficiale, nessuna vendita reale.
+IACOVONE STADIUM - NX-4.1.1. Concept visivo non ufficiale, nessuna vendita reale.
 
 ----------------------------------------
 
-Dintorni: (c) OpenStreetMap contributors, Open Database License 1.0. https://www.openstreetmap.org/copyright - nx4/site.json e' un database derivato, disponibile con la stessa licenza.
+Dintorni: (c) OpenStreetMap contributors, Open Database License 1.0. https://www.openstreetmap.org/copyright - il file site.json nella cartella nx4 e' un database derivato, disponibile con la stessa licenza.
 Asfalto, cemento, terra, erba, cielo di giorno: Poly Haven, CC0. https://polyhaven.com
 
 ----------------------------------------
