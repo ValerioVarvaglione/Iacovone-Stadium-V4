@@ -1,10 +1,10 @@
 # NX-4.1.1 · The same permanent checks on Linux: Chromium, Firefox and Chrome on an emulated Android phone. WebKit, Safari and iPhone need a Mac: nx4-browsers.yml. Runs by itself at every push of a release branch, or by hand. It only reads the code: it publishes nothing.
-name: NX-4 browser Linux
+name: NX-4 indagine
 on:
-  push: { branches: ['release/nx4-*'], paths: ['outputs/iacovone-viewer/**', '.github/workflows/nx4-linux.yml'] }
+  push: { branches: ['probe/nx4-3-1'] }
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: 'nx4-linux-${{ github.ref }}', cancel-in-progress: true }
+concurrency: { group: 'nx4-probe-${{ github.ref }}', cancel-in-progress: true }
 defaults: { run: { working-directory: outputs/iacovone-viewer, shell: bash } }
 jobs:
   build:
@@ -24,16 +24,12 @@ jobs:
     name: ${{ matrix.engine }} · ${{ matrix.lane.name }}
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 14
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox]
-        lane:
-          - { name: 'avvio luci acquisto', groups: print start lights buy diag }
-          - { name: 'errori e recupero', groups: faults line recover }
-          - { name: 'schermi e pianta', groups: sizes notice plan }
-          - { name: 'sessione lunga', groups: life }
+        engine: [firefox]
+        lane: [{ name: '1', groups: life }, { name: '2', groups: life }, { name: '3', groups: life }, { name: '4', groups: life }, { name: '5', groups: life }]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,12 +40,13 @@ jobs:
       # Firefox draws in 3D here only inside a (virtual) window, with the software driver of Mesa
       - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
-      - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.engine == 'firefox' && '--window=1' || '' }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
+      - run: env DEBUG=pw:protocol,pw:api PYTHONUNBUFFERED=1 xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.engine == 'firefox' && '--window=1' || '' }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers 2> >(mkdir -p work; cut -c1-600 > work/protocollo.log); X=$?; mkdir -p work/browsers; tail -4000 work/protocollo.log > work/browsers/protocollo-coda.log; exit $X
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
   android:
-    name: Chrome su Android emulato
+    name: Android ${{ matrix.k }}
+    strategy: { fail-fast: false, matrix: { k: [1, 2, 3] } }
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -69,9 +66,9 @@ jobs:
           nohup $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > work/device/emulatore.log 2>&1 &
           timeout 240 adb wait-for-device || { cat work/device/emulatore.log; exit 1; }; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
           adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
-      - run: node scripts/nx4/device.mjs --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell wm user-rotation lock 1" --unturn="adb shell wm user-rotation lock 0"
+      - run: adb logcat -G 16M; adb logcat -c; (adb logcat -v time > work/device/logcat.txt &) ; (while true; do echo "== $(date +%T)"; adb shell dumpsys meminfo -s com.android.chrome 2>/dev/null | grep -i 'total\|graphics'; adb shell cat /proc/meminfo | grep -i 'MemAvailable'; sleep 5; done > work/device/memoria.txt 2>&1 &) ; node scripts/nx4/device.mjs --steps=3,3 --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell wm user-rotation lock 1" --unturn="adb shell wm user-rotation lock 0"
       - run: adb exec-out screencap -p > work/device/schermo.png || true
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: chrome-android, path: outputs/iacovone-viewer/work/device, retention-days: 30 }
+        with: { name: 'chrome-android-${{ matrix.k }}', path: outputs/iacovone-viewer/work/device, retention-days: 30 }
