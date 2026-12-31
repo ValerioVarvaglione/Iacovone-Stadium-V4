@@ -32,7 +32,8 @@ jobs:
         lane:
           - { name: 'avvio luci acquisto', groups: print start lights buy diag }
           - { name: 'errori e recupero', groups: faults line recover }
-          - { name: 'schermi e durata', groups: sizes notice plan life }
+          - { name: 'schermi e pianta', groups: sizes notice plan }
+          - { name: 'sessione lunga', groups: life }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
