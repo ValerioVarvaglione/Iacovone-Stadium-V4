@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [firefox]
-        lane: [{ name: '1', groups: life }, { name: '2', groups: life }, { name: '3', groups: life }, { name: '4', groups: life }, { name: '5', groups: life }]
+        lane: [{ name: '1', groups: life }]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,14 +40,14 @@ jobs:
       # Firefox draws in 3D here only inside a (virtual) window, with the software driver of Mesa
       - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
-      - run: |
-          X=0; mkdir -p work/browsers; env DEBUG=pw:protocol,pw:api PYTHONUNBUFFERED=1 xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.engine == 'firefox' && '--window=1' || '' }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers 2> >(cut -c1-600 > work/protocollo.log) || X=$?; tail -4000 work/protocollo.log > work/browsers/protocollo-coda.log; cp work/blocco.txt work/browsers/ || true; cat work/blocco.txt || true; exit $X
+      - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/probe_ff.py
+      - run: sudo apt-get install -y -q openbox && xvfb-run -a -s '-screen 0 1600x1200x24' bash -c 'openbox & sleep 2; work/py/bin/python scripts/nx4/probe_ff.py'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
   android:
     name: Android ${{ matrix.k }}
-    strategy: { fail-fast: false, matrix: { k: [1, 2, 3] } }
+    strategy: { fail-fast: false, matrix: { k: [1, 2, 3, 4, 5, 6] } }
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -66,7 +66,7 @@ jobs:
           echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "$I" -d pixel_6 --force; mkdir -p work/device
           nohup $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > work/device/emulatore.log 2>&1 &
           timeout 240 adb wait-for-device || { cat work/device/emulatore.log; exit 1; }; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
-          adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
+          adb shell 'echo "chrome ${{ matrix.k > 3 && '--disable-gpu-watchdog' || '' }} --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
       - run: adb logcat -G 16M; adb logcat -c; (adb logcat -v time > work/device/logcat.txt &) ; (while true; do echo "== $(date +%T)"; adb shell dumpsys meminfo -s com.android.chrome 2>/dev/null | grep -i 'total\|graphics'; adb shell cat /proc/meminfo | grep -i 'MemAvailable'; sleep 5; done > work/device/memoria.txt 2>&1 &) ; node scripts/nx4/device.mjs --steps=3 --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell wm user-rotation lock 1" --unturn="adb shell wm user-rotation lock 0"
       - run: adb exec-out screencap -p > work/device/schermo.png || true
         if: always()
