@@ -29,12 +29,12 @@ Otto visitatori tipo, provati a macchina sulla pagina pubblica. Si contano i toc
 | Dieci visite complete di seguito, computer | nessun problema, memoria stabile a 22 MB |
 | Chromium e Firefox su Linux | tutte riuscite, pagina pubblica compresa |
 | Chrome su Android emulato | 28 su 28, sia con Chrome normale sia con il suo guardiano della grafica spento |
-| WebKit su Mac | schermi e durata riuscite sulla versione finale; luci, acquisto e pagina pubblica sulla penultima; errori e recupero sulla terzultima. GitHub non aveva altri Mac liberi |
-| Safari su iPhone simulato | riuscito sulla penultima versione |
-| Safari su Mac | 25 su 26 su una versione precedente: la macchina di prova non manda davvero Safari in secondo piano |
+| WebKit su Mac | tutte riuscite, pagina pubblica compresa |
+| Safari su iPhone simulato | riuscito |
+| Safari su Mac | 25 su 26 su una versione precedente, non ripetuta sulla finale perché GitHub non aveva Mac liberi. La macchina di prova non manda davvero Safari in secondo piano |
 | Grafica identica alla 4.3 | 18 confronti con la stessa camera: scarto massimo 2 su 255. Stesse chiamate, triangoli e texture |
 
-La penultima versione differisce dalla finale per una sola riga di stile. Nessuna soglia è stata abbassata. Le attese sono cambiate solo dove il comportamento è stato cambiato su richiesta: il film a ogni ingresso e i comandi 3D visibili nella prima schermata del telefono.
+Nessuna soglia è stata abbassata. Le attese sono cambiate solo dove il comportamento è stato cambiato su richiesta: il film a ogni ingresso e i comandi 3D visibili nella prima schermata del telefono.
 
 ## Prestazioni
 

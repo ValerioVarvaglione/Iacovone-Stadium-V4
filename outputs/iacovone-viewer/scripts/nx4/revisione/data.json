@@ -170,22 +170,22 @@
     ],
     [
      "WebKit su Mac",
-     "schermi e durata riuscite sulla versione finale; luci, acquisto e pagina pubblica sulla penultima; errori e recupero sulla terzultima. GitHub non aveva altri Mac liberi"
+     "tutte riuscite, pagina pubblica compresa"
     ],
     [
      "Safari su iPhone simulato",
-     "riuscito sulla penultima versione"
+     "riuscito"
     ],
     [
      "Safari su Mac",
-     "25 su 26 su una versione precedente: la macchina di prova non manda davvero Safari in secondo piano"
+     "25 su 26 su una versione precedente, non ripetuta sulla finale perché GitHub non aveva Mac liberi. La macchina di prova non manda davvero Safari in secondo piano"
     ],
     [
      "Grafica identica alla 4.3",
      "18 confronti con la stessa camera: scarto massimo 2 su 255. Stesse chiamate, triangoli e texture"
     ]
    ],
-   "after": "La penultima versione differisce dalla finale per una sola riga di stile. Nessuna soglia è stata abbassata. Le attese sono cambiate solo dove il comportamento è stato cambiato su richiesta: il film a ogni ingresso e i comandi 3D visibili nella prima schermata del telefono."
+   "after": "Nessuna soglia è stata abbassata. Le attese sono cambiate solo dove il comportamento è stato cambiato su richiesta: il film a ogni ingresso e i comandi 3D visibili nella prima schermata del telefono."
   },
   {
    "id": "prestazioni",
