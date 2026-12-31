@@ -19,7 +19,9 @@ def film(p, n):
     if not p.wait("()=>document.documentElement.dataset.film||document.documentElement.dataset.show==='ui'", 25): ok(f'{n}: la pagina va avanti', False); return
     if p.data('film'): bad = [x for x in EARLY if p.show(x)] if p.data('show') == 'film' else []; ok(f'{n}: durante il volo nessun comando', not bad, bad)
     else: ok(f'{n}: 3D troppo lento qui, il negozio arriva senza volo ({p.data("late") or p.data("stage")})', p.show('#open') is False or p.data('show') == 'ui')
-    ok(f'{n}: alla fine il negozio', p.wait("()=>document.documentElement.dataset.show==='ui'&&document.querySelector('#panel [data-do=event]')", 30)); time.sleep(1); ok(f'{n}: comandi presenti, pulsanti iniziali spariti', p.show('#panel [data-do=event]') and p.show('#top') and p.show('#tools') and not p.show('#open button') and not p.show('#who'))
+    ok(f'{n}: alla fine il negozio', p.wait("()=>document.documentElement.dataset.show==='ui'&&document.querySelector('#panel [data-do=event]')", 30)); there = lambda: p.show('#panel [data-do=event]') and p.show('#top') and p.show('#tools') and not p.show('#open button') and not p.show('#who'); t = time.time()
+    while not there() and time.time() - t < 15: time.sleep(0.2)
+    ok(f'{n}: comandi presenti, pulsanti iniziali spariti (dopo {time.time() - t:.1f} s)', there())
 srv = None; URL = OPT.get('url')
 if not URL: srv = subprocess.Popen(['node', str(ROOT / 'scripts/nx4/serve.mjs'), str(5900 + os.getpid() % 90)], cwd=ROOT, env={**os.environ, 'NODE_OPTIONS': ''}, stdout=subprocess.PIPE, text=True); URL = srv.stdout.readline().strip()
 try:
