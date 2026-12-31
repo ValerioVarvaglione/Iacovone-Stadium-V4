@@ -1,0 +1,211 @@
+{
+ "schermo": "phone",
+ "giri": [
+  {
+   "giro": 1,
+   "prove": {
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.2,
+   "nodi": 515,
+   "ascoltatori": 50,
+   "secondi": 15,
+   "errori": []
+  },
+  {
+   "giro": 2,
+   "prove": {
+    "l’apertura riparte": true,
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.2,
+   "nodi": 620,
+   "ascoltatori": 51,
+   "secondi": 14,
+   "errori": []
+  },
+  {
+   "giro": 3,
+   "prove": {
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20,
+   "nodi": 523,
+   "ascoltatori": 50,
+   "secondi": 11,
+   "errori": []
+  },
+  {
+   "giro": 4,
+   "prove": {
+    "l’apertura riparte": true,
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.2,
+   "nodi": 620,
+   "ascoltatori": 50,
+   "secondi": 12,
+   "errori": []
+  },
+  {
+   "giro": 5,
+   "prove": {
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20,
+   "nodi": 523,
+   "ascoltatori": 50,
+   "secondi": 13,
+   "errori": []
+  },
+  {
+   "giro": 6,
+   "prove": {
+    "l’apertura riparte": true,
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.2,
+   "nodi": 620,
+   "ascoltatori": 51,
+   "secondi": 11,
+   "errori": []
+  },
+  {
+   "giro": 7,
+   "prove": {
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.1,
+   "nodi": 523,
+   "ascoltatori": 50,
+   "secondi": 13,
+   "errori": []
+  },
+  {
+   "giro": 8,
+   "prove": {
+    "l’apertura riparte": true,
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.2,
+   "nodi": 620,
+   "ascoltatori": 51,
+   "secondi": 13,
+   "errori": []
+  },
+  {
+   "giro": 9,
+   "prove": {
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20,
+   "nodi": 523,
+   "ascoltatori": 50,
+   "secondi": 12,
+   "errori": []
+  },
+  {
+   "giro": 10,
+   "prove": {
+    "l’apertura riparte": true,
+    "dopo l’apertura c’è la partita": true,
+    "la luce cambia": true,
+    "Cinema: resta solo lo stadio": true,
+    "dal Cinema si torna ai biglietti, stessa luce": true,
+    "due posti": true,
+    "tolto un posto ne resta uno": true,
+    "aggiunti altri, il primo resta": true,
+    "conferma di prova": true,
+    "3D vivo": true,
+    "stadio disegnato": true
+   },
+   "MB": 20.2,
+   "nodi": 620,
+   "ascoltatori": 50,
+   "secondi": 14,
+   "errori": []
+  }
+ ],
+ "problemi": 0
+}

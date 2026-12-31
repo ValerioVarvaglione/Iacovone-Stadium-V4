@@ -41,4 +41,17 @@ La dimostrazione non può darle. Prima di una vendita reale servono:
 
 ## Dipendenze
 
-DIPENDENZE_QUI
+| Verifica | Esito |
+|---|---|
+| Vulnerabilità note in ciò che riceve chi visita il sito | 0 |
+| Vulnerabilità note negli strumenti di costruzione | 2 di gravità media, in `glob` e `minimatch`. Lavorano solo sul computer che costruisce il sito e non arrivano al pubblico |
+| Firme dei pacchetti | 198 verificate |
+| Versioni bloccate | `package-lock.json`, installazione con `npm ci` |
+| Versioni non aggiornate di proposito | three 0.181.2 (ultima 0.188.0) e vite 7.3.8 (ultima 8.4.6). Il motore grafico in questa versione è fermo per richiesta, e nessuna delle due ha avvisi di sicurezza aperti |
+
+Controllo ripetuto su GitHub a ogni salvataggio (`nx4-audit.yml`).
+
+## Corretti in questa versione
+
+- Un indirizzo con un `%` spezzato, o con parole come `constructor`, poteva fermare la pagina. Ora porta all'inizio.
+- Firefox rifiutava il caricamento anticipato di un file del 3D e lo scriveva tra gli errori. Il file veniva comunque scaricato dopo. Ora la richiesta è in una forma ammessa dalle regole della pagina, che non sono state allentate.

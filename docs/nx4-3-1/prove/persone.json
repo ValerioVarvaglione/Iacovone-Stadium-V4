@@ -1,0 +1,237 @@
+[
+ {
+  "chi": "occasionale",
+  "schermo": "phone",
+  "prove": [
+   {
+    "n": "due posti nel riepilogo",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "sono davvero vicini",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "totale con le commissioni scritte a parte",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "conferma dimostrativa, dichiarata",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 6,
+  "secondi": {
+   "riepilogo": 1.7,
+   "riepilogo, tocchi": 4
+  }
+ },
+ {
+  "chi": "abbonato",
+  "schermo": "phone",
+  "prove": [
+   {
+    "n": "la partita dice cosa vale con l’abbonamento",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nel blocco «Abbonato» ha un segno e un nome suoi",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "posti degli abbonati visibili e non acquistabili",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "per la coppa trova posto",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 9,
+  "secondi": {}
+ },
+ {
+  "chi": "coppia",
+  "schermo": "phone",
+  "prove": [
+   {
+    "n": "due posti vicini scelti dal blocco",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 8,
+  "secondi": {
+   "riepilogo": 2.9,
+   "riepilogo, tocchi": 8
+  }
+ },
+ {
+  "chi": "famiglia",
+  "schermo": "phone",
+  "prove": [
+   {
+    "n": "il pulsante dice quanti",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "quattro posti di fila",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "se ne può togliere uno",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 7,
+  "secondi": {
+   "riepilogo": 2.2,
+   "riepilogo, tocchi": 6
+  }
+ },
+ {
+  "chi": "anziano",
+  "schermo": "phone",
+  "prove": [
+   {
+    "n": "arriva al riepilogo usando solo gli elenchi",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nulla esce dallo schermo",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 8,
+  "secondi": {
+   "riepilogo": 2.7,
+   "riepilogo, tocchi": 8
+  }
+ },
+ {
+  "chi": "visuale",
+  "schermo": "desk",
+  "prove": [
+   {
+    "n": "ogni proposta dichiara la visuale",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "vista dal posto con distanza dal campo",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "due viste affiancate",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "dal confronto si sceglie",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 12,
+  "secondi": {
+   "scelto": 1.7,
+   "scelto, tocchi": 12
+  }
+ },
+ {
+  "chi": "tastiera",
+  "schermo": "desk",
+  "prove": [
+   {
+    "n": "dall’inizio alla conferma con la sola tastiera",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 0,
+  "secondi": {
+   "riepilogo": 1.4,
+   "riepilogo, tocchi": 0
+  }
+ },
+ {
+  "chi": "accessibile",
+  "schermo": "phone",
+  "prove": [
+   {
+    "n": "la proposta dice quale posto è accessibile",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "il riepilogo dice quale dei due posti è accessibile",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "posizione dichiarata dimostrativa",
+    "ok": true,
+    "d": ""
+   },
+   {
+    "n": "nessun errore in console",
+    "ok": true,
+    "d": ""
+   }
+  ],
+  "tocchi": 7,
+  "secondi": {
+   "riepilogo": 1.9,
+   "riepilogo, tocchi": 6
+  }
+ }
+]

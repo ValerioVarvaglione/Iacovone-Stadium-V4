@@ -62,7 +62,7 @@ html:not([data-show='film']) #who, html[data-film] #who { opacity: 0; visibility
 .about { margin-top: 14px; display: grid; gap: 10px; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.45; } .about b { color: var(--ink); font-weight: 600; } .lab { padding: 0 24px 24px; }
 
 /* NX-4.3.1: with the preferences open the button that searches stays in sight, at the top of the panel, instead of scrolling away with what was above it */
-[data-layout='sheet'] .finder > .btn.main, .finder:has(details[open]) > .btn.main { position: sticky; top: 8px; bottom: -6px; z-index: 3; box-shadow: 0 0 0 14px var(--paper); }
+[data-layout='sheet'] .finder > .btn.main, .finder:has(details[open]) > .btn.main { position: sticky; top: 8px; bottom: -6px; z-index: 3; box-shadow: 0 0 0 9px var(--paper); }
 .wheel { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.875rem; font-weight: 600; color: var(--link); } .wheel .ic { width: 18px; height: 18px; flex: none; }
 @media (max-width: 480px) { .cine { flex-wrap: wrap; justify-content: center; border-radius: 26px; max-width: calc(100vw - 24px); } .cb.go { flex: 1 0 100%; margin: 4px 0 0; } }
 @media (max-height: 700px) { [data-layout='sheet'] .res .shot { aspect-ratio: 5 / 2; } }

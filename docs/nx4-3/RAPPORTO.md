@@ -99,3 +99,14 @@ Gli altri esiti remoti sono del commit `accad66`; dopo sono cambiati solo l'avvi
 - Nei video le ringhiere a barre di Est e curve non si vedono; sono rimaste per non togliere un elemento di sicurezza senza prova.
 - Sedili e staffe restano semplificati se guardati da pochi centimetri.
 - Il livello Massimo, con tutta la scena in movimento continuo, scende a 30 immagini al secondo su M1.
+
+## Verifiche chiuse dopo la pubblicazione (31/12/2026)
+
+| Punto aperto nella 4.3 | Esito |
+|---|---|
+| Firefox, sessione lunga che si fermava | causa trovata: lo strumento di prova cambiava le misure della finestra mentre la pagina si apriva. Con la finestra ridimensionata dal sistema il blocco non compare. Dettagli in `docs/nx4-3-1/INDAGINI.md` |
+| Chrome su Android emulato, grafica interrotta alla notte | causa molto probabile: il guardiano della grafica di Chrome su una macchina senza scheda grafica. Con il guardiano spento 3 corse su 3 riuscite, normale 1 su 3 |
+| WebKit sulla versione pubblicata | riuscito alla ripetizione |
+| Safari su iPhone simulato | riuscito alla ripetizione |
+| Safari su Mac, secondo piano | resta aperto: la macchina di prova non manda davvero il browser in secondo piano. Va provato a mano |
+| Fluidità con il Mac in carica | 60 immagini al secondo su computer e telefono emulato, con risoluzione piena da fermo |

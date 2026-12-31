@@ -41,7 +41,21 @@ La macchina di prova di GitHub non manda davvero Safari in secondo piano, quindi
 
 ## Luci sul telefono diverse dal riferimento
 
-Trovata su Chrome e Firefox alla prima corsa della 4.3.1, con scarti identici: 46 e 52 su 255, contro 30 ammessi.
+Trovate su Chrome e Firefox alla prima corsa della 4.3.1, con scarti identici: 46 e 52 su 255, contro 30 ammessi.
 **La grafica non è cambiata, è cambiata l'inquadratura.** Nella lista delle partite i comandi 3D ora sono visibili e la camera lascia loro lo spazio.
 Verifica: stessa camera e stessa luce sulla 4.3 e sulla 4.3.1, tre posizioni per tre luci, computer e telefono (`grafica-ferma.mjs`). Scarto massimo 2 su 255, nessun valore oltre 6.
 Solo dopo questa verifica il riferimento è stato rifatto con la nuova inquadratura. Le soglie sono le stesse.
+
+## Tocco lento ignorato sullo stadio
+
+Una prova dell'acquisto dal telefono è caduta una volta su otto: il posto toccato non rispondeva. Con il computer molto occupato tra appoggio e rilascio del dito passavano più di 600 ms, e la pagina non lo contava come tocco.
+Che sia stata proprio questa la causa di quella caduta non è dimostrato: in sei ripetizioni non è tornata. Il difetto però c'era, e colpiva **chi preme con calma**.
+Ora con il dito valgono pressioni fino a 1,8 secondi. La prova tiene il dito fermo 1,1 secondi e pretende la risposta.
+
+## Dieci visite di seguito
+
+Alla prima corsa tre giri su venti cadevano su «Salta intro». Lo script interrompeva l'apertura sempre più tardi, fino a quando il film era già finito e il pulsante giustamente sparito. Ora i momenti dell'interruzione stanno dentro la durata del film.
+
+## Pagina pubblica, telefono
+
+Sulla macchina lenta di GitHub la prova cercava i comandi dopo un secondo esatto, mentre stavano ancora comparendo; la fotografia della pagina scattata subito dopo li mostra tutti. Ora attende fino a 15 secondi e scrive quanto ha atteso.
