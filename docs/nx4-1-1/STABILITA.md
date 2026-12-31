@@ -51,7 +51,7 @@ A ogni aggiornamento di un ramo `release/nx4-*` partono da sole: `nx4-linux.yml`
 | WebKit 26 | macOS 15, motore di Safari | 104 su 104 |
 | Safari 26.2 | iPhone SE simulato, iOS 26.2 | 25 su 25 |
 | Chrome 124 | Android emulato, disegno via software | 28 su 28 |
-| Safari sul Mac | macOS 15 | non eseguita: GitHub non ha assegnato la macchina in più tentativi |
+| Safari sul Mac | macOS 15 | non eseguita sulla 4.1.1: GitHub non ha assegnato la macchina. Sulla 4.2, che ha lo stesso codice di avvio e recupero, 25 su 26: la prova non è riuscita a mandare Safari in secondo piano, quindi quel caso non è verificato |
 | Telefoni veri | | non eseguita: simulatori ed emulatori non la sostituiscono |
 
 Prove unitarie: 305, di cui 302 superate e 3 saltate. Clone pulito del ramo, installazione e build: 100 file su 100 uguali a quelli pubblicati per il codice `afeb52a`.
