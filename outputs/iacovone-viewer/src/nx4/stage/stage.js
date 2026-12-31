@@ -26,8 +26,8 @@ import { openingPose, SECONDS } from './opening.js'; import { unpackLight, infla
 
 /* four levels (docs/nx4-2/PROFILI.md): light phone, good phone, computer, everything. small = the half-size pictures · rich = cracks, manholes, finer grain on the ground · cars = metres within which a car is drawn in full / simplified · veg = how many plants · roofs, things = what stands on roofs and pavements */
 export const PROFILE = {
-  light: { dprMax: 1.25, maxPixels: 0.95e6, msaa: 4, lod: [3, 10, 38], small: true, rich: false, cars: [0, 45], art: 1024, near: false, things: false, roofs: false, tufts: 500, details: { reach: 260, full: 0 }, wood: 7000, town: [250, 5200] },
-  mobile: { dprMax: 1.5, maxPixels: 1.4e6, msaa: 4, lod: [4, 13, 46], small: true, rich: false, cars: [22, 80], art: 1024, near: true, things: true, roofs: true, tufts: 900, details: { reach: 260, full: 150 }, wood: 13000, town: [700, 7000] },
+  light: { dprMax: 1.25, maxPixels: 0.95e6, msaa: 4, lod: [3, 10, 38], small: true, rich: false, cars: [0, 45], art: 1024, near: false, things: false, roofs: false, tufts: 500, details: { reach: 210, full: 0 }, wood: 3200, town: [150, 3800] },
+  mobile: { dprMax: 1.5, maxPixels: 1.4e6, msaa: 4, lod: [4, 13, 46], small: true, rich: false, cars: [22, 80], art: 1024, near: true, things: true, roofs: true, tufts: 900, details: { reach: 240, full: 130 }, wood: 9000, town: [450, 5600] },
   high: { dprMax: 2, maxPixels: 4.2e6, msaa: 4, lod: [6, 20, 70], small: false, rich: true, cars: [45, 150], art: 2048, near: true, things: true, roofs: true, tufts: 2200, details: { reach: 330, full: 230 }, wood: 32000, town: [2600, 12000] },
   max: { dprMax: 2, maxPixels: 8.3e6, msaa: 4, lod: [10, 34, 110], small: false, rich: true, cars: [90, 260], art: 4096, near: true, things: true, roofs: true, tufts: 4200, details: { reach: 400, full: 300 }, wood: 60000, town: [6000, 12000] },
 };

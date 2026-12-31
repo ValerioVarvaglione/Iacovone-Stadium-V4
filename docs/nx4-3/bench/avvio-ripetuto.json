@@ -1,0 +1,29 @@
+{
+ "nota": "avvio su linea 4G simulata, macchina libera, mediana di 3 aperture per riga, in millisecondi. In misure.jsonl la riga 4.3 high (5687) e la riga 4.3 max (4997) sono state prese mentre il Mac faceva altro: valgono queste",
+ "high": {
+  "4.2": [
+   4284,
+   4494
+  ],
+  "4.3": [
+   4454,
+   4682
+  ]
+ },
+ "max": {
+  "4.2": [
+   4352
+  ],
+  "4.3": [
+   4755
+  ]
+ },
+ "mobile": {
+  "4.2": [
+   3630
+  ],
+  "4.3": [
+   3948
+  ]
+ }
+}

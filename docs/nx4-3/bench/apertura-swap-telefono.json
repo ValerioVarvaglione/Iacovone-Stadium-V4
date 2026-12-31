@@ -1,20 +1,20 @@
 {
  "what": "swap",
  "phone": true,
- "date": "2026-12-31T09:49:16.083Z",
+ "date": "2026-12-31T10:35:42.111Z",
  "sizes": [
   {
    "size": "390×844@3",
    "name": "poster-telefono-day.avif",
-   "media": 1.62,
+   "media": 1.6,
    "luce": [
-    0.06,
-    -0.01,
-    -0.07
+    0.01,
+    0.1,
+    -0.1
    ],
    "p99": 24,
    "visibile_p99": 11,
-   "visibile_max": 41,
+   "visibile_max": 37,
    "spostamento_px": [
     0,
     -2
@@ -31,7 +31,7 @@
    ],
    "p99": 22,
    "visibile_p99": 10,
-   "visibile_max": 36,
+   "visibile_max": 38,
    "spostamento_px": [
     0,
     -1
@@ -82,7 +82,7 @@
    ],
    "p99": 17,
    "visibile_p99": 5,
-   "visibile_max": 31,
+   "visibile_max": 32,
    "spostamento_px": [
     0,
     0
@@ -93,7 +93,7 @@
    "name": "poster-steso-day.avif",
    "media": 1.48,
    "luce": [
-    -0.04,
+    -0.03,
     0.05,
     -0.09
    ],
@@ -116,7 +116,7 @@
    ],
    "p99": 19,
    "visibile_p99": 6,
-   "visibile_max": 30,
+   "visibile_max": 28,
    "spostamento_px": [
     -1,
     0

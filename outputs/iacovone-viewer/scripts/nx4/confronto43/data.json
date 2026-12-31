@@ -13,7 +13,7 @@
     {
      "k": "nord-est",
      "t": "Incrocio a nord-est",
-     "n": "Fuori le auto dall’incrocio e le case fantasma del vecchio fondale."
+     "n": "Prima, in fondo a destra, il vuoto del vecchio fondale. Ora la città continua."
     },
     {
      "k": "parcheggio",
@@ -22,8 +22,8 @@
     },
     {
      "k": "est-auto",
-     "t": "Viale est",
-     "n": "Distanze misurate da paraurti a paraurti."
+     "t": "Lato Campo B",
+     "n": "Il palazzo in primo piano ha un tetto vero e le auto non sono più in colonna."
     }
    ]
   },
@@ -200,7 +200,7 @@
    "Alto, giorno"
   ]
  ],
- "costNote": "Mediana di due prove su MacBook Air M1, linea 4G simulata, vista di apertura, browser senza finestra. Le righe del telefono sono emulate: su un telefono vero i tempi cambiano.",
+ "costNote": "MacBook Air M1, linea 4G simulata, vista di apertura, browser senza finestra, macchina libera. Le righe del telefono sono emulate: su un telefono vero i tempi cambiano.",
  "cost": [
   [
    "Versione e livello",
@@ -210,10 +210,135 @@
    "Chiamate",
    "Triangoli",
    "Texture"
+  ],
+  [
+   "4.2, computer",
+   "4,4 s",
+   "3,3 MB",
+   "60",
+   "63",
+   "634.759",
+   "152 MB"
+  ],
+  [
+   "4.3, computer",
+   "4,6 s",
+   "3,3 MB",
+   "60",
+   "70",
+   "930.699",
+   "163 MB"
+  ],
+  [
+   "4.2, massimo",
+   "4,4 s",
+   "3,3 MB",
+   "60",
+   "258",
+   "708.447",
+   "197 MB"
+  ],
+  [
+   "4.3, massimo",
+   "4,8 s",
+   "3,3 MB",
+   "60",
+   "266",
+   "1.186.487",
+   "208 MB"
+  ],
+  [
+   "4.2, telefono",
+   "3,6 s",
+   "2,8 MB",
+   "60",
+   "58",
+   "610.373",
+   "68 MB"
+  ],
+  [
+   "4.3, telefono",
+   "3,9 s",
+   "2,9 MB",
+   "60",
+   "66",
+   "750.739",
+   "71 MB"
+  ],
+  [
+   "4.2, leggero",
+   "3,6 s",
+   "2,8 MB",
+   "60",
+   "56",
+   "490.785",
+   "68 MB"
+  ],
+  [
+   "4.3, leggero",
+   "3,9 s",
+   "2,9 MB",
+   "60",
+   "64",
+   "584.653",
+   "71 MB"
   ]
  ],
- "timeNote": "",
+ "timeNote": "Camera sempre in movimento, millisecondi. I tre numeri sono metà delle immagini, 95 su 100 e 99 su 100. Processore e scheda grafica lavorano insieme: per questo nella 4.2 un’immagine poteva costare 18,5 ms e uscirne comunque 60 al secondo. A massimo dettaglio, con tutto lo stadio in giro continuo, entrambe le versioni scendono a 30 al secondo; trascinando a mano restano a 60.",
  "time": [
-  []
+  [
+   "Versione e livello",
+   "Processore",
+   "Scheda grafica",
+   "Distanza tra le immagini"
+  ],
+  [
+   "4.2, computer",
+   "0,6 / 1,0 / 3,0",
+   "8,6 / 9,2 / 13,5",
+   "16,7 / 16,8 / 16,8"
+  ],
+  [
+   "4.3, computer",
+   "0,5 / 1,0 / 1,9",
+   "8,8 / 9,6 / 12,4",
+   "16,7 / 16,7 / 16,8"
+  ],
+  [
+   "4.2, massimo",
+   "1,0 / 1,6 / 2,9",
+   "47,9 / 51,2 / 52,8",
+   "33,3 / 33,4 / 33,4"
+  ],
+  [
+   "4.3, massimo",
+   "1,3 / 1,9 / 2,6",
+   "44,0 / 48,1 / 51,0",
+   "33,3 / 33,4 / 33,4"
+  ],
+  [
+   "4.2, telefono",
+   "0,5 / 0,9 / 1,5",
+   "6,7 / 8,7 / 10,3",
+   "16,7 / 16,8 / 16,8"
+  ],
+  [
+   "4.3, telefono",
+   "0,5 / 1,0 / 1,6",
+   "6,0 / 8,6 / 9,2",
+   "16,7 / 16,8 / 16,8"
+  ],
+  [
+   "4.2, leggero",
+   "0,6 / 1,0 / 1,4",
+   "6,3 / 7,2 / 7,8",
+   "16,7 / 16,7 / 16,8"
+  ],
+  [
+   "4.3, leggero",
+   "0,5 / 1,1 / 1,5",
+   "6,0 / 7,4 / 7,8",
+   "16,7 / 16,7 / 16,8"
+  ]
  ]
 }
