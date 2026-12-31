@@ -1,0 +1,327 @@
+{
+ "verdict": "Versione candidata, pronta per la tua approvazione visiva. La grafica 3D è quella della NX-4.3: qui sono cambiati apertura, percorso d’acquisto, telefono, sicurezza e affidabilità. **La pagina principale non è stata toccata.**",
+ "mainText": "Prima visita, dal primo fotogramma della pagina fino alla conferma di prova.",
+ "main": [
+  {
+   "f": "desktop-prima-visita",
+   "t": "Computer, prima visita",
+   "p": "Il film parte dopo 1,4 secondi."
+  },
+  {
+   "f": "telefono-prima-visita",
+   "t": "Telefono, prima visita",
+   "p": "Il film parte dopo 1,3 secondi.",
+   "tall": true
+  }
+ ],
+ "pairs": [
+  {
+   "f": "partite",
+   "t": "Comandi 3D già nella prima schermata",
+   "p": "Sul telefono comparivano solo dopo aver scelto una partita."
+  },
+  {
+   "f": "cinema",
+   "t": "Cinema su telefono",
+   "p": "Il ritorno ai biglietti è largo quanto lo schermo. Giro lento e apertura hanno due simboli diversi."
+  },
+  {
+   "f": "riepilogo",
+   "t": "Riepilogo su schermo da 320 punti",
+   "p": "Totale e «Continua» sono sempre in vista: prima bisognava scorrere."
+  },
+  {
+   "f": "testo-doppio",
+   "t": "Testo ingrandito al 200%",
+   "p": "Prima la scelta di chi legge veniva ignorata. Ora i testi crescono e il pulsante principale resta in vista."
+  }
+ ],
+ "films": [
+  {
+   "f": "desktop-visita-successiva",
+   "t": "Computer, visita successiva",
+   "p": "Il film riparte a ogni ingresso dalla pagina principale."
+  },
+  {
+   "f": "memoria-da-NX-4.2",
+   "t": "Computer, dopo la NX-4.2",
+   "p": "I file della versione precedente sono ancora nel browser: nessun conflitto."
+  },
+  {
+   "f": "telefono-visita-successiva",
+   "t": "Telefono, visita successiva",
+   "tall": true
+  },
+  {
+   "f": "memoria-da-NX-4.1.1",
+   "t": "Telefono, dopo la NX-4.1.1",
+   "p": "Nessun conflitto con i file precedenti.",
+   "tall": true
+  },
+  {
+   "f": "telefono-4G",
+   "t": "Telefono, rete 4G",
+   "p": "Film dopo 3,8 secondi, pulsanti dopo 0,4.",
+   "tall": true
+  },
+  {
+   "f": "telefono-rete-lenta",
+   "t": "Telefono, rete molto lenta",
+   "p": "Dopo 7 secondi si apre il negozio e si compra dalla pianta. Il film viene saltato.",
+   "tall": true
+  },
+  {
+   "f": "link-diretto-a-una-partita",
+   "t": "Link diretto a una partita",
+   "p": "Subito i posti, senza film.",
+   "tall": true
+  },
+  {
+   "f": "acquisto-ripreso-dal-carrello",
+   "t": "Acquisto ripreso dal carrello",
+   "p": "Chi ha posti nel carrello non rivede il film.",
+   "tall": true
+  }
+ ],
+ "sections": [
+  {
+   "id": "percorso",
+   "t": "Percorso dei tifosi",
+   "p": "Otto visitatori tipo, provati a macchina sulla pagina pubblica. Si contano i tocchi. **Il tempo di una persona non è stato misurato**: servono persone vere.",
+   "table": [
+    [
+     "Visitatore",
+     "Tocchi",
+     "Esito"
+    ],
+    [
+     "Occasionale, due biglietti",
+     "4 fino al riepilogo, 6 fino alla conferma",
+     "due posti davvero vicini, totale con commissioni scritte a parte"
+    ],
+    [
+     "Abbonato",
+     "9",
+     "vede il proprio posto, capisce che cosa vale e per la coppa trova altri posti"
+    ],
+    [
+     "Coppia che sceglie dal blocco",
+     "8 fino al riepilogo",
+     "posti vicini"
+    ],
+    [
+     "Famiglia di quattro",
+     "6 fino al riepilogo",
+     "quattro posti di fila, uno si può togliere"
+    ],
+    [
+     "Persona anziana, solo elenchi",
+     "8 fino al riepilogo",
+     "nulla esce dallo schermo"
+    ],
+    [
+     "Chi guarda la visuale",
+     "12",
+     "due viste affiancate, poi la scelta"
+    ],
+    [
+     "Posto accessibile",
+     "6 fino al riepilogo",
+     "il posto accessibile è indicato nella proposta e nel riepilogo"
+    ],
+    [
+     "Solo tastiera",
+     "nessuno",
+     "dall’apertura alla conferma"
+    ]
+   ]
+  },
+  {
+   "id": "prove",
+   "t": "Prove",
+   "table": [
+    [
+     "Prova",
+     "Esito"
+    ],
+    [
+     "Unitarie",
+     "339 superate, nessuna caduta, 3 saltate"
+    ],
+    [
+     "Percorso completo, Chromium su Mac",
+     "321 su 321 sulla versione pubblicata"
+    ],
+    [
+     "Dieci visite complete di seguito, telefono",
+     "nessun problema, memoria stabile a 20 MB"
+    ],
+    [
+     "Dieci visite complete di seguito, computer",
+     "nessun problema, memoria stabile a 22 MB"
+    ],
+    [
+     "Chromium e Firefox su Linux",
+     "tutte riuscite, pagina pubblica compresa"
+    ],
+    [
+     "Chrome su Android emulato",
+     "28 su 28, sia con Chrome normale sia con il suo guardiano della grafica spento"
+    ],
+    [
+     "WebKit su Mac",
+     "riuscite su schermi, durata, luci, acquisto e pagina pubblica"
+    ],
+    [
+     "Safari su iPhone simulato",
+     "riuscito"
+    ],
+    [
+     "Safari su Mac",
+     "25 su 26: la macchina di prova non manda davvero Safari in secondo piano"
+    ],
+    [
+     "Grafica identica alla 4.3",
+     "18 confronti con la stessa camera: scarto massimo 2 su 255. Stesse chiamate, triangoli e texture"
+    ]
+   ],
+   "after": "Nessuna soglia è stata abbassata. Le attese sono cambiate solo dove il comportamento è stato cambiato su richiesta: il film a ogni ingresso e i comandi 3D visibili nella prima schermata del telefono."
+  },
+  {
+   "id": "prestazioni",
+   "t": "Prestazioni",
+   "p": "MacBook Air M1 in carica, valore centrale di tre aperture. Le righe del telefono sono emulate.",
+   "table": [
+    [
+     "Situazione",
+     "Primo contenuto",
+     "Elemento più grande (LCP)",
+     "Pulsanti",
+     "Film",
+     "Negozio dopo il film",
+     "Scaricato",
+     "Risposta peggiore a un tocco"
+    ],
+    [
+     "Computer",
+     "0,1 s",
+     "0,2 s",
+     "0,2 s",
+     "1,2 s",
+     "5,2 s",
+     "3,4 MB",
+     "48 ms"
+    ],
+    [
+     "Telefono",
+     "0,1 s",
+     "0,1 s",
+     "0,2 s",
+     "1,0 s",
+     "4,4 s",
+     "2,9 MB",
+     "64 ms"
+    ],
+    [
+     "Telefono, 4G",
+     "0,4 s",
+     "0,5 s",
+     "0,5 s",
+     "3,8 s",
+     "7,2 s",
+     "2,9 MB",
+     "64 ms"
+    ],
+    [
+     "Telefono, 3G",
+     "1,1 s",
+     "1,1 s",
+     "1,1 s",
+     "saltato",
+     "4,5 s",
+     "1,5 MB",
+     "120 ms"
+    ],
+    [
+     "Telefono, processore 4 volte più lento, 4G",
+     "0,5 s",
+     "0,5 s",
+     "0,5 s",
+     "4,2 s",
+     "7,6 s",
+     "2,9 MB",
+     "80 ms"
+    ],
+    [
+     "Telefono, seconda visita, 4G",
+     "0,1 s",
+     "0,1 s",
+     "0,1 s",
+     "0,9 s",
+     "4,3 s",
+     "nulla, tutto in memoria",
+     "64 ms"
+    ]
+   ],
+   "after": "Movimento a 60 immagini al secondo su computer e telefono emulato; 95 immagini su 100 entro 16,8 ms. Computer: 70 chiamate, 930.699 triangoli, 163 MB di texture. Telefono: 66, 718.743 e 70 MB. **Lighthouse** su GitHub: accessibilità 100, buone pratiche 100, SEO 100, spostamenti della pagina 0. Il voto sulla velocità, 60 su computer e 50 su telefono, non è rappresentativo: quella macchina non ha una scheda grafica e disegna il 3D con il processore."
+  },
+  {
+   "id": "sicurezza",
+   "t": "Sicurezza",
+   "list": [
+    "Nessuna vulnerabilità nota in ciò che riceve chi visita il sito; **due medie** negli strumenti di costruzione, che non arrivano al pubblico.",
+    "Nessuna chiave, dato personale o percorso del computer nei file pubblici.",
+    "Regole della pagina: solo file dello stesso sito, nessun servizio esterno, nessun modulo.",
+    "Le opzioni di prova nell’indirizzo non fanno più nulla nella versione pubblica.",
+    "GitHub Actions con sola lettura e azioni fissate a una versione esatta.",
+    "Disponibilità, blocco dei posti, pagamento e biglietti hanno bisogno di un vero server: la dimostrazione non può garantirli."
+   ]
+  },
+  {
+   "id": "accessibilita",
+   "t": "Accessibilità",
+   "list": [
+    "Verificato in automatico: tastiera, contrasto, bersagli da almeno 44 punti, nomi dei pulsanti, testo al 200%, schermo da 320 punti, movimento ridotto, acquisto senza 3D.",
+    "**Non verificato con persone**: VoiceOver, TalkBack, persone anziane, ipovedenti, in sedia a rotelle."
+   ]
+  },
+  {
+   "id": "difetti",
+   "t": "Difetti corretti",
+   "list": [
+    "Il film partiva solo alla prima visita: ora a ogni ingresso dalla pagina principale, mai su un link diretto o con posti nel carrello.",
+    "Nella pagina pubblica c’erano strumenti di prova e varianti: ora stanno in una versione separata.",
+    "Sul telefono mancavano i comandi 3D nella prima schermata.",
+    "Riepilogo e conferma: il pulsante per proseguire finiva sotto lo schermo.",
+    "Anteprime delle tre proposte: comparivano dopo 2,2 secondi, ora la prima dopo 0,2.",
+    "Sui link diretti la scheda si spostava mentre la pagina si apriva.",
+    "Il testo ingrandito dal telefono veniva ignorato.",
+    "Chi premeva lentamente sullo stadio non otteneva risposta.",
+    "Un link rovinato poteva fermare la pagina.",
+    "Le scelte di prezzo erano tagliate dal pulsante sottostante.",
+    "Se il browser sospende il 3D, ora la pagina lo spiega e l’acquisto continua dalla pianta.",
+    "Qualità grafica automatica: nitida da ferma, risoluzione ridotta solo se il movimento rallenta, poi ripristinata."
+   ]
+  },
+  {
+   "id": "limiti",
+   "t": "Limiti che restano",
+   "list": [
+    "**Nessuna prova su telefoni veri.** iPhone è simulato, Android è emulato.",
+    "Su Android emulato Chrome ha interrotto la grafica in corse precedenti; nelle ultime sei corse non è successo. La causa più probabile è la macchina senza scheda grafica.",
+    "Safari in secondo piano va provato a mano: la macchina di prova non lo manda davvero in secondo piano.",
+    "Con una rete molto lenta il film viene saltato, per non bloccare l’acquisto.",
+    "Biglietteria dimostrativa: partite, prezzi, disponibilità e abbonamenti sono inventati; i posti sono tenuti solo in quel browser.",
+    "GitHub Pages non permette tutte le intestazioni di sicurezza."
+   ]
+  },
+  {
+   "id": "esito",
+   "t": "Esito",
+   "list": [
+    "**GO** come versione candidata dimostrativa, da mettere nella pagina principale dopo la tua approvazione visiva.",
+    "**NO-GO** per una vendita reale: mancano server, pagamenti, diritti sul marchio e prove con telefoni e persone veri."
+   ]
+  }
+ ]
+}
