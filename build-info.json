@@ -2,5 +2,5 @@
   "version": "nx4.1.1",
   "commit": "db48e2f",
   "date": "2026-12-31",
-  "note": "Unofficial demo, no real sale. Source: branch release/nx4-1. Previous versions: nx4-v1/, v10-r3/, next/. Rollback to NX-4.1 v1.0.1: tag site-nx4-1-v1.0.1 (commit 70e1b7c)."
+  "note": "Unofficial demo, no real sale. Source: branch release/nx4-1. NX-4.2 preview: nx4-2/. Previous versions: nx4-v1/, v10-r3/, next/. Rollback to NX-4.1 v1.0.1: tag site-nx4-1-v1.0.1 (commit 70e1b7c)."
 }
