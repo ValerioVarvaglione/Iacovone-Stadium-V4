@@ -3,7 +3,7 @@
 import { safeStorage } from '../../next/core/safe-storage.js';
 import { HOLD_MS, HOLD_MAX_EXTENSIONS } from './demo-provider.js';
 import { eventById } from './events.js';
-export const CART_KEY = 'iacovone-nx4-cart', MAX_SEATS = 6;
+export const CART_KEY = 'iacovone-nx431-cart', MAX_SEATS = 6;
 
 export function createCart({ model: m, provider, storage = safeStorage(), now = () => Date.now() }) {
   const subs = new Set(); let event = null, carts = {};

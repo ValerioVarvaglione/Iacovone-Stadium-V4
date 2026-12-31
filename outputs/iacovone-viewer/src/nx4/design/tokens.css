@@ -7,9 +7,4 @@
   --r-s: 8px; --r-m: 12px; --r-l: 20px; --lift: 0 1px 2px rgb(8 14 32 / .10), 0 12px 32px rgb(8 14 32 / .16); --out: cubic-bezier(.22, 1, .36, 1); --move: .46s; --touch: 44px; --pad: 24px;
 }
 /* title faces: weight, size and tracking tuned one by one, so that the same words take about the same room */
-html[data-type='t0'] { --sign: 'Barlow Condensed', 'Arial Narrow', sans-serif; --sw: 700; --sk: 1.08; --strack: -.002em; }
-html[data-type='t4'] { --sign: 'Saira Condensed', 'Arial Narrow', sans-serif; --sw: 600; --sk: 1.0; --strack: -.008em; }
-html[data-type='t5'] { --sign: 'Oswald', 'Arial Narrow', sans-serif; --sw: 500; --sk: .90; --strack: -.004em; }
 html[data-type='t1'] { --sign: 'Archivo Condensed', 'Arial Narrow', sans-serif; --sw: 600; --sk: 1; --strack: -.005em; }
-html[data-type='t2'] { --sign: 'Instrument Sans', 'Arial Narrow', sans-serif; --sw: 600; --sk: .95; --strack: -.015em; --swd: 75%; }
-html[data-type='t3'] { --sign: 'Inter Variable', system-ui, sans-serif; --sw: 620; --sk: .86; --strack: -.022em; }

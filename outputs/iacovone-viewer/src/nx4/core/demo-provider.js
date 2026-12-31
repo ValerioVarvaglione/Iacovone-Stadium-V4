@@ -8,7 +8,7 @@ import { safeStorage } from '../../next/core/safe-storage.js';
 export const HOLD_MS = 10 * 60e3, HOLD_MAX_EXTENSIONS = 1;
 export function hash(text) { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
 const SUBS = [0.34, 0.24, 0.30, 0.10], SOLD = [0.24, 0.24, 0.26, 0.16];              // share per stand (west, east, north, south): demonstration values
-const KEY = 'iacovone-nx4-demo-sales';
+const KEY = 'iacovone-nx431-demo-sales';
 
 /** season tickets: which seats, the same all year. No personal data exists in this demo */
 export const seasonTicketSeats = (m, seed = 'nx4') => { const out = new Uint8Array(m.n); for (let i = 0; i < m.n; i++) { if (m.place[i] < 0 || m.structural[i] || m.access[i]) continue; const g = hash(`${seed}|abb|${m.sector[i]}|${m.tier[i]}|${m.row[i]}|${Math.floor(m.order[i] / 5)}`); if (g < SUBS[m.sector[i]] && hash(`${seed}|a|${m.ids[i]}`) < 0.93) out[i] = 1; } return out; };
