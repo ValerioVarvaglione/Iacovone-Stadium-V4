@@ -39,7 +39,7 @@ Pulsante «Diagnosi» sul bordo destro: versione di pagina, programma e 3D, brow
 | `node scripts/nx4/device.mjs --open="…"` | le stesse domande dentro un browser vero: Safari, iPhone simulato, Android emulato, un telefono sulla stessa rete con `--host=0.0.0.0` |
 | `node --experimental-websocket scripts/nx4/e2e.mjs` | la suite completa di NX-4.1 |
 
-`.github/workflows/nx4-browsers.yml` le esegue a ogni aggiornamento di un ramo `release/nx4-*`. Legge soltanto il codice: non pubblica.
+A ogni aggiornamento di un ramo `release/nx4-*` partono da sole: `nx4-linux.yml` per Chromium, Firefox e Android, `nx4-browsers.yml` per WebKit, Safari e iPhone simulato. Leggono soltanto il codice: non pubblicano.
 
 ## Tornare indietro
 
