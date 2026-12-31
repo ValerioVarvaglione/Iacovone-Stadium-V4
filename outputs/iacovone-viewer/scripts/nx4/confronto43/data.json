@@ -1,0 +1,219 @@
+{
+ "groups": [
+  {
+   "id": "zona",
+   "t": "La fila di auto",
+   "p": "Lo screenshot citato nella richiesta non è arrivato. Questa è la zona che gli somiglia di più: la fila di auto quasi a contatto accanto al Campo B. Ora tra un’auto in strada e la successiva restano da 8 a 25 metri.",
+   "views": [
+    {
+     "k": "fila-est",
+     "t": "Accanto al Campo B",
+     "n": "La fila compatta è diventata una sosta rada e irregolare."
+    },
+    {
+     "k": "nord-est",
+     "t": "Incrocio a nord-est",
+     "n": "Fuori le auto dall’incrocio e le case fantasma del vecchio fondale."
+    },
+    {
+     "k": "parcheggio",
+     "t": "Parcheggio",
+     "n": "Negli stalli le auto restano vicine, come è giusto: cambiano modelli e colori."
+    },
+    {
+     "k": "est-auto",
+     "t": "Viale est",
+     "n": "Distanze misurate da paraurti a paraurti."
+    }
+   ]
+  },
+  {
+   "id": "fondale",
+   "t": "Terreno e orizzonte",
+   "p": "Nella 4.2 oltre i 640 metri c’era una fotografia, giusta da un solo punto: girando scivolava. Ora terreno, case, alberi e mare sono geometria fino a 30 chilometri.",
+   "views": [
+    {
+     "k": "alta",
+     "t": "Dall’alto",
+     "n": "Sparite le righe verticali e il gradino."
+    },
+    {
+     "k": "nord-ovest",
+     "t": "Da sud-est",
+     "n": "Città densa e Mar Grande."
+    },
+    {
+     "k": "bassa",
+     "t": "Bassa",
+     "n": "Camera bassa: la linea dell’orizzonte coincide con il terreno."
+    },
+    {
+     "k": "sud",
+     "t": "Da sud",
+     "n": "Continuità tra quartiere e campagna."
+    },
+    {
+     "k": "nord",
+     "t": "Da nord",
+     "n": "Le case lontane stanno a terra e si coprono tra loro."
+    },
+    {
+     "k": "foto9",
+     "t": "Come la foto dal drone",
+     "n": "Stesso punto di una fotografia reale, usata solo in privato per il confronto."
+    },
+    {
+     "k": "foto11",
+     "t": "Come la foto al tramonto",
+     "n": "Verso il centro e il Mar Piccolo."
+    }
+   ]
+  },
+  {
+   "id": "case",
+   "t": "Edifici",
+   "p": "Balconi con profondità, finestre rientrate, cornicioni, tende, pluviali, tetti a falde con il colmo vero e coperture piane con guaina e rappezzi.",
+   "views": [
+    {
+     "k": "facciata",
+     "t": "Facciata",
+     "n": "Rientri, serramenti e ombre sotto i balconi."
+    },
+    {
+     "k": "coppi",
+     "t": "Tetti a falde",
+     "n": "Il colmo segue la pianta, gronde unite."
+    },
+    {
+     "k": "blocco",
+     "t": "Blocco a nord-est",
+     "n": "Tende e ingressi non ripetuti."
+    },
+    {
+     "k": "tetti",
+     "t": "Tetti piani",
+     "n": "Torrini scala con soletta e porta."
+    }
+   ]
+  },
+  {
+   "id": "verde",
+   "t": "Vegetazione e suolo",
+   "p": "Pini, olivi, cipressi, arbusti secchi. Ogni pianta ha un’impronta scura a terra che resta ferma quando si ruota.",
+   "views": [
+    {
+     "k": "pini",
+     "t": "Pini",
+     "n": "Il tronco poggia a terra."
+    },
+    {
+     "k": "alberi",
+     "t": "Dalla strada",
+     "n": "Altezza degli occhi."
+    },
+    {
+     "k": "onde",
+     "t": "Incolto",
+     "n": "Densità variabile e cespugli secchi."
+    }
+   ]
+  },
+  {
+   "id": "stadio",
+   "t": "Stadio",
+   "p": "Vetro a bordo campo dove i video lo mostrano: tribuna Ovest e i suoi due angoli. A Est il muretto è pieno. Nelle curve non c’è prova di un vetro continuo, quindi non è stato aggiunto. Posti e visuali di vendita non cambiano.",
+   "views": [
+    {
+     "k": "vip",
+     "t": "Tribuna Ovest",
+     "n": "La vetrata dietro i posti non è più un foglio nero."
+    },
+    {
+     "k": "angolo-ovest",
+     "t": "Angolo sud-ovest",
+     "n": "Il vetro gira l’angolo. Chiuse le fessure bianche sotto la tribuna."
+    },
+    {
+     "k": "muro",
+     "t": "Tribuna Est",
+     "n": "Muro gettato con giunti e colature."
+    },
+    {
+     "k": "bordo-ovest",
+     "t": "Bordo campo",
+     "n": "Ombra sotto la copertura senza dominante blu."
+    },
+    {
+     "k": "pelle",
+     "t": "Pelle forata",
+     "n": "Bordi dei pannelli piegati nel giunto."
+    },
+    {
+     "k": "angolo",
+     "t": "Angolo esterno",
+     "n": "Pannelli con lievi irregolarità."
+    }
+   ]
+  }
+ ],
+ "phone": [
+  {
+   "k": "apertura",
+   "t": "Apertura",
+   "n": ""
+  },
+  {
+   "k": "panoramica",
+   "t": "Panoramica",
+   "n": ""
+  },
+  {
+   "k": "nord",
+   "t": "Da nord",
+   "n": ""
+  },
+  {
+   "k": "ovest",
+   "t": "Da ovest",
+   "n": ""
+  }
+ ],
+ "films": [
+  [
+   "giorno",
+   "Largo, giorno"
+  ],
+  [
+   "tramonto",
+   "Largo, tramonto"
+  ],
+  [
+   "notte",
+   "Largo, notte"
+  ],
+  [
+   "basso",
+   "Basso, giorno"
+  ],
+  [
+   "alto",
+   "Alto, giorno"
+  ]
+ ],
+ "costNote": "Mediana di due prove su MacBook Air M1, linea 4G simulata, vista di apertura, browser senza finestra. Le righe del telefono sono emulate: su un telefono vero i tempi cambiano.",
+ "cost": [
+  [
+   "Versione e livello",
+   "3D pronto (4G)",
+   "Scaricato",
+   "Fotogrammi al secondo",
+   "Chiamate",
+   "Triangoli",
+   "Texture"
+  ]
+ ],
+ "timeNote": "",
+ "time": [
+  []
+ ]
+}

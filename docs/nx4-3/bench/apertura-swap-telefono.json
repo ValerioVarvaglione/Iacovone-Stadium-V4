@@ -1,0 +1,126 @@
+{
+ "what": "swap",
+ "phone": true,
+ "date": "2026-12-31T09:34:53.112Z",
+ "sizes": [
+  {
+   "size": "390×844@3",
+   "name": "poster-telefono-day.avif",
+   "media": 1.61,
+   "luce": [
+    0.01,
+    0.1,
+    -0.1
+   ],
+   "p99": 24,
+   "visibile_p99": 11,
+   "visibile_max": 37,
+   "spostamento_px": [
+    0,
+    -2
+   ]
+  },
+  {
+   "size": "390×844@3",
+   "name": "poster-telefono-golden.avif",
+   "media": 1.4,
+   "luce": [
+    -0.08,
+    0.06,
+    -0.16
+   ],
+   "p99": 22,
+   "visibile_p99": 10,
+   "visibile_max": 37,
+   "spostamento_px": [
+    0,
+    -1
+   ]
+  },
+  {
+   "size": "390×844@3",
+   "name": "poster-telefono-night.avif",
+   "media": 1.39,
+   "luce": [
+    -0.08,
+    -0.05,
+    -0.05
+   ],
+   "p99": 27,
+   "visibile_p99": 13,
+   "visibile_max": 48,
+   "spostamento_px": [
+    0,
+    -1
+   ]
+  },
+  {
+   "size": "430×932@3",
+   "name": "poster-telefono-day.avif",
+   "media": 1.11,
+   "luce": [
+    0,
+    0.09,
+    -0.06
+   ],
+   "p99": 12,
+   "visibile_p99": 4,
+   "visibile_max": 23,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "320×568@2",
+   "name": "poster-telefono-day.avif",
+   "media": 1.37,
+   "luce": [
+    0.04,
+    0.14,
+    -0.02
+   ],
+   "p99": 17,
+   "visibile_p99": 5,
+   "visibile_max": 32,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "844×390@3",
+   "name": "poster-steso-day.avif",
+   "media": 1.48,
+   "luce": [
+    -0.03,
+    0.05,
+    -0.1
+   ],
+   "p99": 16,
+   "visibile_p99": 4,
+   "visibile_max": 13,
+   "spostamento_px": [
+    0,
+    0
+   ]
+  },
+  {
+   "size": "820×1180@2",
+   "name": "poster-tavola-v-day.avif",
+   "media": 1.35,
+   "luce": [
+    -0.07,
+    0.09,
+    -0.15
+   ],
+   "p99": 19,
+   "visibile_p99": 6,
+   "visibile_max": 27,
+   "spostamento_px": [
+    -1,
+    0
+   ]
+  }
+ ]
+}
