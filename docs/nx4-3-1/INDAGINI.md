@@ -34,3 +34,10 @@ Su un telefono vero la scheda grafica c'è, ma nessuna prova su un telefono vero
 ## Safari su Mac, secondo piano
 
 La macchina di prova di GitHub non manda davvero Safari in secondo piano, quindi il controllo «il browser è andato davvero in secondo piano» cade. I controlli che seguono, cioè stadio vivo e posti intatti, passano. La prova resta com'era e continua a segnalarlo. Va fatta a mano su un Mac.
+
+## Luci sul telefono diverse dal riferimento
+
+Trovata su Chrome e Firefox alla prima corsa della 4.3.1, con scarti identici: 46 e 52 su 255, contro 30 ammessi.
+**La grafica non è cambiata, è cambiata l'inquadratura.** Nella lista delle partite i comandi 3D ora sono visibili e la camera lascia loro lo spazio.
+Verifica: stessa camera e stessa luce sulla 4.3 e sulla 4.3.1, tre posizioni per tre luci, computer e telefono (`grafica-ferma.mjs`). Scarto massimo 2 su 255, nessun valore oltre 6.
+Solo dopo questa verifica il riferimento è stato rifatto con la nuova inquadratura. Le soglie sono le stesse.

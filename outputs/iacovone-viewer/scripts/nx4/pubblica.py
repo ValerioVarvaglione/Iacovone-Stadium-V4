@@ -10,7 +10,7 @@ class P:
         s.p.on('pageerror', lambda e: s.err.append(f'errore {e}')); s.p.on('console', lambda m: s.err.append(m.text) if m.type == 'error' or 'Content Security' in m.text else None); s.p.on('request', lambda r: s.out.append(r.url) if not r.url.startswith((URL, 'data:', 'blob:')) or r.method != 'GET' else None)
     def show(s, x): return s.p.evaluate(SHOW, x)
     def data(s, k): return s.p.evaluate(f"document.documentElement.dataset.{k}??''")
-    def tap(s, x): s.p.locator(x).first.click()
+    def tap(s, x): s.p.locator(x).locator('visible=true').first.click()
     def wait(s, js, sec=20):
         try: s.p.wait_for_function(js, timeout=sec * 1000 * W); return True
         except Exception: return False
