@@ -1,6 +1,6 @@
 # V10 EXPERIMENT — regole comuni per tutti gli agenti (ciclo «Quality Reset», 2026-12-10)
 
-Repo `/Users/valerio/Desktop/Iacovone-Stadium-V4`, ramo `milestone/v10-photographic-commercial-showcase`. Viewer `outputs/iacovone-viewer` (Three.js 0.181 WebGL2, **non cambiare motore**). Sorgenti Blender di base `outputs/v4-blender-source` (**non modificare gli script esistenti**); esperimenti in `outputs/v10-experiment/` (nuovi stage in `stages/`, build in `build.sh`). La baseline V9/V10 e il file `outputs/iacovone-v4-professional.blend` **non si toccano**.
+Repo `/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4`, ramo `milestone/v10-photographic-commercial-showcase`. Viewer `outputs/iacovone-viewer` (Three.js 0.181 WebGL2, **non cambiare motore**). Sorgenti Blender di base `outputs/v4-blender-source` (**non modificare gli script esistenti**); esperimenti in `outputs/v10-experiment/` (nuovi stage in `stages/`, build in `build.sh`). La baseline V9/V10 e il file `outputs/iacovone-v4-professional.blend` **non si toccano**.
 
 Obiettivo del proprietario: non un terzo ciclo di piccole correzioni, ma un **salto di qualità percepibile** (fotorealismo commerciale), da dimostrare con immagini comparabili. Se un metodo non migliora in modo sostanziale, dillo e individua il limite (geometria / materiali / illuminazione / reference insufficienti / pipeline di export / competenze / prestazioni): non ripetere la stessa metodologia.
 

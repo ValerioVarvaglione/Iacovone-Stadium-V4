@@ -2,7 +2,7 @@
 # Reproduces every number in docs/v10/exp/PAYLOAD_PLAN.md. Static analysis only (no browser). Read-only on production files; writes COPIES to work/v10/exp/payload/.
 # Requires: node (viewer node_modules: @gltf-transform, meshoptimizer, sharp), python3 with PIL+numpy, avifenc/avifdec. Run heavy steps one at a time (M1 8 GB).
 set -euo pipefail
-R=/Users/valerio/Desktop/Iacovone-Stadium-V4; V=$R/outputs/iacovone-viewer; H=$R/outputs/v10-experiment/payload; W=$R/work/v10/exp/payload; D=$H/data
+R=/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4; V=$R/outputs/iacovone-viewer; H=$R/outputs/v10-experiment/payload; W=$R/work/v10/exp/payload; D=$H/data
 mkdir -p "$W/snap" "$D"; cd "$H"
 PROD=$V/public/iacovone-v4-professional-web.glb
 # 1. inventory of the published build + GLB breakdown

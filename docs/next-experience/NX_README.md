@@ -1,6 +1,6 @@
 # Next Experience (NX) — come si avvia, cosa contiene
 
-Branch `milestone/next-experience` (worktree `~/Desktop/Iacovone-Next`). Non tocca il viewer pubblicato: ingresso separato `index-next.html`, codice in `src/next/`.
+Branch `milestone/next-experience` (worktree `~/Desktop/Iacovone/02-Worktrees/Iacovone-Next`). Non tocca il viewer pubblicato: ingresso separato `index-next.html`, codice in `src/next/`.
 
 ```bash
 cd outputs/iacovone-viewer

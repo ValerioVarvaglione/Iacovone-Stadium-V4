@@ -1,7 +1,7 @@
 #!/bin/zsh
 # V10 refinement sample rebuild on a COPY of the blend: stage17 (photo building) -> stage18 (architecture sample) -> stage8 -> export -> optimise -> public/v10/sample-web.glb (dev / LAN preview only, ?glb=sample).
 set -e
-R=$HOME/Desktop/Iacovone-Stadium-V4; W=$R/work/v10; B=/Applications/Blender.app/Contents/MacOS/Blender
+R=$HOME/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4; W=$R/work/v10; B=/Applications/Blender.app/Contents/MacOS/Blender
 cp $R/outputs/iacovone-v4-professional.blend $W/sample.blend
 export IAC_BLEND=$W/sample.blend IAC_GLB=$W/sample.glb
 cd $R/outputs/v4-blender-source

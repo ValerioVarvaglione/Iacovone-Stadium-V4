@@ -2,8 +2,8 @@
 // Usage (dev server on :5199, ONE Chrome, closed at the end):  node --experimental-websocket capture-variants.mjs [outDir=docs/v10/r2/baking]
 // Machine/GPU are recorded from UNMASKED_RENDERER_WEBGL; mobile is NOT tested here.  Files: threejs__<variant>__<view>.jpg, baking-measure.json
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'; import { resolve, join } from 'node:path';
-import { launch, waitLoaded, sleep } from '/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
-const ROOT = '/Users/valerio/Desktop/Iacovone-Stadium-V4/', PUB = ROOT + 'outputs/iacovone-viewer/public/v10/', TEX = ROOT + 'work/v10/exp/bake/tex/', ENC = ROOT + 'work/v10/exp/bake/enc/';
+import { launch, waitLoaded, sleep } from '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
+const ROOT = '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/', PUB = ROOT + 'outputs/iacovone-viewer/public/v10/', TEX = ROOT + 'work/v10/exp/bake/tex/', ENC = ROOT + 'work/v10/exp/bake/enc/';
 const OUT = resolve(process.argv[2] ?? ROOT + 'docs/v10/r2/baking'); mkdirSync(OUT, { recursive: true });
 copyFileSync(TEX + 'v10bk_lm_sky.png', PUB + 'r2-bake-lm-sky.png'); copyFileSync(TEX + 'v10bk_lm_sun.png', PUB + 'r2-bake-lm-sun.png'); copyFileSync(ROOT + 'work/v10/exp/bake/hp-coarse.glb', PUB + 'r2-bake-geo.glb');
 mkdirSync(PUB + 'r2-bake-enc', { recursive: true }); for (const f of readdirSync(ENC)) copyFileSync(ENC + f, PUB + 'r2-bake-enc/' + f);

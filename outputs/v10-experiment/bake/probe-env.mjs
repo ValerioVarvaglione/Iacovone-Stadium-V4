@@ -1,5 +1,5 @@
 // R2 BAKING: size of the viewer's own IBL maps (for the probe comparison).  node --experimental-websocket probe-env.mjs
-import { launch, waitLoaded, sleep } from '/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
+import { launch, waitLoaded, sleep } from '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
 const page = await launch({ width: 1440, height: 900 });
 try {
   await page.send('Page.navigate', { url: 'http://127.0.0.1:5199/?glb=r2-bake&intro=0' }); await waitLoaded(page); await sleep(2500);

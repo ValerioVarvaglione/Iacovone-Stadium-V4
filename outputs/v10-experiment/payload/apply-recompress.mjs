@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
 import {mkdirSync, writeFileSync, statSync, readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-const req = createRequire('/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
+const req = createRequire('/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
 const {NodeIO} = req('@gltf-transform/core'), {EXTMeshoptCompression, KHRMeshQuantization, KHRONOS_EXTENSIONS} = req('@gltf-transform/extensions'), {MeshoptDecoder, MeshoptEncoder} = req('meshoptimizer'), sharp = req('sharp');
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const [inp, outp, imgDir] = process.argv.slice(2, 5).map(p => resolve(p)); const opt = Object.fromEntries(process.argv.slice(5).map(a => a.replace(/^--/, '').split('=')));

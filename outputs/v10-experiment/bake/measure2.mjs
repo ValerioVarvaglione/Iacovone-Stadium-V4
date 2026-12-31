@@ -1,8 +1,8 @@
 // R2 BAKING: (a) shader programs and first-render (compile) cost of every material variant, in a FRESH page per variant;  (b) sample-only frame time against a "sample hidden" baseline in the same view;
 // (c) steady-state probe capture/PMREM cost.  Output docs/v10/r2/baking/baking-measure2.json.   node --experimental-websocket measure2.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
-import { launch, waitLoaded, sleep } from '/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
-const ROOT = '/Users/valerio/Desktop/Iacovone-Stadium-V4/', LIB = readFileSync(new URL('./page-lib.js', import.meta.url), 'utf8'), R = { generatedAt: new Date().toISOString(), programs: {}, isolated: {}, probe: {} };
+import { launch, waitLoaded, sleep } from '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
+const ROOT = '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/', LIB = readFileSync(new URL('./page-lib.js', import.meta.url), 'utf8'), R = { generatedAt: new Date().toISOString(), programs: {}, isolated: {}, probe: {} };
 const open = async () => { const page = await launch({ width: 1440, height: 900 }); await page.send('Page.navigate', { url: 'http://127.0.0.1:5199/?glb=r2-bake&intro=0' }); await waitLoaded(page); await sleep(1500); await page.evaluate('window.__iacovone.skipIntro()'); await sleep(400);
   await page.evaluate(LIB); await page.evaluate('window.__bk.loadExtras()'); return page; };
 const pose = `(()=>{const a=window.__iacovone;a.director.cancel();Object.assign(a.controls,{minDistance:0,maxDistance:1e9,minPolarAngle:0,maxPolarAngle:Math.PI});a.camera.position.set(-1.7,1.9,0.5);a.controls.target.set(0,1.7,0.35);a.camera.fov=42;a.camera.updateProjectionMatrix();a.controls.update();a.camera.lookAt(a.controls.target);a.camera.updateMatrixWorld();return true})()`;

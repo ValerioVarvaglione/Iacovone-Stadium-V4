@@ -1,5 +1,5 @@
-import { openNx, settle } from '/Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer/scripts/next/nx-lib.mjs';
-import { sleep } from '/Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
+import { openNx, settle } from '/Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer/scripts/next/nx-lib.mjs';
+import { sleep } from '/Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
 import { writeFileSync } from 'node:fs';
 const mobile = process.argv.includes('--mobile'); const T = mobile ? 'm' : 'd'; const OUT = '/private/tmp/claude-501/pg/qa3r/p';
 const { page, errors } = await openNx({ uncapped: false, mobile }); const ev = e => page.evaluate(e);

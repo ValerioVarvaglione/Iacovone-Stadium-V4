@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
 import {mkdirSync, statSync, readFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-const req = createRequire('/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
+const req = createRequire('/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
 const {NodeIO} = req('@gltf-transform/core'), {EXTMeshoptCompression, KHRMeshQuantization, KHRONOS_EXTENSIONS} = req('@gltf-transform/extensions'), {MeshoptDecoder, MeshoptEncoder} = req('meshoptimizer');
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const [inp, outDir, pb, ub] = [resolve(process.argv[2]), resolve(process.argv[3]), +process.argv[4], +process.argv[5]]; mkdirSync(outDir, {recursive: true});

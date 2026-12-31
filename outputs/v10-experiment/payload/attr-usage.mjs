@@ -6,7 +6,7 @@
 import {parseGlb} from './glb-raw.mjs';
 import {writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
-const req = createRequire('/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
+const req = createRequire('/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/package.json');
 const {NodeIO} = req('@gltf-transform/core'), {EXTMeshoptCompression, KHRONOS_EXTENSIONS} = req('@gltf-transform/extensions'), {MeshoptDecoder} = req('meshoptimizer');
 await MeshoptDecoder.ready;
 const file = process.argv[2], {json} = parseGlb(file);

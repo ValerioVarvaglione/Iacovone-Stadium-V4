@@ -1,5 +1,5 @@
-import { openNx, settle } from '/Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer/scripts/next/nx-lib.mjs';
-import { sleep } from '/Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
+import { openNx, settle } from '/Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer/scripts/next/nx-lib.mjs';
+import { sleep } from '/Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
 import { writeFileSync } from 'node:fs'; import { loadavg } from 'node:os';
 const mobile = process.argv.includes('--mobile'), uncapped = !process.argv.includes('--capped'); const q = process.argv.find(a => a.startsWith('look=')) ?? 'look=a';
 const tag = `${mobile ? 'm' : 'd'}-${uncapped ? 'unc' : 'cap'}-${q.replace('=', '')}`;

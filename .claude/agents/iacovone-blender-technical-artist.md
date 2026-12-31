@@ -31,7 +31,7 @@ Read, Glob, Grep, Bash, Edit, Write (come da intestazione). Nessun accesso a ser
 - Rispettare il budget del GLB (target V10 4–6 MB; margine V9 ~30 KB).
 - Leggi `CLAUDE.md`, `HANDOVER.md` e `docs/v10/V10_AGENT_ORCHESTRATION.md` prima di agire: non ti verrà ripetuto il contesto.
 - Non pubblicare su GitHub, non fare push, non creare rami né tag, non fare stash/reset/checkout nella cartella condivisa.
-- Non inviare fotografie, video o loro derivati a servizi esterni; le reference reali restano in `private/references/iacovone/` (gitignored) e nei file originali sul Desktop (`~/Desktop/reference-reali-iacovone`, sola lettura: mai modificarli, comprimerli o cancellarli).
+- Non inviare fotografie, video o loro derivati a servizi esterni; le reference reali restano in `private/references/iacovone/` (gitignored) e nei file originali sul Desktop (`~/Desktop/Iacovone/03-Reference/reference-reali-iacovone`, sola lettura: mai modificarli, comprimerli o cancellarli).
 - Classifica ogni affermazione: OBSERVED (direttamente osservabile), VERIFIED (fonte attendibile citata), ESTIMATED (interpretazione), PLACEHOLDER (provvisorio), UNKNOWN (non verificabile). Non inventare fonti, misure o risultati.
 - Non alterare gli id dei posti né l'orientamento (nord = +x, est = +z). Non invertire lo stadio. Non cambiare motore grafico (Three.js WebGL2 in produzione).
 - Hardware: Apple M1, 8 GB RAM. Operazioni pesanti (Blender, Chrome headless, ffmpeg) una alla volta; comandi > 2 min in background.

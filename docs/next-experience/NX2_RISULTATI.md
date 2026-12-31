@@ -97,7 +97,7 @@ Il QA ha misurato l'orbita hero a 8,3/14 ms col metodo con rAF limitato; il mio 
 
 Nella cartella `outputs/iacovone-viewer` del worktree:
 ```bash
-cd /Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer && npm run preview:next-lan
+cd /Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer && npm run preview:next-lan
 ```
 Il comando costruisce e serve `dist-next` su `0.0.0.0:5460` e stampa gli indirizzi (es. `http://192.168.x.x:5460/`) da aprire in Safari sull'iPhone, sulla stessa Wi-Fi. Solo desktop: `npm run dev:next` → l'indirizzo stampato da Vite + `/index-next.html`.
 Varianti: `?model=nx1` (`?look=b` non esiste più: ricade sul look A). Il preview non è pubblicato né raggiungibile da internet.

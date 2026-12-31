@@ -1,6 +1,6 @@
 # V10 — Inventario delle reference reali
 
-Stato: 2026-12-05 · Ramo `milestone/v10-photographic-commercial-showcase`. **Nessuna fotografia o video è in questo repository**: gli originali restano in `~/Desktop/reference-reali-iacovone` (mai modificati, compressi o cancellati); le copie di lavoro e i derivati (fotogrammi, schede di contatto, confronti) stanno in `private/references/iacovone/` (ignorata da git). Nulla è stato inviato a servizi esterni. Le immagini portano filigrane/loghi di terzi (es. «VDC» nella foto 9): **non sono state rimosse** e nessun derivato è incluso nella build pubblica.
+Stato: 2026-12-05 · Ramo `milestone/v10-photographic-commercial-showcase`. **Nessuna fotografia o video è in questo repository**: gli originali restano in `~/Desktop/Iacovone/03-Reference/reference-reali-iacovone` (mai modificati, compressi o cancellati); le copie di lavoro e i derivati (fotogrammi, schede di contatto, confronti) stanno in `private/references/iacovone/` (ignorata da git). Nulla è stato inviato a servizi esterni. Le immagini portano filigrane/loghi di terzi (es. «VDC» nella foto 9): **non sono state rimosse** e nessun derivato è incluso nella build pubblica.
 
 Diritti: provenienza e licenza delle foto/video **sconosciute** (UNKNOWN). Uso: solo riferimento privato per la modellazione. Non pubblicare derivati senza chiarire i diritti.
 

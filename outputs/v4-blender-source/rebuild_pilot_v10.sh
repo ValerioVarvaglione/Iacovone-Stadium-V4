@@ -1,7 +1,7 @@
 #!/bin/zsh
 # V10 pilot rebuild on a COPY of the blend: stage17 -> stage8 -> export -> optimise -> public/v10 (dev only). Usage: work/v10/rebuild.sh
 set -e
-R=$HOME/Desktop/Iacovone-Stadium-V4; W=$R/work/v10; B=/Applications/Blender.app/Contents/MacOS/Blender
+R=$HOME/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4; W=$R/work/v10; B=/Applications/Blender.app/Contents/MacOS/Blender
 cp $R/outputs/iacovone-v4-professional.blend $W/pilot.blend
 export IAC_BLEND=$W/pilot.blend IAC_GLB=$W/pilot.glb
 cd $R/outputs/v4-blender-source

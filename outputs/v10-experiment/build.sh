@@ -5,7 +5,7 @@
 #   -> public/v10/<name>-web.glb (dev server / LAN preview only: ?glb=<name>).  Example:  build.sh exp-env stage17_building_photo_v10 stage19_envelope_v10
 # Blender and heavy GPU jobs are serialised with a directory lock (8 GB machine): the build waits for the lock.
 set -e
-R=$HOME/Desktop/Iacovone-Stadium-V4; W=$R/work/v10/exp; B=/Applications/Blender.app/Contents/MacOS/Blender; N=$1; shift
+R=$HOME/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4; W=$R/work/v10/exp; B=/Applications/Blender.app/Contents/MacOS/Blender; N=$1; shift
 LOCK=/private/tmp/claude-501/blender.lock; mkdir -p /private/tmp/claude-501
 until mkdir $LOCK 2>/dev/null; do sleep 3; done; trap 'rmdir $LOCK 2>/dev/null' EXIT INT TERM
 cp $R/outputs/iacovone-v4-professional.blend $W/$N.blend

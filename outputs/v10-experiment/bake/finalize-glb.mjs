@@ -3,7 +3,7 @@
 // It is the stand-in for the patch proposed in BAKING.md (exempt names starting with "v10bk_" in optimize-v4.mjs).  Usage: node finalize-glb.mjs <in-web.glb> <out-web.glb> [normalQ=92 colorQ=85 ormQ=85]
 import {core, ext, meshopt} from './deps.mjs'; import {readFileSync, writeFileSync, copyFileSync} from 'node:fs'; import {resolve} from 'node:path'; import {sharp} from './deps.mjs';
 const {NodeIO} = core, {EXTMeshoptCompression, KHRONOS_EXTENSIONS} = ext, {MeshoptDecoder, MeshoptEncoder} = meshopt;
-const ROOT = '/Users/valerio/Desktop/Iacovone-Stadium-V4/', ENC = ROOT + 'work/v10/exp/bake/enc/', [inp, outp] = [resolve(process.argv[2]), resolve(process.argv[3])];
+const ROOT = '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/', ENC = ROOT + 'work/v10/exp/bake/enc/', [inp, outp] = [resolve(process.argv[2]), resolve(process.argv[3])];
 const PICK = {v10bk_color: 'v10bk_color.jpeg-q85-444.jpeg', v10bk_normal: 'v10bk_normal.jpeg-q92-444.jpeg', v10bk_orm: 'v10bk_orm.jpeg-q85-444.jpeg'};
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, EXTMeshoptCompression]).registerDependencies({'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder});

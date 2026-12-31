@@ -5,7 +5,7 @@ Nessun fotogramma è riprodotto in questo file: solo descrizioni, nomi file e ti
 Il ciclo R2 va considerato **superato** su: numero (1), lato (nord), quota (bordo inferiore 17,6 m), dimensioni (12 × 6,75 m), orientamento. Ricontrollato tutto da zero.
 
 ## 1. Fonti e timestamp
-Cartella `~/Desktop/reference-reali-iacovone`: 12 foto + 2 video, data file 5 dic, **nessun file nuovo**. Entrambi i video sono registrazioni dello schermo di un telefono (1206 × 2622, 60 fps; il video vero occupa la fascia centrale, ~9:16).
+Cartella `~/Desktop/Iacovone/03-Reference/reference-reali-iacovone`: 12 foto + 2 video, data file 5 dic, **nessun file nuovo**. Entrambi i video sono registrazioni dello schermo di un telefono (1206 × 2622, 60 fps; il video vero occupa la fascia centrale, ~9:16).
 
 | File | Contenuto | Esito |
 |---|---|---|

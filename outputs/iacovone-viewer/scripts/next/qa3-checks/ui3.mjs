@@ -1,5 +1,5 @@
-import { openNx, settle } from '/Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer/scripts/next/nx-lib.mjs';
-import { sleep } from '/Users/valerio/Desktop/Iacovone-Next/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
+import { openNx, settle } from '/Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer/scripts/next/nx-lib.mjs';
+import { sleep } from '/Users/valerio/Desktop/Iacovone/02-Worktrees/Iacovone-Next/outputs/iacovone-viewer/scripts/v9/cdp.mjs';
 const OUT = '/private/tmp/claude-501/pg/qa3r';
 for (const mobile of [false, true]) {
   const T = mobile ? 'm' : 'd'; const { page, errors } = await openNx({ uncapped: false, mobile }); const ev = e => page.evaluate(e);

@@ -1,7 +1,7 @@
 // R2 BAKING (5/payload): size and error of every candidate encoding of the baked maps.  node encode-matrix.mjs   (reads work/v10/exp/bake/tex/*.png, writes docs/v10/r2/baking/encode-matrix.json and the encoded files to work/v10/exp/bake/enc/)
 // error metrics: colour = PSNR on sRGB 8 bit; normal = angle between the decoded and the lossless unit vector (deg: mean / p99 / max); ORM = mean and max abs error per channel (/255).
 import {sharp} from './deps.mjs'; import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
-const ROOT = '/Users/valerio/Desktop/Iacovone-Stadium-V4/', TEX = ROOT + 'work/v10/exp/bake/tex/', ENC = ROOT + 'work/v10/exp/bake/enc/'; mkdirSync(ENC, {recursive: true}); mkdirSync(ROOT + 'docs/v10/r2/baking', {recursive: true});
+const ROOT = '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/', TEX = ROOT + 'work/v10/exp/bake/tex/', ENC = ROOT + 'work/v10/exp/bake/enc/'; mkdirSync(ENC, {recursive: true}); mkdirSync(ROOT + 'docs/v10/r2/baking', {recursive: true});
 const raw = async buf => { const {data, info} = await sharp(buf).removeAlpha().raw().toBuffer({resolveWithObject: true}); return {data, w: info.width, h: info.height}; };
 const psnr = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; } return 10 * Math.log10(255 * 255 / (s / a.length + 1e-12)); };
 const normalErr = (a, b) => { const e = []; for (let i = 0; i < a.length; i += 3) { const v = k => { const x = a[i] / 127.5 - 1, y = a[i + 1] / 127.5 - 1, z = a[i + 2] / 127.5 - 1; return k; }; const n = (d, j) => { let x = d[j] / 127.5 - 1, y = d[j + 1] / 127.5 - 1, z = d[j + 2] / 127.5 - 1; const l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };

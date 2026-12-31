@@ -4,7 +4,7 @@ import {resolve, basename} from 'node:path';
 import {writeFileSync, statSync} from 'node:fs';
 import {gzipSync, brotliCompressSync, constants} from 'node:zlib';
 import {rawBreakdown} from './glb-raw.mjs';
-const VIEWER = '/Users/valerio/Desktop/Iacovone-Stadium-V4/outputs/iacovone-viewer/';
+const VIEWER = '/Users/valerio/Desktop/Iacovone/01-Repository/Iacovone-Stadium-V4/outputs/iacovone-viewer/';
 const req = createRequire(VIEWER + 'package.json');
 const {NodeIO} = req('@gltf-transform/core'), {EXTMeshoptCompression, KHRONOS_EXTENSIONS} = req('@gltf-transform/extensions'), {MeshoptDecoder} = req('meshoptimizer'), sharp = req('sharp');
 await MeshoptDecoder.ready;
