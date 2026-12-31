@@ -29,7 +29,18 @@ def data():
         h = float(k['building:levels']) * 3.1 + .6 if 'building:levels' in k else 4.5 if k['building'] in ('roof', 'industrial', 'garage', 'garages', 'school') else 3.6 if A < 80 else (r.choice([6.6, 9.7, 12.8]) if A < 190 else r.choice([12.8, 16, 19, 22, 25]) if town else r.choice([9.7, 12.8, 12.8, 16]))
         P = simple(P); P = P if area(P) > 0 else P[::-1]; e = r.uniform(.80, 1.02); tint = r.choice([(1.12, 1.06, .96), (1.15, 1.12, 1.05), (1.10, .98, .82), (1.06, .92, .78), (1.14, 1.10, 1.02), (1.02, .86, .72), (1.08, 1.02, .90)]); hip = int(h < 11 and len(P) == 4 and r.random() < .35)
         out.append([round(h * 10), r.choice([0, 1, 1, 2, 3, 4, 5, 5]), hip] + [round(t * e * 100) for t in tint] + [round(v * 5) for p in P for v in p])
-    f = PUB + 'nx4/land.json'; json.dump(dict(credit='© OpenStreetMap contributors, ODbL', b=out, r=roads), open(f, 'w'), separators=(',', ':')); print('edifici reali aggiunti', len(out), '· strade', len(roads), '·', os.path.getsize(f) // 1024, 'KB')
+    # wild scrub of the empty land (photo 1: rust-brown, in ragged patches; 9: thin along walls, none where people walk). [x, z, height, kind] kind 0 dead scrub 1 green shrub. Only where the ground mask says earth: never on asphalt, pavement, concrete, playing fields, houses
+    from PIL import Image; M = np.asarray(Image.open(PUB + 'nx4/site-mask-2.webp').convert('RGB')).astype(float); r = random.Random(1961); scrub = []; near = [b for b in site['buildings'] if min(math.hypot(*q) for q in b['p']) < 460]
+    def ground(x, z): i, j = int(x + 512), int(z + 512); return (M[i, j, 0] / 255 * 16 - 8, M[i, j, 1] / 255 * 16 - 8) if 0 <= i < 1024 and 0 <= j < 1024 else (-9, -9)
+    def free(x, z): R, G = ground(x, z); return 112 < math.hypot(x, z) < 440 and R > 1.6 and G > 1.2 and not (abs(x + 38) < 56 and abs(z - 117) < 37) and not any(min(q[0] for q in b['p']) - 1.5 < x < max(q[0] for q in b['p']) + 1.5 and min(q[1] for q in b['p']) - 1.5 < z < max(q[1] for q in b['p']) + 1.5 for b in near)
+    while len(scrub) < 1900:
+        t = r.random() * 2 * math.pi; q = 115 + 325 * r.random() ** .8; cx, cz = math.cos(t) * q, math.sin(t) * q
+        if not free(cx, cz): continue
+        n, sp = r.choice(((2, 1.5), (5, 3.), (9, 5.), (16, 8.), (30, 12.))); e = r.uniform(.4, 1.); w = r.random() * math.pi
+        for _ in range(n):
+            u, v = r.gauss(0, sp), r.gauss(0, sp * .45); x, z = cx + u * math.cos(w) - v * math.sin(w), cz + u * math.sin(w) + v * math.cos(w)
+            if free(x, z): scrub.append([round(x * 5), round(z * 5), round((.35 + .75 * r.random() ** 2) * (1.35 if r.random() < .06 else 1) * 50), int(r.random() < .07)])
+    f = PUB + 'nx4/land.json'; json.dump(dict(credit='© OpenStreetMap contributors, ODbL', b=out, r=roads, s=[v for q in scrub for v in q]), open(f, 'w'), separators=(',', ':')); print('edifici reali aggiunti', len(out), '· strade', len(roads), '·', os.path.getsize(f) // 1024, 'KB')
 def pictures():
     from PIL import Image, ImageDraw, ImageFilter, ImageChops
     D = json.load(open(WORK + '/land-dump.json')); rng = np.random.default_rng(43)
