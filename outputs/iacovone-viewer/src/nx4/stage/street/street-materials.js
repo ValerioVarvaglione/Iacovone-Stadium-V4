@@ -1,6 +1,6 @@
 // NX-4.2 · Materials of the streets: ground, kerbs and pavements, paint, cars with their shadow, furniture. Light model of the stage (src/lab/e/glsl.js): baked light on the ground, live reflections of the sky.
 import * as THREE from 'three';
-import { U, shader, PANO } from '../../../lab/e/glsl.js';
+import { U, shader } from '../../../lab/e/glsl.js'; import { LAND } from '../land/land-scene.js';
 import { CAMPO_B, GROUND } from '../../../lab/e/site-e.js';
 const f3 = v => v.toFixed(3), WORLD = 'vP = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0);';
 const DETAIL = `uniform mediump sampler2DArray uDet, uDetN;
@@ -13,9 +13,9 @@ float pitchLines(vec2 p, vec2 H, float aa){ vec2 a = abs(p); float w = 0.06, inX
   float dx = H.x - a.x; l = max(l, ln(dx - 16.5, w, aa) * step(a.y, 20.22)); l = max(l, ln(a.y - 20.16, w, aa) * step(dx, 16.56) * step(-0.06, dx)); l = max(l, ln(dx - 5.5, w, aa) * step(a.y, 9.22)); l = max(l, ln(a.y - 9.16, w, aa) * step(dx, 5.56) * step(-0.06, dx)); vec2 s = vec2(dx - 11.0, a.y); l = max(l, smoothstep(0.12 + aa, 0.12 - aa, length(s))); l = max(l, ln(length(s) - 9.15, w, aa) * step(16.5, dx)); return l; }
 `;
 /** ground. Every surface has its own colour, relief and roughness, and they meet by height: the grain of one comes through the other, never a soft photographic blend */
-export const groundMaterial = (tex, rich = true) => shader('D_ground', { defines: rich ? { RICH: 1 } : {}, uniforms: { uMask: { value: tex.mask }, uPanoD: tex.uPanoD, uPanoN: tex.uPanoN, uFarA: { value: tex.farA }, uFarL: { value: tex.farL }, uFarK: tex.uFarK },
+export const groundMaterial = (tex, rich = true) => shader('D_ground', { defines: rich ? { RICH: 1 } : {}, uniforms: { uMask: { value: tex.mask }, uLand: tex.uLand, uGold: tex.uGold, uFarA: { value: tex.farA }, uFarL: { value: tex.farL }, uFarK: tex.uFarK },
   vertexShader: `varying vec3 vP; void main(){ ${WORLD} }`,
-  fragmentShader: `${DETAIL}${LINES}${PANO} uniform sampler2D uMask, uFarA; uniform mediump sampler2DArray uFarL; uniform float uFarK; varying vec3 vP;
+  fragmentShader: `${DETAIL}${LINES}${LAND} uniform float uGold; uniform sampler2D uMask, uFarA; uniform mediump sampler2DArray uFarL; uniform float uFarK; varying vec3 vP;
     float hb(float w, float h){ return clamp((w - 0.5) * 2.6 + (h - 0.5) * 1.1 + 0.5, 0.0, 1.0); }   /* blend by height */
     #ifdef RICH
     vec2 crackAt(vec2 p){ vec2 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y), o = vec2(h2(i + g), h2(i + g + 17.3)), r = g + o - f; float d = dot(r, r); if (d < a) { b = a; a = d; } else b = min(b, d); } return vec2(sqrt(b) - sqrt(a), a); }
@@ -51,9 +51,8 @@ export const groundMaterial = (tex, rich = true) => shader('D_ground', { defines
       if (fk > 0.0) { fa = texture2D(uFarA, fq).rgb; fa *= fa; fa *= mix(vec3(1.0), det(p / 7.0, 4.0), 0.8 * (1.0 - smoothstep(0.8, 6.0, fw))) * (0.80 + 0.26 * n0 + 0.22 * n1); a = mix(a, fa, fk); }
       vec3 e = lift(mix(far < 1.0 ? groundLight(p) : vec3(0), openLight(vec3(0, 1, 0), 1.0) * mix(fd, 1.0, uT) + uT * vec3(1.0, 0.70, 0.42) * fn, far)); e *= 1.0 + 0.60 * dot(n - vec3(0, 1, 0), uSun) * (1.0 - uT) * (1.0 - far);
       /* coloured light of the cladding on the forecourt */ float ed = length(max(abs(p) - vec2(84.0, 57.0), 0.0)) - 14.0; e += uT * vec3(0.03, 0.03, 0.14) * exp(-abs(ed - 4.5) * 0.35) * step(-2.0, ed);
-      vec3 c = a * e + spec(n, v, vec3(0.035), rough, 0.55 * occOf(e)) * (1.0 - 0.7 * far) * mix(0.35, 1.0, max(rd, pv)); c = haze(c, vP);
-      if (uCtx.w > 0.0 && r > 320.0) { vec3 q3 = vec3(p.x + 95.0, -54.0, p.y + 160.0); float az = degrees(atan(q3.z, q3.x)), w = uCtx.w * smoothstep(355.0, 480.0, r + 80.0 * (n0 - 0.5)) * smoothstep(8.0, 30.0, az) * smoothstep(168.0, 150.0, az) * (1.0 - rd); if (w > 0.0) { vec4 h = panoDir(normalize(q3)); /* the picture of the horizon lends its tone to the land, never the walls of its houses: what is much lighter than ground is left out */ float hl = dot(h.rgb, LUM), cl = dot(c, LUM) + 0.02; vec3 soft = h.rgb * clamp(1.25 * cl / max(hl, 1e-3), 0.55, 1.0); c = mix(c, soft * mix(0.35 + 0.65 * fd, 1.0, uT), w * h.a * 0.8 * (1.0 - smoothstep(1.35, 1.9, hl / cl))); } }
-      float melt = smoothstep(uCtx.x, uCtx.y, r); if (melt > 0.0) { vec4 h = panoAt(-v, cameraPosition); c = mix(c, h.rgb, melt * h.a); } gl_FragColor = vec4(c, 1.0); }`.replaceAll('void(seam);', '').replace(/float roll = ([^,]+), seam = [^;]+;/, 'float roll = $1;') });
+      vec3 c = a * e + spec(n, v, vec3(0.035), rough, 0.55 * occOf(e)) * (1.0 - 0.7 * far) * mix(0.35, 1.0, max(rd, pv)); /* the last two hundred metres of this mesh become the ground that goes on to the horizon (land-scene.js): same plots, same trees, seen from farther up */ float out_ = smoothstep(960.0, 1215.0, r); if (out_ > 0.0) c = mix(c, landLit(p, v, fw, uGold), out_);
+      c = haze(c, vP); gl_FragColor = vec4(c, 1.0); }`.replaceAll('void(seam);', '').replace(/float roll = ([^,]+), seam = [^;]+;/, 'float roll = $1;') });
 const FARLIGHT = `vec3 streetLight(vec2 p){ vec2 af = smoothstep(vec2(225.0), vec2(252.0), abs(p)); float far = max(af.x, af.y); return mix(far < 1.0 ? groundLight(p) : vec3(0), openLight(vec3(0, 1, 0), 1.0) + uT * vec3(0.05, 0.036, 0.022), far); }`;
 /** kerb stones of a metre, pavement of small cement tiles near the houses and of asphalt elsewhere */
 export const kerbMaterial = () => shader('S_kerb', { side: THREE.DoubleSide, vertexShader: `attribute vec3 aS; varying vec3 vP, vN, vS; void main(){ vS = aS; vN = normal; ${WORLD} }`,

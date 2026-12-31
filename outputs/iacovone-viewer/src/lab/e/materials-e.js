@@ -94,7 +94,7 @@ export const paintMaterial = () => shader('D_paint', { transparent: true, depthW
 
 /* 7 · buildings: generated photographic elevations on the measured footprints */
 export const buildingMaterial = tex => shader('D_buildings', { side: THREE.DoubleSide, uniforms: { uFac: { value: tex.facades } },
-  vertexShader: `attribute vec3 aB, aTint; attribute vec3 aDay, aNight; varying vec3 vP, vN, vD, vG, vB, vC; varying vec2 vU; void main(){ vB = aB; vC = aTint; vN = normal; vU = uv; vD = aDay * aDay; vG = aNight * aNight; ${WORLD} }`,
+  vertexShader: `attribute vec3 aB, aTint; attribute vec3 aDay, aNight; varying vec3 vP, vN, vD, vG, vB, vC; varying vec2 vU; void main(){ vB = aB; vC = aTint; vN = normal; vU = uv; vD = aDay * aDay; vG = aNight * aNight; ${tex.open ? 'vD = vec3(-1.0);' : ''} ${WORLD} }`,
   fragmentShader: `uniform mediump sampler2DArray uFac; varying vec3 vP, vN, vD, vG, vB, vC; varying vec2 vU;
     void main(){ vec3 n = normalize(vN), v = normalize(cameraPosition - vP); float L = vB.x, side = step(0.2, fract(L)) * step(L, 6.5); L = floor(L + 0.05); vec3 a, em = vec3(0); float dirt = 0.90 + 0.14 * vn(vec2(vP.x + vP.z, vP.y) * vec2(0.5, 0.15));
       if (L > 5.5 && L < 6.5) { float w = abs(fract(vU.x) - 0.5), band = step(0.52, fract(vU.y)) * step(fract(vU.y), 0.80); vec2 st = vec2(vP.x + vP.z, vP.y); a = vC * 0.86 * dirt * (0.90 + 0.14 * vn(st * vec2(1.4, 0.4))) * (1.0 - 0.14 * step(vP.y, 0.7)); a = mix(a, vec3(0.05, 0.06, 0.07), band * step(w, 0.36) * 0.85); /* low service buildings: plaster, high narrow windows (photo 11) */ }
@@ -102,7 +102,7 @@ export const buildingMaterial = tex => shader('D_buildings', { side: THREE.Doubl
       else if (L < 5.5) { vec3 t = texture(uFac, vec3(vU.x / 6.0, -vU.y / 4.0, L)).rgb; a = t * vC; vec2 c = floor(vU), f = fract(vU); float r = h2(c + vB.y * 57.0), win = smoothstep(0.30, 0.33, f.x) * smoothstep(0.70, 0.67, f.x) * smoothstep(0.30, 0.33, f.y) * smoothstep(0.82, 0.79, f.y), dk = 1.0 - smoothstep(0.10, 0.34, dot(t, LUM)); float on = step(0.76, r);
         em = uT * on * win * (0.35 + 0.65 * dk) * mix(vec3(1.0, 0.62, 0.30), vec3(0.92, 0.90, 0.82), step(0.93, r)) * (0.35 + 0.75 * h1(r * 77.0)); if (vP.y < 3.0) a *= 0.82; }
       else if (L < 8.5) a = vec3(0.56, 0.54, 0.50) * vC * dirt; else a = vC * (0.72 + 0.4 * vn(vP.xz * 0.35)) * (0.9 + 0.2 * vn(vP.xz * 2.0)) * 0.72;
-      float far = smoothstep(240.0, 270.0, max(abs(vP.x), abs(vP.z))); vec3 e = lift(mix(vD * uGain.x, vG * uGain.y * (1.0 + 0.35 * bowl(vP)), uT)); e = max(e, uT * far * (openLight(n, 1.0) + vec3(0.050, 0.034, 0.019) * smoothstep(14.0, 0.0, vP.y))); e *= 1.0 - 0.30 * far * exp(-max(vP.y, 0.0) * 0.55); /* the foot of the wall is darker: contact with the ground */ ${OUT('haze(a * e + em, vP)')} }` });
+      float far = smoothstep(240.0, 270.0, max(abs(vP.x), abs(vP.z))); vec3 e = lift(mix(vD * uGain.x, vG * uGain.y * (1.0 + 0.35 * bowl(vP)), uT)); if (vD.x < -0.5) e = lift(openLight(dot(n, v) < 0.0 ? -n : n, 1.0)) * mix(0.62, 1.0, smoothstep(0.0, 8.0, vP.y)); /* no bake: open light */ e = max(e, uT * far * (openLight(n, 1.0) + vec3(0.050, 0.034, 0.019) * smoothstep(14.0, 0.0, vP.y))); e *= 1.0 - 0.30 * far * exp(-max(vP.y, 0.0) * 0.55); /* the foot of the wall is darker: contact with the ground */ ${OUT('haze(a * e + em, vP)')} }` });
 
 /* 8 · props: cars, lamp posts */
 export const propMaterial = () => shader('D_props', { side: THREE.DoubleSide, uniforms: { uLamp: U.uLamp ??= { value: 9 } },

@@ -140,7 +140,7 @@ for c, P, one in roads:
             while s < L - 3:
                 k = KIND(); off = W[c] - 1.12; x, z = A[0] + ux * s - uz * off * side, A[1] + uz * s + ux * off * side; full = .44 if at(bd, x, z) < 26 else .035; busy = .5 + .5 * math.sin(x * .047 + 1.3) * math.cos(z * .039 + side); s += LEN[k] + R_.uniform(.7, 1.6)
                 if 110 < math.hypot(x, z) < 335 and R_.random() < full * (.45 + busy) and abs(at(S, x, z) + 1.12) < .3 and min((math.hypot(x - v[0], z - v[1]) for v in zebra), default=99) > 7.5: d = side if not one else 1; car(x, z, head(ux * d, uz * d), k)
-bays = 0
+bays = 0; n0 = len(cars)
 for P in lots:
     if near(P) > 300: continue
     i0 = max(range(len(P)), key=lambda i: math.dist(P[i], P[(i + 1) % len(P)])); A, B = P[i0], P[(i0 + 1) % len(P)]; L = math.dist(A, B); ux, uz = (B[0] - A[0]) / L, (B[1] - A[1]) / L; vx, vz = -uz, ux
@@ -155,8 +155,45 @@ for P in lots:
             if not (ok(*f(2.6, .1)) and ok(*f(2.6, 4.9))): p, q = f(2.5, .1), f(2.5, 5); paint.append((*p, *q, .1))
             if R_.random() < occ * (.6 + .8 * (math.sin(s * .21 + v) > -.2)): x, z = f(1.25 + R_.uniform(-.12, .12), 2.5 + R_.uniform(-.2, .2)); sg = face * R_.choice((1, -1, -1)); car(x, z, head(vx * sg, vz * sg), None, 2.3)
     c_ = P[i0]; signs.append((c_[0], c_[1], R_.random() * 6, 2))
+BAYS = cars[n0:]
+# ── NX-4.3: the cars above only keep the draws of the furniture as they were. The real ones are placed here, with their own dice.
+# along a kerb the free space between two cars is 8 to 25 m, measured from bumper to bumper on the line of the kerb, across bends too; none on a crossing (5 m, art. 158 CdS), near a junction (9 m), on a pavement. 6th number: 0 kerb, 1 kerb close to a junction, 2 parking bay
+OLD, C_ = cars, random.Random(4343); cars = []; HALF = (.86, .90, .92, .91, 1.0); lane = []; cross = [q for q, arms in node.items() if len(arms) > 2]
+body = lambda x, z, y, k, e=0: [(x + u * math.cos(y) + v * math.sin(y), z - u * math.sin(y) + v * math.cos(y)) for u in (-LEN[k] / 2 - e, 0, LEN[k] / 2 + e) for v in (-HALF[k] - e, HALF[k] + e)]
+def look(near_):                                                                                              # type and colour unlike those of the neighbours
+    for _ in range(60):
+        k = C_.choices(range(5), (42, 11, 25, 13, 9))[0]; c = C_.choices(range(11), (62, 12, 3, 6, 4, 6, 2, 1, 1, 1, 2) if k == 4 else (25, 17, 15, 14, 9, 7, 6, 2, 2, 2, 1))[0]
+        if all(k != n[3] and c != n[4] for n in near_): return k, c
+    return next((k, c) for k in range(5) for c in range(8) if all(k != n[3] and c != n[4] for n in near_))
+rect = lambda x, z, y, k: [(x + a_ * LEN[k] / 2 * math.cos(y) + b_ * HALF[k] * math.sin(y), z - a_ * LEN[k] / 2 * math.sin(y) + b_ * HALF[k] * math.cos(y)) for a_, b_ in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
+def apart(P, Q): f = lambda A, B: min(float(segd(B[i], B[(i + 1) % 4], np.float64(p[0]), np.float64(p[1]))) for p in A for i in range(4)); return min(f(P, Q), f(Q, P))
+def mates(x, z, y):                                                                                           # cars on the same line of kerb, whichever stretch of road they came from
+    o = []
+    for c in cars:
+        dx, dz = c[0] - x, c[1] - z
+        if c[5] == 2 or math.hypot(dx, dz) > 42: continue
+        if any(abs(dx * math.cos(w) - dz * math.sin(w)) < 41 and abs(dx * math.sin(w) + dz * math.cos(w)) < 2.7 + abs(dx * math.cos(w) - dz * math.sin(w)) * .125 for w in (y, c[2])) and abs(math.cos(y - c[2])) > .78: o.append(c)
+    return o
+def gap(x, z, y, k):                                                                                          # smallest free length to a car on the same line of kerb, body to body
+    P = rect(x, z, y, k); m = min((apart(P, rect(*c[:4])) for c in mates(x, z, y)), default=99); return 0 if any(c[5] < 2 and math.hypot(x - c[0], z - c[1]) < 6.2 for c in cars) else m
+for c, P, one in roads:
+    if c not in ('residential', 'tertiary', 'unclassified'): continue
+    Q = [0]; [Q.append(Q[-1] + math.dist(A, B)) for A, B in zip(P, P[1:])]
+    for side in (1, -1):
+        s, last = C_.uniform(3, 14), []
+        while s < Q[-1] - 3:
+            i = max(j for j in range(len(P) - 1) if Q[j] <= s); A, B = P[i], P[i + 1]; L = math.dist(A, B) or 1; ux, uz = (B[0] - A[0]) / L, (B[1] - A[1]) / L; off = W[c] - 1.12 + C_.uniform(-.06, .06); x, z = A[0] + ux * (s - Q[i]) - uz * off * side, A[1] + uz * (s - Q[i]) + ux * off * side; d = side if not one else 1; y = head(ux * d, uz * d) + C_.uniform(-.022, .022); M_ = sorted(mates(x, z, y), key=lambda v: math.hypot(v[0] - x, v[1] - z))[:4]; k, col = look(M_[:2] if len(M_) > 3 else M_[:3]); q = min((math.hypot(x - v[0], z - v[1]) for v in cross), default=99); home = at(bd, x, z) < 26
+            ok = 110 < math.hypot(x, z) < 335 and abs(at(S, x, z) + 1.12) < .3 and max(at(S, *p) for p in body(x, z, y, k)) < -.02 and min(at(bd, *p) for p in body(x, z, y, k)) > .6 and q > 9 + LEN[k] / 2 and min((math.hypot(p[0] - v[0], p[1] - v[1]) for p in body(x, z, y, k) for v in zebra), default=99) > 5 and not (abs(x) < 108 and abs(z) < 84) and not (x < 112 and -114 < z < -76)
+            if not ok: s += 1.5; continue
+            if not home and C_.random() < .80: s += C_.uniform(18, 60); continue                              # few people leave the car where nobody lives
+            if gap(x, z, y, k) < 8.2: s += 1.5; continue
+            cars.append([r1(x), r1(z), round(y, 3), k, col, int(q < 20)]); last.append(cars[-1]); s += LEN[k] + (C_.triangular(8.6, 25, 11) if C_.random() < .86 else C_.uniform(25, 48))
+kerbside = len(cars)
+for c in OLD:                                                                                                 # bays as in 4.2, types and colours drawn again
+    if c in BAYS: n = sorted((v for v in cars if v[5] == 2 and math.hypot(v[0] - c[0], v[1] - c[1]) < 3.4), key=lambda v: math.hypot(v[0] - c[0], v[1] - c[1]))[:2]; k, col = look(n); (min((math.hypot(v[0] - c[0], v[1] - c[1]) for v in cars if v[5] != 2), default=9) > 6 and min((math.hypot(v[0] - c[0], v[1] - c[1]) for v in cars), default=9) > 2.2) and cars.append([*c[:3], k, col, 2])
+gone = [w for w in OLD if w not in BAYS]; print('auto: lungo strada', kerbside, '(prima', len(gone), ') · presso incroci', sum(c[5] == 1 for c in cars), '· negli stalli', len(cars) - kerbside, '(prima', len(BAYS), ')')
 # ── street furniture [x, z, heading, kind]: 0 waste container (colour in the 5th) 1 bollard 2 bin 3 cabinet
-stuff = []; clear = lambda x, z, m: all((x - c[0]) ** 2 + (z - c[1]) ** 2 > m * m for c in cars) and at(stop, x, z) > .7
+stuff = []; clear = lambda x, z, m: all((x - c[0]) ** 2 + (z - c[1]) ** 2 > m * m for c in OLD) and at(stop, x, z) > .7
 for K_ in kerbs:
     Q = [(K_[i] / 20, K_[i + 1] / 20, K_[i + 2] / 60, K_[i + 3] / 60, K_[i + 4] / 20) for i in range(0, len(K_), 6)]
     for A, B in zip(Q, Q[1:]):
@@ -202,6 +239,7 @@ for l in site['lamps']:
 for i, t in enumerate(site['trees']):
     if near_(t[1], t[2]) and at(S, t[1], t[2]) < .6: moved[i] = off(t[1], t[2], .9)
 print('lampioni spostati', nl, max((math.dist(a[:2], b[:2]) for a, b in zip(site['lamps'], lamps)), default=0), '· alberi', len(moved), '· ancora su strada', sum(near_(l[0], l[1]) and at(S, l[0], l[1]) < .3 for l in lamps))
+json.dump(dict(zebra=[[r1(v[0]), r1(v[1])] for v in zebra], junctions=[[r1(q[0]), r1(q[1])] for q in cross if math.hypot(*q) < 360]), open(H + '/../../test/nx4/street-rules.json', 'w'), separators=(',', ':'))   # for test/nx4/cars.test.js only, not published
 out = dict(lamps=lamps, moved=moved, credit='© OpenStreetMap contributors, ODbL', kerbs=kerbs, paint=[round(v * 20) for p in paint for v in p], cars=cars, signs=signs, stuff=stuff, roof=roof); f = PUB + 'nx4/street.json'; json.dump(out, open(f, 'w'), separators=(',', ':'))
 # ── ground mask: same picture, asphalt on the new kerb line. Beyond this square the old values
 old = np.asarray(Image.open(PUB + 'lab-e/site-mask.webp').convert('RGB')).copy(); half = 512; gg = np.arange(1024) - half + .5; i0 = int(half - LIM + 6); i1 = 1024 - i0; sub = S[:N - N % 2, :N - N % 2]; M = (sub[0::2, 0::2] + sub[1::2, 0::2] + sub[0::2, 1::2] + sub[1::2, 1::2]) / 4; o = int(half - LIM); R2 = old[..., 0].copy(); R2[i0:i1, i0:i1] = np.clip((M[i0 - o:i1 - o, i0 - o:i1 - o] + 8) / 16 * 255, 0, 255).round().astype(np.uint8); old[..., 0] = R2; im = Image.fromarray(old); im.save(PUB + 'nx4/site-mask-2.webp', lossless=True, quality=100, method=6); t = '/tmp/_m2.png'; im.save(t); subprocess.run(['avifenc', '-q', '86', '-y', '444', '-s', '3', '-r', 'full', t, PUB + 'nx4/site-mask-2.avif'], check=True, stdout=subprocess.DEVNULL); os.remove(t)
