@@ -39,7 +39,35 @@ Pulsante «Diagnosi» sul bordo destro: versione di pagina, programma e 3D, brow
 | `node scripts/nx4/device.mjs --open="…"` | le stesse domande dentro un browser vero: Safari, iPhone simulato, Android emulato, un telefono sulla stessa rete con `--host=0.0.0.0` |
 | `node --experimental-websocket scripts/nx4/e2e.mjs` | la suite completa di NX-4.1 |
 
-`.github/workflows/nx4-browsers.yml` le esegue a ogni aggiornamento di un ramo `release/nx4-*`. Legge soltanto il codice: non pubblica.
+A ogni aggiornamento di un ramo `release/nx4-*` partono da sole: `nx4-linux.yml` per Chromium, Firefox e Android, `nx4-browsers.yml` per WebKit, Safari e iPhone simulato. Leggono soltanto il codice: non pubblicano.
+
+## Compatibilità, codice pubblicato (`db48e2f`)
+
+| Browser | Dove | Esito |
+|---|---|---|
+| Chromium 159 | MacBook Air M1, separato e senza finestra | 104 su 104, più la suite completa di NX-4.1: 317 su 317 (sul codice prima della correzione 15) |
+| Chromium 140 | Linux, senza scheda grafica | 104 su 104 |
+| Firefox 141 | Linux, senza scheda grafica | 101 su 101; la sessione lunga non è finita nel tempo dato |
+| WebKit 26 | macOS 15, motore di Safari | 104 su 104 |
+| Safari 26.2 | iPhone SE simulato, iOS 26.2 | 25 su 25 |
+| Chrome 124 | Android emulato, disegno via software | 28 su 28 |
+| Safari sul Mac | macOS 15 | non eseguita: GitHub non ha assegnato la macchina in più tentativi |
+| Telefoni veri | | non eseguita: simulatori ed emulatori non la sostituiscono |
+
+Prove unitarie: 305, di cui 302 superate e 3 saltate. Clone pulito del ramo, installazione e build: 100 file su 100 uguali a quelli pubblicati per il codice `afeb52a`.
+Sito pubblicato: 243 file su 243 uguali; avvio, luci, acquisto e diagnosi sull'indirizzo pubblico 28 su 28.
+
+Quattro prove sono state corrette perché dipendevano dalla velocità della macchina, senza cambiare le soglie: conteggio della memoria (tutte le forme si caricano prima di contare), clic sul posto (aspetta la vista del blocco), forma della tela (aspetta un fotogramma vero), messaggio «Copiato» (registrato quando compare).
+
+## Prestazioni, prima e dopo
+
+Mediana, MacBook Air M1, 4G simulata; telefono emulato.
+
+| | v1.0.1 | 4.1.1 |
+|---|---|---|
+| 3D pronto, computer | 4,05 s | 4,06 s |
+| 3D pronto, telefono | 3,45 s | 3,50 s |
+| Fotogrammi al secondo | 60 | 60 |
 
 ## Tornare indietro
 
