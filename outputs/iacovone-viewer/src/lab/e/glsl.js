@@ -15,7 +15,7 @@ float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); 
 vec3 dn(vec3 d, vec3 n){ return mix(d * d * uGain.x, n * n * uGain.y, uT); }                                   // baked light, sqrt encoded
 /* 1 inside the bowl, 0 outside: at night the floodlights are a separate group of lamps, set brighter than in the bake (light adds up, so no new bake) */
 float bowl(vec3 p){ return step(max(abs(p.x) - 68.6, abs(p.z) - 42.4), max(p.y - 1.0, 0.0) * 1.6 + 1.0); }
-vec3 lift(vec3 e){ return e * (1.0 + mix(1.95, 1.7, uT) / (1.0 + 7.0 * dot(e, LUM))); }                         // exposure of a real camera for the shade
+vec3 lift(vec3 e){ float l = dot(e, LUM); e = mix(e, vec3(l), 0.55 * (1.0 - uT) * (1.0 - smoothstep(0.10, 0.60, l))); return e * (1.0 + mix(1.95, 1.7, uT) / (1.0 + 7.0 * l)); }                         // exposure of a real camera for the shade
 vec3 groundLight(vec2 p){ vec2 q = clamp(p.yx / 512.0 + 0.5, 0.002, 0.998); return uT < 0.001 ? dn(texture2D(uGDay, q).rgb, vec3(0)) : uT > 0.999 ? dn(vec3(0), texture2D(uGNight, q).rgb) : dn(texture2D(uGDay, q).rgb, texture2D(uGNight, q).rgb); }
 vec3 envAt(vec3 r, float rough){ return uT < 0.001 ? textureCubeUV(uEnvD, r, rough).rgb : uT > 0.999 ? textureCubeUV(uEnvN, r, rough).rgb : mix(textureCubeUV(uEnvD, r, rough).rgb, textureCubeUV(uEnvN, r, rough).rgb, uT); }
 vec3 openLight(vec3 n, float sunVis){ vec3 d = mix(uSkyA, uSkyB, n.y * 0.5 + 0.5) + uSunC * max(dot(n, uSun), 0.0) * sunVis, k = mix(vec3(0.020, 0.018, 0.018), vec3(0.030, 0.045, 0.095), n.y * 0.5 + 0.5); return mix(d, k, uT); }   // where there is no bake

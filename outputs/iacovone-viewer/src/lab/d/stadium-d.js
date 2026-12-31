@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import { buildStadiumReal, REAL, STATIONS, ring, strip, Mesh3, Tubes, OPENINGS } from '../stadium-real.js';
 const { halfX: HX, halfZ: HZ, lower: L, upper: U } = REAL, F = L.front, FZ = HZ - F, FX = HX - F, { VIP } = OPENINGS;
 
-export function buildStadiumD() {
+/** glassAll: design variant with glass on the four sides (NX-4.3, never the default): the references show it only on the west side and round its two corners */
+export function buildStadiumD({ glassAll = false } = {}) {
   const { root } = buildStadiumReal(), lampSpots = root.userData.lamps; root.name = 'D_STADIUM'; const by = n => root.children.find(o => o.name === n), drop = n => { const o = by(n); o.geometry.dispose(); o.removeFromParent(); };
   const mat = (name, o) => Object.assign(new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, ...o }), { name }), put = (name, g, m) => { const o = new THREE.Mesh(g, m); o.name = name; o.matrixAutoUpdate = false; root.add(o); return o; };
   for (const n of ['LAB_roof_joints', 'LAB_roof_gutter', 'V10SB_display', 'V10SB_cabinet', 'LAB_apron', 'FOUND_podium_slab', 'LAB_front_rail', 'V10I_roof_underside', 'LAB_site_lamps'].filter(by)) drop(n);
@@ -28,9 +29,9 @@ export function buildStadiumD() {
   /* purlins under the roof sheets: the dark, dense grid seen from the pitch (video, 0:00 and 0:16). Spacing ESTIMATED 2.7 m */
   { const T = new Tubes(4); for (let d = 1.6; d < 26; d += 2.7) { const y = d > 9 ? d > 18 ? 22.85 + (d - 18) * 0.180 : 21.2 + (d - 9) * 0.183 : 19.6 + (d - 0.4) * 0.186, R = ring(d); for (let i = 0; i < R.length; i += 2) { const p = R[i], q = R[(i + 2) % R.length]; T.add([p[0], y - 0.16, p[1]], [q[0], y - 0.16, q[1]], 0.075); } } put('D_purlins', T.geo(), by('V10I_truss_main').material); }
 
-  /* front rail: posts every 2 m, two bars; glass on the west side only (photo 8) */
-  { const T = new Tubes(6), G = new Mesh3(), R = ring(29.2), n = R.length; let acc = 0; for (let i = 0; i < n; i++) { const a = R[i], b = R[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-3) continue; if (VIP(a[2], a[0]) && Math.abs((a[0] + b[0]) / 2) < 2.6) continue; const west = a[2] === 'W';
-      T.add([a[0], 2.2, a[1]], [b[0], 2.2, b[1]], 0.024); if (!west) for (const y of [1.6, 1.9]) T.add([a[0], y, a[1]], [b[0], y, b[1]], 0.012); else G.quad([a[0], 1.36, a[1]], [b[0], 1.36, b[1]], [b[0], 2.14, b[1]], [a[0], 2.14, a[1]]);
+  /* front rail: posts every 2 m, two bars; glass on the west side (photo 8) and round its two corners (pitch-side video, 0:05 and 0:20-0:22). East: plain wall, no glass (0:09-0:15). Curves: no continuous glass; a pale band over one stretch of the south one (0:08) is not enough to draw it. Where there is glass the two bars shrink to nothing: same vertices, so the baked light stays aligned */
+  { const T = new Tubes(6), G = new Mesh3(), R = ring(29.2), n = R.length; let acc = 0; for (let i = 0; i < n; i++) { const a = R[i], b = R[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-3) continue; if (VIP(a[2], a[0]) && Math.abs((a[0] + b[0]) / 2) < 2.6) continue; const west = glassAll || a[2] === 'W' || (a[1] + b[1]) / 2 < -35.4;
+      T.add([a[0], 2.2, a[1]], [b[0], 2.2, b[1]], 0.024); if (a[2] !== 'W') for (const y of [1.6, 1.9]) T.add([a[0], y, a[1]], [b[0], y, b[1]], west ? 1e-4 : 0.012); if (west) G.quad([a[0], 1.36, a[1]], [b[0], 1.36, b[1]], [b[0], 2.14, b[1]], [a[0], 2.14, a[1]]);
       for (; acc < l; acc += 2) { const t = acc / l, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; T.add([x, 1.3, z], [x, 2.2, z], 0.02); } acc -= l; } put('LAB_front_rail', T.geo(), rail); put('D_glass', G.geo(), mat('D_glass', { color: 0xbfd0d6, roughness: 0.08, transparent: true, opacity: 0.16, depthWrite: false })); }
 
   /* aisles: the intermediate step between two rows (rows rise 40 cm: every stand has one) */

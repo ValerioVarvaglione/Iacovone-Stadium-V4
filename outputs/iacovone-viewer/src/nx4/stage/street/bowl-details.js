@@ -35,3 +35,5 @@ export const glassMaterial = rail => shader(rail ? 'D_glass' : 'D_canopy', { tra
     float dust = 0.10 + 0.08 * vn(vP.xz * 2.1); a = clamp(0.06 + fr + dust, 0.0, 0.9); vec3 c = (m * fr + tint * 0.06 + vec3(0.62, 0.62, 0.60) * e * dust) / a;
     #endif
     c += sunSpec(n, v, vec3(0.05), 0.12) * smoothstep(0.5, 1.1, dot(e, LUM)) * (1.0 - uT); gl_FragColor = vec4(haze(c, vP), a); }` });
+/** floor of the passages under the stands. The ground of the city stops at the outline of the building and nothing lay inside: through the vomitories one saw white slits. Bare concrete in the dim light of the passages */
+export const floorMaterial = () => shader('D_floor', { vertexShader: 'varying vec3 vP; void main(){ vP = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }', fragmentShader: `varying vec3 vP; void main(){ float in_ = max(0.0, min(86.0 - abs(vP.x), 59.0 - abs(vP.z))), l = mix(0.05 + 0.22 * exp(-in_ * 0.35), 0.05, uT); vec3 a = vec3(0.36, 0.35, 0.33) * (0.85 + 0.2 * vn(vP.xz * 0.8)) * (0.94 + 0.10 * vn(vP.xz * 5.0)); gl_FragColor = vec4(haze(a * lift(vec3(l)), vP), 1.0); }` });

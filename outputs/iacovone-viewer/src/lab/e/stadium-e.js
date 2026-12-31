@@ -5,8 +5,8 @@ import { buildStadiumD } from '../d/stadium-d.js';
 import { REAL, ring, Mesh3, Tubes } from '../stadium-real.js';
 const { halfX: HX, halfZ: HZ } = REAL;
 export { GRASS } from '../d/stadium-d.js';
-export function buildStadiumE() {
-  const { root, lampSpots } = buildStadiumD(), by = n => root.children.find(o => o.name === n), surf = name => Object.assign(new THREE.MeshStandardMaterial(), { name }), put = (name, g, m) => { const o = new THREE.Mesh(g, surf(m)); o.name = name; o.matrixAutoUpdate = false; root.add(o); }; root.name = 'E_STADIUM';
+export function buildStadiumE(options) {
+  const { root, lampSpots } = buildStadiumD(options), by = n => root.children.find(o => o.name === n), surf = name => Object.assign(new THREE.MeshStandardMaterial(), { name }), put = (name, g, m) => { const o = new THREE.Mesh(g, surf(m)); o.name = name; o.matrixAutoUpdate = false; root.add(o); }; root.name = 'E_STADIUM';
   /* the wall behind the ground-floor columns is pale concrete, not a black void: photo 9 shows light slabs and walls between the columns. Same shape, other surface */
   /* two roof joints cross the twisted corner and came out of the sheet as a short black mark: lowered under it (same vertices, so the light files stay valid) */
   { const a = by('LAB_roof_joints').geometry.attributes.position; for (let i = 58 * 24; i < 60 * 24; i++) a.setY(i, a.getY(i) - 1.2); }
