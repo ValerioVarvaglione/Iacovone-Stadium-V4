@@ -67,7 +67,7 @@
   "forma D_tunnel_floor": "24 punti, 36 indici 92:cc11679e",
   "forma D_purlins": "14400 punti, 43200 indici 225869:8d1f97eb",
   "forma LAB_front_rail": "11940 punti, 35820 indici 181589:b82ddeb",
-  "forma D_glass": "336 punti, 504 indici 1850:65d70ff2",
+  "forma D_glass": "376 punti, 564 indici 2090:28cf1d36",
   "forma ARCH_aisle_steps": "6720 punti, 10080 indici 48734:1817af",
   "forma D_bench_base": "48 punti, 72 indici 200:b027f449",
   "forma D_bench_black": "3456 punti, 5184 indici 24254:98d021bc",
@@ -381,17 +381,17 @@
   "forma LAB_front_rail": [
    35820,
    142248.4440203905,
-   6937903.565073982
+   6937906.409348622
   ],
   "forma D_glass": [
-   1008,
-   -13456.799723625183,
-   -634388.0826188326
+   1128,
+   -14923.713509082794,
+   -707875.9346071482
   ],
   "disegno D_glass": [
-   672,
-   336,
-   16303
+   752,
+   376,
+   17974
   ],
   "forma ARCH_aisle_steps": [
    20160,
