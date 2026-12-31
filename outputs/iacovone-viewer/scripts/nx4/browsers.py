@@ -32,7 +32,7 @@ MODULE = re.compile(r'/assets/stage-[^/]*\.js')
 SEAT = "location.hash='#/campionato/est-inferiore/3';await T.until(()=>__nx4.S.status);await T.wait(300);const L=__nx4.m.blocks[__nx4.S.block].seats.filter(i=>__nx4.S.status[i]===0&&!__nx4.m.access[i]);await __nx4.cart.add([L[0],L[1]]);await T.wait(200);return __nx4.cart.seats"
 def finish(p, name, want=2):
     """the purchase goes on to the end, with what is there"""
-    n = len(p.state()['cart']); p.run("location.hash='#/campionato/riepilogo';await T.until(()=>T.q('#view [data-do=toPay]'))"); p.p.click('#view [data-do=toPay]'); p.run("await T.until(()=>T.q('#view [data-do=confirm]'))"); p.p.click('#view [data-do=confirm]'); done = p.run("return await T.until(()=>__nx4.S.v==='done')"); ok(name, n == want and done, [n, done, p.state()])
+    n = len(p.state()['cart']); p.run("location.hash='#/campionato/riepilogo';await T.until(()=>T.q('#dock [data-do=toPay]'))"); p.p.click('#dock [data-do=toPay]'); p.run("await T.until(()=>T.q('#dock [data-do=confirm]'))"); p.p.click('#dock [data-do=confirm]'); done = p.run("return await T.until(()=>__nx4.S.v==='done')"); ok(name, n == want and done, [n, done, p.state()])
 def usable(p): return p.run("const e=T.q('#poster'),s=__nx4.S;return {foto:!!e&&!e.hidden&&getComputedStyle(e).opacity!=='0',pianta:!!T.q('#flat svg, #flat .grid'),riprova:!!T.q('[data-do=retry3d]')&&T.q('[data-do=retry3d]').getBoundingClientRect().height>=43,testo:T.q('#load').innerText,stage:s.stage}")
 
 def g_print(b):
@@ -127,7 +127,9 @@ def g_plan(b):
         p.close()
 def g_life(b):
     """rotation while it loads, then a long session"""
-    p = Page(b); p.go('q=mobile', wait=False); 
+    p = Page(b); p.go('q=mobile', wait=False)
+    # Playwright's Firefox never answers to set_viewport_size while this page is still opening (16 of 16, without the 3D too; docs/nx4-3-1/INDAGINI.md). A window resized by the system does not stop (6 of 6). So here the first turn waits for the page to be open: the 3D is still loading, the check below is the same
+    if ENGINE == 'firefox': p.p.wait_for_load_state('load')
     for w, h in ((760, 390), (390, 760), (760, 390)): p.p.set_viewport_size(dict(width=w, height=h)); time.sleep(0.35)
     p.p.wait_for_function('()=>window.__nx4'); s = p.ready(60000); p.run("await T.until(()=>__nx4.S.show==='ui'&&!__nx4.stage?.introOn,20000);await T.still()"); g = p.run("const g=T.q('#gl');return [g.clientWidth,g.clientHeight,innerWidth,innerHeight,+(g.width/g.height).toFixed(2)]"); ok('girato tre volte durante il caricamento: 3D pronto e grande quanto lo schermo', s == 'ready' and g[0] == g[2] and abs(g[4] - g[2] / g[3]) < 0.03, [s, g]); p.shot('girato'); p.p.set_viewport_size(dict(width=390, height=760)); p.run('await T.wait(500);await T.still()')
     p.run("location.hash='#/campionato';await T.until(()=>__nx4.S.status);await T.still()"); laps = int(OPT.get('laps', 3)); A = []

@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: 'nx4-${{ github.ref }}', cancel-in-progress: true }
+# the long suites use the laboratory build: the public page plus the hooks they need. «pagina pubblica» uses the page people get, from outside
+env: { NX_DIST: '${{ github.workspace }}/outputs/iacovone-viewer/dist-nx4-lab' }
 defaults: { run: { working-directory: outputs/iacovone-viewer, shell: bash } }
 jobs:
   build:
@@ -12,14 +14,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - run: npm run build:nx4
+      - run: npm run build:nx4 && npm run build:lab
       - run: node --test --test-reporter=spec test/
-      - uses: actions/upload-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4, retention-days: 14 }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: siti, path: 'outputs/iacovone-viewer/dist-nx4*', retention-days: 14 }
+  pubblica:
+    name: pagina pubblica · ${{ matrix.engine }}
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { engine: [webkit] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 20.19.4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
+      - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install ${{ matrix.engine }}
+      - run: work/py/bin/python scripts/nx4/pubblica.py ${{ matrix.engine }} --out=work/pubblica
+        env: { NX_DIST: '${{ github.workspace }}/outputs/iacovone-viewer/dist-nx4' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: 'pubblica-${{ matrix.engine }}', path: outputs/iacovone-viewer/work/pubblica, retention-days: 30 }
   motori:
     name: ${{ matrix.engine }} · ${{ matrix.lane.name }}
     needs: build
@@ -34,15 +56,16 @@ jobs:
           - { name: 'errori e recupero', groups: faults line recover }
           - { name: 'schermi e durata', groups: sizes notice plan life }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install ${{ matrix.engine }}
-      - run: work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
-      - uses: actions/upload-artifact@v4
+      - run: work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.lane.groups }} --dist=dist-nx4-lab --slow=3 --out=work/browsers
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
   safari:
@@ -51,16 +74,17 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
       - run: node scripts/nx4/device.mjs --name=safari-mac --slow=3 --limit=1200 --open="open -a Safari URL" --away="open -a Finder && osascript -e 'tell application \"Safari\" to set miniaturized of front window to true'" --back="osascript -e 'tell application \"Safari\" to set miniaturized of front window to false' -e 'tell application \"Safari\" to activate'"
       - run: screencapture -x work/device/schermo.png || true
         if: always()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: safari-mac, path: outputs/iacovone-viewer/work/device, retention-days: 30 }
   iphone:
@@ -69,12 +93,13 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
       - name: accendere un iPhone
         run: |
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; L=[(k,x) for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')]; k,x=L[-1]; print(x['udid']); print(k,x['name'],file=sys.stderr)")
@@ -82,6 +107,6 @@ jobs:
       - run: node scripts/nx4/device.mjs --name=safari-iphone --slow=4 --limit=1500 --open="xcrun simctl openurl $ID URL" --away="xcrun simctl launch $ID com.apple.Preferences" --back="xcrun simctl launch $ID com.apple.mobilesafari"
       - run: xcrun simctl io "$ID" screenshot work/device/schermo.png || true
         if: always()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: safari-iphone, path: outputs/iacovone-viewer/work/device, retention-days: 30 }

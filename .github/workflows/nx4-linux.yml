@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: 'nx4-linux-${{ github.ref }}', cancel-in-progress: true }
+# the long suites use the laboratory build: the public page plus the hooks they need. «pagina pubblica» uses the page people get, from outside
+env: { NX_DIST: '${{ github.workspace }}/outputs/iacovone-viewer/dist-nx4-lab' }
 defaults: { run: { working-directory: outputs/iacovone-viewer, shell: bash } }
 jobs:
   build:
@@ -12,14 +14,35 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - run: npm run build:nx4
+      - run: npm run build:nx4 && npm run build:lab
       - run: node --test --test-reporter=spec test/
-      - uses: actions/upload-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4, retention-days: 14 }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: siti, path: 'outputs/iacovone-viewer/dist-nx4*', retention-days: 14 }
+  pubblica:
+    name: pagina pubblica · ${{ matrix.engine }}
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { engine: [chromium, firefox] } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 20.19.4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
+      - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/pubblica.py ${{ matrix.engine }} --out=work/pubblica
+        env: { NX_DIST: '${{ github.workspace }}/outputs/iacovone-viewer/dist-nx4' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: 'pubblica-${{ matrix.engine }}', path: outputs/iacovone-viewer/work/pubblica, retention-days: 30 }
   motori:
     name: ${{ matrix.engine }} · ${{ matrix.lane.name }}
     needs: build
@@ -35,17 +58,18 @@ jobs:
           - { name: 'schermi e pianta', groups: sizes notice plan }
           - { name: 'sessione lunga', groups: life }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
       # Firefox draws in 3D here only inside a (virtual) window, with the software driver of Mesa
       - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
-      - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.engine == 'firefox' && '--window=1' || '' }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
-      - uses: actions/upload-artifact@v4
+      - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.engine == 'firefox' && '--window=1' || '' }} ${{ matrix.lane.groups }} --dist=dist-nx4-lab --slow=3 --out=work/browsers
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
   android:
@@ -54,12 +78,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20.19.4 }
       - run: npm ci --no-audit --no-fund
-      - uses: actions/download-artifact@v4
-        with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: siti, path: outputs/iacovone-viewer }
       - name: accendere un telefono Android
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
@@ -72,6 +97,6 @@ jobs:
       - run: node scripts/nx4/device.mjs --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell wm user-rotation lock 1" --unturn="adb shell wm user-rotation lock 0"
       - run: adb exec-out screencap -p > work/device/schermo.png || true
         if: always()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: chrome-android, path: outputs/iacovone-viewer/work/device, retention-days: 30 }

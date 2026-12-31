@@ -1,0 +1,29 @@
+# NX-4.3.1 · Security of what is used and what is published, and Lighthouse on the public page. By hand or at a push of a release branch. Reads only
+name: NX-4 controlli
+on:
+  push: { branches: ['release/nx4-*'], paths: ['outputs/iacovone-viewer/**', '.github/workflows/nx4-audit.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'nx4-audit-${{ github.ref }}', cancel-in-progress: true }
+defaults: { run: { working-directory: outputs/iacovone-viewer, shell: bash } }
+jobs:
+  controlli:
+    name: dipendenze, file pubblici, Lighthouse
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 20.19.4 }
+      - run: npm ci --no-audit --no-fund
+      - run: mkdir -p work/audit; echo '== quello che arriva a chi apre la pagina'; npm audit --omit=dev | tee work/audit/produzione.txt; echo '== strumenti di costruzione'; (npm audit --json || true) > work/audit/tutto.json; npm audit || true; npm audit signatures || true; npm outdated || true
+      - run: npm run build:nx4 && node scripts/nx4/segreti.mjs
+      - run: |
+          node scripts/nx4/serve.mjs 5650 > work/audit/serve.txt & sleep 2; U=$(head -1 work/audit/serve.txt); echo "$U"
+          for k in 1 2 3; do npx -y lighthouse@12.8.2 "$U" --quiet --chrome-flags='--headless=new --no-sandbox --enable-unsafe-swiftshader' --output=json --output=html --output-path=work/audit/mobile-$k; npx -y lighthouse@12.8.2 "$U" --quiet --preset=desktop --chrome-flags='--headless=new --no-sandbox --enable-unsafe-swiftshader' --output=json --output=html --output-path=work/audit/desktop-$k; done
+          npx -y lighthouse@12.8.2 "$U#/campionato" --quiet --chrome-flags='--headless=new --no-sandbox --enable-unsafe-swiftshader' --output=json --output=html --output-path=work/audit/partita-1
+          node -e "const fs=require('fs');for(const f of fs.readdirSync('work/audit').filter(f=>/report.json$/.test(f))){const r=JSON.parse(fs.readFileSync('work/audit/'+f)),c=r.categories,a=r.audits,s=k=>Math.round((c[k]?.score??0)*100);console.log(f.split('.')[0],'prestazioni',s('performance'),'accessibilita',s('accessibility'),'buone pratiche',s('best-practices'),'SEO',s('seo'),'| FCP',a['first-contentful-paint'].displayValue,'LCP',a['largest-contentful-paint'].displayValue,'CLS',a['cumulative-layout-shift'].displayValue,'TBT',a['total-blocking-time'].displayValue,'peso',a['total-byte-weight']?.displayValue);for(const[k,v]of Object.entries(a))if(v.score!==null&&v.score<.9&&v.scoreDisplayMode==='binary')console.log('   ',k,'·',v.title)}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with: { name: controlli, path: outputs/iacovone-viewer/work/audit, retention-days: 30 }
