@@ -1,6 +1,6 @@
 // NX-3.4 · Materials of variant E, from variant D. What changed and why: docs/nx3-4/MATERIALI.md
 import * as THREE from 'three';
-import { ROOF } from '../../nx4/stage/land/house-details.js'; import { U, shader, PANO } from './glsl.js';
+import { U, shader, PANO, ROOF } from './glsl.js';
 import { SURFACES } from './solids.js';
 import { GRASS } from './stadium-e.js';
 import { CAMPO_B, GROUND } from './site-e.js';
