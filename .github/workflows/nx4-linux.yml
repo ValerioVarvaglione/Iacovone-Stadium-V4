@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [firefox]
-        lane: [{ name: 'schermo 1600x1200', s: '1600x1200x24' }, { name: 'schermo 3200x3200', s: '3200x3200x24' }]
+        lane: [{ name: 'schermo 1600x1200', s: '1600x1200x24' }]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,9 +38,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
       # Firefox draws in 3D here only inside a (virtual) window, with the software driver of Mesa
-      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb xdotool openbox libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
-      - run: xvfb-run -a -s '-screen 0 ${{ matrix.lane.s }}' work/py/bin/python scripts/nx4/probe_ff.py
+      - run: xvfb-run -a -s '-screen 0 ${{ matrix.lane.s }}' bash -c 'openbox & sleep 2; work/py/bin/python scripts/nx4/probe_ff.py'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }

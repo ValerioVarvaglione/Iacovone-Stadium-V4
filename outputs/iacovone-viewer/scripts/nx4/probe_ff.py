@@ -1,20 +1,28 @@
-# Probe only: which ingredient stops Playwright's Firefox when the size changes right after opening? One process for each case, 40 s at most
-import subprocess, sys, time
+# Probe only. 1: is it our page? A page of three lines with a slow picture. 2: does it happen to a person? The window is resized by the system, not by the test tool, while our page opens
+import http.server, subprocess, sys, threading, time
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(s, *a): pass
+    def do_GET(s):
+        if s.path == '/': b = b'<!doctype html><title>x</title><p>ciao<img src=/lenta.png>'; s.send_response(200); s.send_header('content-type', 'text/html'); s.send_header('content-length', str(len(b))); s.end_headers(); s.wfile.write(b)
+        else: time.sleep(4); s.send_response(404); s.end_headers()
 if len(sys.argv) > 1:
     from playwright.sync_api import sync_playwright
-    url, dpr, touch, wait, way = sys.argv[1], int(sys.argv[2]), sys.argv[3] == '1', float(sys.argv[4]), sys.argv[5]
+    url, how, way = sys.argv[1:4]
     with sync_playwright() as p:
-        b = p.firefox.launch(headless=False, firefox_user_prefs={'webgl.force-enabled': True, 'webgl.disabled': False}); c = b.new_context(viewport=dict(width=390, height=760), device_scale_factor=dpr, has_touch=touch); g = c.new_page(); g.goto(url, wait_until=way); time.sleep(wait)
-        for w, h in ((760, 390), (390, 760), (760, 390), (390, 760)):
-            t = time.time(); print('   ', w, h, end=' ', flush=True); g.set_viewport_size(dict(width=w, height=h)); print(f'{time.time() - t:.2f} s', g.evaluate('[innerWidth, innerHeight]'), flush=True); time.sleep(0.35)
+        b = p.firefox.launch(headless=False, firefox_user_prefs={'webgl.force-enabled': True, 'webgl.disabled': False}); c = b.new_context(viewport=None) if how == 'sistema' else b.new_context(viewport=dict(width=390, height=760)); g = c.new_page(); g.goto(url, wait_until=way)
+        for w, h in ((760, 600), (600, 760), (900, 700)):
+            t = time.time()
+            if how == 'sistema': subprocess.run(f"for w in $(xdotool search --onlyvisible --class firefox); do xdotool windowsize $w {w} {h}; done", shell=True); time.sleep(0.35)
+            else: g.set_viewport_size(dict(width=w, height=h))
+            print('   ', w, h, f'{time.time() - t:.2f} s', g.evaluate('[innerWidth, innerHeight]'), flush=True)
+        if 'nx4' in g.content()[:9000]: g.wait_for_function("()=>document.querySelector('#panel [data-do=event]')", timeout=60000); print('    il negozio risponde', flush=True)
         b.close()
     sys.exit(0)
+threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 5499), H).serve_forever, daemon=True).start()
 srv = subprocess.Popen(['node', 'scripts/nx4/serve.mjs', '5483'], stdout=subprocess.PIPE, text=True); U = srv.stdout.readline().strip(); T = []
-for page, url in (('vuota', 'about:blank'), ('senza 3D', U + '?3d=0&intro=0'), ('con 3D', U + '?traffico=0&q=mobile')):
-    for dpr, touch in ((1, 0), (2, 0), (1, 1), (2, 1)):
-        for wait, way in ((0, 'commit'), (0, 'load')) if page != 'vuota' else ((0, 'load'),):
-            n = f'{page} · densita {dpr} · tocco {touch} · {way}'; print(n, flush=True); t = time.time()
-            try: r = subprocess.run([sys.executable, __file__, url, str(dpr), str(touch), str(wait), way], timeout=40); e = 'ok' if r.returncode == 0 else f'uscita {r.returncode}'
-            except subprocess.TimeoutExpired: e = 'BLOCCATO'; subprocess.run(['pkill', '-9', '-f', 'firefox'])
-            T.append((n, e)); print('   ', e, f'{time.time() - t:.0f} s', flush=True)
+for n, url, how, way in (('pagina di tre righe, strumento, commit', 'http://127.0.0.1:5499/', 'strumento', 'commit'), ('pagina di tre righe, strumento, load', 'http://127.0.0.1:5499/', 'strumento', 'load'), ('nostra, finestra ridimensionata dal sistema, commit', U + '?traffico=0&q=mobile', 'sistema', 'commit'), ('nostra senza 3D, dal sistema, commit', U + '?3d=0', 'sistema', 'commit')) * 3:
+    print(n, flush=True)
+    try: r = subprocess.run([sys.executable, __file__, url, how, way], timeout=75); e = 'ok' if r.returncode == 0 else f'uscita {r.returncode}'
+    except subprocess.TimeoutExpired: e = 'BLOCCATO'; subprocess.run(['pkill', '-9', '-f', 'firefox'])
+    T.append((n, e))
 print('\nRIASSUNTO'); [print(f'{e:10} {n}') for n, e in T]; srv.kill()
