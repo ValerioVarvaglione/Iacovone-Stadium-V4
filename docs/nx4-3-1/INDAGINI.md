@@ -28,6 +28,10 @@ Corse: 52969860388 (matrice) e 52971550236 (controllo).
 | con il guardiano spento | 3 su 3 |
 
 I casi sono pochi: è un'indicazione forte, non una dimostrazione. Corsa 52968678426.
+
+Nella prima corsa della 4.3.1 (17 controlli su 25) si è vista la catena intera: Chrome toglie la grafica passando alla notte, il 3D riparte da solo, poi Chrome la toglie ancora e **rifiuta il 3D a tutto il sito per qualche minuto**. I controlli che seguono cadono tutti con lo stesso motivo. L'acquisto arriva comunque alla conferma, dalla pianta, e più tardi il 3D torna.
+La pagina ora lo spiega: «Il browser ha messo in pausa il 3D… continua dalla pianta, o riprova tra qualche minuto».
+Le prove Android sono diventate due: con il guardiano spento, e devono passare tutte; con Chrome com'è, dove il risultato resta visibile ma non blocca le altre.
 Prima la prova cadeva cercando di leggere uno stadio appena tolto. Ora pretende che il 3D riparta da solo, ripete la verifica dell'immagine per ogni luce e **scrive quante volte la grafica è stata tolta**: il fatto resta visibile nel risultato.
 Su un telefono vero la scheda grafica c'è, ma nessuna prova su un telefono vero è stata fatta.
 

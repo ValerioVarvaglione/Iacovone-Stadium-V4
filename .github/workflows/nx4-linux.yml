@@ -72,11 +72,14 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
+  # No graphics card on this machine: when a picture takes too long, Chrome's watchdog closes its own graphics process, and then refuses 3D to the site for some minutes. «guardiano spento» checks the site; «Chrome com'è» shows how often that happens and what a person would find: it may fail, it stays in sight, it does not stop the rest (docs/nx4-3-1/INDAGINI.md)
   android:
-    name: Chrome su Android emulato
+    name: Chrome su Android emulato · ${{ matrix.guard.name }}
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    continue-on-error: ${{ matrix.guard.free }}
+    strategy: { fail-fast: false, matrix: { guard: [{ name: 'guardiano spento', flag: '--disable-gpu-watchdog', free: false }, { name: 'Chrome com’è', flag: '', free: true }] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with: { persist-credentials: false }
@@ -93,10 +96,10 @@ jobs:
           echo no | $S/cmdline-tools/latest/bin/avdmanager create avd -n t -k "$I" -d pixel_6 --force; mkdir -p work/device
           nohup $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > work/device/emulatore.log 2>&1 &
           timeout 240 adb wait-for-device || { cat work/device/emulatore.log; exit 1; }; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
-          adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
+          adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run ${{ matrix.guard.flag }}" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
       - run: node scripts/nx4/device.mjs --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell wm user-rotation lock 1" --unturn="adb shell wm user-rotation lock 0"
       - run: adb exec-out screencap -p > work/device/schermo.png || true
         if: always()
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
-        with: { name: chrome-android, path: outputs/iacovone-viewer/work/device, retention-days: 30 }
+        with: { name: 'chrome-android-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/device, retention-days: 30 }
