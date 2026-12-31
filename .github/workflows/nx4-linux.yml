@@ -40,8 +40,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - uses: actions/download-artifact@v4
         with: { name: dist-nx4, path: outputs/iacovone-viewer/dist-nx4 }
+      # Firefox draws in 3D here only inside a (virtual) window, with the software driver of Mesa
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libegl1 libgl1 libglx-mesa0
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
-      - run: work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
+      - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/browsers.py ${{ matrix.engine }} ${{ matrix.engine == 'firefox' && '--window=1' || '' }} ${{ matrix.lane.groups }} --slow=3 --out=work/browsers
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: '${{ matrix.engine }}-${{ strategy.job-index }}', path: outputs/iacovone-viewer/work/browsers, retention-days: 30 }
@@ -66,7 +68,7 @@ jobs:
           nohup $S/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > work/device/emulatore.log 2>&1 &
           timeout 240 adb wait-for-device || { cat work/device/emulatore.log; exit 1; }; timeout 400 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'; sleep 15
           adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'; adb shell am set-debug-app --persistent com.android.chrome; adb shell settings put system accelerometer_rotation 0; adb reverse tcp:5650 tcp:5650; adb shell dumpsys package com.android.chrome | grep versionName | head -1
-      - run: node scripts/nx4/device.mjs --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell settings put system user_rotation 1" --unturn="adb shell settings put system user_rotation 0"
+      - run: node scripts/nx4/device.mjs --name=chrome-android --slow=6 --limit=1700 --open="adb shell am start -a android.intent.action.VIEW -d URL com.android.chrome" --away="adb shell input keyevent KEYCODE_HOME" --back="adb shell monkey -p com.android.chrome -c android.intent.category.LAUNCHER 1" --turn="adb shell wm user-rotation lock 1" --unturn="adb shell wm user-rotation lock 0"
       - run: adb exec-out screencap -p > work/device/schermo.png || true
         if: always()
       - uses: actions/upload-artifact@v4
