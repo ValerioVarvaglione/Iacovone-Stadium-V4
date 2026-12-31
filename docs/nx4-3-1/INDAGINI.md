@@ -1,0 +1,36 @@
+# NX-4.3.1 · Anomalie intermittenti: cause e riproducibilità
+
+Nessuna soglia e nessuna aspettativa delle prove è stata abbassata. Dove una prova è cambiata, è scritto come e perché.
+
+## Firefox, sessione lunga ferma (era aperta dalla 4.3)
+
+**Causa trovata, riproducibile sempre.** Si ferma lo strumento di prova, non la pagina. Playwright chiede a Firefox di cambiare le misure della finestra mentre la pagina si sta ancora aprendo, e Firefox non risponde più a quel comando.
+
+| Condizione | Fermi |
+|---|---|
+| la nostra pagina, misure cambiate dallo strumento durante l'apertura (con e senza 3D, ogni densità, touch o no) | 16 su 16 |
+| la nostra pagina, misure cambiate dallo strumento a pagina aperta | 0 |
+| una pagina di tre righe non nostra, durante e dopo l'apertura | 0 su 6 |
+| la nostra pagina, finestra ridimensionata dal sistema durante l'apertura, come fa una persona | 0 su 6 |
+
+L'ultima riga è quella che conta per chi usa il sito: il blocco non è comparso.
+Che cosa, dentro lo strumento, faccia perdere la risposta con la nostra pagina non è stato accertato.
+La prova ora attende l'apertura della pagina prima del primo cambio di misure, solo in Firefox. Il 3D in quel momento sta ancora caricando: la rotazione durante il caricamento resta provata.
+Corse: 52969860388 (matrice) e 52971550236 (controllo).
+
+## Android emulato, grafica interrotta passando alla notte
+
+**Causa molto probabile: il guardiano della grafica di Chrome.** La macchina di prova non ha una scheda grafica e disegna con il processore; quando un disegno dura troppo, Chrome chiude il proprio processo grafico.
+
+| Chrome | Corse riuscite |
+|---|---|
+| normale | 1 su 3 |
+| con il guardiano spento | 3 su 3 |
+
+I casi sono pochi: è un'indicazione forte, non una dimostrazione. Corsa 52968678426.
+Prima la prova cadeva cercando di leggere uno stadio appena tolto. Ora pretende che il 3D riparta da solo, ripete la verifica dell'immagine per ogni luce e **scrive quante volte la grafica è stata tolta**: il fatto resta visibile nel risultato.
+Su un telefono vero la scheda grafica c'è, ma nessuna prova su un telefono vero è stata fatta.
+
+## Safari su Mac, secondo piano
+
+La macchina di prova di GitHub non manda davvero Safari in secondo piano, quindi il controllo «il browser è andato davvero in secondo piano» cade. I controlli che seguono, cioè stadio vivo e posti intatti, passano. La prova resta com'era e continua a segnalarlo. Va fatta a mano su un Mac.
