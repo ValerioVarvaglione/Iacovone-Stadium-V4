@@ -21,7 +21,22 @@ Non esisteva un piano NX-4.2 precedente: valgono i vincoli dei documenti NX-4.1 
 
 I 15.512 posti: codici, coordinate, orientamento e prezzi hanno la stessa impronta della 4.1.1. Invariati anche forma dello stadio e viste dal sedile.
 
+## Prove
+
+| Dove | Esito |
+|---|---|
+| Unitarie | 313: 310 superate, 3 saltate |
+| Chromium sul Mac, separato | 104 su 104; suite completa 317 su 317 |
+| Chromium su Linux senza scheda grafica | 104 su 104 in un giro; nel successivo 7 NO della prova stessa (la macchina non disegnava, il messaggio era già sparito), poi corretta |
+| Firefox su Linux | 101 su 101; sessione lunga non finita nel tempo dato |
+| iPhone simulato | 25 su 25 |
+| Chrome su Android emulato | 28 su 28; in un giro precedente il 3D si era fermato passando alla notte ed era ripartito da solo |
+| WebKit | avvio, luci, acquisto, schermi e durata superati; errori e recupero superati solo sulla 4.1.1, che ha lo stesso codice di recupero |
+| Safari sul Mac | non eseguita: macchina non assegnata da GitHub |
+| Sito pubblicato | 528 file su 528 uguali, acquisto e luci 27 su 27, Cinema 25 su 25 |
+
 ## Limiti
+
 
 - Nessuna prova su un telefono vero: iPhone simulato e Android emulato.
 - Il livello massimo ha tenuto 60 fotogrammi al secondo su un MacBook Air M1 in tre prove; in una prova precedente era sceso a 30. Per questo non parte mai da solo.
