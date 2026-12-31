@@ -34,18 +34,18 @@ I 15.512 posti: codici, coordinate, orientamento, prezzi e viste dal sedile. L'i
 
 ## Prestazioni
 
-MacBook Air M1, linea 4G simulata, vista di apertura, browser senza finestra, macchina libera. Le righe del telefono sono emulate: su un telefono vero i tempi cambiano.
+MacBook Air M1, linea 4G simulata, vista di apertura, browser senza finestra, macchina libera. Le righe del telefono sono emulate: su un telefono vero i tempi cambiano. Mediana di quattro aperture (tre per il massimo), le due versioni alternate.
 
 | Versione e livello | 3D pronto (4G) | Scaricato | Fotogrammi al secondo | Chiamate | Triangoli | Texture |
 |---|---|---|---|---|---|---|
-| 4.2, computer | 4,4 s | 3,3 MB | 60 | 63 | 634.759 | 152 MB |
-| 4.3, computer | 4,6 s | 3,3 MB | 60 | 70 | 930.699 | 163 MB |
-| 4.2, massimo | 4,4 s | 3,3 MB | 60 | 258 | 708.447 | 197 MB |
-| 4.3, massimo | 4,8 s | 3,3 MB | 60 | 266 | 1.186.487 | 208 MB |
-| 4.2, telefono | 3,6 s | 2,8 MB | 60 | 58 | 610.373 | 68 MB |
-| 4.3, telefono | 3,9 s | 2,9 MB | 60 | 66 | 750.739 | 71 MB |
-| 4.2, leggero | 3,6 s | 2,8 MB | 60 | 56 | 490.785 | 68 MB |
-| 4.3, leggero | 3,9 s | 2,9 MB | 60 | 64 | 584.653 | 71 MB |
+| 4.2, computer | 4,52 s | 3,3 MB | 60 | 63 | 634.759 | 152 MB |
+| 4.3, computer | 4,66 s | 3,3 MB | 60 | 70 | 930.699 | 163 MB |
+| 4.2, massimo | 4,67 s | 3,3 MB | 60 | 258 | 708.447 | 197 MB |
+| 4.3, massimo | 4,83 s | 3,3 MB | 60 | 266 | 1.186.487 | 208 MB |
+| 4.2, telefono | 3,62 s | 2,8 MB | 60 | 58 | 610.373 | 68 MB |
+| 4.3, telefono | 3,74 s | 2,9 MB | 60 | 66 | 718.743 | 70 MB |
+| 4.2, leggero | 3,78 s | 2,8 MB | 60 | 56 | 490.785 | 68 MB |
+| 4.3, leggero | 3,88 s | 2,9 MB | 60 | 64 | 556.471 | 70 MB |
 
 Camera sempre in movimento, millisecondi. I tre numeri sono metà delle immagini, 95 su 100 e 99 su 100. Processore e scheda grafica lavorano insieme: per questo nella 4.2 un’immagine poteva costare 18,5 ms e uscirne comunque 60 al secondo. A massimo dettaglio, con tutto lo stadio in giro continuo, entrambe le versioni scendono a 30 al secondo; trascinando a mano restano a 60.
 
@@ -56,11 +56,15 @@ Camera sempre in movimento, millisecondi. I tre numeri sono metà delle immagini
 | 4.2, massimo | 1,0 / 1,6 / 2,9 | 47,9 / 51,2 / 52,8 | 33,3 / 33,4 / 33,4 |
 | 4.3, massimo | 1,3 / 1,9 / 2,6 | 44,0 / 48,1 / 51,0 | 33,3 / 33,4 / 33,4 |
 | 4.2, telefono | 0,5 / 0,9 / 1,5 | 6,7 / 8,7 / 10,3 | 16,7 / 16,8 / 16,8 |
-| 4.3, telefono | 0,5 / 1,0 / 1,6 | 6,0 / 8,6 / 9,2 | 16,7 / 16,8 / 16,8 |
+| 4.3, telefono | 0,6 / 1,1 / 1,6 | 6,2 / 8,5 / 9,0 | 16,7 / 16,8 / 16,8 |
 | 4.2, leggero | 0,6 / 1,0 / 1,4 | 6,3 / 7,2 / 7,8 | 16,7 / 16,7 / 16,8 |
-| 4.3, leggero | 0,5 / 1,1 / 1,5 | 6,0 / 7,4 / 7,8 | 16,7 / 16,7 / 16,8 |
+| 4.3, leggero | 0,6 / 1,1 / 1,3 | 6,2 / 7,5 / 8,7 | 16,7 / 16,7 / 16,8 |
 
-Rispetto alla 4.2: avvio più lento di 0,2 s sul computer e 0,3 s nel profilo telefono (la terra lontana si costruisce all'apertura); memoria grafica circa 15 MB in più sul computer, 3 MB di texture in più sul telefono. Durante il trascinamento la risoluzione non viene mai abbassata. Dati grezzi in `bench/`.
+Rispetto alla 4.2: avvio più lento di 0,10-0,16 s, memoria grafica circa 15 MB in più sul computer (11 di texture, 4,6 di forme) e 3 MB di texture in più sul telefono. Durante il trascinamento la risoluzione non viene mai abbassata.
+
+Senza scheda grafica, cioè con il disegno fatto dal processore, un'immagine costa circa il 22% in più della 4.2. È il caso delle macchine di prova, non di un telefono, ma ha fatto alleggerire la terra lontana nei livelli telefono e leggero.
+
+Dati grezzi in `bench/`.
 
 ## Prove
 
