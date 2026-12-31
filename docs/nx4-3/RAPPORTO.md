@@ -80,7 +80,7 @@ Dati grezzi in `bench/`.
 | Passaggio dalla fotografia al 3D, 8 formati | spostamento massimo 1 pixel |
 | Confronto online | 112 file presenti, camere allineate trascinando da entrambi i lati |
 | Firefox su Linux | 104 su 104 |
-| Chromium su Linux | 103 su 104. Caduta: copia del testo della diagnosi con gli appunti bloccati, 3 secondi non bastati alla macchina. Riuscita nella corsa precedente, stesso codice di copia |
+| Chromium su Linux | 104 su 104 sulla versione pubblicata. Nella corsa prima era caduta la copia del testo della diagnosi con gli appunti bloccati, 3 secondi non bastati alla macchina |
 | WebKit su Mac | schermi e durata 34 su 34; avvio, acquisto ed errori riusciti sul commit precedente |
 | Safari su Mac | 25 su 26. Caduta: la macchina di prova non manda il browser in secondo piano, come nella 4.2 |
 | Safari su iPhone simulato | riuscito sul commit precedente; in uno prima la pagina non si era aperta |
@@ -88,7 +88,9 @@ Dati grezzi in `bench/`.
 
 **Android emulato.** La macchina disegna con il solo processore. La stessa interruzione, nello stesso punto, era comparsa in una delle ultime tre corse della 4.2, tra due corse con il sito identico. Nella 4.3 è comparsa in tutte e tre: è quindi più frequente. Il limite alle immagini in attesa ha accorciato la corsa da 1.053 a 704 secondi ma non l'ha tolta. Serve la prova su un telefono Android vero.
 
-Gli esiti remoti sono del commit `accad66`; dopo sono cambiati solo l'avviso delle licenze e questo rapporto.
+WebKit e iPhone simulato sulla versione pubblicata (`27b0f47`): GitHub non aveva Mac liberi e le prove non sono partite; sono state rilanciate.
+
+Gli altri esiti remoti sono del commit `accad66`; dopo sono cambiati solo l'avviso delle licenze e questo rapporto.
 
 ## Limiti che restano
 
