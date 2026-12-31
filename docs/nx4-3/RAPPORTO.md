@@ -72,11 +72,27 @@ Dati grezzi in `bench/`.
 
 ## Prove
 
-PROVE
+| Prova | Esito |
+|---|---|
+| Unitarie | 323 superate, nessuna caduta, 3 saltate |
+| Percorso completo fino alla conferma, Chromium sul Mac | 315 su 315 sulla versione pubblicata |
+| Bordi e buchi del fondale, 214 viste da computer più il telefono | nessun punto scoperto |
+| Passaggio dalla fotografia al 3D, 8 formati | spostamento massimo 1 pixel |
+| Confronto online | 112 file presenti, camere allineate trascinando da entrambi i lati |
+| Firefox su Linux | 104 su 104 |
+| Chromium su Linux | 103 su 104. Caduta: copia del testo della diagnosi con gli appunti bloccati, 3 secondi non bastati alla macchina. Riuscita nella corsa precedente, stesso codice di copia |
+| WebKit su Mac | schermi e durata 34 su 34; avvio, acquisto ed errori riusciti sul commit precedente |
+| Safari su Mac | 25 su 26. Caduta: la macchina di prova non manda il browser in secondo piano, come nella 4.2 |
+| Safari su iPhone simulato | riuscito sul commit precedente; in uno prima la pagina non si era aperta |
+| Chrome su Android emulato | 24 su 26. Il 3D si interrompe passando alla notte; acquisto e recupero riescono |
+
+**Android emulato.** La macchina disegna con il solo processore. La stessa interruzione, nello stesso punto, era comparsa in una delle ultime tre corse della 4.2, tra due corse con il sito identico. Nella 4.3 è comparsa in tutte e tre: è quindi più frequente. Il limite alle immagini in attesa ha accorciato la corsa da 1.053 a 704 secondi ma non l'ha tolta. Serve la prova su un telefono Android vero.
+
+Gli esiti remoti sono del commit `accad66`; dopo sono cambiati solo l'avviso delle licenze e questo rapporto.
 
 ## Limiti che restano
 
-- Nessuna prova su telefoni veri: le righe del telefono sono emulate.
+- Nessuna prova su telefoni veri: le righe del telefono sono emulate. Su Android emulato il passaggio alla notte può interrompere il 3D.
 - Le case lontane oltre la mappa sono plausibili, non rilevate una per una. Tra gli isolati ci sono meno alberi che nelle fotografie.
 - Nei video le ringhiere a barre di Est e curve non si vedono; sono rimaste per non togliere un elemento di sicurezza senza prova.
 - Sedili e staffe restano semplificati se guardati da pochi centimetri.
