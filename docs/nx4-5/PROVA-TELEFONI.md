@@ -1,12 +1,14 @@
-# Prova su telefoni veri (iPhone 11 e un Android economico)
+# Prova su telefoni veri (iPhone 11, un Android economico, un Android medio)
 
-Dieci minuti per telefono, batteria sopra il 50%, risparmio energetico spento.
+Batteria sopra il 50%, risparmio energetico spento, Wi-Fi.
 
-1. Apri https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/laboratorio-nx4-5/#dx=D&sx=D&profilo=lite&modo=una e conta i secondi fino allo stadio.
-2. Trascina lo stadio per 30 secondi in «Esterno»: scorre o va a scatti?
-3. Passa a «Dal posto», poi Giorno, Tramonto, Notte.
-4. Lascia «Gira piano» acceso per 5 minuti: il telefono scotta? La pagina si ricarica da sola?
-5. Passa a un'altra app per un minuto e torna: lo stadio c'è ancora?
-6. Ripeti i punti 2 e 3 con «Balanced».
+1. Apri https://valeriovarvaglione.github.io/Iacovone-Stadium-V4/laboratorio-nx4-5/prova.html
+2. Premi «Inizia la prova» e lascia il telefono fermo per circa due minuti.
+3. Alla fine premi «Copia il risultato» e mandalo.
+4. Solo sull'iPhone 11 e sull'Android economico: premi anche «Prova lunga, 10 minuti».
 
-Annota: modello, sistema, secondi del punto 1, fluido / accettabile / a scatti, ricariche, schermate di eventuali difetti.
+Per forzare un profilo: aggiungere `?profilo=lite`, `?profilo=balanced` o `?profilo=ultra` all'indirizzo.
+
+Da scrivere a mano, perché la pagina non lo può sapere: modello del telefono, se scotta, difetti visti.
+
+La pagina non invia nulla e non misura la temperatura. Se il telefono rallenta scaldandosi, la prova lunga lo mostra come calo tra il primo e l'ultimo giro. Se il browser chiude la pagina per memoria, alla riapertura compare il passo in cui è successo.
