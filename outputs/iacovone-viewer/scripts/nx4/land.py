@@ -5,7 +5,8 @@ step 3  python3 scripts/nx4/land.py pictures → the land seen from above: publi
 REAL: footprints, roads, shore and towers. ESTIMATED: heights without a tag, plots, single plants, the town beyond 1.2 km (direction and density from photos 9, 11, 12). No photograph is used: colours are ours."""
 import json, math, os, sys, random, hashlib
 import numpy as np
-H = os.path.dirname(os.path.abspath(__file__)); PUB = H + '/../../public/'; WORK = os.environ.get('NX_WORK', '/tmp'); a = math.radians(10)
+H = os.path.dirname(os.path.abspath(__file__)); PUB = H + '/../../public/'; WORK = os.environ.get('NX_WORK', '/tmp'); DIR = os.environ.get('NX_LAND', 'nx4'); TONE = .46 if DIR == 'nx4' else .86   # NX_LAND=nx44: the plots as different as in photo 9
+a = math.radians(10)
 T = lambda p: (-math.sin(a) * p[0] + math.cos(a) * p[1] - 7.4, math.cos(a) * p[0] + math.sin(a) * p[1] + 17.9)
 site = json.load(open(PUB + 'lab-e/site.json')); W = dict(primary=8, secondary=6, tertiary=4.5, residential=3.8, unclassified=3.8, living_street=3.2, service=2.6)
 area = lambda P: sum(u[0] * v[1] - v[0] * u[1] for u, v in zip(P, P[1:] + P[:1])) / 2
@@ -52,7 +53,7 @@ def pictures():
         N = n * ss; k = N / (2 * half); X = lambda p: ((p[1] + half) * k, (p[0] + half) * k)                      # u = z, v = x, as every ground picture
         lin = lambda c: tuple(int(max(0, min(1, v)) ** .5 * 255 + .5) for v in c)
         im = Image.new('RGB', (N, N), lin((.176, .134, .078))); d = ImageDraw.Draw(im)
-        soft_ = lambda c: [.46 * v + .54 * b for v, b in zip(c, (.196, .146, .084))]                                       # burnt land in August: plots differ in tone, not in colour (photos 1, 9)
+        soft_ = lambda c: [TONE * v + (1 - TONE) * b for v, b in zip(c, (.196, .146, .084))]                                       # burnt land in August: plots differ in tone, not in colour (photos 1, 9)
         for c, P, rows in D['plots']: d.polygon([X(p) for p in P], fill=lin(soft_(c)))
         for c, P, rows in D['plots']:
             if rows and name == 'far':
@@ -78,12 +79,12 @@ def pictures():
         day, gold = shade((-.38, .78, -.51), .5, .70), shade((.20, .20, -.96), 1.2, .55)
         if name == 'far':
             old = np.asarray(Image.open(PUB + 'lab-e/far-light.webp').convert('L')).astype(np.float32); m = old.shape[1]; L = [Image.fromarray(o).resize((m, m), Image.BOX) for o in (day, None, gold) if o is not None]; g = old.copy(); g[:m] *= np.sqrt(np.asarray(L[0])); g[2 * m:3 * m] *= np.sqrt(np.asarray(L[1]))
-            Image.fromarray(np.clip(g, 0, 255).round().astype(np.uint8)).convert('RGB').save(PUB + 'nx4/far-light-2.webp', quality=34, method=6); o = Image.fromarray((np.sqrt(np.clip(A, 0, 1)) * 255).round().astype(np.uint8)); o.save(PUB + 'nx4/far-albedo-2.webp', quality=58, method=6); o.resize((1024, 1024), Image.LANCZOS).save(PUB + 'nx4/far-albedo-2-m.webp', quality=52, method=6); np.save(WORK + '/far-lin.npy', A)
+            Image.fromarray(np.clip(g, 0, 255).round().astype(np.uint8)).convert('RGB').save(PUB + DIR + '/far-light-2.webp', quality=34, method=6); o = Image.fromarray((np.sqrt(np.clip(A, 0, 1)) * 255).round().astype(np.uint8)); o.save(PUB + DIR + '/far-albedo-2.webp', quality=58, method=6); o.resize((1024, 1024), Image.LANCZOS).save(PUB + DIR + '/far-albedo-2-m.webp', quality=52, method=6); np.save(WORK + '/far-lin.npy', A)
         else:
             A *= day[..., None]; g = np.arange(n) / n * 2 * half - half + half / n; Z_, X_ = np.meshgrid(g, g); sea = -.62 * X_ - .785 * Z_ - 1750 - 140 * np.sin((X_ - Z_) / 700); sd = sea.copy(); MP = [tuple(p) for p in D['MP']]; msk = Image.new('L', (n, n), 0); ImageDraw.Draw(msk).polygon([((z + half) * k / ss, (x + half) * k / ss) for x, z in MP], fill=255); inn = np.asarray(msk) > 0; dm = np.full((n, n), 1e9)
             for (x0, z0), (x1, z1) in zip(MP, MP[1:] + MP[:1]): dx, dz = x1 - x0, z1 - z0; u = np.clip(((X_ - x0) * dx + (Z_ - z0) * dz) / (dx * dx + dz * dz), 0, 1); dm = np.minimum(dm, np.hypot(X_ - x0 - u * dx, Z_ - z0 - u * dz))
             sd = np.maximum(sd, np.where(inn, dm, -dm)); beach = np.clip(1 - np.abs(sd + 14) / 16, 0, 1)[..., None]; A = A * (1 - beach * .7) + np.array([.34, .29, .21]) * beach * .7; alpha = np.where(sd > -24, .5 - np.clip(sd, -24, 60) / 120 - .2, .5 + .5 * np.asarray(dens).astype(np.float32) / 255)
             alpha = np.clip(np.where(sd > -24, .25 - .25 * np.clip(sd / 24, -1, 1), .5 + .5 * np.asarray(dens).astype(np.float32) / 255), 0, 1)   # 0 water … 0.25 shore … 0.5 open land … 1 town
-            o = Image.fromarray(np.dstack([np.sqrt(np.clip(A, 0, 1)) * 255, alpha * 255]).round().astype(np.uint8), 'RGBA'); o.save(PUB + 'nx4/land.webp', quality=52, alpha_quality=60, method=6, exact=True); o.resize((1024, 1024), Image.LANCZOS).save(PUB + 'nx4/land-m.webp', quality=48, alpha_quality=50, method=6, exact=True)
-    for f in ('far-albedo-2', 'far-albedo-2-m', 'far-light-2', 'land', 'land-m'): print(f, os.path.getsize(PUB + f'nx4/{f}.webp') // 1024, 'KB')
+            o = Image.fromarray(np.dstack([np.sqrt(np.clip(A, 0, 1)) * 255, alpha * 255]).round().astype(np.uint8), 'RGBA'); o.save(PUB + DIR + '/land.webp', quality=52, alpha_quality=60, method=6, exact=True); o.resize((1024, 1024), Image.LANCZOS).save(PUB + DIR + '/land-m.webp', quality=48, alpha_quality=50, method=6, exact=True)
+    for f in ('far-albedo-2', 'far-albedo-2-m', 'far-light-2', 'land', 'land-m'): print(f, os.path.getsize(PUB + f'{DIR}/{f}.webp') // 1024, 'KB')
 {'data': data, 'pictures': pictures}[sys.argv[1]]()
