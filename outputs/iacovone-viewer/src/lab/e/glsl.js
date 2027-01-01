@@ -18,7 +18,7 @@ float bowl(vec3 p){ return step(max(abs(p.x) - 68.6, abs(p.z) - 42.4), max(p.y -
 vec3 lift(vec3 e){ float l = dot(e, LUM); e = mix(e, vec3(l), 0.55 * (1.0 - uT) * (1.0 - smoothstep(0.10, 0.60, l))); return e * (1.0 + mix(1.95, 1.7, uT) / (1.0 + 7.0 * l)); }                         // exposure of a real camera for the shade
 vec3 groundLight(vec2 p){ vec2 q = clamp(p.yx / 512.0 + 0.5, 0.002, 0.998); return uT < 0.001 ? dn(texture2D(uGDay, q).rgb, vec3(0)) : uT > 0.999 ? dn(vec3(0), texture2D(uGNight, q).rgb) : dn(texture2D(uGDay, q).rgb, texture2D(uGNight, q).rgb); }
 vec3 envAt(vec3 r, float rough){ return uT < 0.001 ? textureCubeUV(uEnvD, r, rough).rgb : uT > 0.999 ? textureCubeUV(uEnvN, r, rough).rgb : mix(textureCubeUV(uEnvD, r, rough).rgb, textureCubeUV(uEnvN, r, rough).rgb, uT); }
-vec3 openLight(vec3 n, float sunVis){ vec3 d = mix(uSkyA, uSkyB, n.y * 0.5 + 0.5) + uSunC * max(dot(n, uSun), 0.0) * sunVis, k = mix(vec3(0.020, 0.018, 0.018), vec3(0.030, 0.045, 0.095), n.y * 0.5 + 0.5); return mix(d, k, uT); }   // where there is no bake
+vec3 openLight(vec3 n, float sunVis){ vec3 d = mix(uSkyA, uSkyB, n.y * 0.5 + 0.5) + uSunC * max(dot(n, uSun), 0.0) * sunVis, k = mix(vec3(0.020, 0.018, 0.018), vec3(0.033, 0.044, 0.076), n.y * 0.5 + 0.5); return mix(d, k, uT); }   // where there is no bake
 vec2 brdf(float r, float nv){ vec4 k = r * vec4(-1.0, -0.0275, -0.572, 0.022) + vec4(1.0, 0.0425, 1.04, -0.04); float a = min(k.x * k.x, exp2(-9.28 * nv)) * k.x + k.y; return vec2(-1.04, 1.04) * a + k.zw; }
 vec3 spec(vec3 n, vec3 v, vec3 f0, float rough, float occ){ vec2 b = brdf(rough, max(dot(n, v), 0.0)); return envAt(reflect(-v, n), rough) * (f0 * b.x + b.y) * occ; }
 float occOf(vec3 e){ return clamp(dot(e, LUM) * mix(1.6, 5.0, uT), 0.04, 1.0); }
