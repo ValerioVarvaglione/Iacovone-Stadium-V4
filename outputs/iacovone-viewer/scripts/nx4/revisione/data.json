@@ -1,5 +1,5 @@
 {
- "verdict": "Versione candidata, pronta per la tua approvazione visiva. La grafica 3D è quella della NX-4.3: qui sono cambiati apertura, percorso d’acquisto, telefono, sicurezza e affidabilità. **La pagina principale non è stata toccata.**",
+ "verdict": "Versione candidata, pronta per la tua approvazione visiva. La grafica 3D è quella della NX-4.3: qui sono cambiati apertura, percorso d’acquisto, telefono, sicurezza e affidabilità. **La pagina principale non è stata toccata.** Filmati e immagini sono del 31/12/2026: il percorso d’acquisto è stato semplificato l’1/1/2027, quindi oggi le schermate sono diverse.",
  "mainText": "Prima visita, dal primo fotogramma della pagina fino alla conferma di prova.",
  "main": [
   {
@@ -289,7 +289,7 @@
    "id": "difetti",
    "t": "Difetti corretti",
    "list": [
-    "Il film partiva solo alla prima visita: ora a ogni ingresso dalla pagina principale, mai su un link diretto o con posti nel carrello.",
+    "Il film partiva solo alla prima visita: ora a ogni apertura del sito con il carrello vuoto; con biglietti nel carrello l’acquisto riprende senza film.",
     "Nella pagina pubblica c’erano strumenti di prova e varianti: ora stanno in una versione separata.",
     "Sul telefono mancavano i comandi 3D nella prima schermata.",
     "Riepilogo e conferma: il pulsante per proseguire finiva sotto lo schermo.",

@@ -30,3 +30,6 @@ html[data-loader='b'] #wait .sweep { transform: translateX(calc((var(--p, 0) - 1
 
 /* NX-4.3.1: on the list of matches the public interface (C1) shows its commands; this variant has no room for them there */
 html[data-ui='c2'][data-v='event'] #tools { display: none; }
+/* on its side a phone has little room under the other shell: pictures only */ @media (max-height: 520px) { [data-ui='c2'] #tools.named .seg span { display: none; } [data-ui='c2'] #tools.named .seg button { width: 44px; min-width: 44px; height: 44px; padding: 0; } }
+[data-ui='c2'] #tools .seg button:is([data-k='ci'], [data-k='m2'], [data-k='m3']) { color: #fff; } [data-ui='c2'] #tools .seg button[aria-pressed='true'] { color: #0a1a4d; }
+[data-ui='c2'] #tools:not(.named) .seg span { display: none; } [data-ui='c2'] #tools:not(.named) .seg button:is([data-k='ci'], [data-k='m2'], [data-k='m3']) { width: var(--touch); padding: 0; }

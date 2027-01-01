@@ -67,7 +67,7 @@ Movimento a 60 immagini al secondo su computer e telefono emulato; 95 immagini s
 
 ## Difetti corretti
 
-- Il film partiva solo alla prima visita: ora a ogni ingresso dalla pagina principale, mai su un link diretto o con posti nel carrello.
+- Il film partiva solo alla prima visita: ora a ogni apertura del sito (vedi «Aggiornamento dell'1/1/2027»).
 - Nella pagina pubblica c’erano strumenti di prova e varianti: ora stanno in una versione separata.
 - Sul telefono mancavano i comandi 3D nella prima schermata.
 - Riepilogo e conferma: il pulsante per proseguire finiva sotto lo schermo.
@@ -104,3 +104,30 @@ Movimento a 60 immagini al secondo su computer e telefono emulato; 95 immagini s
 ## Tornare indietro
 
 La pagina principale non è cambiata. Se in futuro la NX-4.3.1 la sostituirà, si torna alla situazione attuale con il tag `site-prima-di-nx4-3-1`.
+
+## Aggiornamento dell'1/1/2027: avvio del film e comandi sul telefono
+
+**Regola del film, decisa dal cliente.** Carrello vuoto: il film parte a ogni apertura, da qualunque indirizzo; alla fine ci si ritrova nella pagina lasciata. Biglietti nel carrello: niente film, l'acquisto riprende da dove era. Restano esclusi movimento ridotto, risparmio dati e dispositivi senza 3D.
+
+Cause trovate per cui a volte non partiva: pagina ricaricata con una partita già scelta; scheda ripristinata dal browser; un dito sulla fotografia durante l'attesa, che valeva come «Salta intro»; rete giudicata lenta dopo 1,2 secondi; 3D sospeso dal dispositivo mentre si avviava; pagina lasciata aperta sul telefono, che non viene ricaricata (ora il film riparte dopo tre minuti di assenza, a carrello vuoto). Un blocco del dispositivo non fa più saltare una parte del film.
+
+Prova: `scripts/nx4/avvii.mjs`, pagina pubblica, un modo di aprire il sito dopo l'altro. Telefono emulato 25 su 25, computer 26 su 26. Prima della correzione la stessa prova falliva con una partita scelta, con un tocco nell'attesa e con posti nel carrello (quest'ultimo caso è ora voluto).
+
+**Semplicità: percorso rifatto.** Contate le cose da toccare per schermata, sul telefono da 390×664 (in vista più quelle da scorrere):
+
+| Schermata | Prima | Ora |
+| --- | --- | --- |
+| Partita | 11 | 8 |
+| Biglietti | 21 | 17 |
+| Proposte | 18 | 10 |
+| Riepilogo | 15 | 7 |
+
+- **Biglietti:** una domanda, «Quanti biglietti?», e un pulsante. Prezzo e preferenze sono chiusi; la scelta a mano della tribuna resta sotto.
+- **Proposte:** una alla volta. Prima il pulsante per scegliere era fuori dallo schermo; ora prezzo e «Scegli questi 2» sono sempre in vista, con «Vedi un'altra proposta» e «Guarda da qui».
+- **Riepilogo:** Vista, Cambia e Togli compaiono solo toccando «Modifica i posti».
+- **Sopra lo stadio, sul telefono:** un solo comando, «Schermo intero». Luce, giro, zoom e «Torna ai biglietti» stanno lì dentro, tutti con il nome. Avvicina e Allontana compaiono anche nella scelta del singolo posto.
+- **Computer:** Stadio, Pianta e Schermo intero con il nome; le tre luci; zoom solo nella scelta del posto.
+
+Su iPhone il browser non concede lo schermo intero vero alle pagine web: lo stadio occupa tutta la pagina, ma le barre di Safari restano. Non è stata fatta una prova con persone.
+
+Prove in locale sulla versione definitiva: percorso d'acquisto 321 su 321, storie utente 30 su 30, prove di base 98 su 98. Telefono sempre emulato.

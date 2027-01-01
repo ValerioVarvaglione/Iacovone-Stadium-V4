@@ -36,7 +36,7 @@ try:
             ok(f'{n}: nessun errore, nessuna regola di sicurezza violata', not p.err, p.err); ok(f'{n}: nessuna richiesta fuori dal sito, nessun invio di dati', not p.out, p.out); p.c.close()
         p = P(b, True); p.p.goto(URL + '?intro=0&3d=0&diagnostic=1&ui=c2&type=t0', wait_until='commit'); p.wait("()=>document.documentElement.dataset.show"); ok('le opzioni di prova nell’indirizzo non fanno nulla', p.data('show') == 'film' and p.data('ui') == 'c1' and p.data('type') == 't1' and p.p.evaluate("typeof window.__nx4") == 'undefined'); p.c.close()
         p = P(b, True, reduced_motion='reduce'); p.p.goto(URL, wait_until='commit'); ok('movimento ridotto: subito il negozio, senza film', p.wait("()=>document.querySelector('#panel [data-do=event]')&&document.documentElement.dataset.show==='ui'") and not p.data('film')); p.c.close()
-        p = P(b, True); p.p.goto(URL + '#/coppa', wait_until='commit'); ok('indirizzo di una partita: subito quella partita, senza film', p.wait("()=>document.querySelector('[data-k=find]')") and p.data('film') == ''); p.c.close(); b.close()
+        p = P(b, True); p.p.goto(URL + '#/coppa', wait_until='commit'); p.wait("()=>document.documentElement.dataset.show"); s0 = p.data('show'); ok('indirizzo di una partita, carrello vuoto: prima il film, poi quella partita', s0 == 'film' and p.wait("()=>document.documentElement.dataset.show==='ui'&&document.querySelector('[data-k=find]')", 40), s0); p.c.close(); b.close()
 except Exception as e: ok('interrotto', False, e)
 finally:
     if srv: srv.kill()
