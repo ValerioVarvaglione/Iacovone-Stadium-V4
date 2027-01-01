@@ -109,7 +109,7 @@ La pagina principale non è cambiata. Se in futuro la NX-4.3.1 la sostituirà, s
 
 **Regola del film, decisa dal cliente.** Carrello vuoto: il film parte a ogni apertura, da qualunque indirizzo; alla fine ci si ritrova nella pagina lasciata. Biglietti nel carrello: niente film, l'acquisto riprende da dove era. Restano esclusi movimento ridotto, risparmio dati e dispositivi senza 3D.
 
-Cause trovate per cui a volte non partiva: pagina ricaricata con una partita già scelta; scheda ripristinata dal browser; un dito sulla fotografia durante l'attesa, che valeva come «Salta intro»; rete giudicata lenta dopo 1,2 secondi; 3D sospeso dal dispositivo mentre si avviava; pagina lasciata aperta sul telefono, che non viene ricaricata (ora il film riparte dopo tre minuti di assenza, a carrello vuoto). Un blocco del dispositivo non fa più saltare una parte del film.
+Cause trovate per cui a volte non partiva: pagina ricaricata con una partita già scelta; scheda ripristinata dal browser; un dito sulla fotografia durante l'attesa, che valeva come «Salta intro»; rete giudicata lenta dopo 1,2 secondi; 3D sospeso dal dispositivo mentre si avviava; pagina lasciata aperta sul telefono, che non viene ricaricata (ora il film riparte dopo tre minuti di assenza, a carrello vuoto). Un blocco del dispositivo non fa più saltare una parte del film. L'attesa in più ha un tetto di quattro secondi: su un dispositivo simulato da 700 ms a fotogramma il film passa da 25 a 12 secondi.
 
 Prova: `scripts/nx4/avvii.mjs`, pagina pubblica, un modo di aprire il sito dopo l'altro. Telefono emulato 25 su 25, computer 26 su 26. Prima della correzione la stessa prova falliva con una partita scelta, con un tocco nell'attesa e con posti nel carrello (quest'ultimo caso è ora voluto).
 
