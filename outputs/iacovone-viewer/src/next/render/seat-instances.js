@@ -51,8 +51,8 @@ export function createSeatMaterial(look) {
   return new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, fog: true });
 }
 
-/** @param opts { store, paint: Uint32Array|null, look, scene, chunkCell, lodRadii: [r0, r1] } */
-export function createSeatInstances({ store, paint = null, look, scene, chunkCell = 8, lodRadii = [7, 24, 78], hysteresis = 0.08, geometries = null }) {
+/** @param opts { store, paint: Uint32Array|null, look, scene, chunkCell, lodRadii: [r0, r1], merge } merge = the far seats are drawn by the coarse chunks also while some are near: one call for many chunks; the near ones are skipped there, seat by seat, in the vertex shader (uFar) */
+export function createSeatInstances({ store, paint = null, look, scene, chunkCell = 8, lodRadii = [7, 24, 78], hysteresis = 0.08, geometries = null, merge = false }) {
   const n = store.count, material = createSeatMaterial(look);
   const geos = geometries ?? [buildSeatLOD0('full'), buildSeatLOD0('mid'), buildSeatLOD1(), buildSeatLOD2()];   // 0 hero (~1000 tris) · 1 mid (~300) · 2 lite (36) · 3 quad (4)
   // share GPU vertex buffers between chunks: every chunk geometry references the SAME attribute objects, only the instance buffers differ
@@ -83,7 +83,8 @@ export function createSeatInstances({ store, paint = null, look, scene, chunkCel
     }
     return { chunks, chunkOf, localOf };
   }
-  const fine = buildSet(chunkCell, [0, 1, 2, 3], 'f'), coarse = buildSet(chunkCell * 4, [3], 'c'), sets = [fine, coarse];
+  const fine = buildSet(chunkCell, merge ? [0, 1, 2] : [0, 1, 2, 3], 'f'), coarse = buildSet(merge ? 34 : chunkCell * 4, [3], 'c'), sets = [fine, coarse];
+  let far = null; if (merge) { const N = fine.chunks.length, d = new Uint8Array(N).fill(255), t = new THREE.DataTexture(d, N, 1, THREE.RedFormat); t.unpackAlignment = 1; t.needsUpdate = true; far = { d, t }; material.uniforms.uFar = { value: t }; for (const c of coarse.chunks) { const a = new Uint16Array(c.items.length); c.items.forEach((i, k) => { a[k] = fine.chunkOf[i] + 1; }); for (const m of c.meshes) m.geometry.setAttribute('aFine', new THREE.InstancedBufferAttribute(a, 1)); } }
   const chunks = fine.chunks, chunkOf = fine.chunkOf, localOf = fine.localOf;
   /** per-frame: choose each chunk's level by distance (with hysteresis). Returns counts for diagnostics. */
   const stats = { chunks: chunks.length, coarseChunks: coarse.chunks.length, coarse: false, visibleChunks: 0, levelChunks: [0, 0, 0, 0], instances: [0, 0, 0, 0] };
@@ -93,6 +94,7 @@ export function createSeatInstances({ store, paint = null, look, scene, chunkCel
     camera.updateMatrixWorld(); pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); frustum.setFromProjectionMatrix(pv);
     stats.visibleChunks = 0; stats.levelChunks.fill(0); stats.instances.fill(0);
     const dc = camera.position.distanceTo(bowlCentre), want = dc > COARSE_FROM + lod2 * (useCoarse ? 0.95 : 1.05); useCoarse = want; stats.coarse = want;
+    if (merge) return mergedUpdate(camera, [lod0, lod1, lod2], hide, want);
     const active = want ? coarse.chunks : chunks, idle = want ? chunks : coarse.chunks;
     for (const ch of idle) if (ch.level !== -1) { ch.meshes.forEach(m => { m.visible = false; }); ch.level = -1; }
     for (const ch of active) {
@@ -109,8 +111,14 @@ export function createSeatInstances({ store, paint = null, look, scene, chunkCel
     for (const set of sets) for (const ch of set.chunks) if (ch.dirty) { ch.seatAttr.needsUpdate = true; ch.dirty = false; }
     return stats;
   }
+  function mergedUpdate(camera, lim, hide, want) { let moved = false;
+    chunks.forEach((ch, c) => { let level = -1, near = false; if (!want) { const d = camera.position.distanceTo(ch.center) - ch.radius, h = ch.near ? hysteresis : 0; for (let k = 0; k < 3; k++) { const e = ch.near && ch.last <= k ? lim[k] * (1 + h) : lim[k] * (1 - h); if (d < e) { level = k; near = true; break; } } }
+      if (near !== !!ch.near) { ch.near = near; far.d[c] = near ? 0 : 255; moved = true; } ch.last = near ? level : 9; sphere.center.copy(ch.center); sphere.radius = ch.radius; if (near && (hide || !frustum.intersectsSphere(sphere))) level = -1;
+      if (level !== ch.level) { ch.meshes.forEach((m, k) => { m.visible = k === level; }); ch.level = level; } if (level >= 0) { stats.visibleChunks++; stats.levelChunks[level]++; stats.instances[level] += ch.items.length; } });
+    for (const ch of coarse.chunks) { sphere.center.copy(ch.center); sphere.radius = ch.radius; const level = !hide && frustum.intersectsSphere(sphere) ? 0 : -1; if (level !== ch.level) { ch.meshes[0].visible = level === 0; ch.level = level; } if (level === 0) { stats.visibleChunks++; stats.levelChunks[3]++; stats.instances[3] += ch.items.length; } }
+    if (moved) far.t.needsUpdate = true; for (const set of sets) for (const ch of set.chunks) if (ch.dirty) { ch.seatAttr.needsUpdate = true; ch.dirty = false; } return stats; }
   const each = (i, fn) => { for (const set of sets) { const c = set.chunks[set.chunkOf[i]]; fn(c.seatAttr.array, set.localOf[i] * 3); c.dirty = true; } };
-  const visibleSeat = i => { const set = useCoarse ? coarse : fine; return set.chunks[set.chunkOf[i]].level >= 0; };
+  const visibleSeat = i => { if (merge) return coarse.chunks[coarse.chunkOf[i]].level >= 0 || chunks[chunkOf[i]].level >= 0; const set = useCoarse ? coarse : fine; return set.chunks[set.chunkOf[i]].level >= 0; };
   return { group, material, chunks, chunkOf, localOf, stats, update, visibleSeat,
     setFlag(i, bit, on) { each(i, (arr, o) => { arr[o + 1] = on ? (arr[o + 1] | bit) : (arr[o + 1] & ~bit); }); },
     flagsOf(i) { const c = chunks[chunkOf[i]]; return c.seatAttr.array[localOf[i] * 3 + 1]; },
@@ -119,5 +127,5 @@ export function createSeatInstances({ store, paint = null, look, scene, chunkCel
     setBake(values) { for (let i = 0; i < n; i++) each(i, (arr, o) => { arr[o + 2] = values[i]; }); },
     setLook(l) { const u = material.uniforms; for (const [k, v] of Object.entries(l)) { const U = u['u' + k[0].toUpperCase() + k.slice(1)]; if (!U) continue; if (U.value.isColor) U.value.set(v); else if (U.value.isVector3) U.value.set(...v); else U.value = v; } },
     triangles() { let t = 0; for (const set of sets) for (const c of set.chunks) { if (c.level < 0) continue; const g = geos[set === coarse ? 3 : c.level]; t += (g.index ? g.index.count : g.attributes.position.count) / 3 * c.items.length; } return t; },
-    dispose() { geos.forEach(g => g.dispose()); material.dispose(); group.removeFromParent(); } };
+    dispose() { geos.forEach(g => g.dispose()); material.dispose(); far?.t.dispose(); group.removeFromParent(); } };
 }
