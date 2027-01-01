@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prova sul telefono, Iacovone Stadium NX-4.5</title>
+<link rel="stylesheet" href="stile.css?v=fd76119">
+</head>
+<body>
+<main class="prova"><h1>Prova sul telefono</h1><p>Premi il pulsante e lascia il telefono fermo. Lo stadio si muove da solo: fuori, poi fino al posto, con tutte le luci. Alla fine vedi il risultato.</p><p id="prima" class="note"></p><div class="azioni"><button id="vai" class="go" type="button">Inizia la prova</button><button id="lunga" type="button">Prova lunga, 10 minuti</button></div><p class="note">La prova breve dura circa due minuti. Usa circa 4 MB di dati. Il risultato resta su questo telefono: non viene inviato a nessuno.</p>
+<div id="corso" hidden><p role="status"><b id="passo"></b></p><progress id="barra" max="24" value="0"></progress></div><div id="scena"></div>
+<section id="esito" hidden><h2 id="voto" tabindex="-1"></h2><p id="frase"></p><table class="righe"><tbody id="righe"></tbody></table><div class="azioni"><button id="copia" class="go" type="button">Copia il risultato</button><button id="salva" type="button">Salva il file JSON</button></div><textarea id="testo" hidden readonly rows="8" aria-label="Risultato in JSON"></textarea><p class="note">Il browser non dice la temperatura del telefono, quindi qui non c’è. Se scalda, la prova lunga lo mostra come calo tra il primo e l’ultimo giro.</p></section></main><footer>Concept visivo non ufficiale, nessuna vendita reale. Dintorni © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL. Materiali: Poly Haven, CC0. Licenze complete: <a href="rc/LICENZE.txt">LICENZE.txt</a>.</footer><script>window.PROVA=Object.assign({"dir":"rc","nome":"RC 4.5.0-rc.1","commit":"fd76119"},{profilo:{lite:'light',balanced:'mobile',ultra:'high'}[new URLSearchParams(location.search).get('profilo')]})</script><script type="module" src="prova.js?v=fd76119"></script>
+</body>
+</html>

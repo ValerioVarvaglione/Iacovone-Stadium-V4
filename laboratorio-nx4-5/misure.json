@@ -1,892 +1,3072 @@
 {
- "nota": "MacBook Air M1, corrente, Chromium senza finestra; Balanced e Lite emulati",
- "commit": {
-  "A": "3b854d2",
-  "C": "2da3a04",
-  "D": "0471c72",
-  "D1": "c46530b",
-  "P_B_PB": "3814848"
+ "nota": "MacBook Air M1, corrente, Chromium senza finestra; Balanced e Lite emulati. Ogni riga è una versione con il suo commit; mediana di tre prove, le tre prove sono in «prove».",
+ "versioni": {
+  "RC@fd76119": "RC, NX-4.5",
+  "A@3b854d2": "A, NX-4.3.1",
+  "C@2da3a04": "C, NX-4.4C",
+  "D@0471c72": "D, NX-4.5",
+  "D1@c46530b": "D1, NX-4.5 precedente",
+  "P@3814848": "P, materiali fotografici",
+  "B@3814848": "B, cottura in Cycles",
+  "PB@3814848": "P+B, ibrido"
  },
- "costruita": "1 gennaio 2027 alle ore 21:57",
+ "costruita": "1 gennaio 2027 alle ore 22:56",
  "costo": [
   {
-   "nome": "A",
+   "id": "A@3b854d2",
+   "nome": "A@3b854d2",
    "profilo": "balanced",
-   "pronto_ms": 1026,
-   "kb_pronto": 3019,
-   "kb_tutto": 3019,
-   "kb_scansioni": 0,
-   "kb_facciate": 0,
-   "schermo": [
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     585,
     1266
    ],
-   "errori": 0,
-   "rete": true,
-   "viste": {
-    "null": {
-     "panorama": {
-      "p50": 10.4,
-      "p95": 14.7,
-      "draw": 66,
-      "triangoli": 718743,
-      "texture": 70.5,
-      "buffer": 27.3
-     },
-     "interno": {
-      "p50": 12.7,
-      "p95": 13.7,
-      "draw": 125,
-      "triangoli": 645719,
-      "texture": 70.5,
-      "buffer": 27.3
-     },
-     "posto": {
-      "p50": 9.9,
-      "p95": 12,
-      "draw": 70,
-      "triangoli": 813473,
-      "texture": 70.5,
-      "buffer": 27.3
-     }
-    }
-   }
-  },
-  {
-   "nome": "A",
-   "profilo": "lite",
-   "pronto_ms": 948,
+   "dpr_interno": 1.5,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:47:36.478Z",
+   "pronto_ms": 1148,
    "kb_pronto": 3019,
    "kb_tutto": 3019,
-   "kb_scansioni": 0,
-   "kb_facciate": 0,
-   "schermo": [
+   "memoria": {
+    "texture_MB": 70.5,
+    "superfici_MB": 27.3,
+    "geometria_MB": 30.7
+   },
+   "errori": 0,
+   "viste": {
+    "panorama": {
+     "p50": 9.5,
+     "p95": 12.3,
+     "p99": 13.8,
+     "draw": 66,
+     "triangoli": 718743,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 9.6,
+     "p95": 13.2,
+     "p99": 14.1,
+     "draw": 125,
+     "triangoli": 645719,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 10,
+     "p95": 12.6,
+     "p99": 14,
+     "draw": 70,
+     "triangoli": 813473,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 298,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:47:36.478Z",
+     "pronto_ms": 1353,
+     "viste": {
+      "panorama": {
+       "p50": 8.4,
+       "p95": 11,
+       "p99": 13.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 7.4,
+       "p95": 12,
+       "p99": 15,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.6,
+       "p95": 13,
+       "p99": 14,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:51:19.352Z",
+     "pronto_ms": 1148,
+     "viste": {
+      "panorama": {
+       "p50": 9.5,
+       "p95": 12.3,
+       "p99": 13.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.8,
+       "p95": 13.2,
+       "p99": 14,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 9.6,
+       "p95": 12.2,
+       "p99": 12.5,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:55:02.688Z",
+     "pronto_ms": 1061,
+     "viste": {
+      "panorama": {
+       "p50": 10.2,
+       "p95": 14.7,
+       "p99": 17.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9.6,
+       "p95": 13.5,
+       "p99": 14.1,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10,
+       "p95": 12.6,
+       "p99": 14,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "A@3b854d2",
+   "nome": "A@3b854d2",
+   "profilo": "lite",
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     487,
     1055
    ],
+   "dpr_interno": 1.25,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:48:48.225Z",
+   "pronto_ms": 1095,
+   "kb_pronto": 2928,
+   "kb_tutto": 3019,
+   "memoria": {
+    "texture_MB": 70.5,
+    "superfici_MB": 18.9,
+    "geometria_MB": 21.6
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 10.1,
-      "p95": 13.8,
-      "draw": 64,
-      "triangoli": 556471,
-      "texture": 70.5,
-      "buffer": 18.9
+    "panorama": {
+     "p50": 7,
+     "p95": 10.1,
+     "p99": 15.1,
+     "draw": 64,
+     "triangoli": 556471,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
      },
-     "interno": {
-      "p50": 10.2,
-      "p95": 11.8,
-      "draw": 123,
-      "triangoli": 501303,
-      "texture": 70.5,
-      "buffer": 18.9
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 9.6,
-      "p95": 10.6,
-      "draw": 68,
-      "triangoli": 651201,
-      "texture": 70.5,
-      "buffer": 18.9
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 7.5,
+     "p95": 11.5,
+     "p99": 12.4,
+     "draw": 123,
+     "triangoli": 501303,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 8.1,
+     "p95": 10.5,
+     "p99": 11.8,
+     "draw": 68,
+     "triangoli": 651201,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:48:48.225Z",
+     "pronto_ms": 1112,
+     "viste": {
+      "panorama": {
+       "p50": 7,
+       "p95": 10.1,
+       "p99": 16.1,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 7.4,
+       "p95": 10.8,
+       "p99": 12,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 9.4,
+       "p95": 10.3,
+       "p99": 10.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:52:32.206Z",
+     "pronto_ms": 963,
+     "viste": {
+      "panorama": {
+       "p50": 9.5,
+       "p95": 13.4,
+       "p99": 15.1,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9.2,
+       "p95": 12.4,
+       "p99": 14.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.1,
+       "p95": 10.8,
+       "p99": 12.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:56:13.620Z",
+     "pronto_ms": 1095,
+     "viste": {
+      "panorama": {
+       "p50": 6.9,
+       "p95": 9.7,
+       "p99": 12.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 7.5,
+       "p95": 11.5,
+       "p99": 12.4,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 7.9,
+       "p95": 10.5,
+       "p99": 11.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "A",
+   "id": "A@3b854d2",
+   "nome": "A@3b854d2",
    "profilo": "ultra",
-   "pronto_ms": 1193,
+   "finestra": {
+    "width": 1440,
+    "height": 810,
+    "dpr": 1
+   },
+   "risoluzione_interna": [
+    1440,
+    810
+   ],
+   "dpr_interno": 1,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": false,
+   "corrente": true,
+   "data": "2027-01-01T21:46:23.547Z",
+   "pronto_ms": 1194,
    "kb_pronto": 3479,
    "kb_tutto": 4264,
-   "kb_scansioni": 0,
-   "kb_facciate": 0,
-   "schermo": [
-    1440,
-    810
-   ],
+   "memoria": {
+    "texture_MB": 163.1,
+    "superfici_MB": 43,
+    "geometria_MB": 32.3
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 11.3,
-      "p95": 14.2,
-      "draw": 70,
-      "triangoli": 952429,
-      "texture": 163.1,
-      "buffer": 43
+    "panorama": {
+     "p50": 11,
+     "p95": 12.5,
+     "p99": 13.6,
+     "draw": 70,
+     "triangoli": 952429,
+     "camera": {
+      "pos": [
+       -120,
+       83,
+       -174
+      ],
+      "fov": 37.1
      },
-     "interno": {
-      "p50": 11.1,
-      "p95": 14.3,
-      "draw": 109,
-      "triangoli": 852501,
-      "texture": 163.1,
-      "buffer": 43
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 11.7,
-      "p95": 14.9,
-      "draw": 138,
-      "triangoli": 1070829,
-      "texture": 163.1,
-      "buffer": 43
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 11.1,
+     "p95": 13.6,
+     "p99": 15.5,
+     "draw": 109,
+     "triangoli": 852501,
+     "camera": {
+      "pos": [
+       0,
+       66,
+       -44.25
+      ],
+      "fov": 37
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 10.5,
+     "p95": 13.5,
+     "p99": 17.2,
+     "draw": 138,
+     "triangoli": 1070829,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 62
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:46:23.547Z",
+     "pronto_ms": 1194,
+     "viste": {
+      "panorama": {
+       "p50": 11.1,
+       "p95": 12.7,
+       "p99": 13.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.4,
+       "p95": 12.8,
+       "p99": 14.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.3,
+       "p95": 13.2,
+       "p99": 18.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:50:05.763Z",
+     "pronto_ms": 1188,
+     "viste": {
+      "panorama": {
+       "p50": 11,
+       "p95": 12.5,
+       "p99": 13.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 11.2,
+       "p95": 13.6,
+       "p99": 15.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.5,
+       "p95": 15,
+       "p99": 17.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:53:49.932Z",
+     "pronto_ms": 1320,
+     "viste": {
+      "panorama": {
+       "p50": 11,
+       "p95": 12.5,
+       "p99": 14.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.7
+       }
+      },
+      "interno": {
+       "p50": 11.1,
+       "p95": 15.8,
+       "p99": 17.2,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 11.1,
+       "p95": 13.5,
+       "p99": 15.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "C",
+   "id": "C@2da3a04",
+   "nome": "C@2da3a04",
    "profilo": "balanced",
-   "pronto_ms": 1105,
-   "kb_pronto": 3232,
-   "kb_tutto": 3232,
-   "kb_scansioni": 0,
-   "kb_facciate": 0,
-   "schermo": [
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     585,
     1266
    ],
-   "errori": 0,
-   "rete": true,
-   "viste": {
-    "null": {
-     "panorama": {
-      "p50": 11.4,
-      "p95": 15,
-      "draw": 66,
-      "triangoli": 717945,
-      "texture": 83.3,
-      "buffer": 27.3
-     },
-     "interno": {
-      "p50": 11,
-      "p95": 14.8,
-      "draw": 125,
-      "triangoli": 644921,
-      "texture": 83.3,
-      "buffer": 27.3
-     },
-     "posto": {
-      "p50": 10.3,
-      "p95": 12.3,
-      "draw": 70,
-      "triangoli": 812675,
-      "texture": 83.3,
-      "buffer": 27.3
-     }
-    }
-   }
-  },
-  {
-   "nome": "C",
-   "profilo": "lite",
-   "pronto_ms": 1023,
+   "dpr_interno": 1.5,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:47:18.275Z",
+   "pronto_ms": 1165,
    "kb_pronto": 3141,
    "kb_tutto": 3232,
-   "kb_scansioni": 0,
-   "kb_facciate": 0,
-   "schermo": [
+   "memoria": {
+    "texture_MB": 83.3,
+    "superfici_MB": 27.3,
+    "geometria_MB": 31.6
+   },
+   "errori": 0,
+   "viste": {
+    "panorama": {
+     "p50": 10.3,
+     "p95": 13,
+     "p99": 17.2,
+     "draw": 66,
+     "triangoli": 717945,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 10,
+     "p95": 14,
+     "p99": 15.5,
+     "draw": 125,
+     "triangoli": 644921,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 8.1,
+     "p95": 11,
+     "p99": 12,
+     "draw": 70,
+     "triangoli": 812675,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:47:18.275Z",
+     "pronto_ms": 1108,
+     "viste": {
+      "panorama": {
+       "p50": 10.3,
+       "p95": 12.8,
+       "p99": 17.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10,
+       "p95": 13.4,
+       "p99": 14.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.1,
+       "p95": 11,
+       "p99": 12.7,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:51:00.922Z",
+     "pronto_ms": 1165,
+     "viste": {
+      "panorama": {
+       "p50": 10.3,
+       "p95": 13,
+       "p99": 15,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9.9,
+       "p95": 14,
+       "p99": 15.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.5,
+       "p95": 11.9,
+       "p99": 12,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:54:44.364Z",
+     "pronto_ms": 1170,
+     "viste": {
+      "panorama": {
+       "p50": 10.7,
+       "p95": 13.4,
+       "p99": 18.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.7,
+       "p95": 15.2,
+       "p99": 16.3,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 6.8,
+       "p95": 8.4,
+       "p99": 10.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "C@2da3a04",
+   "nome": "C@2da3a04",
+   "profilo": "lite",
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     487,
     1055
    ],
+   "dpr_interno": 1.25,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:48:30.175Z",
+   "pronto_ms": 1155,
+   "kb_pronto": 3141,
+   "kb_tutto": 3232,
+   "memoria": {
+    "texture_MB": 83.3,
+    "superfici_MB": 18.9,
+    "geometria_MB": 22.5
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 9.8,
-      "p95": 13.2,
-      "draw": 64,
-      "triangoli": 555729,
-      "texture": 83.3,
-      "buffer": 18.9
+    "panorama": {
+     "p50": 8.9,
+     "p95": 11.8,
+     "p99": 16.9,
+     "draw": 64,
+     "triangoli": 555729,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
      },
-     "interno": {
-      "p50": 9.8,
-      "p95": 13.1,
-      "draw": 123,
-      "triangoli": 500561,
-      "texture": 83.3,
-      "buffer": 18.9
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 9.3,
-      "p95": 10.4,
-      "draw": 68,
-      "triangoli": 650459,
-      "texture": 83.3,
-      "buffer": 18.9
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 10,
+     "p95": 12.6,
+     "p99": 13.5,
+     "draw": 123,
+     "triangoli": 500561,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 9,
+     "p95": 11.9,
+     "p99": 12.7,
+     "draw": 68,
+     "triangoli": 650459,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:48:30.175Z",
+     "pronto_ms": 1089,
+     "viste": {
+      "panorama": {
+       "p50": 8.6,
+       "p95": 11.8,
+       "p99": 16.9,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9.5,
+       "p95": 12.3,
+       "p99": 12.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 9.5,
+       "p95": 11.9,
+       "p99": 12.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:52:14.295Z",
+     "pronto_ms": 1683,
+     "viste": {
+      "panorama": {
+       "p50": 10.3,
+       "p95": 15.5,
+       "p99": 16.9,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.3,
+       "p95": 13.2,
+       "p99": 13.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 9,
+       "p95": 12,
+       "p99": 14.4,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:55:56.152Z",
+     "pronto_ms": 1155,
+     "viste": {
+      "panorama": {
+       "p50": 8.9,
+       "p95": 11.4,
+       "p99": 13.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10,
+       "p95": 12.6,
+       "p99": 13.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 7,
+       "p95": 10.6,
+       "p99": 12.7,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "C",
+   "id": "C@2da3a04",
+   "nome": "C@2da3a04",
    "profilo": "ultra",
-   "pronto_ms": 1274,
-   "kb_pronto": 3607,
+   "finestra": {
+    "width": 1440,
+    "height": 810,
+    "dpr": 1
+   },
+   "risoluzione_interna": [
+    1440,
+    810
+   ],
+   "dpr_interno": 1,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": false,
+   "corrente": true,
+   "data": "2027-01-01T21:46:04.683Z",
+   "pronto_ms": 1344,
+   "kb_pronto": 3698,
    "kb_tutto": 5119,
-   "kb_scansioni": 0,
-   "kb_facciate": 0,
-   "schermo": [
-    1440,
-    810
-   ],
+   "memoria": {
+    "texture_MB": 194.2,
+    "superfici_MB": 43,
+    "geometria_MB": 33.2
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 12.4,
-      "p95": 13.3,
-      "draw": 70,
-      "triangoli": 950577,
-      "texture": 194.2,
-      "buffer": 43
+    "panorama": {
+     "p50": 12.9,
+     "p95": 14.5,
+     "p99": 15.6,
+     "draw": 70,
+     "triangoli": 950577,
+     "camera": {
+      "pos": [
+       -120,
+       83,
+       -174
+      ],
+      "fov": 37.1
      },
-     "interno": {
-      "p50": 10.8,
-      "p95": 14.7,
-      "draw": 114,
-      "triangoli": 856083,
-      "texture": 194.2,
-      "buffer": 43
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 11.6,
-      "p95": 15,
-      "draw": 138,
-      "triangoli": 1068977,
-      "texture": 194.2,
-      "buffer": 43
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 11.1,
+     "p95": 14.4,
+     "p99": 16.2,
+     "draw": 114,
+     "triangoli": 856083,
+     "camera": {
+      "pos": [
+       0,
+       66,
+       -44.25
+      ],
+      "fov": 37
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 11.4,
+     "p95": 14.9,
+     "p99": 17.7,
+     "draw": 138,
+     "triangoli": 1068977,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 62
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:46:04.683Z",
+     "pronto_ms": 1299,
+     "viste": {
+      "panorama": {
+       "p50": 13.1,
+       "p95": 14.5,
+       "p99": 16,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 11.1,
+       "p95": 15.1,
+       "p99": 19.3,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 11.1,
+       "p95": 14,
+       "p99": 15.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:49:46.695Z",
+     "pronto_ms": 1344,
+     "viste": {
+      "panorama": {
+       "p50": 12.9,
+       "p95": 14.4,
+       "p99": 15.4,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 11.7,
+       "p95": 14.4,
+       "p99": 16.2,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 11.4,
+       "p95": 14.9,
+       "p99": 17.7,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:53:30.711Z",
+     "pronto_ms": 1345,
+     "viste": {
+      "panorama": {
+       "p50": 12.9,
+       "p95": 14.7,
+       "p99": 15.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9.3,
+       "p95": 11.1,
+       "p99": 12.3,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 11.7,
+       "p95": 15.1,
+       "p99": 19,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "D",
+   "id": "D@0471c72",
+   "nome": "D@0471c72",
    "profilo": "balanced",
-   "pronto_ms": 2808,
-   "kb_pronto": 2787,
-   "kb_tutto": 2787,
-   "kb_scansioni": 59,
-   "kb_facciate": 129,
-   "schermo": [
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     585,
     1266
    ],
+   "dpr_interno": 1.5,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:47:00.159Z",
+   "pronto_ms": 1159,
+   "kb_pronto": 2696,
+   "kb_tutto": 2787,
+   "memoria": {
+    "texture_MB": 60.4,
+    "superfici_MB": 27.3,
+    "geometria_MB": 30.6
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 10.5,
-      "p95": 13.7,
-      "draw": 66,
-      "triangoli": 718377,
-      "texture": 60.4,
-      "buffer": 27.3
+    "panorama": {
+     "p50": 9.8,
+     "p95": 12.9,
+     "p99": 15.4,
+     "draw": 66,
+     "triangoli": 718377,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
      },
-     "interno": {
-      "p50": 10.9,
-      "p95": 14.6,
-      "draw": 125,
-      "triangoli": 644921,
-      "texture": 60.4,
-      "buffer": 27.3
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 8.9,
-      "p95": 12.1,
-      "draw": 68,
-      "triangoli": 525571,
-      "texture": 60.4,
-      "buffer": 27.3
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 10.3,
+     "p95": 13.7,
+     "p99": 14.9,
+     "draw": 125,
+     "triangoli": 644921,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 8.7,
+     "p95": 12,
+     "p99": 13.8,
+     "draw": 68,
+     "triangoli": 525571,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:47:00.159Z",
+     "pronto_ms": 1163,
+     "viste": {
+      "panorama": {
+       "p50": 9.3,
+       "p95": 11.5,
+       "p99": 12.4,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.1,
+       "p95": 13.7,
+       "p99": 14.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.2,
+       "p95": 12.1,
+       "p99": 12.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:50:42.599Z",
+     "pronto_ms": 1123,
+     "viste": {
+      "panorama": {
+       "p50": 10.9,
+       "p95": 15.1,
+       "p99": 17.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 11,
+       "p95": 13.7,
+       "p99": 14.9,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.5,
+       "p95": 12,
+       "p99": 13.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:54:26.143Z",
+     "pronto_ms": 1159,
+     "viste": {
+      "panorama": {
+       "p50": 9.8,
+       "p95": 12.9,
+       "p99": 15.4,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.3,
+       "p95": 13.5,
+       "p99": 15.3,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.7,
+       "p95": 11.9,
+       "p99": 14.7,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "D",
+   "id": "D@0471c72",
+   "nome": "D@0471c72",
    "profilo": "lite",
-   "pronto_ms": 1027,
-   "kb_pronto": 2787,
-   "kb_tutto": 2787,
-   "kb_scansioni": 59,
-   "kb_facciate": 129,
-   "schermo": [
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     487,
     1055
    ],
+   "dpr_interno": 1.25,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:48:12.064Z",
+   "pronto_ms": 1082,
+   "kb_pronto": 2696,
+   "kb_tutto": 2787,
+   "memoria": {
+    "texture_MB": 60.4,
+    "superfici_MB": 18.9,
+    "geometria_MB": 22.2
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 11.2,
-      "p95": 15.2,
-      "draw": 64,
-      "triangoli": 556161,
-      "texture": 60.4,
-      "buffer": 18.9
+    "panorama": {
+     "p50": 8.5,
+     "p95": 11.7,
+     "p99": 14.5,
+     "draw": 64,
+     "triangoli": 556161,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
      },
-     "interno": {
-      "p50": 10,
-      "p95": 13,
-      "draw": 123,
-      "triangoli": 500561,
-      "texture": 60.4,
-      "buffer": 18.9
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 9.4,
-      "p95": 10.8,
-      "draw": 66,
-      "triangoli": 451768,
-      "texture": 60.4,
-      "buffer": 18.9
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 9.2,
+     "p95": 12.2,
+     "p99": 13.1,
+     "draw": 123,
+     "triangoli": 500561,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 7.2,
+     "p95": 10.4,
+     "p99": 12.2,
+     "draw": 66,
+     "triangoli": 451768,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:48:12.064Z",
+     "pronto_ms": 1057,
+     "viste": {
+      "panorama": {
+       "p50": 7.9,
+       "p95": 11.7,
+       "p99": 12.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9.2,
+       "p95": 12.2,
+       "p99": 13.1,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.9,
+       "p95": 10.5,
+       "p99": 11.1,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:51:55.403Z",
+     "pronto_ms": 1147,
+     "viste": {
+      "panorama": {
+       "p50": 9.5,
+       "p95": 12.3,
+       "p99": 15.4,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.8,
+       "p95": 12.3,
+       "p99": 12.6,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 7.2,
+       "p95": 10.4,
+       "p99": 12.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:55:38.143Z",
+     "pronto_ms": 1082,
+     "viste": {
+      "panorama": {
+       "p50": 8.5,
+       "p95": 11.5,
+       "p99": 14.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 8.5,
+       "p95": 11.9,
+       "p99": 13.2,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 5.3,
+       "p95": 7.6,
+       "p99": 12.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "D",
+   "id": "D@0471c72",
+   "nome": "D@0471c72",
    "profilo": "ultra",
-   "pronto_ms": 4067,
-   "kb_pronto": 4072,
+   "finestra": {
+    "width": 1440,
+    "height": 810,
+    "dpr": 1
+   },
+   "risoluzione_interna": [
+    1440,
+    810
+   ],
+   "dpr_interno": 1,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": false,
+   "corrente": true,
+   "data": "2027-01-01T21:45:45.195Z",
+   "pronto_ms": 1401,
+   "kb_pronto": 4163,
    "kb_tutto": 5780,
-   "kb_scansioni": 286,
-   "kb_facciate": 357,
-   "schermo": [
-    1440,
-    810
-   ],
+   "memoria": {
+    "texture_MB": 164.6,
+    "superfici_MB": 43,
+    "geometria_MB": 31.6
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 13,
-      "p95": 14.8,
-      "draw": 70,
-      "triangoli": 951679,
-      "texture": 164.6,
-      "buffer": 43
+    "panorama": {
+     "p50": 12.9,
+     "p95": 14.4,
+     "p99": 15.3,
+     "draw": 70,
+     "triangoli": 951679,
+     "camera": {
+      "pos": [
+       -120,
+       83,
+       -174
+      ],
+      "fov": 37.1
      },
-     "interno": {
-      "p50": 10.3,
-      "p95": 13.7,
-      "draw": 114,
-      "triangoli": 856753,
-      "texture": 164.6,
-      "buffer": 43
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 11.2,
-      "p95": 14,
-      "draw": 136,
-      "triangoli": 705417,
-      "texture": 164.6,
-      "buffer": 43
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 10.8,
+     "p95": 14.6,
+     "p99": 19.7,
+     "draw": 114,
+     "triangoli": 856753,
+     "camera": {
+      "pos": [
+       0,
+       66,
+       -44.25
+      ],
+      "fov": 37
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 11.2,
+     "p95": 13.9,
+     "p99": 17.5,
+     "draw": 136,
+     "triangoli": 705417,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 62
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:45:45.195Z",
+     "pronto_ms": 1373,
+     "viste": {
+      "panorama": {
+       "p50": 13,
+       "p95": 14.6,
+       "p99": 15.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 11.9,
+       "p95": 15.3,
+       "p99": 20,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.3,
+       "p95": 15.3,
+       "p99": 17.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:49:27.188Z",
+     "pronto_ms": 1537,
+     "viste": {
+      "panorama": {
+       "p50": 12.9,
+       "p95": 14.4,
+       "p99": 15,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.1,
+       "p95": 13.5,
+       "p99": 16,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 11.3,
+       "p95": 13.7,
+       "p99": 15.6,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:53:11.447Z",
+     "pronto_ms": 1401,
+     "viste": {
+      "panorama": {
+       "p50": 12.8,
+       "p95": 14.4,
+       "p99": 15.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.8,
+       "p95": 14.6,
+       "p99": 19.7,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 11.2,
+       "p95": 13.9,
+       "p99": 18.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "D",
+   "id": "RC@fd76119",
+   "nome": "RC@fd76119",
    "profilo": "balanced",
-   "pronto_ms": 2659,
-   "kb_pronto": 3400,
-   "kb_tutto": 3400,
-   "kb_scansioni": 59,
-   "kb_facciate": 129,
-   "schermo": [
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     585,
     1266
    ],
+   "dpr_interno": 1.5,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:46:41.837Z",
+   "pronto_ms": 1166,
+   "kb_pronto": 2753,
+   "kb_tutto": 2844,
+   "memoria": {
+    "texture_MB": 60.7,
+    "superfici_MB": 27.3,
+    "geometria_MB": 30.6
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 10.5,
-      "p95": 13.7,
-      "draw": 66,
-      "triangoli": 717945,
-      "texture": 73.7,
-      "buffer": 27.3
+    "panorama": {
+     "p50": 10.9,
+     "p95": 13.8,
+     "p99": 14.2,
+     "draw": 67,
+     "triangoli": 718377,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
      },
-     "interno": {
-      "p50": 10.8,
-      "p95": 14.1,
-      "draw": 125,
-      "triangoli": 644921,
-      "texture": 73.7,
-      "buffer": 27.3
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 9.6,
-      "p95": 12,
-      "draw": 70,
-      "triangoli": 812675,
-      "texture": 73.7,
-      "buffer": 27.3
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 8.2,
+     "p95": 11.8,
+     "p99": 14.1,
+     "draw": 48,
+     "triangoli": 541685,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 8.3,
+     "p95": 11.2,
+     "p99": 11.9,
+     "draw": 29,
+     "triangoli": 177280,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:46:41.837Z",
+     "pronto_ms": 1213,
+     "viste": {
+      "panorama": {
+       "p50": 9.6,
+       "p95": 12.4,
+       "p99": 13.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 8.2,
+       "p95": 11.8,
+       "p99": 14.1,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 9.2,
+       "p95": 11.2,
+       "p99": 11.9,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:50:24.148Z",
+     "pronto_ms": 1159,
+     "viste": {
+      "panorama": {
+       "p50": 10.9,
+       "p95": 14,
+       "p99": 14.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10,
+       "p95": 12.9,
+       "p99": 15,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.3,
+       "p95": 11.5,
+       "p99": 12.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:54:07.824Z",
+     "pronto_ms": 1166,
+     "viste": {
+      "panorama": {
+       "p50": 10.9,
+       "p95": 13.8,
+       "p99": 17.9,
+       "movimento": {
+        "immagini": 298,
+        "fps": 59.8,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 33.3,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 8,
+       "p95": 10.9,
+       "p99": 14.1,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 5.4,
+       "p95": 10,
+       "p99": 11.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "D",
+   "id": "RC@fd76119",
+   "nome": "RC@fd76119",
    "profilo": "lite",
-   "pronto_ms": 1041,
-   "kb_pronto": 3400,
-   "kb_tutto": 3400,
-   "kb_scansioni": 59,
-   "kb_facciate": 129,
-   "schermo": [
+   "finestra": {
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true
+   },
+   "risoluzione_interna": [
     487,
     1055
    ],
+   "dpr_interno": 1.25,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": true,
+   "corrente": true,
+   "data": "2027-01-01T21:47:54.198Z",
+   "pronto_ms": 1106,
+   "kb_pronto": 2753,
+   "kb_tutto": 2844,
+   "memoria": {
+    "texture_MB": 60.7,
+    "superfici_MB": 18.9,
+    "geometria_MB": 22.2
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 10.8,
-      "p95": 14.7,
-      "draw": 64,
-      "triangoli": 555729,
-      "texture": 73.7,
-      "buffer": 18.9
+    "panorama": {
+     "p50": 9.4,
+     "p95": 12.7,
+     "p99": 15.2,
+     "draw": 65,
+     "triangoli": 556161,
+     "camera": {
+      "pos": [
+       -353,
+       136.5,
+       -102.7
+      ],
+      "fov": 54.5
      },
-     "interno": {
-      "p50": 10.8,
-      "p95": 12.3,
-      "draw": 123,
-      "triangoli": 500561,
-      "texture": 73.7,
-      "buffer": 18.9
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 9.6,
-      "p95": 10.2,
-      "draw": 68,
-      "triangoli": 650459,
-      "texture": 73.7,
-      "buffer": 18.9
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 7.9,
+     "p95": 11.6,
+     "p99": 13.9,
+     "draw": 46,
+     "triangoli": 397325,
+     "camera": {
+      "pos": [
+       -80,
+       60,
+       -36.25
+      ],
+      "fov": 81.5
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 7.9,
+     "p95": 9.1,
+     "p99": 9.8,
+     "draw": 29,
+     "triangoli": 159424,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 80
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:47:54.198Z",
+     "pronto_ms": 1087,
+     "viste": {
+      "panorama": {
+       "p50": 9.2,
+       "p95": 12.6,
+       "p99": 14,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 7.8,
+       "p95": 11.5,
+       "p99": 12.3,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 7.9,
+       "p95": 9.9,
+       "p99": 11.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:51:37.288Z",
+     "pronto_ms": 1156,
+     "viste": {
+      "panorama": {
+       "p50": 9.4,
+       "p95": 12.7,
+       "p99": 15.3,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 7.9,
+       "p95": 11.6,
+       "p99": 13.9,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.2,
+       "p95": 9.1,
+       "p99": 9.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    },
+    {
+     "data": "2027-01-01T21:55:20.556Z",
+     "pronto_ms": 1106,
+     "viste": {
+      "panorama": {
+       "p50": 10.3,
+       "p95": 13.5,
+       "p99": 15.2,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 9,
+       "p95": 12.6,
+       "p99": 15.5,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 4.6,
+       "p95": 8.7,
+       "p99": 9.1,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
+     }
+    }
+   ]
   },
   {
-   "nome": "D",
+   "id": "RC@fd76119",
+   "nome": "RC@fd76119",
    "profilo": "ultra",
-   "pronto_ms": 1345,
-   "kb_pronto": 4231,
-   "kb_tutto": 5742,
-   "kb_scansioni": 286,
-   "kb_facciate": 357,
-   "schermo": [
+   "finestra": {
+    "width": 1440,
+    "height": 810,
+    "dpr": 1
+   },
+   "risoluzione_interna": [
     1440,
     810
    ],
+   "dpr_interno": 1,
+   "dispositivo": "MacBook Air M1 8 GB",
+   "grafica": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+   "emulato": false,
+   "corrente": true,
+   "data": "2027-01-01T21:45:25.538Z",
+   "pronto_ms": 1383,
+   "kb_pronto": 4195,
+   "kb_tutto": 6075,
+   "memoria": {
+    "texture_MB": 166,
+    "superfici_MB": 43,
+    "geometria_MB": 31.7
+   },
    "errori": 0,
-   "rete": true,
    "viste": {
-    "null": {
-     "panorama": {
-      "p50": 12.1,
-      "p95": 13.2,
-      "draw": 70,
-      "triangoli": 951247,
-      "texture": 191.6,
-      "buffer": 43
+    "panorama": {
+     "p50": 13.3,
+     "p95": 14.9,
+     "p99": 15.5,
+     "draw": 71,
+     "triangoli": 951679,
+     "camera": {
+      "pos": [
+       -120,
+       83,
+       -174
+      ],
+      "fov": 37.1
      },
-     "interno": {
-      "p50": 11.1,
-      "p95": 13.8,
-      "draw": 114,
-      "triangoli": 856753,
-      "texture": 191.6,
-      "buffer": 43
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
      },
-     "posto": {
-      "p50": 11.5,
-      "p95": 14.4,
-      "draw": 138,
-      "triangoli": 1069647,
-      "texture": 191.6,
-      "buffer": 43
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
+     }
+    },
+    "interno": {
+     "p50": 10.3,
+     "p95": 12.9,
+     "p99": 14.7,
+     "draw": 55,
+     "triangoli": 708813,
+     "camera": {
+      "pos": [
+       0,
+       66,
+       -44.25
+      ],
+      "fov": 37
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": null
+    },
+    "posto": {
+     "p50": 10.2,
+     "p95": 13.5,
+     "p99": 15.1,
+     "draw": 43,
+     "triangoli": 401498,
+     "camera": {
+      "pos": [
+       28.64,
+       4.73,
+       48.05
+      ],
+      "fov": 62
+     },
+     "luce": "day",
+     "adattamento": {
+      "step": 0,
+      "scale": 1,
+      "env": 0,
+      "fine": false
+     },
+     "movimento": {
+      "immagini": 299,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8,
+      "massimo": 16.8,
+      "oltre33": 0,
+      "oltre50": 0,
+      "primo_secondo_massimo": 16.8
      }
     }
-   }
-  },
-  {
-   "nome": "D",
-   "profilo": "balanced",
-   "pronto_ms": 1504,
-   "kb_pronto": 3208,
-   "kb_tutto": 3208,
-   "kb_scansioni": 59,
-   "kb_facciate": 129,
-   "schermo": [
-    585,
-    1266
-   ],
-   "errori": 0,
-   "rete": true,
-   "viste": {
-    "0": {
-     "panorama": {
-      "p50": 10.2,
-      "p95": 13.7,
-      "draw": 66,
-      "triangoli": 718743,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "interno": {
-      "p50": 10.6,
-      "p95": 12.4,
-      "draw": 125,
-      "triangoli": 645719,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "posto": {
-      "p50": 10.3,
-      "p95": 12.6,
-      "draw": 70,
-      "triangoli": 813473,
-      "texture": 78.4,
-      "buffer": 27.3
+   },
+   "prove": [
+    {
+     "data": "2027-01-01T21:45:25.538Z",
+     "pronto_ms": 1378,
+     "viste": {
+      "panorama": {
+       "p50": 13.4,
+       "p95": 15.3,
+       "p99": 16.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.6,
+       "p95": 12.5,
+       "p99": 13,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.2,
+       "p95": 14.3,
+       "p99": 15.4,
+       "movimento": {
+        "immagini": 298,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
      }
     },
-    "1": {
-     "panorama": {
-      "p50": 9.8,
-      "p95": 13.8,
-      "draw": 66,
-      "triangoli": 718743,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "interno": {
-      "p50": 9.7,
-      "p95": 13.3,
-      "draw": 125,
-      "triangoli": 645719,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "posto": {
-      "p50": 8.7,
-      "p95": 11.9,
-      "draw": 70,
-      "triangoli": 813473,
-      "texture": 78.4,
-      "buffer": 27.3
+    {
+     "data": "2027-01-01T21:49:07.571Z",
+     "pronto_ms": 1516,
+     "viste": {
+      "panorama": {
+       "p50": 13.3,
+       "p95": 14.9,
+       "p99": 15.5,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.3,
+       "p95": 13.3,
+       "p99": 17.8,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 8.1,
+       "p95": 11.8,
+       "p99": 13.6,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
      }
     },
-    "2": {
-     "panorama": {
-      "p50": 9.8,
-      "p95": 12.5,
-      "draw": 66,
-      "triangoli": 718743,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "interno": {
-      "p50": 9.9,
-      "p95": 12.4,
-      "draw": 125,
-      "triangoli": 645719,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "posto": {
-      "p50": 9.3,
-      "p95": 11.9,
-      "draw": 70,
-      "triangoli": 813473,
-      "texture": 78.4,
-      "buffer": 27.3
-     }
-    },
-    "3": {
-     "panorama": {
-      "p50": 10,
-      "p95": 12.2,
-      "draw": 66,
-      "triangoli": 718743,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "interno": {
-      "p50": 10.3,
-      "p95": 12.9,
-      "draw": 125,
-      "triangoli": 645719,
-      "texture": 78.4,
-      "buffer": 27.3
-     },
-     "posto": {
-      "p50": 8.8,
-      "p95": 12.3,
-      "draw": 70,
-      "triangoli": 813473,
-      "texture": 78.4,
-      "buffer": 27.3
+    {
+     "data": "2027-01-01T21:52:51.838Z",
+     "pronto_ms": 1383,
+     "viste": {
+      "panorama": {
+       "p50": 13.2,
+       "p95": 14.4,
+       "p99": 14.8,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      },
+      "interno": {
+       "p50": 10.3,
+       "p95": 12.9,
+       "p99": 14.7,
+       "movimento": null
+      },
+      "posto": {
+       "p50": 10.5,
+       "p95": 13.5,
+       "p99": 15.1,
+       "movimento": {
+        "immagini": 299,
+        "fps": 60,
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "massimo": 16.8,
+        "oltre33": 0,
+        "oltre50": 0,
+        "primo_secondo_massimo": 16.8
+       }
+      }
      }
     }
-   }
-  },
-  {
-   "nome": "D",
-   "profilo": "lite",
-   "pronto_ms": 956,
-   "kb_pronto": 3208,
-   "kb_tutto": 3208,
-   "kb_scansioni": 59,
-   "kb_facciate": 129,
-   "schermo": [
-    487,
-    1055
-   ],
-   "errori": 0,
-   "rete": true,
-   "viste": {
-    "0": {
-     "panorama": {
-      "p50": 10.1,
-      "p95": 13.6,
-      "draw": 64,
-      "triangoli": 556471,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "interno": {
-      "p50": 10,
-      "p95": 11.6,
-      "draw": 123,
-      "triangoli": 501303,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "posto": {
-      "p50": 9.4,
-      "p95": 10.4,
-      "draw": 68,
-      "triangoli": 651201,
-      "texture": 78.4,
-      "buffer": 18.9
-     }
-    },
-    "1": {
-     "panorama": {
-      "p50": 9.8,
-      "p95": 13.6,
-      "draw": 64,
-      "triangoli": 556471,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "interno": {
-      "p50": 9.9,
-      "p95": 11.5,
-      "draw": 123,
-      "triangoli": 501303,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "posto": {
-      "p50": 9.2,
-      "p95": 10.8,
-      "draw": 68,
-      "triangoli": 651201,
-      "texture": 78.4,
-      "buffer": 18.9
-     }
-    },
-    "2": {
-     "panorama": {
-      "p50": 8.8,
-      "p95": 11.8,
-      "draw": 64,
-      "triangoli": 556471,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "interno": {
-      "p50": 9.5,
-      "p95": 11.7,
-      "draw": 123,
-      "triangoli": 501303,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "posto": {
-      "p50": 8.6,
-      "p95": 10.2,
-      "draw": 68,
-      "triangoli": 651201,
-      "texture": 78.4,
-      "buffer": 18.9
-     }
-    },
-    "3": {
-     "panorama": {
-      "p50": 9.7,
-      "p95": 12.8,
-      "draw": 64,
-      "triangoli": 556471,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "interno": {
-      "p50": 9.9,
-      "p95": 11.8,
-      "draw": 123,
-      "triangoli": 501303,
-      "texture": 78.4,
-      "buffer": 18.9
-     },
-     "posto": {
-      "p50": 9.1,
-      "p95": 10.4,
-      "draw": 68,
-      "triangoli": 651201,
-      "texture": 78.4,
-      "buffer": 18.9
-     }
-    }
-   }
-  },
-  {
-   "nome": "D",
-   "profilo": "ultra",
-   "pronto_ms": 1229,
-   "kb_pronto": 4033,
-   "kb_tutto": 4909,
-   "kb_scansioni": 286,
-   "kb_facciate": 357,
-   "schermo": [
-    1440,
-    810
-   ],
-   "errori": 0,
-   "rete": true,
-   "viste": {
-    "0": {
-     "panorama": {
-      "p50": 10.9,
-      "p95": 12.2,
-      "draw": 70,
-      "triangoli": 952429,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "interno": {
-      "p50": 11.1,
-      "p95": 12.6,
-      "draw": 109,
-      "triangoli": 852501,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "posto": {
-      "p50": 11.4,
-      "p95": 13.8,
-      "draw": 138,
-      "triangoli": 1070829,
-      "texture": 194.5,
-      "buffer": 43
-     }
-    },
-    "1": {
-     "panorama": {
-      "p50": 11,
-      "p95": 12.5,
-      "draw": 70,
-      "triangoli": 952429,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "interno": {
-      "p50": 9.9,
-      "p95": 14,
-      "draw": 109,
-      "triangoli": 852501,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "posto": {
-      "p50": 10.5,
-      "p95": 13.8,
-      "draw": 138,
-      "triangoli": 1070829,
-      "texture": 194.5,
-      "buffer": 43
-     }
-    },
-    "2": {
-     "panorama": {
-      "p50": 11.1,
-      "p95": 11.9,
-      "draw": 70,
-      "triangoli": 952429,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "interno": {
-      "p50": 10.4,
-      "p95": 12,
-      "draw": 109,
-      "triangoli": 852501,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "posto": {
-      "p50": 10.5,
-      "p95": 14,
-      "draw": 138,
-      "triangoli": 1070829,
-      "texture": 194.5,
-      "buffer": 43
-     }
-    },
-    "3": {
-     "panorama": {
-      "p50": 10.8,
-      "p95": 12.7,
-      "draw": 70,
-      "triangoli": 952429,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "interno": {
-      "p50": 10,
-      "p95": 13,
-      "draw": 109,
-      "triangoli": 852501,
-      "texture": 194.5,
-      "buffer": 43
-     },
-     "posto": {
-      "p50": 10.3,
-      "p95": 13.1,
-      "draw": 138,
-      "triangoli": 1070829,
-      "texture": 194.5,
-      "buffer": 43
-     }
-    }
-   }
+   ]
   }
  ],
  "movimento": [
