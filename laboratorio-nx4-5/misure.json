@@ -3,10 +3,11 @@
  "commit": {
   "A": "3b854d2",
   "C": "2da3a04",
-  "D": "c46530b",
+  "D": "0471c72",
+  "D1": "c46530b",
   "P_B_PB": "3814848"
  },
- "costruita": "1 gennaio 2027 alle ore 21:28",
+ "costruita": "1 gennaio 2027 alle ore 21:57",
  "costo": [
   {
    "nome": "A",
@@ -261,6 +262,135 @@
       "draw": 138,
       "triangoli": 1068977,
       "texture": 194.2,
+      "buffer": 43
+     }
+    }
+   }
+  },
+  {
+   "nome": "D",
+   "profilo": "balanced",
+   "pronto_ms": 2808,
+   "kb_pronto": 2787,
+   "kb_tutto": 2787,
+   "kb_scansioni": 59,
+   "kb_facciate": 129,
+   "schermo": [
+    585,
+    1266
+   ],
+   "errori": 0,
+   "rete": true,
+   "viste": {
+    "null": {
+     "panorama": {
+      "p50": 10.5,
+      "p95": 13.7,
+      "draw": 66,
+      "triangoli": 718377,
+      "texture": 60.4,
+      "buffer": 27.3
+     },
+     "interno": {
+      "p50": 10.9,
+      "p95": 14.6,
+      "draw": 125,
+      "triangoli": 644921,
+      "texture": 60.4,
+      "buffer": 27.3
+     },
+     "posto": {
+      "p50": 8.9,
+      "p95": 12.1,
+      "draw": 68,
+      "triangoli": 525571,
+      "texture": 60.4,
+      "buffer": 27.3
+     }
+    }
+   }
+  },
+  {
+   "nome": "D",
+   "profilo": "lite",
+   "pronto_ms": 1027,
+   "kb_pronto": 2787,
+   "kb_tutto": 2787,
+   "kb_scansioni": 59,
+   "kb_facciate": 129,
+   "schermo": [
+    487,
+    1055
+   ],
+   "errori": 0,
+   "rete": true,
+   "viste": {
+    "null": {
+     "panorama": {
+      "p50": 11.2,
+      "p95": 15.2,
+      "draw": 64,
+      "triangoli": 556161,
+      "texture": 60.4,
+      "buffer": 18.9
+     },
+     "interno": {
+      "p50": 10,
+      "p95": 13,
+      "draw": 123,
+      "triangoli": 500561,
+      "texture": 60.4,
+      "buffer": 18.9
+     },
+     "posto": {
+      "p50": 9.4,
+      "p95": 10.8,
+      "draw": 66,
+      "triangoli": 451768,
+      "texture": 60.4,
+      "buffer": 18.9
+     }
+    }
+   }
+  },
+  {
+   "nome": "D",
+   "profilo": "ultra",
+   "pronto_ms": 4067,
+   "kb_pronto": 4072,
+   "kb_tutto": 5780,
+   "kb_scansioni": 286,
+   "kb_facciate": 357,
+   "schermo": [
+    1440,
+    810
+   ],
+   "errori": 0,
+   "rete": true,
+   "viste": {
+    "null": {
+     "panorama": {
+      "p50": 13,
+      "p95": 14.8,
+      "draw": 70,
+      "triangoli": 951679,
+      "texture": 164.6,
+      "buffer": 43
+     },
+     "interno": {
+      "p50": 10.3,
+      "p95": 13.7,
+      "draw": 114,
+      "triangoli": 856753,
+      "texture": 164.6,
+      "buffer": 43
+     },
+     "posto": {
+      "p50": 11.2,
+      "p95": 14,
+      "draw": 136,
+      "triangoli": 705417,
+      "texture": 164.6,
       "buffer": 43
      }
     }
