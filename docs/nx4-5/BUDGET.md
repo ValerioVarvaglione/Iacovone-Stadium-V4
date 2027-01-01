@@ -27,3 +27,19 @@ Ciò che si aggiunge ai palazzi va tolto da elementi che non si vedono: nessun p
 1. ciò che non si vede; 2. città lontana; 3. vegetazione lontana; 4. texture ambientali; 5. risoluzione durante il movimento. Lo stadio non cambia mai aspetto.
 
 I numeri su questo Mac confrontano le versioni tra loro: **non certificano alcun telefono**.
+
+## Checkpoint D2 (commit 0471c72, 1 gennaio 2027)
+
+MacBook Air M1 a corrente, un browser alla volta. Balanced e Lite sono emulati: nessun telefono vero misurato.
+
+| | Obiettivo | D1 | D2 |
+|---|---|---|---|
+| Dati per partire, telefono | 3,0 MiB | 3,3 | 2,7 |
+| Dati per partire, Ultra | 4,0 MiB | 4,1 | 4,0 |
+| Immagini in memoria Lite / Balanced / Ultra | 60 / 75 / 165 MB | 74 / 74 / 192 | 60,4 / 60,4 / 164,6 |
+| Triangoli dal posto Lite / Balanced / Ultra | 250 / 400 / 650 mila | 650 / 812 / 1069 | 452 / 526 / 705 |
+| Triangoli fuori Lite | 450 mila | 556 | 556 |
+| Chiamate di disegno, interno Lite / Ultra | 60 / 85 | 123 / 114 | 123 / 114 |
+
+Città nascosta dai posti: griglia misurata da 2331 posti. Verifica su 300 controlli di altri posti e profili, 900 viste: al massimo 19 punti diversi su 518.400.
+Scartato: togliere dallo stadio i triangoli mai visti (solo 13% in meno, non vale la complessità).
