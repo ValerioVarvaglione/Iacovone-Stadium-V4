@@ -136,3 +136,13 @@ Prove remote sulla versione c21cc25: Chromium, Firefox, WebKit, iPhone simulato,
 
 - **Android emulato, Chrome normale:** il guardiano della grafica del browser interrompe il 3D; il sito passa alla pianta. Tre corse su tre. La versione precedente (d79eac0), che il 31/12 passava, rilanciata l'1/1/2027 fallisce allo stesso modo: dipende dalla macchina senza scheda grafica. Con il guardiano spento passa tutto. Resta da provare su un telefono Android vero.
 - **Safari sul Mac, «secondo piano»:** la macchina di prova non riesce a mettere il browser in secondo piano; le altre prove di Safari passano.
+
+## Pubblicazione come pagina principale (1/1/2027, sorgente 5132475)
+
+Approvata dall'utente. Il sito contiene solo la versione corrente; gli indirizzi delle versioni precedenti portano alla pagina principale (`404.html`). Ramo `gh-pages`: 55f1951 (nuova radice), a8b95f0 (versioni precedenti tolte). Ritorno: etichette `sito-con-tutte-le-versioni` e `site-prima-della-radice-nx4-3-1` (radice NX-4.1.1).
+
+- **Barra dello schermo intero:** sempre visibile; prima si nascondeva dopo 3,4 secondi sul computer e con un tocco sul telefono. Il giro lento finisce quando si tocca lo stadio. Prova: `scripts/nx4/barra.mjs`.
+- **Tocchi persi:** all'apertura di una schermata il pannello scorreva verso la nuova altezza e un tocco immediato mancava il pulsante. Difetto presente anche nelle versioni precedenti. Ora il pannello è subito alla sua altezza e vale il pulsante su cui il dito si è appoggiato. Prova: `scripts/nx4/tocchi.mjs`, 54 percorsi su 54.
+- **In locale:** avvii 25 su 25 e 26 su 26, storie utente 30 su 30, barra 14 su 14 due volte, percorso d'acquisto 119 su 119 (gruppi C1), prove di base 98 su 98.
+- **Online:** 79 file su 79 uguali prima e dopo la pulizia; avvii 21 su 21 e 22 su 22; acquisto fino al riepilogo partendo da un vecchio indirizzo.
+- **GitHub:** Chromium, Firefox, iPhone simulato superati. Restano non superate le due prove già descritte sopra (Android emulato con guardiano, Safari in secondo piano). Tre prove WebKit non eseguite al primo giro per mancanza di macchine, rilanciate.

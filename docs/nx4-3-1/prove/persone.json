@@ -31,7 +31,7 @@
   ],
   "tocchi": 6,
   "secondi": {
-   "riepilogo": 1.7,
+   "riepilogo": 1.5,
    "riepilogo, tocchi": 4
   }
  },
@@ -83,10 +83,10 @@
     "d": ""
    }
   ],
-  "tocchi": 8,
+  "tocchi": 7,
   "secondi": {
-   "riepilogo": 2.9,
-   "riepilogo, tocchi": 8
+   "riepilogo": 2.3,
+   "riepilogo, tocchi": 7
   }
  },
  {
@@ -114,9 +114,9 @@
     "d": ""
    }
   ],
-  "tocchi": 7,
+  "tocchi": 8,
   "secondi": {
-   "riepilogo": 2.2,
+   "riepilogo": 1.7,
    "riepilogo, tocchi": 6
   }
  },
@@ -140,10 +140,10 @@
     "d": ""
    }
   ],
-  "tocchi": 8,
+  "tocchi": 7,
   "secondi": {
-   "riepilogo": 2.7,
-   "riepilogo, tocchi": 8
+   "riepilogo": 2.4,
+   "riepilogo, tocchi": 7
   }
  },
  {
@@ -176,10 +176,10 @@
     "d": ""
    }
   ],
-  "tocchi": 12,
+  "tocchi": 13,
   "secondi": {
-   "scelto": 1.7,
-   "scelto, tocchi": 12
+   "scelto": 2.8,
+   "scelto, tocchi": 13
   }
  },
  {
@@ -199,7 +199,7 @@
   ],
   "tocchi": 0,
   "secondi": {
-   "riepilogo": 1.4,
+   "riepilogo": 1.9,
    "riepilogo, tocchi": 0
   }
  },
@@ -228,9 +228,9 @@
     "d": ""
    }
   ],
-  "tocchi": 7,
+  "tocchi": 8,
   "secondi": {
-   "riepilogo": 1.9,
+   "riepilogo": 1.8,
    "riepilogo, tocchi": 6
   }
  }
