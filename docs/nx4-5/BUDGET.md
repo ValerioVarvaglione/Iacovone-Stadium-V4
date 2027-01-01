@@ -43,3 +43,19 @@ MacBook Air M1 a corrente, un browser alla volta. Balanced e Lite sono emulati: 
 
 Città nascosta dai posti: griglia misurata da 2331 posti. Verifica su 300 controlli di altri posti e profili, 900 viste: al massimo 19 punti diversi su 518.400.
 Scartato: togliere dallo stadio i triangoli mai visti (solo 13% in meno, non vale la complessità).
+
+## Candidata RC (commit fd76119, 1 gennaio 2027)
+
+Stesso Mac, a corrente, mediana di tre prove. Finestra verticale 390 × 844 per Lite e Balanced, 1440 × 810 per Ultra. Nessun telefono vero misurato.
+
+| | Obiettivo | D | RC |
+|---|---|---|---|
+| Triangoli dal posto Lite / Balanced / Ultra | 250 / 400 / 650 mila | 452 / 526 / 705 | 159 / 177 / 401 |
+| Chiamate dal posto Lite / Balanced / Ultra | circa 60 in Lite | 66 / 68 / 136 | 29 / 29 / 43 |
+| Chiamate interno Lite / Balanced / Ultra | circa 60 in Lite | 123 / 125 / 114 | 46 / 48 / 55 |
+| Dati per partire, telefono | 3 MiB | 2,63 | 2,69 |
+| Immagini in memoria Lite / Ultra | 60 / 165 MB | 60,4 / 164,6 | 60,7 / 166,0 |
+| Triangoli fuori Lite | 450 mila | 556 | 556 |
+
+Il posto di riferimento non vede la città. I posti che la vedono (circa 3 su 10) costano di più. In orizzontale il posto di riferimento in Lite sale a 307 mila triangoli e 47 chiamate.
+Compromesso accettato: fuori in Lite restano 556 mila triangoli, perché scendere toglierebbe alberi e dettaglio ai palazzi appena approvati.
