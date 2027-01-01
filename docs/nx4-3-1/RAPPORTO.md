@@ -131,3 +131,8 @@ Prova: `scripts/nx4/avvii.mjs`, pagina pubblica, un modo di aprire il sito dopo 
 Su iPhone il browser non concede lo schermo intero vero alle pagine web: lo stadio occupa tutta la pagina, ma le barre di Safari restano. Non è stata fatta una prova con persone.
 
 Prove in locale sulla versione definitiva: percorso d'acquisto 321 su 321, storie utente 30 su 30, prove di base 98 su 98. Telefono sempre emulato.
+
+Prove remote sulla versione c21cc25: Chromium, Firefox, WebKit, iPhone simulato, pagina pubblica e Lighthouse superate. Non superate:
+
+- **Android emulato, Chrome normale:** il guardiano della grafica del browser interrompe il 3D; il sito passa alla pianta. Tre corse su tre. La versione precedente (d79eac0), che il 31/12 passava, rilanciata l'1/1/2027 fallisce allo stesso modo: dipende dalla macchina senza scheda grafica. Con il guardiano spento passa tutto. Resta da provare su un telefono Android vero.
+- **Safari sul Mac, «secondo piano»:** la macchina di prova non riesce a mettere il browser in secondo piano; le altre prove di Safari passano.
