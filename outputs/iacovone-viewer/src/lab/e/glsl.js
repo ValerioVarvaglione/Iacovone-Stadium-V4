@@ -3,10 +3,10 @@
 // specular = live reflections of the filtered sky, dimmed where the bake says that little light arrives
 import * as THREE from 'three';
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-export const U = { uT: { value: 0 }, uEnvD: { value: null }, uEnvN: { value: null }, uGDay: { value: null }, uGNight: { value: null }, uGain: { value: new THREE.Vector2(1, 1) }, uSun: { value: V3(-0.38, 0.78, -0.51).normalize() }, uSunC: { value: V3(1.55, 1.42, 1.22) }, uDet: { value: null }, uDetN: { value: null }, uSkyA: { value: V3(0.30, 0.27, 0.23) }, uSkyB: { value: V3(0.46, 0.58, 0.80) }, uHazeA: { value: V3(0.60, 0.69, 0.80) }, uHazeB: { value: V3(0.86, 0.82, 0.74) }, uHazeK: { value: 0.00026 }, uCtx: { value: new THREE.Vector4(1290, 1400, 2400, 1) } };
+export const U = { uT: { value: 0 }, uEnvD: { value: null }, uEnvN: { value: null }, uGDay: { value: null }, uGNight: { value: null }, uGain: { value: new THREE.Vector2(1, 1) }, uSun: { value: V3(-0.38, 0.78, -0.51).normalize() }, uSunC: { value: V3(1.55, 1.42, 1.22) }, uDet: { value: null }, uDetN: { value: null }, uInt: { value: null }, uIns: { value: 0 }, uSkyA: { value: V3(0.30, 0.27, 0.23) }, uSkyB: { value: V3(0.46, 0.58, 0.80) }, uHazeA: { value: V3(0.60, 0.69, 0.80) }, uHazeB: { value: V3(0.86, 0.82, 0.74) }, uHazeK: { value: 0.00026 }, uCtx: { value: new THREE.Vector4(1290, 1400, 2400, 1) } };
 export const envDefines = h => { const maxMip = Math.log2(h) - 2, tw = 1 / (3 * Math.max(2 ** maxMip, 7 * 16)); return { ENVMAP_TYPE_CUBE_UV: '', CUBEUV_TEXEL_WIDTH: tw, CUBEUV_TEXEL_HEIGHT: 1 / h, CUBEUV_MAX_MIP: `${maxMip}.0` }; };
 export const LIGHT = /* glsl */`
-uniform float uT; uniform sampler2D uEnvD, uEnvN, uGDay, uGNight; uniform vec2 uGain; uniform vec3 uSun, uSunC, uSkyA, uSkyB, uHazeA, uHazeB; uniform float uHazeK; uniform vec4 uCtx; /* 3D ground: opaque up to x, gone at y · radius of the horizon picture · photographic projection on the ground */
+uniform float uT; uniform sampler2D uEnvD, uEnvN, uGDay, uGNight; uniform vec2 uGain; uniform vec3 uSun, uSunC, uSkyA, uSkyB, uHazeA, uHazeB; uniform float uHazeK, uIns; /* uIns: 1 when the eye is in the bowl */ uniform vec4 uCtx; /* 3D ground: opaque up to x, gone at y · radius of the horizon picture · photographic projection on the ground */
 #include <cube_uv_reflection_fragment>
 const vec3 LUM = vec3(0.2126, 0.7152, 0.0722);
 float h1(float n){ return fract(sin(n * 91.345) * 47453.5453); }
@@ -16,6 +16,8 @@ vec3 dn(vec3 d, vec3 n){ return mix(d * d * uGain.x, n * n * uGain.y, uT); }    
 /* 1 inside the bowl, 0 outside: at night the floodlights are a separate group of lamps, set brighter than in the bake (light adds up, so no new bake) */
 float bowl(vec3 p){ return step(max(abs(p.x) - 68.6, abs(p.z) - 42.4), max(p.y - 1.0, 0.0) * 1.6 + 1.0); }
 vec3 lift(vec3 e){ float l = dot(e, LUM); e = mix(e, vec3(l), 0.55 * (1.0 - uT) * (1.0 - smoothstep(0.10, 0.60, l))); return e * (1.0 + mix(1.95, 1.7, uT) / (1.0 + 7.0 * l)); }                         // exposure of a real camera for the shade
+/* what the eye does when it enters the bowl: the shade under the roof opens, as in the pitch-side video. Only by day, only in there */
+vec3 indoor(vec3 e, vec3 p){ float l = dot(e, LUM); e *= 1.0 + 0.42 * uIns * uT * step(0.03, l); /* floodlit match: the lamps rule the exposure */ return e * (1.0 + uIns * (1.0 - uT) * smoothstep(-5.0, 1.0, max(p.y - 1.0, 0.0) * 1.6 + 3.0 - max(abs(p.x) - 68.6, abs(p.z) - 42.4)) * 1.15 * (1.0 - smoothstep(0.18, 1.0, l))) * mix(vec3(1.0), vec3(1.035, 1.0, 0.955), uIns * (1.0 - uT)); }
 vec3 groundLight(vec2 p){ vec2 q = clamp(p.yx / 512.0 + 0.5, 0.002, 0.998); return uT < 0.001 ? dn(texture2D(uGDay, q).rgb, vec3(0)) : uT > 0.999 ? dn(vec3(0), texture2D(uGNight, q).rgb) : dn(texture2D(uGDay, q).rgb, texture2D(uGNight, q).rgb); }
 vec3 envAt(vec3 r, float rough){ return uT < 0.001 ? textureCubeUV(uEnvD, r, rough).rgb : uT > 0.999 ? textureCubeUV(uEnvN, r, rough).rgb : mix(textureCubeUV(uEnvD, r, rough).rgb, textureCubeUV(uEnvN, r, rough).rgb, uT); }
 vec3 openLight(vec3 n, float sunVis){ vec3 d = mix(uSkyA, uSkyB, n.y * 0.5 + 0.5) + uSunC * max(dot(n, uSun), 0.0) * sunVis, k = mix(vec3(0.020, 0.018, 0.018), vec3(0.033, 0.044, 0.076), n.y * 0.5 + 0.5); return mix(d, k, uT); }   // where there is no bake

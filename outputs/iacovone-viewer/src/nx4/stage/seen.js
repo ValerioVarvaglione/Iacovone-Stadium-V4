@@ -1,0 +1,11 @@
+// NX-4.5 · What of the town is drawn for who sits in the stadium. seen-data.js: polar grid (360 directions × 28 rings) measured from thousands of seats by scripts/nx45/visibile.mjs and widened by one ring and three degrees. Whatever lies in a cell nobody sees is left out while one is seated, and comes back before the camera leaves the seat.
+import * as THREE from 'three'; import DATA from './seen-data.js';
+const BITS = Uint8Array.from(atob(DATA.bits), c => c.charCodeAt(0));
+export const seen = (x, z) => { const a = Math.floor((Math.atan2(z, x) / 6.283185307 + 1) * 360) % 360, r = Math.min(27, Math.max(0, Math.floor(Math.log2(Math.max(Math.hypot(x, z), 60) / 60) * 4))), k = a * 28 + r; return (BITS[k >> 3] >> (k & 7) & 1) === 1; };
+/** a second list of triangles, only those with a corner or the middle in a cell that is seen */
+export function seenIndex(g) { const P = g.attributes.position.array, s = g.attributes.position.itemSize, I = g.index.array, V = new Uint8Array(P.length / s), out = []; for (let i = 0; i < V.length; i++) V[i] = seen(P[i * s], P[i * s + 2]) ? 1 : 0;
+  for (let i = 0; i < I.length; i += 3) { const a = I[i], b = I[i + 1], c = I[i + 2]; if (V[a] | V[b] | V[c] || seen((P[a * s] + P[b * s] + P[c * s]) / 3, (P[a * s + 2] + P[b * s + 2] + P[c * s + 2]) / 3)) out.push(a, b, c); } return new THREE.BufferAttribute(I instanceof Uint16Array ? Uint16Array.from(out) : Uint32Array.from(out), 1); }
+/** @param list meshes to thin out · @param gone things never seen from a seat · @param trees the plants */
+export function createSeated({ list, gone, trees, fleet }) { const M = list.filter(o => o?.geometry.index).map(o => ({ o, all: o.geometry.index, few: null })); let on = false, was = [];
+  return { get on() { return on; }, /** one mesh at a time, when there is nothing else to do */ async prepare(wait) { for (const m of M) { m.few ??= seenIndex(m.o.geometry); await wait(); } },
+    set(y) { if (y === on) return; on = y; for (const m of M) { if (y) m.few ??= seenIndex(m.o.geometry); m.o.geometry.setIndex(y ? m.few : m.all); m.o.visible = y ? m.few.count > 0 : true; } if (y) { was = gone.map(o => o.visible); for (const o of gone) o.visible = false; } else gone.forEach((o, i) => { o.visible = was[i]; }); trees.only(y ? seen : null); fleet.only(y ? seen : null); } }; }

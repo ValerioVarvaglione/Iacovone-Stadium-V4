@@ -12,7 +12,9 @@ function shell(cols, rows) { const P = [], A = [], I = [], n = cols + 1, T = 0.0
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aAO', new THREE.Float32BufferAttribute(A, 1)); g.setIndex(I); g.computeVertexNormals(); g.setAttribute('aMetal', new THREE.Float32BufferAttribute(new Float32Array(P.length / 3), 1)); return g.toNonIndexed(); }
 const box = (w, h, d, x, y, z, rx = 0) => { const g = new THREE.BoxGeometry(w, h, d); if (rx) g.rotateX(rx); g.translate(x, y, z); return tag(g, 1, 0.7); };
 const join = list => { const g = mergeGeometries(list, false); g.computeBoundingSphere(); return g; };
-export const seatGeometriesD = () => [
+/** light = for phones: the nearest seats keep their curve with half the triangles, without the bolts */
+export const seatGeometriesD = (light = false) => [
+  light ? join([shell(5, 9), box(0.40, 0.035, 0.05, 0, 0.385, 0.05), box(0.40, 0.035, 0.05, 0, 0.385, -0.10), ...[-1, 1].flatMap(s => [box(0.035, 0.37, 0.05, s * 0.15, 0.19, 0.12, -0.12), box(0.08, 0.012, 0.13, s * 0.15, 0.006, 0.13)])]) :
   join([shell(8, 15), box(0.40, 0.035, 0.05, 0, 0.385, 0.05), box(0.40, 0.035, 0.05, 0, 0.385, -0.10), ...[-1, 1].flatMap(s => [box(0.035, 0.37, 0.05, s * 0.15, 0.19, 0.12, -0.12), box(0.035, 0.03, 0.30, s * 0.15, 0.365, -0.01), box(0.08, 0.012, 0.13, s * 0.15, 0.006, 0.13), box(0.018, 0.014, 0.018, s * 0.15, 0.018, 0.17), box(0.018, 0.014, 0.018, s * 0.15, 0.018, 0.09)])]),
   join([shell(4, 7), box(0.38, 0.04, 0.22, 0, 0.375, 0.0), box(0.30, 0.36, 0.045, 0, 0.19, 0.12)]),
   join([shell(2, 4), box(0.28, 0.38, 0.05, 0, 0.20, 0.12)]), buildSeatLOD2() ];

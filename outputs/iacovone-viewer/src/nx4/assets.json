@@ -27,8 +27,8 @@
  "facades-m.webp": "lab-e/facades-m.webp",
  "sky-golden.webp": "lab-e/sky-golden.webp",
  "sky-day.webp": "lab-d/sky-day.webp",
- "ground-albedo.webp": "lab-d/ground-albedo.webp",
- "ground-normal.webp": "lab-d/ground-normal.webp",
+ "ground-albedo.webp": "nx4/ground-albedo-5.webp",
+ "ground-normal.webp": "nx4/ground-normal-5.webp",
  "views.bin": "nx4/views.bin",
  "poster-ultra-day.avif": "nx4/poster-ultra-day.avif",
  "poster-ultra-day.webp": "nx4/poster-ultra-day.webp",
@@ -95,5 +95,10 @@
  "ground-macro.webp": "nx44/ground-macro.webp",
  "ground-macro-m.webp": "nx44/ground-macro-m.webp",
  "tufts.webp": "nx44/tufts.webp",
- "tufts-m.webp": "nx44/tufts-m.webp"
+ "tufts-m.webp": "nx44/tufts-m.webp",
+ "interni.webp": "nx4/interni.webp",
+ "interni-m.webp": "nx4/interni-m.webp",
+ "ground-albedo-m.webp": "nx4/ground-albedo-m.webp",
+ "ground-normal-m.webp": "nx4/ground-normal-m.webp",
+ "far-light-m.webp": "nx4/far-light-m.webp"
 }
