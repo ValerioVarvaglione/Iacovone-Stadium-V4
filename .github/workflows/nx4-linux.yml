@@ -40,6 +40,9 @@ jobs:
       - run: python3 -m venv work/py && work/py/bin/pip -q install playwright==1.55.0 && work/py/bin/playwright install --with-deps ${{ matrix.engine }}
       - run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/pubblica.py ${{ matrix.engine }} --out=work/pubblica
         env: { NX_DIST: '${{ github.workspace }}/outputs/iacovone-viewer/dist-nx4' }
+      - if: always()
+        run: xvfb-run -a -s '-screen 0 1600x1200x24' work/py/bin/python scripts/nx4/proposta.py ${{ matrix.engine }} --out=work/pubblica
+        env: { NX_DIST: '${{ github.workspace }}/outputs/iacovone-viewer/dist-nx4' }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with: { name: 'pubblica-${{ matrix.engine }}', path: outputs/iacovone-viewer/work/pubblica, retention-days: 30 }

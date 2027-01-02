@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <script>/* first picture: chosen and asked for before anything else. Same list as src/nx4/stage/opening.js and core/events.js, kept equal by test/nx4/opening.test.js */
 (function(w,d){var h=d.documentElement,q=new URLSearchParams(__LAB__?location.search:''),r=location.hash.split('/'),L={campionato:'day',coppa:'night',amichevole:'golden'}[r[1]]||{a:'day',b:'golden',c:'night'}[q.get('apertura')]||'day',buying=0;
-/* one rule: seats waiting in the cart = the purchase goes on where it was, no film. Empty cart = the film, EVERY time the site is opened, whatever the address it was left at (the camera then goes there). Nothing is remembered about past visits */
+/* one rule: seats waiting in the cart = the purchase goes on where it was, no film. Empty cart = the film, EVERY time the site is opened (then the camera goes to the address it was left at). Nothing is remembered about past visits */
 try{var B=JSON.parse(localStorage.getItem('iacovone-nx431-cart')).carts;for(var i in B)if(B[i].seats.length&&B[i].until>Date.now())buying=1}catch(e){}
+/* a link to a seat goes straight to the seat; proposals and comparisons found again after a reload are a purchase already begun */
+if(/^#\/[^/]+\/(posto\/.|confronta)/.test(location.hash)||(history.state||{}).results)buying=1;
 var O=w.__open={v:/*VER*/'dev',dir:'nx4/'+/*DIR*/'',light:L,t0:performance.now(),film:q.get('3d')!=='0'&&q.get('intro')!=='0'&&(q.get('intro')==='1'||!buying)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData),comp:function(){var a=innerWidth/innerHeight;return a>=2&&innerHeight>520?'ultra':a>=1.5?innerHeight<=520?'steso':'largo':a>=1?'tavola':a>=.62?'tavola-v':'telefono'},file:function(){return O.dir+'poster-'+O.comp()+'-'+O.light}};
 /* ?diagnostic=1 only: errors from the first instant, kept in this page and sent nowhere (src/nx4/diagnostic.js) */
 if(__LAB__&&q.get('diagnostic')==='1'){O.log=[];addEventListener('error',function(e){O.log.push([performance.now(),e.message||'file non caricato: '+((e.target&&(e.target.src||e.target.href))||'?').split('/').pop()])},true);addEventListener('unhandledrejection',function(e){O.log.push([performance.now(),String(e.reason&&e.reason.message||e.reason)])})}
