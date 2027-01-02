@@ -1,6 +1,6 @@
 {
-  "version": "nx4.5.0-rc.1",
-  "commit": "fd76119",
-  "date": "2027-01-01",
+  "version": "nx4.5.0-rc.2",
+  "commit": "181fa29",
+  "date": "2027-01-02",
   "note": "Unofficial demo, no real sale. Only the current version is published; the previous ones are in the history of this branch. Rollback: docs/nx4-5/RILASCIO.md"
 }
