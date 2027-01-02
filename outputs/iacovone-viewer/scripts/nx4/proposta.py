@@ -4,14 +4,14 @@ import json, os, pathlib, re, subprocess, sys
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]; ENGINE = sys.argv[1]; OPT = dict((a[2:].split('=', 1) + ['1'])[:2] for a in sys.argv[2:] if a.startswith('--')); OUT = pathlib.Path(OPT.get('out', ROOT / 'work/proposta')); OUT.mkdir(parents=True, exist_ok=True); PART = [a for a in sys.argv[2:] if not a.startswith('--')] or ['1', '2', '3', '4', 'altro']; W = float(OPT.get('slow', 6 if os.environ.get('CI') else 1)); results = []
 def ok(name, good, detail=''): results.append(dict(name=name, ok=bool(good), detail=str(detail)[:500])); print(('  ok  ' if good else '  NO  ') + name + ('' if good or detail == '' else f' → {str(detail)[:500]}'), flush=True)
-D = 'document.documentElement.dataset'; STATE = "()=>({v:document.documentElement.dataset.v,hash:location.hash,h:document.querySelector('#view h2')?.textContent,eur:document.querySelector('.bar .big')?.textContent.replace(/\\s/g,' '),say:document.querySelector('.bar span')?.textContent,go:document.querySelector('.bar .main')?.textContent,where:document.querySelector('.res-t p')?.textContent,rows:document.querySelectorAll('.stub li').length,toast:document.querySelector('#toast').className.includes('on')?document.querySelector('#toast').textContent:''})"
+D = 'document.documentElement.dataset'; STATE = "()=>({v:document.documentElement.dataset.v,hash:location.hash,h:document.querySelector('#view h2')?.textContent,eur:document.querySelector('.bar .big')?.textContent.replace(/\\s/g,' '),say:document.querySelector('.bar span')?.textContent,go:document.querySelector('.bar .main')?.textContent,where:document.querySelector('.res-t p')?.textContent,rows:document.querySelectorAll('.stub li').length,toast:document.querySelector('#toast').className.includes('on')?document.querySelector('#toast').textContent:'',nata:window.__born,ora:JSON.stringify(history.state),nav:performance.getEntriesByType('navigation')[0]?.type})"
 eur = lambda t: round(float(re.sub(r'[^\d,]', '', t or '0').replace(',', '.') or 0), 2)
 class P:
     """flat = without 3D, as where graphics are missing: the purchase is the same and much quicker to check"""
     def __init__(s, b, w=390, h=844, flat=True):
         s.c = b.new_context(viewport=dict(width=w, height=h), locale='it-IT', has_touch=True, device_scale_factor=2); s.err = []; s.p = s.page(flat)
     def page(s, flat=True):
-        p = s.c.new_page(); p.set_default_timeout(20000 * W); p.on('pageerror', lambda e: s.err.append(str(e)))
+        p = s.c.new_page(); p.add_init_script("window.__born=JSON.stringify(history.state)"); p.set_default_timeout(20000 * W); p.on('pageerror', lambda e: s.err.append(str(e)))
         if flat: p.add_init_script("const G=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:G.call(this,t,...a)}")
         return p
     def wait(s, js, sec=20):
@@ -49,6 +49,7 @@ try:
         if 'altro' in PART:
             # what comes back from the browser is never believed
             p = P(b); r = p.start(2); p.tap('.see'); p.at('seat'); p.settled(); s = p.st(); g = p.p.evaluate('()=>history.state.s.g'); ok('nel browser solo nomi di posti, niente prezzi', not re.search(r'€|pric|prezz|tot', p.p.evaluate('()=>JSON.stringify(history.state)'), re.I) and len(g) == 2, g)
+            p.p.evaluate('()=>history.replaceState(null,"")'); p.reload('seat'); ok('un browser che dimentica la voce: la proposta torna dalla copia della scheda', p.st()['eur'] == s['eur'], p.st())
             for name, js in (('posti inventati', "{v:1,g:['ZZ','YY']}"), ('un posto che non c’entra', "{v:1,g:[%s,'ZZ']}" % json.dumps(g[0])), ('prezzi scritti a mano', "{v:1,prezzo:1,g:%s.map(k=>({id:k,price:0}))}" % json.dumps(g)), ('dati rotti', "'{{{'")):
                 p.p.evaluate('()=>history.replaceState({s:%s},"")' % js); p.reload('seat'); x = p.st(); ok(f'voce alterata ({name}): un posto al suo prezzo', x['go'] == 'Scegli il posto' and eur(x['eur']) * 2 == eur(s['eur']), x)
             other = next(k for k in g if k not in s['hash']); p.p.evaluate('g=>history.replaceState({s:{v:1,g}},"")', g); p.reload('seat'); ok('voce valida: la proposta torna', p.st()['eur'] == s['eur'], p.st())
