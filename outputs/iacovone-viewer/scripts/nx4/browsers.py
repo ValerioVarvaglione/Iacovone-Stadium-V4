@@ -62,13 +62,13 @@ def g_buy(b):
 def g_faults(b):
     """files missing, damaged or of another version"""
     cut = lambda k: (lambda r: r.fulfill(status=200, body=r.fetch().body()[:-k] if k > 0 else b'<html>errore</html>', content_type='application/octet-stream'))
-    for n, pat, how, want in (('luce mancante (404)', FILES(r'light-day\.(z|bin)'), lambda r: r.fulfill(status=404), 'failed'), ('luce tagliata di 3 byte', FILES(r'light-day\.bin'), cut(3), 'failed'), ('texture illeggibile', FILES(r'facades-m\.webp'), cut(0), 'failed'), ('texture illeggibile una volta sola', FILES(r'facades-m\.webp'), 'once', 'ready'), ('dati del sito illeggibili', FILES(r'site\.json'), cut(0), 'failed'), ('programma 3D mancante', MODULE, lambda r: r.fulfill(status=404), 'failed'), ('costruttore delle forme mancante', re.compile(r'/assets/build\.worker-'), lambda r: r.fulfill(status=404), 'failed')):
+    for n, pat, how, want in (('luce mancante (404)', FILES(r'light-day\.(z|bin)'), lambda r: r.fulfill(status=404), 'failed'), ('luce tagliata di 3 byte', FILES(r'light-day\.bin'), cut(3), 'failed'), ('texture illeggibile', FILES(r'facades2-m\.webp'), cut(0), 'failed'), ('texture illeggibile una volta sola', FILES(r'facades2-m\.webp'), 'once', 'ready'), ('dati del sito illeggibili', FILES(r'site\.json'), cut(0), 'failed'), ('programma 3D mancante', MODULE, lambda r: r.fulfill(status=404), 'failed'), ('costruttore delle forme mancante', re.compile(r'/assets/build\.worker-'), lambda r: r.fulfill(status=404), 'failed')):
         p = Page(b); seen = [0]
         def once(r):
             seen[0] += 1; cut(0)(r) if seen[0] < 2 else r.continue_()
         p.p.route(pat, once if how == 'once' else how)
         if 'tagliata' in n: p.p.route(FILES(r'light-day\.z'), cut(200))
-        p.go('q=mobile&intro=0'); s = p.ready(45000); ok(f'{n}: {"il 3D parte lo stesso" if want == "ready" else "si passa alla pianta, senza attese infinite"}', s == want, [p.state(), p.err[-2:]])
+        p.go('q=mobile&intro=0'); s = p.ready(45000); ok(f'{n}: {"il 3D parte lo stesso" if want == "ready" else "si passa alla pianta, senza attese infinite"}', s == want and (how != 'once' or seen[0] > 1), [p.state(), p.err[-2:], seen[0]])   # once: spoiled the first time, asked again: a file the page no longer uses must not pass
         if want == 'failed':
             c = p.run(SEAT); u = usable(p); ok(f'{n}: pianta, spiegazione e «Riprova il 3D»', u['pianta'] and u['riprova'] and len(u['testo']) > 20, u); n == 'luce mancante (404)' and p.shot('ripiego-pianta'); p.p.unroute(pat); 'tagliata' in n and p.p.unroute(FILES(r'light-day\.z'))
             if u['riprova']: p.p.click('[data-do=retry3d]'); s = p.run("await T.wait(100);await T.until(()=>__nx4.S.stage!=='loading',45000);return __nx4.S.stage"); ok(f'{n}: riprovando il 3D torna, posti e partita restano', s == 'ready' and p.state()['cart'] == c and p.state()['event'] == 'campionato', [s, p.state(), p.err[-2:]])
