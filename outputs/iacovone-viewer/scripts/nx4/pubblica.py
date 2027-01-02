@@ -15,7 +15,8 @@ class P:
         try: s.p.wait_for_function(js, timeout=sec * 1000 * W); return True
         except Exception: return False
 def film(p, n):
-    p.p.wait_for_selector('#open button'); bad = [x for x in EARLY if p.show(x)]; ok(f'{n}: all’avvio solo fotografia, nome e due pulsanti', not bad and p.show('#open [data-do=buy]') and p.show('#open [data-do=skipIntro]') and p.show('#who'), bad)
+    p.p.wait_for_selector('#open button'); bad = [x for x in EARLY if p.show(x)]; p.wait(f"()=>({SHOW})('#who')", 5)  # the name fades in half a second after the buttons
+    ok(f'{n}: all’avvio solo fotografia, nome e due pulsanti', not bad and p.show('#open [data-do=buy]') and p.show('#open [data-do=skipIntro]') and p.show('#who'), bad)
     if not p.wait("()=>document.documentElement.dataset.film||document.documentElement.dataset.show==='ui'", 25): ok(f'{n}: la pagina va avanti', False); return
     if p.data('film'): bad = [x for x in EARLY if p.show(x)] if p.data('show') == 'film' else []; ok(f'{n}: durante il volo nessun comando', not bad, bad)
     else: ok(f'{n}: 3D troppo lento qui, il negozio arriva senza volo ({p.data("late") or p.data("stage")})', p.show('#open') is False or p.data('show') == 'ui')
