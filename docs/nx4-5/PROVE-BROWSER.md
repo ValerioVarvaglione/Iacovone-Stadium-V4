@@ -7,7 +7,7 @@ Commit 181fa29. La pagina è identica a quella del commit 5ca0f0c: tra i due cam
 | Prove unitarie | 357 superate, 0 fallite, 3 saltate |
 | Chromium, Firefox, WebKit: pagina pubblica | 25 su 25 e, per le proposte da 1 a 4 biglietti (`proposta.py`), 81 su 81 in ognuno |
 | Chromium, Firefox, WebKit: tutti gli altri gruppi | superati |
-| Safari su iPhone simulato | superato su 5ca0f0c; su 181fa29 annullato da GitHub, senza partire, per mancanza di Mac liberi |
+| Safari su iPhone simulato | superato, su 5ca0f0c e su 181fa29 |
 | Safari su Mac | 25 su 26: la macchina non manda Safari in secondo piano, come nella rc.1 e nella NX-4.3.1 |
 | Chrome su Android emulato, guardiano spento | superato |
 | Chrome su Android emulato, com'è | fallito: il 3D non parte («grafica»), come nella rc.1 e quasi sempre nella NX-4.3.1 |

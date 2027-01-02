@@ -6,6 +6,7 @@ La pagina ufficiale resta la NX-4.3.1 finché il rilascio non viene approvato.
 - Sorgente: ramo `release/nx4-5` (in locale `experiment/nx4-5-commercial`), tag `nx4-5-rc2`. `nx4-5-rc1` è la candidata prima delle ultime correzioni (`CORREZIONI-FINALI.md`).
 - Versione stabile da ritrovare: ramo `gh-pages`, tag `site-prima-di-nx4-5`, già creato e caricato il 2 gennaio 2027. Comprende la pagina ufficiale NX-4.3.1, commit sorgente `5132475`.
 - Build: `node scripts/nx45/rilascio.mjs <cartella>` da `outputs/iacovone-viewer`, con la copia di lavoro pulita. Costruisce due volte, confronta le due copie e si ferma se trova codice di laboratorio, file non previsti o dati riservati. Scrive anche le impronte di tutti i file.
+- Il sito con la rc.2 al posto della pagina ufficiale è già pronto nel ramo `pages/nx4-5` (2496d46), caricato e non online: GitHub Pages pubblica solo `gh-pages`.
 
 ## Rilascio
 1. Nella cartella del ramo `gh-pages`, aggiornata: controllare che la radice sia ancora quella del tag, con `git diff --stat site-prima-di-nx4-5 -- . ':!laboratorio-nx4-5'` (non deve uscire nulla). In `src/nx4/version.js` togliere `-rc.2`, commit, e solo dopo costruire.
