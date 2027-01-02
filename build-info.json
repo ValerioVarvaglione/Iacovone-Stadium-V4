@@ -1,6 +1,6 @@
 {
-  "version": "nx4.3.1",
-  "commit": "5132475",
-  "date": "2027-01-01",
-  "note": "Unofficial demo, no real sale. Source: branch release/nx4-3-1. Only the current version is published; the previous ones are in the history of this branch. Rollback to NX-4.1.1 at the root: tag site-prima-della-radice-nx4-3-1 (commit 54350e3)."
+  "version": "nx4.5.0-rc.2",
+  "commit": "181fa29",
+  "date": "2027-01-02",
+  "note": "Unofficial demo, no real sale. Only the current version is published; the previous ones are in the history of this branch. Rollback: docs/nx4-5/RILASCIO.md"
 }
