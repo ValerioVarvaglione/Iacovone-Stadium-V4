@@ -1,0 +1,12 @@
+name: Sonda Firefox
+on: { push: { branches: ['probe/nx4-5-firefox'] } }
+permissions: { contents: read }
+jobs:
+  sonda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: python3 -m venv py && py/bin/pip -q install playwright==1.55.0 && py/bin/playwright install --with-deps firefox >/dev/null
+      - run: py/bin/python sonda.py
