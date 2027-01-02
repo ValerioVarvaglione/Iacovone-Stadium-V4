@@ -2,7 +2,7 @@
 // Which things: photos 1, 3, 4, 6 (cornice slabs that stick out, dark flat roofs, two-step stair heads, striped awnings red/white, dark red doors). Where on each block: ESTIMATED by rule. The walls themselves are those of NX-4.2, vertex for vertex: their light was baked on them.
 // Light: every piece takes the baked light of the wall it hangs on (weights computed once, applied again when day turns into sunset or night).
 import * as THREE from 'three'; import { EXACT as Math } from '../../../exact.js';
-import { shader, ROOF } from '../../../lab/e/glsl.js'; import { PHOTO } from './near-walls.js'; import { wallRule } from '../../../lab/e/site-e.js';
+import { shader, ROOF } from '../../../lab/e/glsl.js'; import { PHOTO } from '../../../lab/e/near-walls.js'; import { wallRule } from '../../../lab/e/site-e.js';
 const hash = n => { const v = Math.sin(n * 91.345) * 47453.5453; return v - Math.floor(v); }, span = (a, b) => Math.sqrt(a * a + b * b);
 /** balconies as in buildingsGeometry (src/lab/e/site-e.js): [period, bay, width] */
 export const BALC = { 0: [3, 0, 1.90], 1: [3, 1, 0.86], 3: [3, 1, 0.86], 4: [2, 0, 0.88], 5: [6, 2, 0.88] };

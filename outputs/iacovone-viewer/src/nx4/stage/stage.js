@@ -1,6 +1,7 @@
 // NX-4.1 adds: areas to point at (areas.js), a frame that follows the free part of the screen without moving the camera, one light in memory at a time.
 // NX-4 · The stadium as a component. The page works without it: it is loaded after the interface, tells how far it is, and can disappear (no WebGL, lost context) without touching the purchase.
 // Picture: variant E of NX-3.4 with context E2 (same shaders, same baked light, src/lab/e), horizon without third-party material, project sign, availability colours.
+import { query } from '../../lab/lab-config.js';
 import * as STREET from './street/street-materials.js'; import { createFleet } from './street/fleet.js'; import { BENCH, floorMaterial, glassMaterial } from './street/bowl-details.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -25,7 +26,7 @@ import { createSign, signedSkin } from './sign.js'; import { createPace, guess, 
 import { openingPose, SECONDS } from './opening.js'; import { unpackLight, inflate } from './light-pack.js'; import * as CAM from './cameras.js'; import { createAreas } from './areas.js';
 /* four levels (docs/nx4-2/PROFILI.md): light phone, good phone, computer, everything. small = the half-size pictures · rich = cracks, manholes, finer grain on the ground · cars = metres within which a car is drawn in full / simplified · veg = how many plants · roofs, things = what stands on roofs and pavements */
 /** how the buildings are drawn. 2 = scans on elevations computed in Cycles (the product). Laboratory only: 0 as NX-4.3.1, 1 scans only, 3 elevations only, «tutti» = all the files, to change while looking */
-const WAYS = __LAB__ ? new URLSearchParams(location.search).get('palazzi') ?? '2' : '2', WAY = Number(WAYS) >= 0 ? Number(WAYS) : 2, OLD = __LAB__ && (WAY < 2 || WAYS === 'tutti'), NEW = !__LAB__ || WAY > 1 || WAYS === 'tutti', SCAN = !__LAB__ || WAY === 1 || WAY === 2 || WAYS === 'tutti';
+const WAYS = __LAB__ ? query(location.search).get('palazzi') ?? '2' : '2', WAY = Number(WAYS) >= 0 ? Number(WAYS) : 2, OLD = __LAB__ && (WAY < 2 || WAYS === 'tutti'), NEW = !__LAB__ || WAY > 1 || WAYS === 'tutti', SCAN = !__LAB__ || WAY === 1 || WAY === 2 || WAYS === 'tutti';
 export const PROFILE = {
   light: { dprMax: 1.25, maxPixels: 0.95e6, msaa: 4, lod: [3, 10, 38], small: true, rich: false, cars: [0, 45], art: 1024, near: false, things: false, roofs: false, tufts: 500, details: { reach: 210, full: 0 }, wood: 3200, plants: [1, 30], town: [150, 3800] },
   mobile: { dprMax: 1.5, maxPixels: 1.4e6, msaa: 4, lod: [4, 13, 46], small: true, rich: false, cars: [22, 80], art: 1024, near: true, things: true, roofs: true, tufts: 900, details: { reach: 240, full: 130 }, wood: 9000, plants: [10, 90], town: [450, 5600] },

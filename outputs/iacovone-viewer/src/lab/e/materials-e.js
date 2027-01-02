@@ -1,5 +1,5 @@
 // NX-3.4 · Materials of variant E, from variant D. What changed and why: docs/nx3-4/MATERIALI.md
-import { PHOTO } from '../../nx4/stage/land/near-walls.js';
+import { PHOTO } from './near-walls.js';
 import * as THREE from 'three';
 import { U, shader, PANO, ROOF } from './glsl.js';
 import { SURFACES } from './solids.js';
