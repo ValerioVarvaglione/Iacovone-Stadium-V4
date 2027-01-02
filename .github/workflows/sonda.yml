@@ -1,12 +1,15 @@
-name: Sonda Firefox
+name: Sonda Lighthouse
 on: { push: { branches: ['probe/nx4-5-firefox'] } }
 permissions: { contents: read }
 jobs:
   sonda:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { v: ['5986685', '181fa29'], giro: [1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with: { persist-credentials: false }
-      - run: python3 -m venv py && py/bin/pip -q install playwright==1.55.0 && py/bin/playwright install --with-deps firefox >/dev/null
-      - run: py/bin/python sonda.py
+        with: { persist-credentials: false, ref: release/nx4-5, fetch-depth: 20 }
+      - run: git checkout -q ${{ matrix.v }} && cd outputs/iacovone-viewer && npm ci --silent && npm run build:nx4 >/dev/null && mkdir -p /tmp/w && ln -s $PWD/dist-nx4 /tmp/w/Iacovone-Stadium-V4
+      - run: |
+          cd /tmp/w; python3 -m http.server 5650 --bind 127.0.0.1 >/dev/null 2>&1 & sleep 2
+          cd /tmp; for k in 1 2 3; do for p in '' '--preset=desktop'; do free -m | awk '/Mem/{print "libera",$7}'; npx -y lighthouse@12.8.2 http://127.0.0.1:5650/Iacovone-Stadium-V4/ --quiet $p --chrome-flags='--headless=new --no-sandbox --enable-unsafe-swiftshader' --output=json --output-path=/tmp/r.json >/tmp/o.txt 2>&1 && echo "ESITO ${{ matrix.v }} [$p] ok $(node -p 'Math.round(JSON.parse(require("fs").readFileSync("/tmp/r.json")).categories.performance.score*100)')" || echo "ESITO ${{ matrix.v }} [$p] CADUTA $(grep -iE 'rror' /tmp/o.txt | head -1)"; done; done; google-chrome --version; sudo dmesg | grep -iE 'oom|killed|segfault' | tail -3
